@@ -35,5 +35,6 @@ Missed: 6 (Domain 3, 3.1, re-read Key concepts), 7 (Domain 2, 2.1, re-read Key c
 ## Reflection
 
 - What I learned: A vertical is one buyer, one repeating job and one result only, not an industry. Picking kiryana stores taught me reach matters more than market size.
+- I later switched to medical stores because I didn't want it to be the same category as others, and I had more potential customers in medical, as where I live has a lot of medical stores, so more interview chances.
 - What was hard, and how I got past it: Choosing the buyer, because I didn't know if I could get those numbers matched. After careful review and questions from family, I chose the one with the most.
-- What I will learn next on my own: How to get kiryana owners to pay.
+- What I will learn next on my own: How to get medical store owners to pay.
