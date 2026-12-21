@@ -1,0 +1,14 @@
+# The Governance Policy: who has authority over this record.
+# Ledger Desk: the founder owns the rules while there is no practising expert.
+# `public` is implicit; register a restricted audience here before any document names it.
+version: "0.1"
+approval_authorities:
+  # Until a practising accountant joins, only the founder's role may approve
+  # the Ledger Desk rules in knowledge/rules/. Claude never records an approval.
+  - scope:
+      paths: [rules]
+    actors: [human:founder]
+  # Fallback for the ksor starter documents. Replace when the starter is gone.
+  - actors: [human:founder, ksor-starter/0.0.61]
+takedown_authorities:
+  actors: [human:founder]

@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "build_id": "sha256:d19e00cec921a2bb397edc9ddd7ac1380caab593edcce18c9a622e9ef6aa598d",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-20T19:23:12.765Z",
+  "drafts": "hidden",
+  "instance_sha256": "64565c8a3c525852720d8189f48f7370ee935f9a7ce0f2b6401f5fd6aea79cd3",
+  "policy_sha256": "ae6f2115b808c006ee8d98bc2acab47bf2f40a57426ebc9c68c870de6684256c",
+  "people_sha256": "01755a5e3cf0b00cd93a6844a765547fff8c5e22e378098193e13044a9bb4721",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/01-expired-medicines-removed-from-saleable-stock.md",
+      "sha256": "ac196c51da53e6b87a3f9b8a672ed3ad2075b7ce9a7ca08efc080d8c46f61beb",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/02-accrual-sale-recognition.md",
+      "sha256": "d169add3b718b0e4b75e9c36613807539afa52547b557552414cad66bcc01600",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/03-stock-cost-includes-transport.md",
+      "sha256": "6642ff2e58a5895f11743793b8fd4e31f78105f10e8d296a6eaa7baf9eceff25",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/04-stock-at-lower-of-cost-and-selling-price.md",
+      "sha256": "df2d853473a755b5f4a76b3d4484a39b9f3527275559427706793b2f080ddc26",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/05-inventory-expense-matches-sale.md",
+      "sha256": "b1d5a28549ade5f8caf73e51dde41b445f1ab6360ddef5e385bffd86674da57c",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/06-business-expenses-not-drawings.md",
+      "sha256": "d092af6f2a601c48dafa6d3354d1e0a6ac28bca2aad9339a67ea70aa351a6a21",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/07-daily-record-of-money-movements.md",
+      "sha256": "332cd53548973c1e9aa35981c39638eb477b5ed0060d5065a916e7b7f9841c99",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/08-dated-cash-memo-per-sale.md",
+      "sha256": "6188db587d0b96c40e7f280c1b9fc2488aece7a2d1a714d20eff76ef6594eebb",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/09-keep-purchase-and-expense-vouchers.md",
+      "sha256": "977af4f682a858b96d5c2f67be4cd1723d40d32e331eca0e8bf2bc81deb3aa2b",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/10-quarterly-inventory-and-monthly-count.md",
+      "sha256": "37aa5f3d3e6f89c1374a5b355540c7d9257821e2be0369f90bae68207681a834",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/11-depreciate-equipment-over-useful-life.md",
+      "sha256": "df078724a79a4dd1fcf27607eaa8617140049672c23de3ed3e65ba338f7278d7",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/12-record-unpaid-supplier-bills.md",
+      "sha256": "288d1535fc5ba56ab5e1faa600a36c59ac38260fada2b9b563f25898053e8344",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/13-assess-credit-customers-for-impairment.md",
+      "sha256": "0d29dfcc38bc3fe646feddb17da94d3f3b6c00b992b56afa46cf4ea5252a9265",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/14-income-tax-return-and-due-date.md",
+      "sha256": "7dab819e267421c5efc5fd7b37fc02b3582a5a3585deceac2a4e4ce7f5b74df3",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/15-keep-tax-records-six-years.md",
+      "sha256": "c5c1ed2b4f54acf7bd07b1bd674bb13dec8709fd10af27f30fa2e3eed2439be1",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/16-retailer-sales-tax-through-electricity-bill.md",
+      "sha256": "0a11ed53900f31204003741e0aa17ef83520c8256a6fc64f150e20d752769db6",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/17-check-tier-1-retailer-status.md",
+      "sha256": "e622da9ad6dca06b0bc0e7f4454ee336730541cc76018c401500d0ad9007791f",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/18-registered-person-tax-invoices-and-records.md",
+      "sha256": "4e193e630acaa3c68897f1bd942f513e2af47d627df0904f6bb3576450e6b123",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/19-minimum-tax-on-turnover.md",
+      "sha256": "1f512cffe8e955b946eedf93d50271d752229712ec7571db63960d4929a360de",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/20-pharmacy-retail-sale-register-and-records.md",
+      "sha256": "19103fd54cd62f7a6f3f7c3d6933da5dd12fdd3b922a60bb744d994c69bb77f2",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "cd70cc0c632ad6d947ef78b77d8edc2f6a0dd406ea212bbb9081cab92dc2b9c0"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "6732084f976a00d1b12806ad3071c411d1f9536f8b2ba52593fc62457ab77c71"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "785906b646a1b04e381a0c819d5bc05c0e2c9cb303e68c51a5725c7b66b22139",
+      "files": 22
+    }
+  ]
+}
