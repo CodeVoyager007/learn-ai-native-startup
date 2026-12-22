@@ -1,1 +1,11 @@
-id,role,segment,size_band,channel,status,date
+id,role,segment,size_band,channel,source,status,date
+I-01,owner,ind-med-store,X,in-person,stranger-walk-in,interviewed-notes,2026-12-21
+I-02,owner,ind-med-store,X,in-person,stranger-walk-in,interviewed-notes,2026-12-21
+I-03,owner,ind-med-store,X,in-person,stranger-walk-in,interviewed-notes,2026-12-21
+I-04,owner,ind-med-store,X,in-person,warm-intro,interviewed-notes,2026-12-21
+I-05,owner,ind-med-store,X,in-person,stranger-walk-in,interviewed-notes,2026-12-21
+I-06,owner,ind-med-store,X,in-person,warm-intro,interviewed-notes,2026-12-21
+I-07,owner,ind-med-store,X,in-person,stranger-walk-in,interviewed-notes,2026-12-21
+I-08,owner,ind-med-store,X,in-person,stranger-walk-in,interviewed-notes,2026-12-22
+I-09,owner,ind-med-store,X,in-person,stranger-walk-in,interviewed-notes,2026-12-22
+I-10,owner,ind-med-store,X,in-person,stranger-walk-in,partial-interview,2026-12-22
