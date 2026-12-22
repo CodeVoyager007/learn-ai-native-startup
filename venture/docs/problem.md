@@ -1,5 +1,9 @@
 # Problem statement (step 9)
 
+## Step 12 update (2026-12-22)
+
+The problem is narrowed to stock and expiry tracking from distributor bill photos, with expiry and stockout warnings and a monthly expiry-loss figure, based on `venture/evidence/interviews/synthesis-1.md` and `venture/evidence/interviews/synthesis-2.md`. Monthly profit close is parked and untested.
+
 Status: draft, 21 December 2026. Built only from `venture/docs/vertical-decision.md`,
 `venture/docs/decision-log.md`, `venture/docs/review-contract.md` and the rules in
 `venture/ksor/knowledge/rules/`. No owner has been interviewed yet, so every claim that
