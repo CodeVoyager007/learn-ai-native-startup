@@ -20,3 +20,7 @@ Details not recorded.
 ## What surprised
 
 - Nothing noted.
+
+## From my paper diary (written 21 Dec 2026, added 23 Dec 2026)
+
+Kept one person for expiry work, but he was often absent, so they let him go, and now they don't know how to keep track. Writes it in the register when they get time and skims it every 2 weeks. No software, uses register and WhatsApp. Pays no one for this now. Paid me Rs 600.

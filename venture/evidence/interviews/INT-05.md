@@ -20,3 +20,7 @@ Details not recorded.
 ## What surprised
 
 - Nothing noted.
+
+## From my paper diary (written 21 Dec 2026, added 23 Dec 2026)
+
+Writes expiry in a register when they get time. Skims the medicines, or checks when a customer asks. Keeps expired medicine in a separate box, apart from new stock. No software, texts themselves on WhatsApp. Wants to see the demo.

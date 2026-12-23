@@ -1,6 +1,6 @@
-# Vertical decision (draft)
+# Vertical decision
 
-Status: draft, finalized at the Idea gate (step 15). Started 2026-12-20.
+Status: final, finalized at the Idea gate (step 15) on 23 December 2026. Started 2026-12-20.
 
 ## 1. The body of work
 
@@ -66,3 +66,22 @@ The four PPP questions for the systems buyers already run (paper sales register,
 | 4. AI applicability — recurring, checkable work an AI Worker can do? | Yes: daily reading of register and bill photos, and the monthly profit sum (tests 1 and 6 scored 2). |
 
 **Revisit at each gate.** If owners start using an accounting system, add an adapter for it behind the same port and the same contract tests (steps 18 and 45). The pivot is optional; the route is a decision on evidence.
+
+## Step 15 check, 23 December 2026
+
+Checks the recorded route (native first, our own records, WhatsApp as the customer channel, no new app for owners) against what the interviews found about the systems buyers already run.
+
+**What the interviews found buyers run:**
+
+- **Paper registers and distributor bills:** I-02 keeps a journal register; I-03 keeps a journal with dates and bills that "gets messy"; I-01 sends expired stock back to the distributor; I-10 keeps little record of expiry. ([INT-01.md](../evidence/interviews/INT-01.md), [INT-02.md](../evidence/interviews/INT-02.md), [INT-03.md](../evidence/interviews/INT-03.md), [INT-10.md](../evidence/interviews/INT-10.md))
+- **Their own WhatsApp chat:** I-08 keeps records in the register or texts in their own WhatsApp chat ("abhi tu register ma hi krty hain ya whatsapp pr apni hi chat pr text kr deta hon") and has never tried software ("nahi try kia"). ([INT-08.md](../evidence/interviews/INT-08.md))
+- **A free Excel sheet:** I-09 uses an Excel sheet ("abhi tu excel free ma hi chalta hy"). ([INT-09.md](../evidence/interviews/INT-09.md))
+- **No pharmacy POS or accounting system with an API recorded:** no interview file records an owner using a pharmacy POS or an accounting system with a public API or partner marketplace. The notes for I-04, I-05 and I-06 say "Details not recorded" and the I-07 note is short, so this is what the notes record, not a complete tool survey. Desk research likewise found no incumbent pharmacy system in Pakistan publishing a write API or partner marketplace. ([INT-04.md](../evidence/interviews/INT-04.md), [INT-05.md](../evidence/interviews/INT-05.md), [INT-06.md](../evidence/interviews/INT-06.md), [INT-07.md](../evidence/interviews/INT-07.md), [market.md](market.md) "Systems our buyers already run")
+
+**Does the route still hold?** **Yes, on the recorded evidence.** The buyers' work lives on paper and in their own WhatsApp chats, with no incumbent accounting system or API to build inside. Keeping our own records and using WhatsApp for the photo, voice-note and reply flow still fits what was found, with no new app for owners.
+
+**What this check does not prove:** no interview records an owner photographing a distributor bill and sending it, and written consent to share register or bill photos was not asked; the WhatsApp Business API's capability and terms are still an open question for step 20. Separately, 4 of 5 prototype owners asked about messy handwritten bills, which tests the photo-reading risk, not the route. ([prototype-sessions.md](../evidence/prototype-sessions.md))
+
+Revisit at the next gate if owners start using an accounting system: add an adapter behind the same port and contract tests (steps 18 and 45).
+
+Marked final with the idea gate decision on 23 December 2026.
