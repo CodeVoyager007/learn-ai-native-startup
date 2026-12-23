@@ -2,7 +2,7 @@
 
 Date: 23 December 2026
 
-Status: draft before any prototype session. This is the required first version; it will be revised after the five sessions.
+Status: version 1 was drafted before the sessions. Version 2 after the five sessions is at the end.
 
 ## The solution in one paragraph
 
@@ -61,3 +61,16 @@ From what people do in the sessions:
 - `venture/evidence/interviews/INT-01.md` to `INT-10.md`, `synthesis-1.md` and `synthesis-2.md`
 - `venture/docs/first-price.md`
 - `venture/docs/decision-log.md` (22 December 2026 entries, including the step 14 core interaction row)
+
+## Version 2 after the five sessions
+
+Date: 23 December 2026
+
+Sources: `venture/evidence/prototype-sessions.md` and `step-14-the-prototype-as-a-prop/NOTES.md`.
+
+- Version 1 stays expiry only: bill photo → read list → owner confirms or fixes → ledger with 90-day flag.
+- 3 of 5 owners caught the wrong expiry line (P-02, P-03, P-05); 2 missed it (P-01, P-04).
+- 4 of 5 owners asked about messy handwritten bills (P-01, P-02, P-04, P-05). Reading messy, dirty handwritten bills is now the riskiest assumption to test.
+- P-03 asked for a custom reminder earlier than 90 days. The 90-day flag stays in version 1; a custom reminder lead time is a later request from P-03.
+- The confirm step split owners: P-04 sees no point if he has to oversee again; P-05 values the check as governance.
+- Stockout warnings and the monthly profit close stay parked.
