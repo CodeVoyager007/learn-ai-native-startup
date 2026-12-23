@@ -1,16 +1,16 @@
-# Ledger Desk (working name)
+# Expiry tracking for small medical stores (working name)
 
-Ledger Desk sells finished work: keeping the books of small independent medical stores
-(pharmacies) in Karachi. Each day the owner sends a photo of the store's sales register
-and distributor bills on WhatsApp, and on the last day of the month sends a photo or voice
-note of the main items counted from a short list we send, including expired stock. By the
-5th of the next month the owner gets the month's books closed, one clear profit figure and
-expiry losses shown separately.
+We sell expiry tracking for small independent medical stores (pharmacies) in Karachi:
+the owner sends a distributor bill photo in on WhatsApp, and gets the expiry list out.
+Our AI Worker reads the bill, lists each medicine batch with its expiry date and
+quantity, flags batches within 30 days of expiry, and updates the store's ledger after
+the owner confirms or fixes a line. Version 1 is expiry-only; stockout warnings and the
+monthly profit close are parked.
 
 - **Beachhead:** small independent medical stores (pharmacies) on my road and nearby in
   Azam Town, Karachi. There are many and I can walk in to them.
-- **Business model:** sell finished work, not software. Price per store per month is not
-  set yet (step 13).
+- **Business model:** sell finished work, not software. First price: Rs 1,500 per shop
+  per month (step 13).
 - **Entry route:** native first — our own records, with WhatsApp as the customer channel
   (owners already use it daily, so no new app). Revisit at each gate; see
   `venture/docs/vertical-decision.md`.
