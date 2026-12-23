@@ -84,10 +84,8 @@ All five sessions: 23-12-2026. Codes only. Task given: "Ye bill bhejein aur list
 
 "I would literally have this feature built in the prototype if I did this differently. So the messy bill question would not be the open ended one."
 
-## Practice
-
-Practice: 
-Missed: 
+Practice: 8 of 10 (1 B, 2 A, 3 A, 4 C D, 5 B, 6 D, 7 D, 8 C, 9 A, 10 B)
+Missed: 2 (Domain 2, 2.4, re-read Key concepts), 6 (Domain 2, 2.4, re-read Key concepts)
 
 ## Reflection
 
