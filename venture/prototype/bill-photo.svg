@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="590" viewBox="0 0 400 590" role="img" aria-labelledby="billTitle billDesc">
+  <title id="billTitle">Namoona bill ki tasveer</title>
+  <desc id="billDesc">Sirf test ke liye banaya gaya namoona distributor bill. Koi asli bill nahi.</desc>
+  <rect width="400" height="590" rx="6" fill="#e8dfc9"/>
+  <rect x="10" y="10" width="380" height="570" rx="4" fill="#fffdf5" stroke="#d5cab0" stroke-width="1.5"/>
+  <g font-family="Tahoma, 'Segoe UI', Arial, sans-serif" fill="#22302b">
+    <text x="24" y="42" font-size="22" font-weight="700" fill="#0c4f45">Namoona Bill</text>
+    <text x="376" y="42" text-anchor="end" font-size="12" fill="#6a7a73">Sirf test ke liye</text>
+    <line x1="24" y1="54" x2="376" y2="54" stroke="#0c4f45" stroke-width="1.5"/>
+
+    <text x="24" y="78" font-size="14" font-weight="700">Distributor: <tspan font-weight="400">Namoona Distributor</tspan></text>
+    <text x="24" y="100" font-size="14" font-weight="700">Dukan: <tspan font-weight="400">Namoona Dukan</tspan></text>
+    <text x="24" y="122" font-size="14" font-weight="700">Bill No: <tspan font-weight="400">NM-1042</tspan></text>
+    <text x="376" y="122" text-anchor="end" font-size="14" font-weight="700">Tareekh: <tspan font-weight="400">18-12-2026</tspan></text>
+
+    <rect x="24" y="138" width="352" height="30" rx="3" fill="#e4eee9"/>
+    <text x="30" y="158" font-size="13.5" font-weight="700">Dawa</text>
+    <text x="190" y="158" font-size="13.5" font-weight="700">Batch</text>
+    <text x="254" y="158" font-size="13.5" font-weight="700">Expiry</text>
+    <text x="370" y="158" text-anchor="end" font-size="13.5" font-weight="700">Tadad</text>
+
+    <text x="30" y="194" font-size="15.5">Zentro 500mg</text>
+    <text x="190" y="194" font-size="14">ZR-2601</text>
+    <text x="254" y="194" font-size="14">06-2027</text>
+    <text x="370" y="194" text-anchor="end" font-size="14.5">20</text>
+    <line x1="24" y1="210" x2="376" y2="210" stroke="#dbe4df"/>
+
+    <text x="30" y="242" font-size="15.5">Lumexa 650mg</text>
+    <text x="190" y="242" font-size="14">LX-118</text>
+    <text x="254" y="242" font-size="14">08-2027</text>
+    <text x="370" y="242" text-anchor="end" font-size="14.5">15</text>
+    <line x1="24" y1="258" x2="376" y2="258" stroke="#dbe4df"/>
+
+    <text x="30" y="290" font-size="15.5">Bronchive Syrup</text>
+    <text x="190" y="290" font-size="14">BR-044</text>
+    <text x="254" y="290" font-size="14" font-weight="700">02-2027</text>
+    <text x="370" y="290" text-anchor="end" font-size="14.5">12</text>
+    <line x1="24" y1="306" x2="376" y2="306" stroke="#dbe4df"/>
+
+    <text x="30" y="338" font-size="15.5">DermaCalm Cream</text>
+    <text x="190" y="338" font-size="14">DC-309</text>
+    <text x="254" y="338" font-size="14">11-2027</text>
+    <text x="370" y="338" text-anchor="end" font-size="14.5">6</text>
+    <line x1="24" y1="354" x2="376" y2="354" stroke="#dbe4df"/>
+
+    <text x="30" y="386" font-size="15.5">Ferrozin Tonic</text>
+    <text x="190" y="386" font-size="14">FZ-072</text>
+    <text x="254" y="386" font-size="14">04-2027</text>
+    <text x="370" y="386" text-anchor="end" font-size="14.5">10</text>
+    <line x1="24" y1="402" x2="376" y2="402" stroke="#c9d6cf"/>
+
+    <text x="24" y="430" font-size="13.5" font-weight="700">Kul dawaiyan: <tspan font-weight="400">5</tspan></text>
+    <text x="24" y="460" font-size="12.5" fill="#6a7a73">Yeh sirf namoona data hai — koi asli bill nahi.</text>
+
+    <rect x="24" y="480" width="352" height="72" rx="4" fill="#f2f6f4" stroke="#d8e2dd"/>
+    <text x="36" y="503" font-size="12.5" fill="#4e625a">Dhyan: expiry bill par isi tarah likhi hoti hai.</text>
+    <text x="36" y="522" font-size="12.5" fill="#4e625a">Tasveer mein sirf namoona naam, batch aur</text>
+    <text x="36" y="541" font-size="12.5" fill="#4e625a">tareekhein hain.</text>
+  </g>
+</svg>

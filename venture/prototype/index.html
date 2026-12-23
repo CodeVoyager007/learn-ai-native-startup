@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#075e54">
+  <title>Namoona Daftar — Bill se ledger</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone" aria-label="Namoona WhatsApp jaisi chat">
+    <header class="chat-header">
+      <div class="avatar" aria-hidden="true">N</div>
+      <div class="chat-title">
+        <h1>Namoona Daftar</h1>
+        <p>Aaj: 22-12-2026 · sirf namoona data</p>
+      </div>
+    </header>
+
+    <section id="chat" class="chat" aria-live="polite" aria-label="Baat-cheet"></section>
+    <footer id="composer" class="composer"></footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Namoona bill ki tasveer">
+      <button type="button" id="lightbox-close" class="lightbox-close">Band karein</button>
+      <img id="lightbox-img" src="bill-photo.svg" alt="Namoona bill ki tasveer">
+    </div>
+  </div>
+
+  <script src="flow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
