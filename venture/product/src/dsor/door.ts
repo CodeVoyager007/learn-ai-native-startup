@@ -49,6 +49,7 @@ import type {
   RecordedBillRead,
   RecordReturnOutcome,
   RetryClass,
+  ReturnCandidatesView,
   ReturnDraft,
   ReturnExecutionResult,
   Role,
@@ -706,6 +707,78 @@ export class Door {
 
     const view = await this.#buildList(tenant, runtime.asOf, withinDays, now);
     return { ok: true, data: view, decisionId: decision.decisionId };
+  }
+
+  /** Fresh stock for a return draft: expired, or expiring in the window. Reads only. */
+  async listReturnCandidates(tenant: TenantContext, runtime: DoorRuntime): Promise<DoorResult<ReturnCandidatesView>> {
+    const op = "list_return_candidates";
+    const auth = await this.#authorize(tenant, op, { roles: ["owner", "manager"] });
+    if (!auth.ok) return auth.result;
+    if (!isValidIsoDate(runtime.asOf)) {
+      return this.#deny(tenant, op, "VALIDATION_ERROR", "Invalid runtime as-of date", "The as-of date must be YYYY-MM-DD.");
+    }
+    const gate = await this.#rule1Gate(tenant, op, null);
+    if (!gate.ok) return gate.result;
+
+    const now = this.#now();
+    const ruleCitations = this.#ruleCitations();
+    const decision = await this.#port.appendDecision({
+      companyId: tenant.companyId,
+      shopId: tenant.shopId,
+      subject: tenant.subject,
+      role: tenant.role,
+      op,
+      outcome: "ALLOW",
+      reasonCode: null,
+      reason: null,
+      ruleCitations,
+      proposalId: null,
+      idempotencyKey: null,
+      inputHash: await sha256HexOf({ asOf: runtime.asOf, withinDays: DEFAULT_WITHIN_DAYS }),
+      at: now,
+    });
+
+    const throughDate = addDays(runtime.asOf, DEFAULT_WITHIN_DAYS);
+    const stock = await this.#port.readStock(tenant);
+    const distributors = new Map<string, string | null>();
+    const items: ReturnCandidatesView["items"] = [];
+    for (const row of [...stock.items].sort(compareStockRows)) {
+      const expired = row.classification === "expired_not_for_sale" || row.expiry < runtime.asOf;
+      if (row.quantity <= 0 || (!expired && row.expiry > throughDate)) continue;
+      const billKey = row.sourceBillKey;
+      if (billKey !== null && !distributors.has(billKey)) {
+        distributors.set(billKey, (await this.#port.readBillByKey(tenant, billKey))?.distributor ?? null);
+      }
+      items.push({
+        medicine: row.medicine,
+        batch: row.batch,
+        expiry: row.expiry,
+        quantity: row.quantity,
+        unitPricePkr: row.unitPricePkr,
+        distributor: billKey === null ? null : (distributors.get(billKey) ?? null),
+        condition: expired ? "expired" : "expiring",
+      });
+    }
+    const evidence = await this.#port.appendEvidence({
+      companyId: tenant.companyId,
+      shopId: tenant.shopId,
+      proposalId: null,
+      kind: "stock_list",
+      ref: `return-candidates:${runtime.asOf}`,
+      contentHash: await sha256HexOf({ asOf: runtime.asOf, throughDate, items }),
+      summary: { asOf: runtime.asOf, throughDate, itemCount: items.length },
+      createdAt: now,
+    });
+    return {
+      ok: true,
+      data: { asOf: runtime.asOf, throughDate, items, evidenceId: evidence.evidenceId, ruleCitations },
+      decisionId: decision.decisionId,
+    };
+  }
+
+  /** Whether this person may see and decide return drafts for this shop, checked in the database now. */
+  async mayReviewReturns(tenant: TenantContext): Promise<boolean> {
+    return (await this.#authorize(tenant, "review_return_draft", { roles: ["owner", "manager"] })).ok;
   }
 
   // ---------- bill drafts and duplicate detection ----------
@@ -1555,7 +1628,6 @@ export class Door {
         dsorDecisionId: decisionId,
         evidenceId: evidence.evidenceId,
       });
-      await this.#port.supersedeCaseRecord(proposal.companyId, proposal.aiReadCaseRecordId);
     }
 
     proposal.confirmed = { bill, asOf: runtime.asOf, lines: confirmedLines };

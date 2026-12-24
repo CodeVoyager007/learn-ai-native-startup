@@ -16,7 +16,7 @@ import { createApprovalSigner } from "../approvals/link.ts";
 import { Door } from "../dsor/door.ts";
 import { FakeAdapter, type FakeAdapterState } from "../dsor/fake-adapter.ts";
 import type { FakeHook } from "../dsor/port.ts";
-import type { OpenApprovalResult, StoreSnapshot, SubmitApprovalInput } from "../dsor/types.ts";
+import type { OpenApprovalResult, StoreSnapshot, SubmitApprovalInput, TenantContext } from "../dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { createConfirmBillTool } from "../tools/confirm-bill.ts";
@@ -31,6 +31,8 @@ import {
   type ApprovalTaskInput,
   type ApprovalTaskState,
 } from "./approval-task.ts";
+import { describeReturnDrafts, surfaceReturnDrafts } from "../expiry-run/owner-review.ts";
+import { expiryRuntime } from "../expiry-run/runtime.ts";
 import { SliceHost, type OutboxState } from "./host.ts";
 import { SLICE_SYSTEM_PROMPT } from "./prompt.ts";
 import type {
@@ -446,10 +448,31 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         });
       }
 
+      await this.#surfaceReturnDrafts(input.from, resolved.tenant);
+
       await this.#waitUntilResting(2000);
       await this.#arm(this.#harness.wake());
       return { reply };
     });
+  }
+
+  /** Shows waiting return drafts with fresh links. A failure here never breaks the chat. */
+  async #surfaceReturnDrafts(to: string, tenant: TenantContext): Promise<void> {
+    try {
+      const runtime = await expiryRuntime(this.env as Cloudflare.Env);
+      if (runtime === null) return;
+      const drafts = await surfaceReturnDrafts(runtime, tenant);
+      if (drafts.length === 0) return;
+      await this.#host.appendOutbox({
+        to,
+        proposalId: null,
+        kind: "return_drafts",
+        text: describeReturnDrafts(drafts),
+        dedupeKey: `return-drafts:${crypto.randomUUID()}`,
+      });
+    } catch (error) {
+      console.error("return drafts were not shown", error instanceof Error ? error.message : "unknown error");
+    }
   }
 
   async openApprovalLink(input: { token: string }): Promise<OpenApprovalResult> {

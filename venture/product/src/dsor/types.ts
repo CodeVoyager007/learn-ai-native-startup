@@ -61,7 +61,7 @@ export type BillRecord = {
 };
 
 export type TenantAuth = {
-  method: "linked_number" | "approval_link";
+  method: "linked_number" | "approval_link" | "scheduled_run";
   detail: string;
 };
 
@@ -501,6 +501,15 @@ export type ListExpiringStockView = {
   totalNotForSalePkr: string;
   generatedAt: number;
   evidenceId: string;
+};
+
+/** Batches to consider returning, each with the distributor its bill names. */
+export type ReturnCandidatesView = {
+  asOf: string;
+  throughDate: string;
+  items: Array<StockBatch & { distributor: string | null; condition: "expired" | "expiring" }>;
+  evidenceId: string;
+  ruleCitations: RuleCitation[];
 };
 
 export type ListStockView = {

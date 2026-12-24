@@ -52,6 +52,11 @@ const tables = [
   "approval_links",
   "refusals",
   "events",
+  "expiry_runs",
+  "matters",
+  "return_drafts",
+  "outbox",
+  "handled_events",
 ];
 
 const sql = neon(connectionString);

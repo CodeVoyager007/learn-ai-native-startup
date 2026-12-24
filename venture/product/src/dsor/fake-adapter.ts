@@ -72,6 +72,12 @@ export type FakeAdapterState = {
   counters: { id: number };
 };
 
+/** Case records are never edited: one is superseded when a later record says so. */
+function withDerivedStatus(cases: readonly CaseRecord[]): CaseRecord[] {
+  const superseded = new Set(cases.map((record) => record.supersedesId));
+  return cases.map((record) => (superseded.has(record.recordId) ? { ...record, status: "superseded" } : record));
+}
+
 function emptyCompanyData(): CompanyData {
   return {
     company: null,
@@ -832,15 +838,9 @@ export class FakeAdapter implements DsorPort {
   }
 
   async listCaseRecords(companyId: string, filter?: { caseId?: string }): Promise<CaseRecord[]> {
-    const cases = this.#state.companies[companyId]?.cases ?? [];
+    const cases = withDerivedStatus(this.#state.companies[companyId]?.cases ?? []);
     const filtered = filter?.caseId === undefined ? cases : cases.filter((c) => c.caseId === filter.caseId);
     return structuredClone(filtered);
-  }
-
-  async supersedeCaseRecord(companyId: string, recordId: string): Promise<void> {
-    const record = this.#state.companies[companyId]?.cases.find((c) => c.recordId === recordId);
-    if (record) record.status = "superseded";
-    await this.#commit();
   }
 
   // ---------- proposals and approval links ----------
@@ -975,7 +975,7 @@ export class FakeAdapter implements DsorPort {
       intents: structuredClone(data.intents),
       audit: structuredClone(data.audit),
       evidence: structuredClone(data.evidence),
-      cases: structuredClone(data.cases),
+      cases: structuredClone(withDerivedStatus(data.cases)),
       proposals: structuredClone(data.proposals),
       links: structuredClone(data.links),
       refusals: structuredClone(this.#state.refusals),

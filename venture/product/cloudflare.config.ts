@@ -1,4 +1,4 @@
-import { bindings, defineConfig, exports } from "cf/config";
+import { bindings, defineConfig, exports, triggers } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
@@ -19,11 +19,41 @@ export default defineConfig({
         worker: "expiry-tracking",
         exportName: "SliceWorker",
       }),
+      EXPIRY_COORDINATOR: bindings.durableObject({
+        worker: "expiry-tracking",
+        exportName: "ExpiryCoordinator",
+      }),
+      EXPIRY_RETURN: bindings.workflow({
+        name: "expiry-return",
+        worker: "expiry-tracking",
+        exportName: "ExpiryReturnWorkflow",
+      }),
+      EXPIRY_ADMIN: bindings.workflow({
+        name: "expiry-admin",
+        worker: "expiry-tracking",
+        exportName: "ExpiryAdminWorkflow",
+      }),
+      EXPIRY_OUTBOX: bindings.queue({ name: "expiry-tracking-outbox" }),
+      // The secrets are listed in src/expiry-run/runtime.ts and must not be declared here:
+      // a declared secret is loaded from .dev.vars into every test, and the Neon contract
+      // tests empty the database they are given.
     },
+    triggers: [
+      triggers.scheduled({ schedule: "0 0 1 * *" }),
+      triggers.queue({
+        name: "expiry-tracking-outbox",
+        deadLetterQueue: "expiry-tracking-outbox-dead",
+        maxBatchTimeout: 1,
+        maxRetries: 5,
+      }),
+    ],
     exports: {
       PiWorker: exports.durableObject({ storage: "sqlite" }),
       SdkWorker: exports.durableObject({ storage: "sqlite" }),
       SliceWorker: exports.durableObject({ storage: "sqlite" }),
+      ExpiryCoordinator: exports.durableObject({ storage: "sqlite" }),
+      ExpiryReturnWorkflow: exports.workflow({ name: "expiry-return" }),
+      ExpiryAdminWorkflow: exports.workflow({ name: "expiry-admin" }),
     },
   },
 });

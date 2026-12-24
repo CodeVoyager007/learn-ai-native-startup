@@ -84,7 +84,12 @@ const EVIDENCE_SELECT = `evidence_id, company_id, shop_id, proposal_id, kind, re
   content_hash, summary::text AS summary_json, created_at`;
 
 const CASE_SELECT = `record_id, case_id, company_id, shop_id, type, origin,
-  data::text AS data_json, status, supersedes_id, occurred_at, recorded_at,
+  data::text AS data_json,
+  CASE WHEN EXISTS (SELECT 1 FROM case_records later
+                     WHERE later.company_id = case_records.company_id
+                       AND later.supersedes_id = case_records.record_id)
+       THEN 'superseded' ELSE status END AS status,
+  supersedes_id, occurred_at, recorded_at,
   ksor_versions::text AS ksor_versions_json, dsor_intent_id, dsor_decision_id, evidence_id`;
 
 const AUDIT_SELECT = `seq, company_id, kind, at, prev_hash, hash, data::text AS data_json`;
@@ -1434,16 +1439,6 @@ export class NativeNeonAdapter implements DsorPort {
       },
     ]);
     return rows.map((row) => this.#mapCaseRecord(row));
-  }
-
-  async supersedeCaseRecord(companyId: string, recordId: string): Promise<void> {
-    await this.#run({ "app.company_id": companyId }, [
-      {
-        text: `update case_records set status = 'superseded'
-               where company_id = $1 and record_id = $2`,
-        params: [companyId, recordId],
-      },
-    ]);
   }
 
   // ---------- proposals and approval links ----------

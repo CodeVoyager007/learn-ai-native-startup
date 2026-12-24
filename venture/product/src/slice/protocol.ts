@@ -42,6 +42,7 @@ export type ReceiveMessageResult = {
 };
 
 export type OutboxKind =
+  | "return_drafts"
   | "draft_link"
   | "bill_recorded"
   | "return_recorded"

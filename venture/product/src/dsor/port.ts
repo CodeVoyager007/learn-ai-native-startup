@@ -109,7 +109,6 @@ export interface DsorPort {
   listEvidence(companyId: string): Promise<EvidenceRecord[]>;
   appendCaseRecord(record: Omit<CaseRecord, "recordId" | "recordedAt"> & { recordId?: string; recordedAt?: number }): Promise<CaseRecord>;
   listCaseRecords(companyId: string, filter?: { caseId?: string }): Promise<CaseRecord[]>;
-  supersedeCaseRecord(companyId: string, recordId: string): Promise<void>;
 
   // ----- proposals and approval links -----
   saveProposal(proposal: ProposalRecord): Promise<void>;
