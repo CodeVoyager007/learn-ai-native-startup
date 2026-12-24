@@ -1,15 +1,15 @@
 {
   "format": 1,
-  "build_id": "sha256:d19e00cec921a2bb397edc9ddd7ac1380caab593edcce18c9a622e9ef6aa598d",
-  "ksor_version": "0.0.61",
+  "build_id": "sha256:31882c1c558566a092e7665afe100397a3361616a9122f0be3a27cb0189e30a3",
+  "ksor_version": "0.0.82",
   "okf": {
     "version": "0.2",
     "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
     "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
   },
-  "source_commit": null,
-  "dirty": true,
-  "as_of": "2026-12-20T19:23:12.765Z",
+  "source_commit": "5b978d67471bed69f53e2c79d8c6e7ddedcac173",
+  "dirty": false,
+  "as_of": "2026-12-24T11:15:52.880Z",
   "drafts": "hidden",
   "instance_sha256": "64565c8a3c525852720d8189f48f7370ee935f9a7ce0f2b6401f5fd6aea79cd3",
   "policy_sha256": "ae6f2115b808c006ee8d98bc2acab47bf2f40a57426ebc9c68c870de6684256c",

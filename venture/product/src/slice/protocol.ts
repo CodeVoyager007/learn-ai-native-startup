@@ -1,0 +1,119 @@
+/**
+ * Shapes exchanged between the slice A Durable Object and its tests.
+ * Types only; no logic lives here.
+ */
+import type {
+  DoorError,
+  EditableLine,
+  OpenApprovalResult,
+  RefusalLogEntry,
+  StockBatch,
+  StockClass,
+  StoreSnapshot,
+} from "../dsor/types.ts";
+import type { FakeHook } from "../dsor/port.ts";
+import type { RecordedPhotoRead } from "./photo-reader.ts";
+
+export type SliceConfig = {
+  companyId: string;
+  companyName?: string;
+  shopId: string;
+  shopName?: string;
+  ownerSubject: string;
+  linkedNumber: string;
+  stock: Array<StockBatch & { classification?: StockClass }>;
+  photoReads: Record<string, RecordedPhotoRead>;
+  asOf: string;
+  withinDays?: number;
+  approvalTtlMs?: number;
+  approvalBaseUrl: string;
+  clockMs?: number;
+};
+
+export type ReceiveMessageInput = {
+  from: string;
+  text: string;
+  photoRef?: string;
+};
+
+export type ReceiveMessageResult = {
+  reply: string;
+  refused?: boolean;
+};
+
+export type OutboxKind =
+  | "draft_link"
+  | "bill_recorded"
+  | "return_recorded"
+  | "rejected"
+  | "expired"
+  | "unknown"
+  | "info"
+  | "refusal";
+
+export type OutboxMessage = {
+  id: string;
+  at: number;
+  to: string;
+  proposalId: string | null;
+  kind: OutboxKind;
+  text: string;
+};
+
+export type SubmitApprovalRpcInput = {
+  token: string;
+  decision: "approve" | "reject";
+  lines?: readonly EditableLine[];
+  returnQuantity?: number;
+  wait?: boolean;
+};
+
+export type SubmitApprovalRpcResult =
+  | { status: "approved"; reply: string | null }
+  | { status: "rejected"; reply: string | null }
+  | { status: "error"; error: DoorError };
+
+export type ResendApprovalRpcInput = {
+  from: string;
+  proposalId: string;
+};
+
+export type ResendApprovalRpcResult =
+  | { ok: true; reply: string; token: string }
+  | { ok: false; error: DoorError };
+
+export type AdvanceClockInput = { ms: number };
+
+export type SliceTranscriptEntry = {
+  role: string;
+  toolName?: string;
+  text?: string;
+};
+
+export type SliceTaskInfo = {
+  id: number;
+  kind: string;
+  state: string;
+};
+
+export type SliceStateView = {
+  conversationName: string;
+  nowMs: number;
+  wake: { active: boolean; at?: number };
+  store: StoreSnapshot;
+  refusals: RefusalLogEntry[];
+  outbox: OutboxMessage[];
+  transcript: SliceTranscriptEntry[];
+  liveTasks: SliceTaskInfo[];
+};
+
+export type SliceRpc = {
+  configure(config: SliceConfig): Promise<{ ok: true }>;
+  receiveMessage(input: ReceiveMessageInput): Promise<ReceiveMessageResult>;
+  openApprovalLink(input: { token: string }): Promise<OpenApprovalResult>;
+  submitApproval(input: SubmitApprovalRpcInput): Promise<SubmitApprovalRpcResult>;
+  resendApproval(input: ResendApprovalRpcInput): Promise<ResendApprovalRpcResult>;
+  advanceClock(input: AdvanceClockInput): Promise<{ nowMs: number }>;
+  describeState(): Promise<SliceStateView>;
+  testSetStoreHook(input: { hook: FakeHook | null }): Promise<{ ok: true }>;
+};

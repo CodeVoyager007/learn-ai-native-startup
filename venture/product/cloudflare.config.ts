@@ -15,10 +15,15 @@ export default defineConfig({
         worker: "expiry-tracking",
         exportName: "SdkWorker",
       }),
+      SLICE_WORKER: bindings.durableObject({
+        worker: "expiry-tracking",
+        exportName: "SliceWorker",
+      }),
     },
     exports: {
       PiWorker: exports.durableObject({ storage: "sqlite" }),
       SdkWorker: exports.durableObject({ storage: "sqlite" }),
+      SliceWorker: exports.durableObject({ storage: "sqlite" }),
     },
   },
 });
