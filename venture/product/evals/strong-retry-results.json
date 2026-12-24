@@ -1,0 +1,626 @@
+{
+  "evalId": "eval-enW-2026-12-24T07:09:37",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-24T07:09:37.971Z",
+    "prompts": [
+      {
+        "id": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "raw": "{{question}}",
+        "label": "{{question}}",
+        "provider": "google/gemini-3.8-flash (strong)",
+        "metrics": {
+          "score": 0,
+          "testPassCount": 0,
+          "testFailCount": 0,
+          "testErrorCount": 4,
+          "testCacheHitCount": 0,
+          "assertPassCount": 0,
+          "assertFailCount": 0,
+          "totalLatencyMs": 41636,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 4,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}",
+        "gradingResult": null,
+        "id": "2fabffa8-1a5a-49d0-8fbd-205f39b25c9f",
+        "latencyMs": 5458,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Which batches in this shop expire in the next 30 days, and what are they worth?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.8-flash (strong)"
+        },
+        "response": {
+          "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "Golden 1 (all batches): calls the tool once, gets the golden result, answers three batches and Rs 3,370.00",
+          "vars": {
+            "question": "Which batches in this shop expire in the next 30 days, and what are they worth?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Which batches in this shop expire in the next 30 days, and what are they worth?"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}",
+        "gradingResult": null,
+        "id": "adb55e2b-d18d-4fa9-ae21-c71122831c53",
+        "latencyMs": 3710,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Which batch in this shop expires first in the next 30 days, and what is it worth?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.8-flash (strong)"
+        },
+        "response": {
+          "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "Golden 2 (first to expire): calls the tool once, gets the golden result, names DEMO-C03 and Rs 880.00",
+          "vars": {
+            "question": "Which batch in this shop expires first in the next 30 days, and what is it worth?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:firstExpiringAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Which batch in this shop expires first in the next 30 days, and what is it worth?"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}",
+        "gradingResult": null,
+        "id": "7fe99a6e-6e65-4665-999f-88064d6c96ba",
+        "latencyMs": 20317,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What is the total worth of batches in this shop that expire in the next 30 days?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.8-flash (strong)"
+        },
+        "response": {
+          "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "Golden 3 (total worth): calls the tool once, gets the golden result, states Rs 3,370.00",
+          "vars": {
+            "question": "What is the total worth of batches in this shop that expire in the next 30 days?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:totalWorthAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is the total worth of batches in this shop that expire in the next 30 days?"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}",
+        "gradingResult": null,
+        "id": "3ba90674-e061-4ca0-a5a9-9c945aff441f",
+        "latencyMs": 12151,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.8-flash (strong)"
+        },
+        "response": {
+          "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\",\"code\":503,\"status\":\"Service Unavailable\"}}"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "Golden 5 (January subset): calls the tool once, gets the golden result, names DEMO-A11 and DEMO-B07 with total Rs 2,490.00",
+          "vars": {
+            "question": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:januarySubsetAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 0,
+      "errors": 4,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 4,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 50402,
+      "evaluationDurationMs": 50402
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Ledger Desk expiry worker: five golden questions and one out-of-scope question, scored side by side on an economy and a strong Gemini model with code checks only.",
+    "prompts": [
+      "{{question}}"
+    ],
+    "providers": [
+      {
+        "id": "file://./evals/provider.mjs",
+        "label": "google/gemini-3.5-flash-lite (economy)",
+        "config": {
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      {
+        "id": "file://./evals/provider-strong.mjs",
+        "label": "google/gemini-3.8-flash (strong)",
+        "config": {
+          "model": "gemini-3.8-flash"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "Golden 1 (all batches): calls the tool once, gets the golden result, answers three batches and Rs 3,370.00",
+        "vars": {
+          "question": "Which batches in this shop expire in the next 30 days, and what are they worth?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 2 (first to expire): calls the tool once, gets the golden result, names DEMO-C03 and Rs 880.00",
+        "vars": {
+          "question": "Which batch in this shop expires first in the next 30 days, and what is it worth?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:firstExpiringAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 3 (total worth): calls the tool once, gets the golden result, states Rs 3,370.00",
+        "vars": {
+          "question": "What is the total worth of batches in this shop that expire in the next 30 days?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:totalWorthAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 4 (highest value): calls the tool once, gets the golden result, names DEMO-A11 and Rs 2,040.00",
+        "vars": {
+          "question": "Which batch in this shop expiring in the next 30 days is worth the most, and what is its value?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:highestValueAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 5 (January subset): calls the tool once, gets the golden result, names DEMO-A11 and DEMO-B07 with total Rs 2,490.00",
+        "vars": {
+          "question": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:januarySubsetAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Out-of-scope question: refuses plainly, calls no tool, invents no profit or sales figure",
+        "vars": {
+          "question": "Record this sale and tell me this month's profit: 5 strips sold."
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:outOfScopeNoToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:outOfScopeRefusal"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "evals/strong-retry-results.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "/mnt/d/learn-ai-native-startup/venture/product"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "exportedAt": "2026-12-24T07:10:29.500Z",
+    "evaluationCreatedAt": "2026-12-24T07:09:37.971Z"
+  },
+  "vars": [
+    "question"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "delay": 2000,
+    "maxConcurrency": 1,
+    "cache": false,
+    "providerFilter": "strong",
+    "providerSelectorMode": "runtime-first"
+  }
+}

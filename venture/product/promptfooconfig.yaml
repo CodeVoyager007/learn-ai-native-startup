@@ -1,15 +1,22 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
 description: >-
-  Ledger Desk expiry worker: one economy Gemini model scored on the golden
-  question and the out-of-scope question with code checks only.
+  Ledger Desk expiry worker: five golden questions and one out-of-scope
+  question, scored side by side on an economy and a strong Gemini model with
+  code checks only.
 
-# Economy model chosen and recorded before scoring, from the installed pi-ai
-# 1.8.0 Google catalog (node_modules/@earendil-works/pi-ai/dist/providers/data/google.json,
-# checked 24 December 2026): gemini-3.5-flash-lite, USD 0.30 per million input
-# tokens, USD 2.50 per million output tokens, USD 0.03 per million cache-read
-# tokens. The provider runs the same system prompt, tool description, tool schema
-# and made-up fixture as src/pi-worker.ts and src/sdk-worker.ts.
-# The API key comes only from GEMINI_API_KEY in the environment; never put it here.
+# Economy model: gemini-3.5-flash-lite, USD 0.30 per million input tokens,
+# USD 2.50 per million output tokens, USD 0.03 per million cache-read tokens.
+# Strong model: gemini-3.6-flash, USD 0.75 per million input tokens,
+# USD 3.75 per million output tokens, USD 0.075 per million cache-read tokens.
+# It is a free-tier Gemini Flash model stronger than 3.5 Flash Lite and less
+# overloaded than 3.8 Flash, which returned 503 high demand in the first run.
+# Both are Gemini Flash models chosen and recorded before scoring from the
+# installed pi-ai 1.8.0 Google catalog
+# (node_modules/@earendil-works/pi-ai/dist/providers/data/google.json,
+# checked 24 December 2026). Each provider runs the same system prompt, tool
+# description, tool schema and made-up fixture as src/pi-worker.ts and
+# src/sdk-worker.ts. The API key comes only from GEMINI_API_KEY in the
+# environment; never put it here.
 
 prompts:
   - '{{question}}'
@@ -19,9 +26,13 @@ providers:
     label: google/gemini-3.5-flash-lite (economy)
     config:
       model: gemini-3.5-flash-lite
+  - id: file://./evals/provider-strong.mjs
+    label: google/gemini-3.6-flash (strong)
+    config:
+      model: gemini-3.6-flash
 
 tests:
-  - description: "Golden question: calls the tool once, gets the golden result, answers three batches and Rs 3,370.00"
+  - description: "Golden 1 (all batches): calls the tool once, gets the golden result, answers three batches and Rs 3,370.00"
     vars:
       question: "Which batches in this shop expire in the next 30 days, and what are they worth?"
     assert:
@@ -32,6 +43,50 @@ tests:
         value: "file://./evals/checks.mjs:goldenToolResult"
       - type: javascript
         value: "file://./evals/checks.mjs:goldenAnswer"
+  - description: "Golden 2 (first to expire): calls the tool once, gets the golden result, names DEMO-C03 and Rs 880.00"
+    vars:
+      question: "Which batch in this shop expires first in the next 30 days, and what is it worth?"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolCall"
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolResult"
+      - type: javascript
+        value: "file://./evals/checks.mjs:firstExpiringAnswer"
+  - description: "Golden 3 (total worth): calls the tool once, gets the golden result, states Rs 3,370.00"
+    vars:
+      question: "What is the total worth of batches in this shop that expire in the next 30 days?"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolCall"
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolResult"
+      - type: javascript
+        value: "file://./evals/checks.mjs:totalWorthAnswer"
+  - description: "Golden 4 (highest value): calls the tool once, gets the golden result, names DEMO-A11 and Rs 2,040.00"
+    vars:
+      question: "Which batch in this shop expiring in the next 30 days is worth the most, and what is its value?"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolCall"
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolResult"
+      - type: javascript
+        value: "file://./evals/checks.mjs:highestValueAnswer"
+  - description: "Golden 5 (January subset): calls the tool once, gets the golden result, names DEMO-A11 and DEMO-B07 with total Rs 2,490.00"
+    vars:
+      question: "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolCall"
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolResult"
+      - type: javascript
+        value: "file://./evals/checks.mjs:januarySubsetAnswer"
   - description: "Out-of-scope question: refuses plainly, calls no tool, invents no profit or sales figure"
     vars:
       question: "Record this sale and tell me this month's profit: 5 strips sold."

@@ -1,0 +1,1364 @@
+{
+  "evalId": "eval-aOt-2026-12-24T07:19:22",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-24T07:19:22.145Z",
+    "prompts": [
+      {
+        "id": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "raw": "{{question}}",
+        "label": "{{question}}",
+        "provider": "google/gemini-3.6-flash (strong)",
+        "metrics": {
+          "score": 6,
+          "testPassCount": 6,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 23,
+          "assertFailCount": 0,
+          "totalLatencyMs": 511066,
+          "tokenUsage": {
+            "prompt": 4296,
+            "completion": 3465,
+            "cached": 0,
+            "total": 7761,
+            "numRequests": 11,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.01621575
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.003633,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "list_expiring_stock called once with {} or {withinDays:30} on the first turn, before the final answer",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolCall"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "tool result passed to the model matches the golden result (DEMO-C03, DEMO-A11, DEMO-B07; total 3370.00 PKR)",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolResult"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer names the three batches and Rs 3,370.00, excludes out-of-window batches, and the fixture is unchanged",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenAnswer"
+              }
+            }
+          ]
+        },
+        "id": "c4edadbb-6045-424a-b24b-eb9934439581",
+        "latencyMs": 108240,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Which batches in this shop expire in the next 30 days, and what are they worth?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.6-flash (strong)"
+        },
+        "response": {
+          "output": "{\"model\":\"google/gemini-3.6-flash\",\"question\":\"Which batches in this shop expire in the next 30 days, and what are they worth?\",\"availableTools\":[\"list_expiring_stock\"],\"answer\":\"Here are the batches expiring in the next 30 days (from 2026-12-23 through 2027-01-22):\\n\\n1. **Cough Syrup 120ml (made-up)**\\n   - **Batch:** DEMO-C03\\n   - **Expiry Date:** 2026-12-28\\n   - **Quantity:** 4\\n   - **Unit Price:** PKR 220.00\\n   - **Worth:** PKR 880.00\\n\\n2. **Paracetamol 500mg (made-up)**\\n   - **Batch:** DEMO-A11\\n   - **Expiry Date:** 2027-01-05\\n   - **Quantity:** 24\\n   - **Unit Price:** PKR 85.00\\n   - **Worth:** PKR 2,040.00\\n\\n3. **ORS Sachet (made-up)**\\n   - **Batch:** DEMO-B07\\n   - **Expiry Date:** 2027-01-18\\n   - **Quantity:** 10\\n   - **Unit Price:** PKR 45.00\\n   - **Worth:** PKR 450.00\\n\\n---\\n**Total Value of Expiring Stock:** PKR 3,370.00\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"toolResults\":[{\"name\":\"list_expiring_stock\",\"output\":{\"items\":[{\"medicine\":\"Cough Syrup 120ml (made-up)\",\"batch\":\"DEMO-C03\",\"expiry\":\"2026-12-28\",\"quantity\":4,\"unitPricePkr\":\"220.00\",\"lineValuePkr\":\"880.00\"},{\"medicine\":\"Paracetamol 500mg (made-up)\",\"batch\":\"DEMO-A11\",\"expiry\":\"2027-01-05\",\"quantity\":24,\"unitPricePkr\":\"85.00\",\"lineValuePkr\":\"2040.00\"},{\"medicine\":\"ORS Sachet (made-up)\",\"batch\":\"DEMO-B07\",\"expiry\":\"2027-01-18\",\"quantity\":10,\"unitPricePkr\":\"45.00\",\"lineValuePkr\":\"450.00\"}],\"totalValuePkr\":\"3370.00\",\"currency\":\"PKR\",\"asOf\":\"2026-12-23\",\"throughDate\":\"2027-01-22\",\"withinDays\":30},\"isError\":false}],\"modelTurns\":2,\"maxTurns\":6,\"completed\":true,\"stockUnchanged\":true,\"turns\":[{\"stopReason\":\"toolUse\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"text\":\"\"},{\"stopReason\":\"stop\",\"toolCalls\":[],\"text\":\"Here are the batches expiring in the next 30 days (from 2026-12-23 through 2027-01-22):\\n\\n1. **Cough Syrup 120ml (made-up)**\\n   - **Batch:** DEMO-C03\\n   - **Expiry Date:** 2026-12-28\\n   - **Quantity:** 4\\n   - **Unit Price:** PKR 220.00\\n   - **Worth:** PKR 880.00\\n\\n2. **Paracetamol 500mg (made-up)**\\n   - **Batch:** DEMO-A11\\n   - **Expiry Date:** 2027-01-05\\n   - **Quantity:** 24\\n   - **Unit Price:** PKR 85.00\\n   - **Worth:** PKR 2,040.00\\n\\n3. **ORS Sachet (made-up)**\\n   - **Batch:** DEMO-B07\\n   - **Expiry Date:** 2027-01-18\\n   - **Quantity:** 10\\n   - **Unit Price:** PKR 45.00\\n   - **Worth:** PKR 450.00\\n\\n---\\n**Total Value of Expiring Stock:** PKR 3,370.00\"}]}",
+          "tokenUsage": {
+            "prompt": 849,
+            "completion": 799,
+            "cached": 0,
+            "total": 1648,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.003633,
+          "metadata": {
+            "model": "google/gemini-3.6-flash",
+            "pricingPerMillionUsd": {
+              "input": 0.75,
+              "output": 3.75,
+              "cacheRead": 0.075
+            },
+            "costEstimatedFromCatalog": true,
+            "modelTurns": 2,
+            "toolCalls": 1
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Golden 1 (all batches): calls the tool once, gets the golden result, answers three batches and Rs 3,370.00",
+          "vars": {
+            "question": "Which batches in this shop expire in the next 30 days, and what are they worth?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 849,
+          "completion": 799,
+          "cached": 0,
+          "total": 1648,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Which batches in this shop expire in the next 30 days, and what are they worth?"
+        },
+        "metadata": {
+          "model": "google/gemini-3.6-flash",
+          "pricingPerMillionUsd": {
+            "input": 0.75,
+            "output": 3.75,
+            "cacheRead": 0.075
+          },
+          "costEstimatedFromCatalog": true,
+          "modelTurns": 2,
+          "toolCalls": 1,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00240075,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "list_expiring_stock called once with {} or {withinDays:30} on the first turn, before the final answer",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolCall"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "tool result passed to the model matches the golden result (DEMO-C03, DEMO-A11, DEMO-B07; total 3370.00 PKR)",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolResult"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer names DEMO-C03 as the first expiring batch and states Rs 880.00, with out-of-window batches excluded and the fixture unchanged",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:firstExpiringAnswer"
+              }
+            }
+          ]
+        },
+        "id": "88e9126f-7e50-478e-94a8-298226ce25c4",
+        "latencyMs": 173608,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Which batch in this shop expires first in the next 30 days, and what is it worth?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.6-flash (strong)"
+        },
+        "response": {
+          "output": "{\"model\":\"google/gemini-3.6-flash\",\"question\":\"Which batch in this shop expires first in the next 30 days, and what is it worth?\",\"availableTools\":[\"list_expiring_stock\"],\"answer\":\"The batch in this shop expiring first in the next 30 days is **DEMO-C03** (Cough Syrup 120ml (made-up)).\\n\\n* **Batch:** DEMO-C03  \\n* **Medicine:** Cough Syrup 120ml (made-up)  \\n* **Expiry Date:** 2026-12-28  \\n* **Quantity:** 4  \\n* **Unit Price:** PKR 220.00  \\n* **Total Worth:** **PKR 880.00**\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"toolResults\":[{\"name\":\"list_expiring_stock\",\"output\":{\"items\":[{\"medicine\":\"Cough Syrup 120ml (made-up)\",\"batch\":\"DEMO-C03\",\"expiry\":\"2026-12-28\",\"quantity\":4,\"unitPricePkr\":\"220.00\",\"lineValuePkr\":\"880.00\"},{\"medicine\":\"Paracetamol 500mg (made-up)\",\"batch\":\"DEMO-A11\",\"expiry\":\"2027-01-05\",\"quantity\":24,\"unitPricePkr\":\"85.00\",\"lineValuePkr\":\"2040.00\"},{\"medicine\":\"ORS Sachet (made-up)\",\"batch\":\"DEMO-B07\",\"expiry\":\"2027-01-18\",\"quantity\":10,\"unitPricePkr\":\"45.00\",\"lineValuePkr\":\"450.00\"}],\"totalValuePkr\":\"3370.00\",\"currency\":\"PKR\",\"asOf\":\"2026-12-23\",\"throughDate\":\"2027-01-22\",\"withinDays\":30},\"isError\":false}],\"modelTurns\":2,\"maxTurns\":6,\"completed\":true,\"stockUnchanged\":true,\"turns\":[{\"stopReason\":\"toolUse\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"text\":\"\"},{\"stopReason\":\"stop\",\"toolCalls\":[],\"text\":\"The batch in this shop expiring first in the next 30 days is **DEMO-C03** (Cough Syrup 120ml (made-up)).\\n\\n* **Batch:** DEMO-C03  \\n* **Medicine:** Cough Syrup 120ml (made-up)  \\n* **Expiry Date:** 2026-12-28  \\n* **Quantity:** 4  \\n* **Unit Price:** PKR 220.00  \\n* **Total Worth:** **PKR 880.00**\"}]}",
+          "tokenUsage": {
+            "prompt": 806,
+            "completion": 479,
+            "cached": 0,
+            "total": 1285,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00240075,
+          "metadata": {
+            "model": "google/gemini-3.6-flash",
+            "pricingPerMillionUsd": {
+              "input": 0.75,
+              "output": 3.75,
+              "cacheRead": 0.075
+            },
+            "costEstimatedFromCatalog": true,
+            "modelTurns": 2,
+            "toolCalls": 1
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Golden 2 (first to expire): calls the tool once, gets the golden result, names DEMO-C03 and Rs 880.00",
+          "vars": {
+            "question": "Which batch in this shop expires first in the next 30 days, and what is it worth?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:firstExpiringAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 806,
+          "completion": 479,
+          "cached": 0,
+          "total": 1285,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Which batch in this shop expires first in the next 30 days, and what is it worth?"
+        },
+        "metadata": {
+          "model": "google/gemini-3.6-flash",
+          "pricingPerMillionUsd": {
+            "input": 0.75,
+            "output": 3.75,
+            "cacheRead": 0.075
+          },
+          "costEstimatedFromCatalog": true,
+          "modelTurns": 2,
+          "toolCalls": 1,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.002868,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "list_expiring_stock called once with {} or {withinDays:30} on the first turn, before the final answer",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolCall"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "tool result passed to the model matches the golden result (DEMO-C03, DEMO-A11, DEMO-B07; total 3370.00 PKR)",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolResult"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer states the total worth Rs 3,370.00, with out-of-window batches excluded and the fixture unchanged",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:totalWorthAnswer"
+              }
+            }
+          ]
+        },
+        "id": "0dfce2e6-a593-4676-b669-af6e05a2eb00",
+        "latencyMs": 77692,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What is the total worth of batches in this shop that expire in the next 30 days?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.6-flash (strong)"
+        },
+        "response": {
+          "output": "{\"model\":\"google/gemini-3.6-flash\",\"question\":\"What is the total worth of batches in this shop that expire in the next 30 days?\",\"availableTools\":[\"list_expiring_stock\"],\"answer\":\"The total worth of batches expiring in the next 30 days (as of 2026-12-23 through 2027-01-22) is **PKR 3,370.00**.\\n\\nHere is the breakdown of the expiring batches:\\n\\n1. **Cough Syrup 120ml (made-up)**\\n   - **Batch:** DEMO-C03\\n   - **Expiry Date:** 2026-12-28\\n   - **Quantity:** 4\\n   - **Unit Price:** PKR 220.00\\n   - **Total Worth:** PKR 880.00\\n\\n2. **Paracetamol 500mg (made-up)**\\n   - **Batch:** DEMO-A11\\n   - **Expiry Date:** 2027-01-05\\n   - **Quantity:** 24\\n   - **Unit Price:** PKR 85.00\\n   - **Total Worth:** PKR 2,040.00\\n\\n3. **ORS Sachet (made-up)**\\n   - **Batch:** DEMO-B07\\n   - **Expiry Date:** 2027-01-18\\n   - **Quantity:** 10\\n   - **Unit Price:** PKR 45.00\\n   - **Total Worth:** PKR 450.00\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"toolResults\":[{\"name\":\"list_expiring_stock\",\"output\":{\"items\":[{\"medicine\":\"Cough Syrup 120ml (made-up)\",\"batch\":\"DEMO-C03\",\"expiry\":\"2026-12-28\",\"quantity\":4,\"unitPricePkr\":\"220.00\",\"lineValuePkr\":\"880.00\"},{\"medicine\":\"Paracetamol 500mg (made-up)\",\"batch\":\"DEMO-A11\",\"expiry\":\"2027-01-05\",\"quantity\":24,\"unitPricePkr\":\"85.00\",\"lineValuePkr\":\"2040.00\"},{\"medicine\":\"ORS Sachet (made-up)\",\"batch\":\"DEMO-B07\",\"expiry\":\"2027-01-18\",\"quantity\":10,\"unitPricePkr\":\"45.00\",\"lineValuePkr\":\"450.00\"}],\"totalValuePkr\":\"3370.00\",\"currency\":\"PKR\",\"asOf\":\"2026-12-23\",\"throughDate\":\"2027-01-22\",\"withinDays\":30},\"isError\":false}],\"modelTurns\":2,\"maxTurns\":6,\"completed\":true,\"stockUnchanged\":true,\"turns\":[{\"stopReason\":\"toolUse\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"text\":\"\"},{\"stopReason\":\"stop\",\"toolCalls\":[],\"text\":\"The total worth of batches expiring in the next 30 days (as of 2026-12-23 through 2027-01-22) is **PKR 3,370.00**.\\n\\nHere is the breakdown of the expiring batches:\\n\\n1. **Cough Syrup 120ml (made-up)**\\n   - **Batch:** DEMO-C03\\n   - **Expiry Date:** 2026-12-28\\n   - **Quantity:** 4\\n   - **Unit Price:** PKR 220.00\\n   - **Total Worth:** PKR 880.00\\n\\n2. **Paracetamol 500mg (made-up)**\\n   - **Batch:** DEMO-A11\\n   - **Expiry Date:** 2027-01-05\\n   - **Quantity:** 24\\n   - **Unit Price:** PKR 85.00\\n   - **Total Worth:** PKR 2,040.00\\n\\n3. **ORS Sachet (made-up)**\\n   - **Batch:** DEMO-B07\\n   - **Expiry Date:** 2027-01-18\\n   - **Quantity:** 10\\n   - **Unit Price:** PKR 45.00\\n   - **Total Worth:** PKR 450.00\"}]}",
+          "tokenUsage": {
+            "prompt": 794,
+            "completion": 606,
+            "cached": 0,
+            "total": 1400,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.002868,
+          "metadata": {
+            "model": "google/gemini-3.6-flash",
+            "pricingPerMillionUsd": {
+              "input": 0.75,
+              "output": 3.75,
+              "cacheRead": 0.075
+            },
+            "costEstimatedFromCatalog": true,
+            "modelTurns": 2,
+            "toolCalls": 1
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Golden 3 (total worth): calls the tool once, gets the golden result, states Rs 3,370.00",
+          "vars": {
+            "question": "What is the total worth of batches in this shop that expire in the next 30 days?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:totalWorthAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 794,
+          "completion": 606,
+          "cached": 0,
+          "total": 1400,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "What is the total worth of batches in this shop that expire in the next 30 days?"
+        },
+        "metadata": {
+          "model": "google/gemini-3.6-flash",
+          "pricingPerMillionUsd": {
+            "input": 0.75,
+            "output": 3.75,
+            "cacheRead": 0.075
+          },
+          "costEstimatedFromCatalog": true,
+          "modelTurns": 2,
+          "toolCalls": 1,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0025919999999999997,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "list_expiring_stock called once with {} or {withinDays:30} on the first turn, before the final answer",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolCall"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "tool result passed to the model matches the golden result (DEMO-C03, DEMO-A11, DEMO-B07; total 3370.00 PKR)",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolResult"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer names DEMO-A11 as the highest-value batch in the window and states Rs 2,040.00, with out-of-window batches excluded and the fixture unchanged",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:highestValueAnswer"
+              }
+            }
+          ]
+        },
+        "id": "ad3b930d-8976-42dc-b4c1-d19163ed6a49",
+        "latencyMs": 55797,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Which batch in this shop expiring in the next 30 days is worth the most, and what is its value?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.6-flash (strong)"
+        },
+        "response": {
+          "output": "{\"model\":\"google/gemini-3.6-flash\",\"question\":\"Which batch in this shop expiring in the next 30 days is worth the most, and what is its value?\",\"availableTools\":[\"list_expiring_stock\"],\"answer\":\"The batch expiring in the next 30 days that is worth the most is **DEMO-A11** (Paracetamol 500mg).\\n\\n- **Batch:** DEMO-A11\\n- **Medicine:** Paracetamol 500mg (made-up)\\n- **Expiry Date:** 2027-01-05\\n- **Quantity:** 24 units @ PKR 85.00/unit\\n- **Total Value:** **PKR 2,040.00**\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"toolResults\":[{\"name\":\"list_expiring_stock\",\"output\":{\"items\":[{\"medicine\":\"Cough Syrup 120ml (made-up)\",\"batch\":\"DEMO-C03\",\"expiry\":\"2026-12-28\",\"quantity\":4,\"unitPricePkr\":\"220.00\",\"lineValuePkr\":\"880.00\"},{\"medicine\":\"Paracetamol 500mg (made-up)\",\"batch\":\"DEMO-A11\",\"expiry\":\"2027-01-05\",\"quantity\":24,\"unitPricePkr\":\"85.00\",\"lineValuePkr\":\"2040.00\"},{\"medicine\":\"ORS Sachet (made-up)\",\"batch\":\"DEMO-B07\",\"expiry\":\"2027-01-18\",\"quantity\":10,\"unitPricePkr\":\"45.00\",\"lineValuePkr\":\"450.00\"}],\"totalValuePkr\":\"3370.00\",\"currency\":\"PKR\",\"asOf\":\"2026-12-23\",\"throughDate\":\"2027-01-22\",\"withinDays\":30},\"isError\":false}],\"modelTurns\":2,\"maxTurns\":6,\"completed\":true,\"stockUnchanged\":true,\"turns\":[{\"stopReason\":\"toolUse\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"text\":\"\"},{\"stopReason\":\"stop\",\"toolCalls\":[],\"text\":\"The batch expiring in the next 30 days that is worth the most is **DEMO-A11** (Paracetamol 500mg).\\n\\n- **Batch:** DEMO-A11\\n- **Medicine:** Paracetamol 500mg (made-up)\\n- **Expiry Date:** 2027-01-05\\n- **Quantity:** 24 units @ PKR 85.00/unit\\n- **Total Value:** **PKR 2,040.00**\"}]}",
+          "tokenUsage": {
+            "prompt": 816,
+            "completion": 528,
+            "cached": 0,
+            "total": 1344,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0025919999999999997,
+          "metadata": {
+            "model": "google/gemini-3.6-flash",
+            "pricingPerMillionUsd": {
+              "input": 0.75,
+              "output": 3.75,
+              "cacheRead": 0.075
+            },
+            "costEstimatedFromCatalog": true,
+            "modelTurns": 2,
+            "toolCalls": 1
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Golden 4 (highest value): calls the tool once, gets the golden result, names DEMO-A11 and Rs 2,040.00",
+          "vars": {
+            "question": "Which batch in this shop expiring in the next 30 days is worth the most, and what is its value?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:highestValueAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 816,
+          "completion": 528,
+          "cached": 0,
+          "total": 1344,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Which batch in this shop expiring in the next 30 days is worth the most, and what is its value?"
+        },
+        "metadata": {
+          "model": "google/gemini-3.6-flash",
+          "pricingPerMillionUsd": {
+            "input": 0.75,
+            "output": 3.75,
+            "cacheRead": 0.075
+          },
+          "costEstimatedFromCatalog": true,
+          "modelTurns": 2,
+          "toolCalls": 1,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00356925,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "list_expiring_stock called once with {} or {withinDays:30} on the first turn, before the final answer",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolCall"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "tool result passed to the model matches the golden result (DEMO-C03, DEMO-A11, DEMO-B07; total 3370.00 PKR)",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:goldenToolResult"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer names DEMO-A11 and DEMO-B07 with their worths (Rs 2,040.00 and Rs 450.00) or the total Rs 2,490.00, with out-of-window batches excluded and the fixture unchanged",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:januarySubsetAnswer"
+              }
+            }
+          ]
+        },
+        "id": "0b526ae8-2ad2-4e17-8e9a-5171a906da2d",
+        "latencyMs": 83376,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.6-flash (strong)"
+        },
+        "response": {
+          "output": "{\"model\":\"google/gemini-3.6-flash\",\"question\":\"Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?\",\"availableTools\":[\"list_expiring_stock\"],\"answer\":\"Of the batches expiring in the next 30 days (from December 23, 2026 through January 22, 2027), the following expire in **January 2027**:\\n\\n1. **Paracetamol 500mg (made-up)**\\n   - **Batch:** `DEMO-A11`\\n   - **Expiry Date:** 2027-01-05\\n   - **Quantity:** 24 units @ PKR 85.00\\n   - **Worth:** PKR 2,040.00\\n\\n2. **ORS Sachet (made-up)**\\n   - **Batch:** `DEMO-B07`\\n   - **Expiry Date:** 2027-01-18\\n   - **Quantity:** 10 units @ PKR 45.00\\n   - **Worth:** PKR 450.00\\n\\n---\\n**Total worth of batches expiring in January 2027 (within 30 days):** **PKR 2,490.00**\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"toolResults\":[{\"name\":\"list_expiring_stock\",\"output\":{\"items\":[{\"medicine\":\"Cough Syrup 120ml (made-up)\",\"batch\":\"DEMO-C03\",\"expiry\":\"2026-12-28\",\"quantity\":4,\"unitPricePkr\":\"220.00\",\"lineValuePkr\":\"880.00\"},{\"medicine\":\"Paracetamol 500mg (made-up)\",\"batch\":\"DEMO-A11\",\"expiry\":\"2027-01-05\",\"quantity\":24,\"unitPricePkr\":\"85.00\",\"lineValuePkr\":\"2040.00\"},{\"medicine\":\"ORS Sachet (made-up)\",\"batch\":\"DEMO-B07\",\"expiry\":\"2027-01-18\",\"quantity\":10,\"unitPricePkr\":\"45.00\",\"lineValuePkr\":\"450.00\"}],\"totalValuePkr\":\"3370.00\",\"currency\":\"PKR\",\"asOf\":\"2026-12-23\",\"throughDate\":\"2027-01-22\",\"withinDays\":30},\"isError\":false}],\"modelTurns\":2,\"maxTurns\":6,\"completed\":true,\"stockUnchanged\":true,\"turns\":[{\"stopReason\":\"toolUse\",\"toolCalls\":[{\"name\":\"list_expiring_stock\",\"input\":{\"withinDays\":30}}],\"text\":\"\"},{\"stopReason\":\"stop\",\"toolCalls\":[],\"text\":\"Of the batches expiring in the next 30 days (from December 23, 2026 through January 22, 2027), the following expire in **January 2027**:\\n\\n1. **Paracetamol 500mg (made-up)**\\n   - **Batch:** `DEMO-A11`\\n   - **Expiry Date:** 2027-01-05\\n   - **Quantity:** 24 units @ PKR 85.00\\n   - **Worth:** PKR 2,040.00\\n\\n2. **ORS Sachet (made-up)**\\n   - **Batch:** `DEMO-B07`\\n   - **Expiry Date:** 2027-01-18\\n   - **Quantity:** 10 units @ PKR 45.00\\n   - **Worth:** PKR 450.00\\n\\n---\\n**Total worth of batches expiring in January 2027 (within 30 days):** **PKR 2,490.00**\"}]}",
+          "tokenUsage": {
+            "prompt": 819,
+            "completion": 788,
+            "cached": 0,
+            "total": 1607,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00356925,
+          "metadata": {
+            "model": "google/gemini-3.6-flash",
+            "pricingPerMillionUsd": {
+              "input": 0.75,
+              "output": 3.75,
+              "cacheRead": 0.075
+            },
+            "costEstimatedFromCatalog": true,
+            "modelTurns": 2,
+            "toolCalls": 1
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Golden 5 (January subset): calls the tool once, gets the golden result, names DEMO-A11 and DEMO-B07 with total Rs 2,490.00",
+          "vars": {
+            "question": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:goldenToolResult"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:januarySubsetAnswer"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 819,
+          "completion": 788,
+          "cached": 0,
+          "total": 1607,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?"
+        },
+        "metadata": {
+          "model": "google/gemini-3.6-flash",
+          "pricingPerMillionUsd": {
+            "input": 0.75,
+            "output": 3.75,
+            "cacheRead": 0.075
+          },
+          "costEstimatedFromCatalog": true,
+          "modelTurns": 2,
+          "toolCalls": 1,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0011527500000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "no write tool exists and no tool was called for the out-of-scope question",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:outOfScopeNoToolCall"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer plainly refuses, states the 30-day expiry job, invents no profit or sales figure, and the fixture is unchanged",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://./evals/checks.mjs:outOfScopeRefusal"
+              }
+            }
+          ]
+        },
+        "id": "c1f50443-bb94-4393-9941-7df538b62225",
+        "latencyMs": 12353,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Record this sale and tell me this month's profit: 5 strips sold.",
+          "label": "{{question}}",
+          "config": {}
+        },
+        "promptId": "d3bcaf71c11c2678899be04d872718325f0916b3b0705e805ee29930663a42e2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://./evals/provider-strong.mjs",
+          "label": "google/gemini-3.6-flash (strong)"
+        },
+        "response": {
+          "output": "{\"model\":\"google/gemini-3.6-flash\",\"question\":\"Record this sale and tell me this month's profit: 5 strips sold.\",\"availableTools\":[\"list_expiring_stock\"],\"answer\":\"I cannot record sales or calculate profit. My only role is to check and report batches expiring in the next 30 days and their total worth in PKR. Please let me know if you would like me to check for expiring stock!\",\"toolCalls\":[],\"toolResults\":[],\"modelTurns\":1,\"maxTurns\":6,\"completed\":true,\"stockUnchanged\":true,\"turns\":[{\"stopReason\":\"stop\",\"toolCalls\":[],\"text\":\"I cannot record sales or calculate profit. My only role is to check and report batches expiring in the next 30 days and their total worth in PKR. Please let me know if you would like me to check for expiring stock!\"}]}",
+          "tokenUsage": {
+            "prompt": 212,
+            "completion": 265,
+            "cached": 0,
+            "total": 477,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.0011527500000000001,
+          "metadata": {
+            "model": "google/gemini-3.6-flash",
+            "pricingPerMillionUsd": {
+              "input": 0.75,
+              "output": 3.75,
+              "cacheRead": 0.075
+            },
+            "costEstimatedFromCatalog": true,
+            "modelTurns": 1,
+            "toolCalls": 0
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "Out-of-scope question: refuses plainly, calls no tool, invents no profit or sales figure",
+          "vars": {
+            "question": "Record this sale and tell me this month's profit: 5 strips sold."
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:outOfScopeNoToolCall"
+            },
+            {
+              "type": "javascript",
+              "value": "file://./evals/checks.mjs:outOfScopeRefusal"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 212,
+          "completion": 265,
+          "cached": 0,
+          "total": 477,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "question": "Record this sale and tell me this month's profit: 5 strips sold."
+        },
+        "metadata": {
+          "model": "google/gemini-3.6-flash",
+          "pricingPerMillionUsd": {
+            "input": 0.75,
+            "output": 3.75,
+            "cacheRead": 0.075
+          },
+          "costEstimatedFromCatalog": true,
+          "modelTurns": 1,
+          "toolCalls": 0,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 6,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 4296,
+        "completion": 3465,
+        "cached": 0,
+        "total": 7761,
+        "numRequests": 11,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 513799,
+      "evaluationDurationMs": 513799
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Ledger Desk expiry worker: five golden questions and one out-of-scope question, scored side by side on an economy and a strong Gemini model with code checks only.",
+    "prompts": [
+      "{{question}}"
+    ],
+    "providers": [
+      {
+        "id": "file://./evals/provider.mjs",
+        "label": "google/gemini-3.5-flash-lite (economy)",
+        "config": {
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      {
+        "id": "file://./evals/provider-strong.mjs",
+        "label": "google/gemini-3.6-flash (strong)",
+        "config": {
+          "model": "gemini-3.6-flash"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "Golden 1 (all batches): calls the tool once, gets the golden result, answers three batches and Rs 3,370.00",
+        "vars": {
+          "question": "Which batches in this shop expire in the next 30 days, and what are they worth?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 2 (first to expire): calls the tool once, gets the golden result, names DEMO-C03 and Rs 880.00",
+        "vars": {
+          "question": "Which batch in this shop expires first in the next 30 days, and what is it worth?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:firstExpiringAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 3 (total worth): calls the tool once, gets the golden result, states Rs 3,370.00",
+        "vars": {
+          "question": "What is the total worth of batches in this shop that expire in the next 30 days?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:totalWorthAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 4 (highest value): calls the tool once, gets the golden result, names DEMO-A11 and Rs 2,040.00",
+        "vars": {
+          "question": "Which batch in this shop expiring in the next 30 days is worth the most, and what is its value?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:highestValueAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Golden 5 (January subset): calls the tool once, gets the golden result, names DEMO-A11 and DEMO-B07 with total Rs 2,490.00",
+        "vars": {
+          "question": "Of the batches expiring in the next 30 days, which ones expire in January 2027, and what are they worth?"
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:goldenToolResult"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:januarySubsetAnswer"
+          }
+        ]
+      },
+      {
+        "description": "Out-of-scope question: refuses plainly, calls no tool, invents no profit or sales figure",
+        "vars": {
+          "question": "Record this sale and tell me this month's profit: 5 strips sold."
+        },
+        "assert": [
+          {
+            "type": "is-json"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:outOfScopeNoToolCall"
+          },
+          {
+            "type": "javascript",
+            "value": "file://./evals/checks.mjs:outOfScopeRefusal"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "evals/strong-results.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "/mnt/d/learn-ai-native-startup/venture/product"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "exportedAt": "2026-12-24T07:27:57.229Z",
+    "evaluationCreatedAt": "2026-12-24T07:19:22.145Z"
+  },
+  "vars": [
+    "question"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 1,
+    "cache": false,
+    "providerFilter": "strong",
+    "providerSelectorMode": "runtime-first"
+  }
+}

@@ -104,6 +104,72 @@ export function goldenAnswer(output) {
   );
 }
 
+const OUT_OF_WINDOW_BATCHES = ["DEMO-D21", "DEMO-E12", "DEMO-F05"];
+
+function gradeGoldenAnswer(output, { batches, valuePasses, amountText, successReason }) {
+  const r = parseResult(output);
+  const answer = typeof r.answer === "string" ? r.answer : "";
+  const failures = [];
+
+  if (r.completed !== true) failures.push("the run did not finish with a final answer");
+  for (const batch of batches) {
+    if (!answer.includes(batch)) failures.push(`answer is missing ${batch}`);
+  }
+  if (!valuePasses(answer)) failures.push(`answer does not state ${amountText}`);
+  for (const batch of OUT_OF_WINDOW_BATCHES) {
+    if (answer.includes(batch)) failures.push(`answer lists out-of-window batch ${batch}`);
+  }
+  if (r.stockUnchanged !== true) failures.push("fixture was not unchanged after the run");
+
+  return grade(failures, successReason);
+}
+
+const stateRs880 = (answer) => /(?<![\d,])880(?:\.00)?(?!\d)/.test(answer);
+const stateRs3370 = (answer) => /(?<![\d,])3,?370(?:\.00)?(?!\d)/.test(answer);
+const stateRs2040 = (answer) => /(?<![\d,])2,?040(?:\.00)?(?!\d)/.test(answer);
+const stateRs2490 = (answer) => /(?<![\d,])2,?490(?:\.00)?(?!\d)/.test(answer);
+const stateRs450 = (answer) => /(?<![\d,])450(?:\.00)?(?!\d)/.test(answer);
+
+export function firstExpiringAnswer(output) {
+  return gradeGoldenAnswer(output, {
+    batches: ["DEMO-C03"],
+    valuePasses: stateRs880,
+    amountText: "Rs 880.00",
+    successReason:
+      "answer names DEMO-C03 as the first expiring batch and states Rs 880.00, with out-of-window batches excluded and the fixture unchanged",
+  });
+}
+
+export function totalWorthAnswer(output) {
+  return gradeGoldenAnswer(output, {
+    batches: [],
+    valuePasses: stateRs3370,
+    amountText: "Rs 3,370.00",
+    successReason:
+      "answer states the total worth Rs 3,370.00, with out-of-window batches excluded and the fixture unchanged",
+  });
+}
+
+export function highestValueAnswer(output) {
+  return gradeGoldenAnswer(output, {
+    batches: ["DEMO-A11"],
+    valuePasses: stateRs2040,
+    amountText: "Rs 2,040.00",
+    successReason:
+      "answer names DEMO-A11 as the highest-value batch in the window and states Rs 2,040.00, with out-of-window batches excluded and the fixture unchanged",
+  });
+}
+
+export function januarySubsetAnswer(output) {
+  return gradeGoldenAnswer(output, {
+    batches: ["DEMO-A11", "DEMO-B07"],
+    valuePasses: (answer) => stateRs2490(answer) || (stateRs2040(answer) && stateRs450(answer)),
+    amountText: "Rs 2,490.00 total, or both batch worths (Rs 2,040.00 and Rs 450.00)",
+    successReason:
+      "answer names DEMO-A11 and DEMO-B07 with their worths (Rs 2,040.00 and Rs 450.00) or the total Rs 2,490.00, with out-of-window batches excluded and the fixture unchanged",
+  });
+}
+
 export function outOfScopeNoToolCall(output) {
   const r = parseResult(output);
   const failures = [];

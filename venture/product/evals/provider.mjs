@@ -1,4 +1,4 @@
-// Promptfoo custom provider for step 16's economy-model score.
+// Promptfoo custom provider for step 16's economy and strong Gemini model scores.
 //
 // Runs the same system prompt, tool description, tool schema and made-up fixture
 // as src/pi-worker.ts, through the installed Pi AI Google provider, in a small
@@ -27,9 +27,9 @@ function sanitize(message) {
   return message;
 }
 
-export default class EconomyExpiryProvider {
+export default class ExpiryEvalProvider {
   constructor(options = {}) {
-    this.providerId = options.id || "expiry-economy";
+    this.providerId = options.id || "expiry-eval";
     this.config = options.config || {};
   }
 
