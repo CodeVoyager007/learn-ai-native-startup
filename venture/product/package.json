@@ -1,15 +1,20 @@
 {
   "name": "product",
   "version": "1.0.0",
+  "private": true,
   "description": "",
-  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.0 <25"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "typecheck": "cf workers types && tsc --noEmit",
+    "types": "cf workers types"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "@earendil-works/chord": "1.8.0",
     "@earendil-works/pi-ai": "1.8.0",

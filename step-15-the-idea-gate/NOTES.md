@@ -2,10 +2,17 @@ Done when my idea gate has linked evidence for all four gates, my own decision w
 
 ## Defence 2 link
 
+
 ## What I did
 
+I ran the idea gate on expiry tracking for small medical stores in my area azam town and i checked all 4 fates , all of them partly passed and gate 3 only moved after i got the letter of intent signed by P-03 on dec 23 for a 4 week pilot from about jan 4 and decided to proceed led by the pilot , i will stop if no bills come in or theres no paid month in writing . I rewrote the old kill rule because it was written for bookkeeping not expiry and for a second reciew from ChatGpt and fixed  what it found. Finally Wrote the pilot plan in idea-gate.md section 5 with practie 11/11
 ## Gilsdorf grades
 
+AI-graded (Claude, 24 December 2026), not graded by Dr. Gilsdorf. Earlier round (OpenCode, 23 December): 8 / 9 / 7.
+
+- Evidence is real and linked: 9/10. Every claim links an INT file or prototype-sessions.md with the owner's own words. Lost a point because some losses are unassigned recollections (shop not recorded) and the I-04 / I-06 payments have no recorded purpose.
+- Evidence against is weighed fairly: 9/10. Every gate has its own against list, and the table of words that are not signals is honest. Lost a point because gate 4 still leans on a guessed Rs 1,500 price.
+- Decision follows from the evidence: 8/10. A pilot-led proceed with a stop rule fits four partly passed gates. Lost points because it rests on one owner (P-03), and the biggest risk, messy handwritten bills, isn't in the stop rule.
 ## Second AI review (ChatGPT)
 
 Main point: the Assumption 1 kill criterion was unresolved, the two payments were overweighted, and the decision scored 4/10 as an unconditional proceed.
