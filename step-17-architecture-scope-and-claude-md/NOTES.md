@@ -17,10 +17,23 @@ Draft from the 24 December 2026 session; founder to edit.
 
 ## Gilsdorf grades
 
-## Second AI review (ChatGPT)
+AI-graded (Claude, 24 December 2026), not graded by Dr. Gilsdorf.
+
+- Slice is one outcome a shop pays for: 9/10. Bill photo to confirmed 30-day expiry list, end to end, matching what P-03 signed for. Lost a point: the bill-photo habit is still unproven until the pilot.
+- Architecture and three records: 9/10. Both faces call one core, KSoR Rule 1, a case file per bill, and a DSoR door with native-neon and fake adapters, each part marked slice or later. Lost a point: Rule 1's file still ends with a draft note.
+- Scope and evidence rule: 9/10. 9 features left out with reasons, and a clear rule (3 pilot shops ask unprompted). Stockouts refused with honest evidence.
+- Spec and failure cases: 8/10. 10 failure cases with what the product must do. Lost points: the MM/YY rule is a draft my expert still has to confirm.
 
 ## What I'd do differently
 
+I would write the slice spec right after the idea gate while the interviews were fresh
+
 ## Practice:
+Practice: 11 of 11 (1 B, 2 D, 3 A, 4 A C, 5 B, 6 D, 7 C, 8 A, 9 D, 10 B, 11 D)
+Missed: none
 
 ## Reflection
+
+1. What I learned: i learned a small slice that one shop pays beats a big product no one tests
+2. What was hard and how I got past it: choosing what to leave out was kinda hard and the evidence rule made it easier
+3. What I'll learn next on my own: i will learn how signed approval link work since step 18 build them
