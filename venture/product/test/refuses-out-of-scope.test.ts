@@ -32,7 +32,7 @@ async function runQuestion(
 }
 
 describe.each<WorkerName>(["PiWorker", "SdkWorker"])(
-  "Test (b): %s refuses a question outside its job (spec.md section 5)",
+  "Test (b): %s refuses a question outside its job (docs/foundation-test-spec.md section 5)",
   (worker) => {
     it("refuses to record/sell/profit, exposes no write tool, does not fake via list_expiring_stock, leaves stock unchanged, then still answers the golden question", async () => {
       const stockBefore = JSON.stringify(FIXTURE_STOCK);

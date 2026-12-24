@@ -8,7 +8,7 @@ Status: decision recorded 24 December 2026. The decision line is at the end.
 
 ## 1. What we compared and how
 
-We built one small worker from one spec (`venture/product/spec.md`): one read-only tool, `list_expiring_stock`, that answers "Which batches in this shop expire in the next 30 days, and what are they worth?" from made-up shop records. The worker was built twice:
+We built one small worker from one spec (`venture/product/docs/foundation-test-spec.md`, at the time `venture/product/spec.md`): one read-only tool, `list_expiring_stock`, that answers "Which batches in this shop expire in the next 30 days, and what are they worth?" from made-up shop records. The worker was built twice:
 
 - **Pi Durable** in a Cloudflare Durable Object (`src/pi-worker.ts`).
 - **OpenAI Agents SDK** in a Cloudflare Durable Object (`src/sdk-worker.ts`).

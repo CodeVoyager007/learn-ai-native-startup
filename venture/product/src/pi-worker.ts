@@ -33,7 +33,7 @@ import { listExpiringStock } from "./list-expiring-stock.ts";
 import type { ListExpiringStockResult, StockBatch } from "../test/fixture.ts";
 
 /**
- * Expiry-tracking worker on Pi Durable (spec.md section 5).
+ * Expiry-tracking worker on Pi Durable (docs/foundation-test-spec.md section 5).
  *
  * One read-only tool, `list_expiring_stock`; shop and as-of come from the
  * runtime's job document, never from the model. Tests use a scripted provider

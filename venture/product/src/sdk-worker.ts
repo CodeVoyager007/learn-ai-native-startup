@@ -26,7 +26,7 @@ import { listExpiringStock, ListExpiringStockInputSchema } from "./list-expiring
 import type { ListExpiringStockResult, StockBatch } from "../test/fixture.ts";
 
 /**
- * Expiry-tracking worker on the OpenAI Agents SDK (spec.md section 5).
+ * Expiry-tracking worker on the OpenAI Agents SDK (docs/foundation-test-spec.md section 5).
  *
  * One read-only tool, `list_expiring_stock`; shop and as-of come from the
  * runtime job context (RunContext), never from the model. Tests use the SDK's

@@ -1,5 +1,5 @@
 /**
- * Made-up stock fixture for step 16 (spec.md section 2).
+ * Made-up stock fixture for step 16 (docs/foundation-test-spec.md section 2).
  * Only stock records for this step. No real shop data.
  */
 

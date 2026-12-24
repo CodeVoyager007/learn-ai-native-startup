@@ -4,7 +4,7 @@ import { AS_OF, FIXTURE_STOCK, GOLDEN_RESULT } from "./fixture.ts";
 // The tool implementation does not exist yet (written after these tests are approved).
 import { listExpiringStock } from "../src/list-expiring-stock.ts";
 
-describe("list_expiring_stock (spec.md section 2)", () => {
+describe("list_expiring_stock (docs/foundation-test-spec.md section 2)", () => {
   it("returns the golden result for 2026-12-23, default 30 days (window inclusive)", () => {
     const result = listExpiringStock({
       stock: FIXTURE_STOCK,

@@ -74,7 +74,7 @@ async function resumeAfterKill(worker: WorkerName, objectName: string): Promise<
 }
 
 describe.each<WorkerName>(["PiWorker", "SdkWorker"])(
-  "Test (c): %s survives being killed mid-run (spec.md section 5)",
+  "Test (c): %s survives being killed mid-run (docs/foundation-test-spec.md section 5)",
   (worker) => {
     it("finishes with the golden answer after kill/evict, continues from saved state (no repeated first turn, no duplicate transcript entries), fixture unchanged", async () => {
       const stockBefore = JSON.stringify(FIXTURE_STOCK);

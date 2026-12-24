@@ -1,5 +1,7 @@
 # Product instructions
 
+Expiry tracking for small independent medical stores. The MVP slice is **slice A** (`spec.md`): the owner sends a distributor bill photo on WhatsApp, confirms or fixes the read list on a signed approval link, and gets the list of batches expiring in the next 30 days. Reminders, stockout warnings and the monthly profit close are out (`../docs/scope.md`). The flag window is 30 days everywhere (changed from 90 on 23 December 2026).
+
 ## Pinned versions
 
 - `agents` 0.35.x (installed 0.35.1)
@@ -12,9 +14,54 @@
 
 Do not upgrade or swap these versions without the founder's approval.
 
+## Architecture (decided in step 17; details in `docs/architecture.md`)
+
+- **One core, two faces, one Cloudflare Worker.** Face 1 (slice): standalone AI Worker on Pi Durable, one Durable Object per conversation, WhatsApp channel and signed approval link. Face 2 (later, steps 21 to 23 and 38 to 40): MCP connector and apps in Claude and ChatGPT, calling the same core and never duplicating a rule.
+- **Shared core:** one tool layer, the tenant module, Neon for our own records with forced row-level security, one Workflow per business process, the role contract and approvals, replay-safe side effects (idempotency key saved with `api.memo()` before any outside call), the audit log and evals.
+- **Company and authority:** the shop comes from the linked number or the signed-in user, never from tool input, message text or the model. Authority is checked in code; the model never decides authority, and memory never decides anything.
+- **KSoR** (`venture/ksor/`): the domain expert's approved rules are the only source of business rules. The slice uses Rule 1, expired medicines removed from saleable stock (`knowledge/rules/01-expired-medicines-removed-from-saleable-stock.md`; Drugs Act 1976, section 23(1)(a)(vi)). A rule not yet in the KSoR is a draft and is shown as a draft.
+- **SSoR:** one append-only case file per bill in Neon; every claim carries an origin (observed, confirmed, reported, inferred) and times; corrections supersede; each decision is recorded before the action with the KSoR version relied on; DSoR evidence is referenced by ID; the case file never authorizes an action.
+- **DSoR door** (`src/dsor/`): every read or write of customer records passes through this one port. Slice adapters: `native-neon` (our Neon ledger) and `fake` (tests). Each call passes, in order: identity, tenant, authority re-checked in the database, permission denied by default, idempotency claim, fresh state, controls compiled from KSoR policies, the decision recorded before any answer (refusals included), the owner's approval, an intent record before any side effect, `OUTCOME_UNKNOWN` settled by reconciliation and never by the agent, exact-decimal money with a currency. Door tests are named after DSoR requirement IDs and never claim full conformance. External adapters (for example accounting systems) come later in step 45.
+- **Accounts holding data:** the founder's Cloudflare account (Worker, Durable Objects, bill photos) and the founder's Neon account (ledger, case files, auth); Google Gemini processes photos and text; WhatsApp (Meta) carries messages. Retention and pilot codes: `../docs/data-permission.md`.
+
+## Dependencies to avoid (and why)
+
+- No other language, host, harness, auth library or database without the founder asking: one stack keeps the tenant and RLS guarantees in one place.
+- No direct database or vendor API calls from tools: they would bypass the DSoR checks, idempotency and evidence.
+- No new orchestration framework or queue service outside Pi Durable and Cloudflare Workflows/Queues: step 16's OpenAI Agents SDK worker stays only as the tested way out.
+- No business rule duplicated in a face or a prompt: rules live in the KSoR or in core code; the step 16 `list_expiring_stock` computation stays the single core computation.
+- No floating-point money, and no new package for something the pinned stack already does.
+
+## Trade-offs accepted
+
+- More structure on every tool (tenant module, DSoR door) so the two faces cannot drift.
+- Pi Durable is young and its SQLite migration is one way; pinned versions, and upgrade on a dev branch first (step 16 memo).
+- AI bill reading is not always right: the owner confirms every line and the pilot measures accuracy. No claim of pharmacy-law compliance or audit-grade records.
+- Pilot is free on the Workers Free plan; paid check and pricing come later (step 37).
+
+## Commands (run in WSL Ubuntu, from `venture/product/`)
+
+- `npm test`: Vitest in the Workers runtime, recorded or scripted model answers, no key.
+- `npm run typecheck`: `cf workers types && tsc --noEmit`.
+- `npm run types`: regenerate Worker types after a config change.
+- `cf` commands: the agent runs them only with the founder's permission. Secrets are set by the founder in their own terminal.
+
 ## Rules
 
 1. Read `node_modules/@earendil-works/pi-durable/README.md` before using any Pi API.
 2. Never guess an API. Check the installed package's documentation and types first.
 3. Tools with side effects save their idempotency key with `api.memo()` before the side effect.
 4. Keys never go in files. The founder enters secrets in their own terminal; `.dev.vars` is gitignored.
+
+## Never
+
+- Never run `git commit` or `git push`; the founder commits in GitHub Desktop.
+- Never write a real person's name, phone number, shop name or customer data; tests use made-up data only.
+- Never take the shop from tool input, message text or the model; never serve an unlinked number.
+- Never let a tool read or write the ledger except through the DSoR door, and never skip a door check.
+- Never write unconfirmed lines, auto-confirm a draft, or let the agent approve its own proposal.
+- Never let the model or memory decide a rule, an authority or a money value.
+- Never blindly retry a side effect, and never report `OUTCOME_UNKNOWN` as success or failure.
+- Never put a rule in one face only or outside the KSoR, and never edit the KSoR to fit code.
+- Never add a feature without meeting the evidence rule in `../docs/scope.md`.
+- Never invent evidence, record an approval for the expert, or edit academy-owned files.

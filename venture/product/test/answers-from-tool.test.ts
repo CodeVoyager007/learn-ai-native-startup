@@ -38,7 +38,7 @@ async function runGoldenQuestion(worker: WorkerName): Promise<RunResult> {
 }
 
 describe.each<WorkerName>(["PiWorker", "SdkWorker"])(
-  "Test (a): %s answers from the tool (spec.md section 5)",
+  "Test (a): %s answers from the tool (docs/foundation-test-spec.md section 5)",
   (worker) => {
     it("calls list_expiring_stock once (default 30) before the final answer, uses the golden tool result, and names the three batches and total", async () => {
       const stockBefore = JSON.stringify(FIXTURE_STOCK);

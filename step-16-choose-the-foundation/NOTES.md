@@ -5,7 +5,7 @@ Done when the expiry worker runs on both foundations, survives a kill, and my me
 Draft from the 24 December 2026 session; founder to edit.
 
 - Set up `venture/product/` with the pinned versions in `CLAUDE.md` (`agents` 0.35.1, `@earendil-works/pi-durable` 1.8.0, `@earendil-works/pi-ai` 1.8.0, `@openai/agents` 0.23.2, Node 24) and `AGENTS.md` pointing Codex to it.
-- Wrote `venture/product/spec.md` for one read-only expiry worker with one tool, `list_expiring_stock`, made-up stock only, and the three failure tests.
+- Wrote `venture/product/spec.md` (since moved to `venture/product/docs/foundation-test-spec.md` in step 17) for one read-only expiry worker with one tool, `list_expiring_stock`, made-up stock only, and the three failure tests.
 - Built the worker twice: Pi Durable in `src/pi-worker.ts` and OpenAI Agents SDK in `src/sdk-worker.ts`, using the same prompt, tool description, fixture and tests.
 - Ran `npm test` in WSL Ubuntu: **4 files, 10 tests passed**. `npm run typecheck` came back clean.
 - Ran the kill test with a real `evictDurableObject(stub)` between `start()` and resume:

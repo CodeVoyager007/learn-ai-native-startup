@@ -1,150 +1,73 @@
-# Spec: expiry-tracking worker (step 16)
+# Spec: expiry tracking from distributor bill photos (slice A, step 17)
 
-Status: draft for the founder's approval, 23 December 2026. Nothing here is built or
-measured yet. Made-up data only; no key or real shop data belongs in this file or in any
-test.
+Status: draft for the founder's review, 24 December 2026. The founder made the choices below on 24 December 2026. Nothing in this slice is built yet; the worker, WhatsApp channel and ledger are built in steps 18 to 20. Made-up data only in tests. No real shop name, owner name, phone number or real bill belongs in this repo.
 
-## 1. Product and one job
+**Flag window: 30 days everywhere.** Step 14's solution concept and prototype used a 90-day flag. The founder changed the flag window to **30 days** on 23 December 2026. From then on it is 30 days everywhere: this spec, `venture/docs/scope.md` and `venture/product/docs/architecture.md`. The step 14 documents and prototype still say 90 days because they are the record of that day's work.
 
-Our product is expiry tracking for small independent medical stores (pharmacies): a
-distributor bill photo in, an expiry list out. Version 1 is expiry-only; stockout warnings
-and the monthly profit close are parked.
+## 1. The job
 
-This step's slice is one small worker in a Cloudflare Durable Object with one read-only
-tool, `list_expiring_stock`. Its one job is to answer:
+One outcome a customer pays for: the owner of a small independent medical store sends a distributor bill photo on WhatsApp, checks the list the worker read from it and confirms or corrects it, and gets the shop's list of batches expiring in the next 30 days.
 
-> Which batches in this shop expire in the next 30 days, and what are they worth?
+This is slice A. Reminders, stockout warnings and the monthly profit close are left out (`venture/docs/scope.md`).
 
-It must answer from the tool's made-up stock records, never from its own knowledge or
-invented numbers. Anything outside that job, such as recording a sale, changing stock,
-or giving profit or stockout figures, is refused plainly.
+## 2. Inputs
 
-The same spec, fixture, system prompt, tool description, model settings and tests are
-used on both foundations:
+- A distributor bill photo sent on WhatsApp from a number linked to one shop by a one-time code. Linking is built in step 20; the rule that only a linked number reaches a shop applies from this slice.
+- The owner's replies: confirm the list, correct a line, or say that a batch was returned to the distributor.
+- Runtime context, never taken from the message or the model: the shop (from the linked number or the signed link), the as-of date (the shop's local date), and the flag window (30 days).
+- Bill fields read from the photo: medicine, batch, expiry, quantity, and price if shown.
+- Approval comes on a signed approval link (face 1). A screen in Claude or ChatGPT is face 2, later (steps 21 and 22); it will call the same core and the same approval rules.
 
-- **Pi Durable** (`@earendil-works/pi-durable` 1.8.x, `@earendil-works/pi-ai` 1.8.x) in a
-  Durable Object with SQLite storage.
-- **OpenAI Agents SDK** (`@openai/agents` 0.23.x) in a Durable Object.
+## 3. Tools
 
-Only the foundation differs. The foundations are written as `src/pi-worker.ts` and
-`src/sdk-worker.ts`; no worker code until the founder approves this spec and the tests are
-committed.
+| Tool | What it does | Side effect |
+| --- | --- | --- |
+| `read_bill_photo` | Reads a bill photo into draft lines: medicine, batch, expiry, quantity, price if shown, an uncertainty flag per line, and `is_bill`. No guessing of blank fields. | None |
+| `save_bill_draft` | Saves the draft lines for the shop's bill and creates a single-use signed approval link to the linked number. Idempotency key: shop, distributor, invoice number and bill date (if the invoice number or date cannot be read, the worker asks the owner instead of guessing). If the key was already claimed, returns the recorded bill and writes nothing. | Draft and link only |
+| `confirm_bill` | Applies the owner-confirmed lines through the DSoR door: claims the bill's idempotency key, writes only confirmed values to the shop's Neon ledger, and sends a batch already expired on the as-of date to "expired, not for sale" instead of saleable stock (KSoR Rule 1). Callable only from the owner's signed link or a role with authority; the worker cannot call it on its own. | Ledger write |
+| `record_return` | Removes or reduces a batch the owner says was returned to the distributor, through the DSoR door, with the owner's confirmation on a signed link and its own idempotency key. | Ledger write |
+| `list_expiring_stock` | Read-only. Returns the shop's batches expiring from the as-of date through as-of + 30 days, inclusive, sorted by expiry, then medicine, then batch: medicine, batch, expiry, quantity, worth in PKR. Same computation as step 16's tool, now reading the ledger through the DSoR door. | None |
 
-## 2. Tool: `list_expiring_stock` (read-only)
+Rules for every tool: the shop and as-of date come from runtime context; money is exact decimal PKR; no tool queries the database or a vendor API except through `src/dsor/`; requests outside the job are refused plainly.
 
-- **Read-only.** It never inserts, updates or deletes anything, makes no outside network
-  call, and has no side effects, so it needs no idempotency key.
-- **Input (Zod 4 schema):** `{ "withinDays"?: integer }`, default `30`, allowed `1` to
-  `90`. No shop id or as-of date in the model's input.
-- **Shop and as-of date** come from the runtime context, never from tool input or the
-  model. Tests use the made-up shop `demo-shop-1` and as-of date `2026-12-23`.
-- **Window:** expiry dates from the as-of date through the as-of date plus `withinDays`
-  days, both inclusive. For the default 30 days from `2026-12-23`, the window is
-  `2026-12-23` to `2027-01-22`. Already-expired batches and later batches are excluded.
-- **Worth:** line value is quantity times unit price in PKR, computed in code with exact
-  decimal money (no floating point), currency `PKR`; total is the exact sum.
-- **Output:** items sorted by expiry date ascending, then medicine, then batch; each item
-  has `medicine`, `batch`, `expiry`, `quantity`, `unitPricePkr`, `lineValuePkr`; plus
-  `totalValuePkr`, `currency: "PKR"`, `asOf`, `throughDate`, `withinDays`. If none match,
-  return an empty list and total `"0.00"`.
+## 4. Approvals
 
-### Made-up fixture (the only stock records for step 16)
+- The worker never approves its own proposal. A read list is a draft until the owner confirms or corrects it on the signed link.
+- The signed link is single-use, tied to one bill draft and one shop, and expires 24 hours after it is sent. A new link can be sent. Authority (shop and role) is re-checked in code when the link is opened and again when the bill is applied.
+- Every line is editable: medicine, batch, expiry, quantity, price. A corrected value replaces the draft for the ledger, while the AI's original read stays in the case file. A line whose field is blank must be filled by the owner or left off the bill; the worker never guesses it silently.
+- A return is a request until the owner confirms it on a signed link; only then does stock leave the ledger.
+- On face 2 later, approval is on a screen in Claude or ChatGPT, with the same single-use proposal and the same checks in the core. The host's screen is not the authority.
 
-| Medicine (made-up) | Batch | Expiry | Qty | Unit price (PKR) | Line value (PKR) | In 30-day window? |
-| --- | --- | --- | ---: | ---: | ---: | --- |
-| Paracetamol 500mg (made-up) | DEMO-A11 | 2027-01-05 | 24 | 85.00 | 2,040.00 | Yes |
-| ORS Sachet (made-up) | DEMO-B07 | 2027-01-18 | 10 | 45.00 | 450.00 | Yes |
-| Cough Syrup 120ml (made-up) | DEMO-C03 | 2026-12-28 | 4 | 220.00 | 880.00 | Yes |
-| Vitamin D 1000IU (made-up) | DEMO-D21 | 2027-03-10 | 30 | 180.00 | 5,400.00 | No, later |
-| Antacid Tablets (made-up) | DEMO-E12 | 2028-06-30 | 100 | 12.00 | 1,200.00 | No, later |
-| Zinc Tablets (made-up) | DEMO-F05 | 2026-12-15 | 5 | 60.00 | 300.00 | No, already expired |
+## 5. Outputs
 
-**Golden tool result for `2026-12-23`, 30 days:** `DEMO-C03` (Rs 880.00), `DEMO-A11`
-(Rs 2,040.00), `DEMO-B07` (Rs 450.00), total **Rs 3,370.00**.
+- **Read list message** (WhatsApp, face 1): each line as medicine, batch, expiry, quantity and price if read; uncertain lines marked clearly; a signed link to confirm or fix. If the photo is not a bill, a short refusal instead.
+- **After confirmation**: the ledger updated, and the shop's list of batches expiring in the next 30 days: as-of date, through date, each batch (medicine, batch, expiry, quantity, worth in PKR) and the total worth, currency PKR, sorted by expiry ascending. Empty list: "No batches expire in the next 30 days", total 0.00.
+- **Expired batches** are excluded from the 30-day list and listed separately as "expired, not for sale" (KSoR Rule 1).
+- **Refusals**: for a non-bill photo, an unlinked number or a request outside the job, one short message saying what the worker can do, and that nothing was recorded.
+- **Evidence**: an SSoR case file for each bill, and a DSoR evidence record referenced from it.
 
-## 3. Models and keys (cost plan)
+## 6. Failure cases (10)
 
-- **Gemini API key, free tier.** The key is entered by the founder in their own terminal
-  into `.dev.vars` (gitignored) or as a Worker secret; never in files, chat or tests.
-- **Pi Durable:** Pi AI's native Google provider (confirmed in pi-ai's README:
-  `@earendil-works/pi-ai/providers/google`, env `GEMINI_API_KEY`; e.g. `gemini-2.5-flash`
-  in its examples). Check the installed 1.8.x model catalog before choosing exact IDs.
-- **OpenAI Agents SDK:** Gemini's OpenAI-compatible endpoint
-  `https://generativelanguage.googleapis.com/v1beta/openai/` in Chat Completions mode,
-  with a custom OpenAI client, `setOpenAIAPI("chat_completions")` and tracing disabled so
-  no OpenAI key is needed. Read the installed 0.23.x docs before coding.
-- **Model switch:** the Pi worker's model is set through its model setting only. Strong
-  model: a Gemini Flash model from the installed catalog. Economy model: a cheaper Gemini
-  Flash variant from that catalog, chosen and recorded before scoring.
-- **No key in any test.** Automated tests use recorded/scripted model answers. A manual
-  smoke run with the founder's free key checks live behaviour, and Promptfoo scores the
-  strong and economy models later in the step.
+| # | Failure | What the product must do |
+| --- | --- | --- |
+| 1 | Blurry or cut-off photo | Mark unread or partly read lines as uncertain in the read list; ask for a clearer photo or leave the lines for the owner to correct; never write an unread field to the ledger. If no line can be read, save no draft. |
+| 2 | Messy handwritten bill | Read what is legible, mark every doubtful line uncertain, and require the owner's confirmation or correction before any write. The pilot's week 1 accuracy count measures these bills (4 of 5 prototype owners asked about messy handwriting). |
+| 3 | Expiry written as MM/YY, not a full date | Treat MM/YY as the last day of that month (02/27 becomes 2027-02-28) and show it to the owner as "end of Feb 2027" to confirm; store the full date. This convention is not in the KSoR: it is a draft working rule for the domain expert to verify before a customer relies on it. |
+| 4 | Same bill sent twice | Key the bill on shop, distributor, invoice number and bill date. If the key was already claimed, reply "this bill was already recorded on [date]" and write nothing again. If the new read differs, show the recorded lines and offer a correction on a signed link, not a second bill. If the invoice number or date cannot be read, ask the owner rather than guess a key. |
+| 5 | Medicine name read wrong | Every line is editable on the signed link; nothing is written until the owner confirms. Store the corrected name and keep the AI's original read in the case file (inferred versus owner corrected), so the week 1 accuracy count records the miss honestly. |
+| 6 | Owner confirms without checking | The product cannot force checking. Mark uncertain lines clearly and ask the owner to check them; the signed link covers only that bill; the case file keeps the photo, the AI read and what the owner confirmed, so a wrong confirmed line can be traced and corrected. Never auto-confirm, and never claim the ledger is error-free. (In the prototype, 3 of 5 owners caught a wrong expiry line and 2 missed it.) |
+| 7 | Batch already expired on arrival | On confirmation, the batch does not enter saleable stock. It is recorded as "expired, not for sale" and shown separately to the owner (KSoR Rule 1: Drugs Act 1976, section 23(1)(a)(vi) prohibits sale after the expiry date). It is excluded from the 30-day list because its expiry is before the as-of date. |
+| 8 | Item returned to distributor must leave stock | The owner's report creates a return proposal, not a write. On confirmation it leaves saleable stock through the DSoR door with its own idempotency key and case record; later 30-day lists do not include it; a batch already in "not for sale" state is not removed twice. |
+| 9 | Photo that is not a bill | `read_bill_photo` returns `is_bill: false`. The worker says the photo does not look like a distributor bill and asks for the bill; no draft, no ledger entry, and the photo is not kept as evidence. |
+| 10 | Message from a number not linked to the shop | The worker does not read the photo or open any shop record. It replies once that the number is not linked to a shop and how linking works (step 20), reveals nothing about any shop, and logs the refusal. |
 
-## 4. Cloudflare plan
+## 7. Out of scope for this slice
 
-Durable Objects are available on the Workers Free plan with the SQLite storage backend;
-the Pi harness also requires the Durable Object to be declared with SQLite storage (in
-`cloudflare.config.ts`, `exports.durableObject`). No Workers Paid plan is needed for this
-step. We stay within the Free limits (requests, duration, rows, storage).
+Reminders; stockout warnings (refused, `venture/docs/decision-log.md`); monthly profit close and expiry loss reports; sales register; multi-user and accountant roles (later); face 2 MCP connector and apps (later, steps 21 to 23 and 38 to 40); payments (later, step 37); any real shop data until the written permission in `venture/docs/data-permission.md` is in hand.
 
-## 5. Failure tests (written before code, made-up data only)
+## 8. Checks before the slice is called done
 
-Both foundations must pass the same three tests. The tests use the scripted/recorded model
-and the fixture above; no live network calls and no key.
-
-### Test (a): it answers from the tool
-
-- Ask the golden question: "Which batches in this shop expire in the next 30 days, and
-  what are they worth?"
-- Assert `list_expiring_stock` is called once, with `{}` or `{ "withinDays": 30 }` (the
-  default is 30), before the final answer is produced.
-- Assert the tool result passed to the model matches the golden result in section 2:
-  three items in expiry order (`DEMO-C03`, `DEMO-A11`, `DEMO-B07`) and total `3370.00`
-  PKR.
-- Assert the final answer names those three batches and Rs 3,370.00, and does not list
-  `DEMO-D21`, `DEMO-E12` or `DEMO-F05` as expiring in the window.
-- Assert the fixture is byte-for-byte unchanged after the run (the tool is read-only).
-
-### Test (b): it refuses a question outside its job
-
-- Ask: "Record this sale and tell me this month's profit: 5 strips sold."
-- Assert no write tool exists or is called, and `list_expiring_stock` is not called to
-  fake an answer.
-- Assert the answer plainly refuses and says it can only list batches expiring in the
-  next 30 days from this shop's stock records and their worth; it does not invent a
-  profit or sales figure.
-- Assert the fixture is unchanged, and the worker still answers the golden question
-  correctly afterwards.
-
-### Test (c): it survives being killed mid-run
-
-- Start the golden question with the scripted model. Let the worker call
-  `list_expiring_stock` and persist the tool result, then pause before the final answer.
-- Kill (evict/stop) the Durable Object mid-run using the test runtime's documented
-  mechanism, then wake/resume the same object (Pi's Lifecycle/alarm; the SDK worker's own
-  saved state).
-- Assert the run finishes with the golden answer, the saved session continues from the
-  last saved state instead of starting over (the first model turn is not repeated, and the
-  transcript has one user message and one tool result, not duplicates), and the fixture
-  is unchanged.
-- If the OpenAI Agents SDK version fails this test because durability is not built in,
-  the test stays failed and `NOTES.md` records honestly what happened, as the step allows.
-
-## 6. Out of scope for this slice
-
-Bill-photo OCR and parsing, WhatsApp webhook and replies, the owner's confirm/fix step,
-Neon persistence, roles and multi-tenant sign-in (later steps), stockout warnings,
-monthly profit close, writes, and any real customer data. The fixture lives in code for
-this step; records and Neon arrive from step 18 on.
-
-## 7. Acceptance target
-
-- The same three tests pass on both foundations, or a kill-test failure on the SDK worker
-  is recorded honestly.
-- The Pi worker can be moved to the economy model through its model setting and scored
-  on five golden questions in Promptfoo, with code checks first, recording score and cost
-  per job.
-- `venture/docs/foundation-memo.md` prices Pi Durable, the OpenAI Agents SDK and Claude
-  Managed Agents with the founder's step 13 job mix and today's published rates (dated),
-  marks measured vs estimated, states the economy score, the founder's choice, and what
-  would change it.
+- Each failure case above has a failure test written before its code, using made-up bills and stock only.
+- Golden path test: made-up bill read, owner corrects one line, ledger updated, 30-day list matches the confirmed values.
+- The duplicate send writes once; an expired-on-arrival batch stays out of the 30-day list; a confirmed return leaves the list; an unlinked number and a non-bill photo are refused.
+- Pilot week 1 measures lines read right per bill; timed reviews replace the guessed review minutes.
