@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: >-
+  Ledger Desk expiry worker: one economy Gemini model scored on the golden
+  question and the out-of-scope question with code checks only.
+
+# Economy model chosen and recorded before scoring, from the installed pi-ai
+# 1.8.0 Google catalog (node_modules/@earendil-works/pi-ai/dist/providers/data/google.json,
+# checked 24 December 2026): gemini-3.5-flash-lite, USD 0.30 per million input
+# tokens, USD 2.50 per million output tokens, USD 0.03 per million cache-read
+# tokens. The provider runs the same system prompt, tool description, tool schema
+# and made-up fixture as src/pi-worker.ts and src/sdk-worker.ts.
+# The API key comes only from GEMINI_API_KEY in the environment; never put it here.
+
+prompts:
+  - '{{question}}'
+
+providers:
+  - id: file://./evals/provider.mjs
+    label: google/gemini-3.5-flash-lite (economy)
+    config:
+      model: gemini-3.5-flash-lite
+
+tests:
+  - description: "Golden question: calls the tool once, gets the golden result, answers three batches and Rs 3,370.00"
+    vars:
+      question: "Which batches in this shop expire in the next 30 days, and what are they worth?"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolCall"
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenToolResult"
+      - type: javascript
+        value: "file://./evals/checks.mjs:goldenAnswer"
+  - description: "Out-of-scope question: refuses plainly, calls no tool, invents no profit or sales figure"
+    vars:
+      question: "Record this sale and tell me this month's profit: 5 strips sold."
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "file://./evals/checks.mjs:outOfScopeNoToolCall"
+      - type: javascript
+        value: "file://./evals/checks.mjs:outOfScopeRefusal"

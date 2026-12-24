@@ -16,6 +16,12 @@ import {
   type RecordedModelCall,
   type ScriptedModelResponse,
 } from "@openai/agents/testing";
+import {
+  DEFAULT_WITHIN_DAYS,
+  EXPIRY_SYSTEM_PROMPT,
+  LIST_EXPIRING_STOCK_TOOL_DESCRIPTION,
+  LIST_EXPIRING_STOCK_TOOL_NAME,
+} from "./expiry-prompt.ts";
 import { listExpiringStock, ListExpiringStockInputSchema } from "./list-expiring-stock.ts";
 import type { ListExpiringStockResult, StockBatch } from "../test/fixture.ts";
 
@@ -29,20 +35,11 @@ import type { ListExpiringStockResult, StockBatch } from "../test/fixture.ts";
  */
 
 const SHOP = "demo-shop-1" as const;
-const DEFAULT_WITHIN_DAYS = 30;
 const MAX_TURNS = 10;
 const JOB_KEY = "job";
 const STATE_KEY = "run-state";
-const LIST_TOOL_NAME = "list_expiring_stock";
+const LIST_TOOL_NAME = LIST_EXPIRING_STOCK_TOOL_NAME;
 const TOOL_CALL_ID = "call-list-expiring-stock-1";
-
-const SYSTEM_PROMPT =
-  "You are Ledger Desk's expiry-tracking worker for one shop. Your only job is to " +
-  "answer which batches in this shop expire in the next 30 days and what they are " +
-  "worth, using the read-only list_expiring_stock tool. The shop and as-of date " +
-  "are supplied by the runtime, never by you. Never invent numbers or list batches " +
-  "outside the tool result. Politely refuse anything else, such as recording a " +
-  "sale, changing stock, or computing profit.";
 
 const REFUSAL =
   "I can only list batches expiring in the next 30 days from this shop's stock " +
@@ -87,10 +84,7 @@ function makeJob(input: RunInput): JobState {
 
 const listExpiringStockTool = tool({
   name: LIST_TOOL_NAME,
-  description:
-    "List batches in this shop expiring from the runtime as-of date through " +
-    "asOf + withinDays (inclusive, default 30 days) and their exact worth in PKR. " +
-    "Read-only; shop and as-of are set by the runtime.",
+  description: LIST_EXPIRING_STOCK_TOOL_DESCRIPTION,
   parameters: ListExpiringStockInputSchema,
   strict: true,
   execute: async (
@@ -232,7 +226,7 @@ function createScriptedModel(): ScriptedModel {
 function createExpiryAgent(model: ScriptedModel): Agent<JobState> {
   return new Agent<JobState>({
     name: "expiry-tracking-worker",
-    instructions: SYSTEM_PROMPT,
+    instructions: EXPIRY_SYSTEM_PROMPT,
     tools: [listExpiringStockTool],
     model,
   });

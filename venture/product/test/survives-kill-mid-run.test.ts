@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { env, runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
+import { env, evictDurableObject, runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
 import { FIXTURE_STOCK, GOLDEN_ITEMS, GOLDEN_QUESTION } from "./fixture.ts";
 
 import { PiWorker } from "../src/pi-worker.ts";
@@ -39,6 +39,12 @@ async function startThenPause(worker: WorkerName, objectName: string): Promise<S
       withinDays: 30,
     });
   });
+}
+
+async function evictRunningObject(worker: WorkerName, objectName: string): Promise<void> {
+  const namespace = worker === "PiWorker" ? env.PI_WORKER : env.SDK_WORKER;
+  const id = namespace.idFromName(objectName);
+  await evictDurableObject(namespace.get(id));
 }
 
 async function resumeAfterKill(worker: WorkerName, objectName: string): Promise<ResumeResult> {
@@ -83,9 +89,11 @@ describe.each<WorkerName>(["PiWorker", "SdkWorker"])(
       expect(started.status).toBe("paused");
       expect(started.modelTurns).toBe(1); // first model turn happened (it produced the tool call)
 
-      // Kill/evict the Durable Object mid-run, then wake/resume the same object.
-      // (A new runInDurableObject call targets the same id; the in-memory instance is not
-      // guaranteed to survive between calls, and runDurableObjectAlarm/wake forces resume.)
+      // Force a real eviction: the running Durable Object instance is torn down and its
+      // in-memory state is lost. Only durable storage survives into the resume.
+      await evictRunningObject(worker, objectName);
+
+      // Wake/resume the same object after eviction.
       const resumed = await resumeAfterKill(worker, objectName);
 
       // Assert the run finishes with the golden answer.

@@ -23,6 +23,12 @@ import {
 } from "@earendil-works/pi-durable";
 import { openDurableObjectSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/cloudflare";
 import { int, obj, opt } from "@earendil-works/pi-schema";
+import {
+  DEFAULT_WITHIN_DAYS,
+  EXPIRY_SYSTEM_PROMPT,
+  LIST_EXPIRING_STOCK_TOOL_DESCRIPTION,
+  LIST_EXPIRING_STOCK_TOOL_NAME,
+} from "./expiry-prompt.ts";
 import { listExpiringStock } from "./list-expiring-stock.ts";
 import type { ListExpiringStockResult, StockBatch } from "../test/fixture.ts";
 
@@ -36,16 +42,7 @@ import type { ListExpiringStockResult, StockBatch } from "../test/fixture.ts";
  */
 
 const SHOP = "demo-shop-1" as const;
-const DEFAULT_WITHIN_DAYS = 30;
 const ALARM_HEARTBEAT_MS = 60_000;
-
-const SYSTEM_PROMPT =
-  "You are Ledger Desk's expiry-tracking worker for one shop. Your only job is to " +
-  "answer which batches in this shop expire in the next 30 days and what they are " +
-  "worth, using the read-only list_expiring_stock tool. The shop and as-of date " +
-  "are supplied by the runtime, never by you. Never invent numbers or list batches " +
-  "outside the tool result. Politely refuse anything else, such as recording a " +
-  "sale, changing stock, or computing profit.";
 
 const REFUSAL =
   "I can only list batches expiring in the next 30 days from this shop's stock " +
@@ -87,11 +84,8 @@ const ListExpiringStockParameters = obj({
 });
 
 const listExpiringStockTool = defineTool({
-  name: "list_expiring_stock",
-  description:
-    "List batches in this shop expiring from the runtime as-of date through " +
-    "asOf + withinDays (inclusive, default 30 days) and their exact worth in PKR. " +
-    "Read-only; shop and as-of are set by the runtime.",
+  name: LIST_EXPIRING_STOCK_TOOL_NAME,
+  description: LIST_EXPIRING_STOCK_TOOL_DESCRIPTION,
   parameters: ListExpiringStockParameters,
   replay: "safe",
   execute: async (args, api, context) => {
@@ -112,7 +106,7 @@ const listExpiringStockTool = defineTool({
 
 const ExpiryExtension = defineExtension({
   name: "expiry-tracking",
-  sections: [section("job", () => SYSTEM_PROMPT, { tag: false })],
+  sections: [section("job", () => EXPIRY_SYSTEM_PROMPT, { tag: false })],
   tools: [listExpiringStockTool],
 });
 
@@ -381,7 +375,7 @@ export class PiWorker extends DurableObject {
     const root = await this.#harness.root(BACKGROUND_CONTEXT, {
       agent: {
         model: this.#modelRef,
-        instructions: SYSTEM_PROMPT,
+        instructions: EXPIRY_SYSTEM_PROMPT,
         maxTurns,
       },
     });
