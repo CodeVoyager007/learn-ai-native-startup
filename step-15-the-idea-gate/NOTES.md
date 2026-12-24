@@ -5,7 +5,9 @@ Done when my idea gate has linked evidence for all four gates, my own decision w
 
 ## What I did
 
-I ran the idea gate on expiry tracking for small medical stores in my area azam town and i checked all 4 fates , all of them partly passed and gate 3 only moved after i got the letter of intent signed by P-03 on dec 23 for a 4 week pilot from about jan 4 and decided to proceed led by the pilot , i will stop if no bills come in or theres no paid month in writing . I rewrote the old kill rule because it was written for bookkeeping not expiry and for a second reciew from ChatGpt and fixed  what it found. Finally Wrote the pilot plan in idea-gate.md section 5 with practie 11/11
+I ran the idea gate on expiry tracking for small medical stores in my area azam town and i checked all 4 gates , all of them partly passed and gate 3 only moved after i got the letter of intent signed by P-03 on dec 23 for a 4 week pilot from about jan 4 and decided to proceed led by the pilot , i will stop if no bills come in or theres no paid month in writing . I rewrote the old kill rule because it was written for bookkeeping not expiry and for a second reciew from ChatGpt and fixed  what it found. Finally Wrote the pilot plan in idea-gate.md section 5 with practie 11/11
+
+What surprised me was how P-03 named 3000 himself without even me asking and 2 of 5 owners missed the wrong expiry line.
 ## Gilsdorf grades
 
 AI-graded (Claude, 24 December 2026), not graded by Dr. Gilsdorf. Earlier round (OpenCode, 23 December): 8 / 9 / 7.
@@ -35,5 +37,5 @@ Missed: none
 ## Reflection
 
 1. What I learned: i learned that signed papers matter more then yes its good we would try
-2. What surprised me: what surprised me was how P-03 named 3000 himself without even me asking and 2 of 5 owners missed the wrong expiry line
-3. Hardest part: answeing inventor questions is the hardest part when my evidence is thin
+2. What was hard and how I got past it: answering investor questions was hardest when my evidance was thin and i got past it by the letter of intent signed
+3. What I'll learn next on my own: how the whatsapp business cloud api works since the pilot needs it
