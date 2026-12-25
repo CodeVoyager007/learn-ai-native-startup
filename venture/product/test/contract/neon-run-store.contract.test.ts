@@ -60,7 +60,7 @@ describe.skipIf(url === "")("neon", () => {
     expect(await decideReturnDraft(runtime, first.token, "approve")).toEqual({ status: "stale_rebuilt" });
     const [second] = await surfaceReturnDrafts(runtime, world.tenant);
     expect(await decideReturnDraft(runtime, second.token, "approve")).toEqual({ status: "approved" });
-    expect(await closeRun(runtime, { runId, companyId: "test-company", shopIds: [SHOP], status: "reviewed" })).toEqual({ drafts: 1, approved: 1 });
+    expect(await closeRun(runtime, { runId, companyId: "test-company", shopIds: [SHOP] })).toEqual({ status: "reviewed", drafts: 1, approved: 1 });
     const matter = resumeMatter(await runtime.store.listRecords("test-company", matterIdOf(runId, SHOP)));
     expect(matter).toMatchObject({ status: "ended", outcome: "reviewed", drafts: [{ status: "approved" }] });
     await adapter.resetAll();

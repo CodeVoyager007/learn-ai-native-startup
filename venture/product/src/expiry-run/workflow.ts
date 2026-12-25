@@ -7,7 +7,7 @@ import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloud
 import { NonRetryableError } from "cloudflare:workflows";
 import { expiryCoordinator, RUN_COST_PKR } from "./coordinator-object.ts";
 import { relayOutbox } from "./outbox.ts";
-import { closeRun, readShopStock, recordPrepareDecision, saveDrafts, type RunStatus, type ShopRun } from "./prepare.ts";
+import { closeRun, readShopStock, recordPrepareDecision, reviewAlreadyOver, saveDrafts, type RunStatus, type ShopRun } from "./prepare.ts";
 import { awaitOwnerReview } from "./review.ts";
 import { requireExpiryRuntime } from "./runtime.ts";
 import { karachiDate } from "./schedule.ts";
@@ -74,22 +74,17 @@ export class ExpiryReturnWorkflow extends WorkflowEntrypoint<Cloudflare.Env, Exp
     }
     await relay("relay prepared drafts");
 
-    let closed = { drafts: 0, approved: 0 };
-    const close = async (status: RunStatus) => {
-      closed = await step.do("close the run", async () => closeRun(runtime, { runId, companyId, shopIds, status }));
-    };
-    let status: RunStatus = "nothing_to_return";
-    if (drafts === 0) {
-      await close(status);
-    } else {
-      const outcome = await awaitOwnerReview({
+    const over = await step.do("check for earlier decisions", async () => reviewAlreadyOver(runtime, { runId, companyId }));
+    if (drafts > 0 && !over) {
+      // Closing reads the drafts again, so a lost wake-up cannot hide an owner's answer.
+      await awaitOwnerReview({
         step: { waitForEvent: (name, options) => step.waitForEvent(name, options) },
         runId,
-        recordCase: (record) => close(record.status),
+        recordCase: async () => {},
       });
-      status = outcome.status;
     }
+    const closed = await step.do("close the run", async () => closeRun(runtime, { runId, companyId, shopIds }));
     await relay("relay the ending");
-    return { status, runId, ...closed, ...(shopsWithoutOwner.length > 0 ? { shopsWithoutOwner } : {}) };
+    return { runId, ...closed, ...(shopsWithoutOwner.length > 0 ? { shopsWithoutOwner } : {}) };
   }
 }

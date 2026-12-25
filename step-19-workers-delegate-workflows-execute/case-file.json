@@ -1,0 +1,253 @@
+[
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:started",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "run_started",
+    "kind": "episode",
+    "origin": "observed",
+    "data": {
+      "runId": "company:demo-company:expiry-return:2026-12",
+      "period": "2026-12"
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:14:42.584Z",
+    "recordedAt": 1798172082584,
+    "ksorVersions": [],
+    "dsorDecisionId": null,
+    "evidenceId": null,
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:stock",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "stock_checked",
+    "kind": "episode",
+    "origin": "observed",
+    "data": {
+      "asOf": "2026-12-25",
+      "batches": 2,
+      "throughDate": "2027-01-24"
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:14:42.584Z",
+    "recordedAt": 1798172082584,
+    "ksorVersions": [
+      {
+        "title": "Rule 1: Remove expired medicines from saleable stock and show them as an expiry loss",
+        "sha256": "ac196c51da53e6b87a3f9b8a672ed3ad2075b7ce9a7ca08efc080d8c46f61beb",
+        "buildId": "sha256:31882c1c558566a092e7665afe100397a3361616a9122f0be3a27cb0189e30a3",
+        "control": "expired-medicines-not-for-sale",
+        "approval": {
+          "at": "2026-12-21T00:20:00+05:00",
+          "by": "human:founder"
+        },
+        "document": "rules/01-expired-medicines-removed-from-saleable-stock.md",
+        "ksorVersion": "0.0.82"
+      }
+    ],
+    "dsorDecisionId": "dec-91aa77a1-deff-4e62-9f15-90bd0945f26a",
+    "evidenceId": "ev-8aea7abf-905b-4a1e-8a12-70fa24a1ff54",
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:decision",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "prepare_decided",
+    "kind": "decision",
+    "origin": "observed",
+    "data": {
+      "decision": "prepare one draft per distributor"
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:14:42.584Z",
+    "recordedAt": 1798172082584,
+    "ksorVersions": [
+      {
+        "title": "Rule 1: Remove expired medicines from saleable stock and show them as an expiry loss",
+        "sha256": "ac196c51da53e6b87a3f9b8a672ed3ad2075b7ce9a7ca08efc080d8c46f61beb",
+        "buildId": "sha256:31882c1c558566a092e7665afe100397a3361616a9122f0be3a27cb0189e30a3",
+        "control": "expired-medicines-not-for-sale",
+        "approval": {
+          "at": "2026-12-21T00:20:00+05:00",
+          "by": "human:founder"
+        },
+        "document": "rules/01-expired-medicines-removed-from-saleable-stock.md",
+        "ksorVersion": "0.0.82"
+      }
+    ],
+    "dsorDecisionId": "dec-91aa77a1-deff-4e62-9f15-90bd0945f26a",
+    "evidenceId": "ev-8aea7abf-905b-4a1e-8a12-70fa24a1ff54",
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:rdraft-6eadf5310dc1aa7b7743cc5c9b588058:v1",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "draft_prepared",
+    "kind": "claim",
+    "origin": "observed",
+    "data": {
+      "rule": "selection is a draft, not an approved KSoR rule",
+      "lines": [
+        {
+          "batch": "DEMO-S02",
+          "expiry": "2027-01-14",
+          "medicine": "ORS Sachet (made-up)",
+          "quantity": 6,
+          "condition": "expiring",
+          "unitPricePkr": "45.00"
+        }
+      ],
+      "credit": "unknown",
+      "status": "draft",
+      "draftId": "rdraft-6eadf5310dc1aa7b7743cc5c9b588058",
+      "version": 1,
+      "distributor": "Demo Distributor (made-up)"
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:14:42.612Z",
+    "recordedAt": 1798172082612,
+    "ksorVersions": [],
+    "dsorDecisionId": null,
+    "evidenceId": null,
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:rdraft-4876ffe34ac9de4d4c7cd662d4d64ca7:v1",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "draft_prepared",
+    "kind": "claim",
+    "origin": "observed",
+    "data": {
+      "rule": "selection is a draft, not an approved KSoR rule",
+      "lines": [
+        {
+          "batch": "DEMO-OLD",
+          "expiry": "2026-12-20",
+          "medicine": "Medicine DEMO-OLD (made-up)",
+          "quantity": 3,
+          "condition": "expired",
+          "unitPricePkr": "45.00"
+        }
+      ],
+      "credit": "unknown",
+      "status": "draft",
+      "draftId": "rdraft-4876ffe34ac9de4d4c7cd662d4d64ca7",
+      "version": 1,
+      "distributor": null
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:14:42.612Z",
+    "recordedAt": 1798172082612,
+    "ksorVersions": [],
+    "dsorDecisionId": null,
+    "evidenceId": null,
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:waiting",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "waiting_on_owner",
+    "kind": "claim",
+    "origin": "observed",
+    "data": {
+      "runId": "company:demo-company:expiry-return:2026-12",
+      "drafts": 2
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:14:42.612Z",
+    "recordedAt": 1798172082612,
+    "ksorVersions": [],
+    "dsorDecisionId": null,
+    "evidenceId": null,
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:rdraft-6eadf5310dc1aa7b7743cc5c9b588058:approved",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "owner_approved",
+    "kind": "decision",
+    "origin": "confirmed",
+    "data": {
+      "by": "demo-owner",
+      "credit": "unknown",
+      "draftId": "rdraft-6eadf5310dc1aa7b7743cc5c9b588058",
+      "version": 1
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:21:17.829Z",
+    "recordedAt": 1798172477829,
+    "ksorVersions": [
+      {
+        "title": "Rule 1: Remove expired medicines from saleable stock and show them as an expiry loss",
+        "sha256": "ac196c51da53e6b87a3f9b8a672ed3ad2075b7ce9a7ca08efc080d8c46f61beb",
+        "buildId": "sha256:31882c1c558566a092e7665afe100397a3361616a9122f0be3a27cb0189e30a3",
+        "control": "expired-medicines-not-for-sale",
+        "approval": {
+          "at": "2026-12-21T00:20:00+05:00",
+          "by": "human:founder"
+        },
+        "document": "rules/01-expired-medicines-removed-from-saleable-stock.md",
+        "ksorVersion": "0.0.82"
+      }
+    ],
+    "dsorDecisionId": "dec-a705691b-d576-4d17-bebe-9f9cc9b79d5e",
+    "evidenceId": "ev-b129cb5b-3ba4-40cf-861f-2802f1e5f994",
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:rdraft-4876ffe34ac9de4d4c7cd662d4d64ca7:rejected",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "owner_rejected",
+    "kind": "decision",
+    "origin": "confirmed",
+    "data": {
+      "by": "demo-owner",
+      "draftId": "rdraft-4876ffe34ac9de4d4c7cd662d4d64ca7",
+      "version": 1
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:21:31.377Z",
+    "recordedAt": 1798172491377,
+    "ksorVersions": [],
+    "dsorDecisionId": null,
+    "evidenceId": null,
+    "superseded": false
+  },
+  {
+    "recordId": "company:demo-company:expiry-return:2026-12:shop:demo-shop:ended",
+    "matterId": "company:demo-company:expiry-return:2026-12:shop:demo-shop",
+    "companyId": "demo-company",
+    "shopId": "demo-shop",
+    "type": "run_ended",
+    "kind": "episode",
+    "origin": "observed",
+    "data": {
+      "drafts": 2,
+      "status": "reviewed",
+      "approved": 1
+    },
+    "supersedesId": null,
+    "occurredAt": "2026-12-25T04:21:36.124Z",
+    "recordedAt": 1798172496124,
+    "ksorVersions": [],
+    "dsorDecisionId": null,
+    "evidenceId": null,
+    "superseded": false
+  }
+]

@@ -22,6 +22,14 @@ Do not upgrade or swap these versions without the founder's approval.
 - **KSoR** (`venture/ksor/`): the domain expert's approved rules are the only source of business rules. The slice uses Rule 1, expired medicines removed from saleable stock (`knowledge/rules/01-expired-medicines-removed-from-saleable-stock.md`; Drugs Act 1976, section 23(1)(a)(vi)). A rule not yet in the KSoR is a draft and is shown as a draft.
 - **SSoR:** one append-only case file per bill in Neon; every claim carries an origin (observed, confirmed, reported, inferred) and times; corrections supersede; each decision is recorded before the action with the KSoR version relied on; DSoR evidence is referenced by ID; the case file never authorizes an action.
 - **DSoR door** (`src/dsor/`): every read or write of customer records passes through this one port. Slice adapters: `native-neon` (our Neon ledger) and `fake` (tests). Each call passes, in order: identity, tenant, authority re-checked in the database, permission denied by default, idempotency claim, fresh state, controls compiled from KSoR policies, the decision recorded before any answer (refusals included), the owner's approval, an intent record before any side effect, `OUTCOME_UNKNOWN` settled by reconciliation and never by the agent, exact-decimal money with a currency. Door tests are named after DSoR requirement IDs and never claim full conformance. External adapters (for example accounting systems) come later in step 45.
+- **Mechanism for each job (step 19, founder's decision of 24 December 2026; code in `src/expiry-run/`):**
+  - **Durable Object, one per conversation:** the chat, bill intake and bill approval.
+  - **Workflow:** the monthly expiry return run, one per company and month. Our ID is `company:<companyId>:expiry-return:<yyyy-mm>`; Cloudflare gets an underscore version. It waits up to 7 days for the owner, then ends as `expired_unreviewed`.
+  - **Cron:** `0 0 1 * *` UTC (5am on the 1st in Karachi) only starts the runs.
+  - **Outbox and Queue:** an event is written in the same Neon transaction as its change, relayed to a Queue and accepted once by event ID.
+  - **Signed webhook:** distributor confirmation, simulated for now.
+  - **Coordinator, one Durable Object:** a safety cap of Rs 500 a month and Rs 10 a run, a lock per company and month, and the stop switch. Only the founder uses the switch, through the `expiry-admin` Workflow, which has no web address.
+  - **Limits of the run:** it is internal only and sends nothing. Approving a return draft records the approval and does not change stock.
 - **Accounts holding data:** the founder's Cloudflare account (Worker, Durable Objects, bill photos) and the founder's Neon account (ledger, case files, auth); Google Gemini processes photos and text; WhatsApp (Meta) carries messages. Retention and pilot codes: `../docs/data-permission.md`.
 
 ## Dependencies to avoid (and why)
@@ -61,6 +69,7 @@ Do not upgrade or swap these versions without the founder's approval.
 - Never let a tool read or write the ledger except through the DSoR door, and never skip a door check.
 - Never write unconfirmed lines, auto-confirm a draft, or let the agent approve its own proposal.
 - Never let the model or memory decide a rule, an authority or a money value.
+- Never show a credit amount a distributor reported as plain "confirmed". Show "distributor says Rs X, not checked" and ask the owner for the amount on the real credit note. Nothing shows the amount yet; whoever first does writes that test first (founder's decision, 25 December 2026).
 - Never blindly retry a side effect, and never report `OUTCOME_UNKNOWN` as success or failure.
 - Never put a rule in one face only or outside the KSoR, and never edit the KSoR to fit code.
 - Never add a feature without meeting the evidence rule in `../docs/scope.md`.

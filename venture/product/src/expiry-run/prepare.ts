@@ -123,11 +123,29 @@ export async function prepareShopDrafts(runtime: ExpiryRuntime, run: ShopRun): P
 
 export type RunStatus = "reviewed" | "expired_unreviewed" | "nothing_to_return";
 
+/** The result comes from the drafts, never from whether a wake-up arrived. Needs every draft closed. */
+function resultOf(drafts: readonly ReturnDraftRecord[]): RunStatus {
+  if (drafts.length === 0) return "nothing_to_return";
+  return drafts.some((draft) => draft.status === "expired_unreviewed") ? "expired_unreviewed" : "reviewed";
+}
+
+/**
+ * True when a review already ended, false while a draft still waits for the owner.
+ * A restarted run repeats its steps, but nobody will send its review event again.
+ */
+export async function reviewAlreadyOver(
+  runtime: ExpiryRuntime,
+  run: { runId: string; companyId: string },
+): Promise<boolean> {
+  const drafts = await runtime.store.listDrafts(run.companyId, { runId: run.runId });
+  return drafts.length > 0 && drafts.every((draft) => draft.status !== "pending");
+}
+
 /** Closes what the owner never decided, then writes the ending into each shop's case file. */
 export async function closeRun(
   runtime: ExpiryRuntime,
-  run: { runId: string; companyId: string; shopIds: string[]; status: RunStatus },
-): Promise<{ drafts: number; approved: number }> {
+  run: { runId: string; companyId: string; shopIds: string[] },
+): Promise<{ status: RunStatus; drafts: number; approved: number }> {
   const { store } = runtime;
   const { runId, companyId } = run;
   for (const draft of await store.listDrafts(companyId, { runId })) {
@@ -144,12 +162,15 @@ export async function closeRun(
   const records = run.shopIds.map((shopId) => {
     const mine = drafts.filter((draft) => draft.shopId === shopId);
     const approved = mine.filter((draft) => draft.status === "approved").length;
-    const status = mine.length === 0 ? "nothing_to_return" : run.status;
-    return writer(runtime, { runId, companyId, shopId }).record("ended", "run_ended", { status, drafts: mine.length, approved });
+    return writer(runtime, { runId, companyId, shopId }).record("ended", "run_ended", { status: resultOf(mine), drafts: mine.length, approved });
   });
   await store.commit(companyId, {
     records,
     events: [{ eventId: `${runId}:ended`, companyId, type: "run.ended", payload: { runId }, createdAt: runtime.now() }],
   });
-  return { drafts: drafts.length, approved: drafts.filter((draft) => draft.status === "approved").length };
+  return {
+    status: resultOf(drafts),
+    drafts: drafts.length,
+    approved: drafts.filter((draft) => draft.status === "approved").length,
+  };
 }

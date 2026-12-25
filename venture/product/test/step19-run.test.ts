@@ -5,11 +5,12 @@ import worker from "../src/index.ts";
 import { matterIdOf, resumeMatter } from "../src/expiry-run/case-file.ts";
 import { expiryCoordinator } from "../src/expiry-run/coordinator-object.ts";
 import { decideReturnDraft, surfaceReturnDrafts } from "../src/expiry-run/owner-review.ts";
+import { closeRun, prepareShopDrafts } from "../src/expiry-run/prepare.ts";
 import { overrideExpiryRuntime } from "../src/expiry-run/runtime.ts";
 import { expiryRunId } from "../src/expiry-run/starter.ts";
 import { cloudflareInstanceId } from "../src/expiry-run/workflow-id.ts";
 import { EXPIRY_CRON } from "../src/expiry-run/schedule.ts";
-import { JAN_1, makeWorld, SHOP, testEnv, type World } from "./step19-fixtures.ts";
+import { JAN_1, makeWorld, OWNER, SHOP, testEnv, type World } from "./step19-fixtures.ts";
 
 const runOf = (companyId: string, period = "2027-01") => expiryRunId(companyId, period);
 const coordinator = () => expiryCoordinator(testEnv);
@@ -69,6 +70,48 @@ describe("step 19 expiry return run", () => {
     expect(await matterOf(w)).toMatchObject({ status: "ended", outcome: "reviewed" });
   });
 
+  // A restart in the Cloudflare dashboard erases the steps, but our records stay.
+  it("finishes a restarted run from its records instead of waiting for decisions already made", async () => {
+    for (const [companyId, decided, status, approved] of [
+      ["again-co", true, "reviewed", 1],
+      ["again-quiet-co", false, "expired_unreviewed", 0],
+    ] as const) {
+      const w = await world(companyId);
+      const runId = runOf(companyId);
+      const shop = { runId, companyId, period: "2027-01", shopId: SHOP, ownerSubject: OWNER, asOf: "2027-01-01" };
+      await prepareShopDrafts(w.runtime, shop);
+      if (decided) {
+        const [first, second] = await surfaceReturnDrafts(w.runtime, w.tenant);
+        await decideReturnDraft(w.runtime, first.token, "approve");
+        await decideReturnDraft(w.runtime, second.token, "reject");
+      }
+      await closeRun(w.runtime, { runId, companyId, shopIds: [SHOP] });
+      const before = await w.store.listRecords(companyId, matterIdOf(runId, SHOP));
+
+      await using run = await watch(runId);
+      await cron();
+      await run.waitForStatus("complete");
+      expect(await run.getOutput()).toEqual({ status, runId, drafts: 2, approved });
+      expect(await w.store.listRecords(companyId, matterIdOf(runId, SHOP))).toEqual(before);
+    }
+  }, 15_000);
+
+  it("still waits after a restart while one draft is undecided", async () => {
+    const w = await world("half-co");
+    const runId = runOf("half-co");
+    await prepareShopDrafts(w.runtime, { runId, companyId: "half-co", period: "2027-01", shopId: SHOP, ownerSubject: OWNER, asOf: "2027-01-01" });
+    const [first] = await surfaceReturnDrafts(w.runtime, w.tenant);
+    await decideReturnDraft(w.runtime, first.token, "approve");
+    await using run = await watch(runId);
+    await cron();
+    await run.waitForStepResult({ name: "relay prepared drafts" });
+    const [last] = await surfaceReturnDrafts(w.runtime, w.tenant);
+    const body = new URLSearchParams({ token: last.token, decision: "reject" });
+    await call(new Request("https://expiry-tracking.invalid/expiry-return/review", { method: "POST", body }));
+    await run.waitForStatus("complete");
+    expect(await run.getOutput()).toEqual({ status: "reviewed", runId, drafts: 2, approved: 1 });
+  });
+
   it("ends as expired_unreviewed after 7 quiet days, and a late link does nothing", async () => {
     const w = await world("quiet-co");
     await using run = await watch(runOf("quiet-co"));
@@ -78,6 +121,30 @@ describe("step 19 expiry return run", () => {
     expect(await run.getOutput()).toMatchObject({ status: "expired_unreviewed", drafts: 2, approved: 0 });
     expect(await matterOf(w)).toMatchObject({ status: "ended", outcome: "expired_unreviewed" });
     expect(await surfaceReturnDrafts(w.runtime, w.tenant)).toEqual([]);
+  });
+
+  it("never marks an owner who answered as unreviewed, even when the wake-up was lost", async () => {
+    const w = await world("lost-co");
+    const runId = runOf("lost-co");
+    // The timeout is held back until both drafts are decided without any wake-up being sent.
+    await using run = await watch(runId);
+    const closing = w.store.listDrafts.bind(w.store);
+    let answered = false;
+    w.store.listDrafts = async (companyId, filter) => {
+      const drafts = await closing(companyId, filter);
+      if (!answered && filter.shopId === undefined && drafts.length === 2) {
+        answered = true; // The check before the wait has seen two open drafts.
+        const waiting = structuredClone(drafts);
+        for (const { token } of await surfaceReturnDrafts(w.runtime, w.tenant)) await decideReturnDraft(w.runtime, token, "approve");
+        return waiting;
+      }
+      return drafts;
+    };
+    await run.modify(async (m) => m.forceEventTimeout({ name: "wait for owner review" }));
+    await cron();
+    await run.waitForStatus("complete");
+    expect(await run.getOutput()).toEqual({ status: "reviewed", runId, drafts: 2, approved: 2 });
+    expect(await matterOf(w)).toMatchObject({ status: "ended", outcome: "reviewed" });
   });
 
   it("ends at once when nothing needs returning", async () => {

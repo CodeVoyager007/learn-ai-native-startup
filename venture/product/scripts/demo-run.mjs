@@ -51,7 +51,8 @@ async function seed() {
   const period = today.slice(0, 7);
   const runId = expiryRunId(COMPANY, period);
   const id = cloudflareInstanceId(runId);
-  console.log(`\nStart the run:\nnpx cf workflows instances create expiry-return --instance-id ${id} --params '${JSON.stringify({ runId, companyId: COMPANY, period })}'`);
+  // --body, not --params: cf sends --params as text, and the Workflow needs an object.
+  console.log(`\nStart the run:\nnpx cf workflows instances create expiry-return --body '${JSON.stringify({ instance_id: id, params: { runId, companyId: COMPANY, period } })}'`);
   console.log(`\nSee its steps:\nnpx cf workflows instances get ${id} --workflow-name expiry-return`);
 }
 
