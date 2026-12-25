@@ -12,6 +12,7 @@ import { cloudflareInstanceId } from "../src/expiry-run/workflow-id.ts";
 import { EXPIRY_CRON } from "../src/expiry-run/schedule.ts";
 import { JAN_1, makeWorld, OWNER, SHOP, testEnv, type World } from "./step19-fixtures.ts";
 
+const SIGNED_IN = { cookie: "made-up-owner", origin: "https://expiry-tracking.invalid" };
 const runOf = (companyId: string, period = "2027-01") => expiryRunId(companyId, period);
 const coordinator = () => expiryCoordinator(testEnv);
 const watch = (runId: string) => introspectWorkflowInstance(testEnv.EXPIRY_RETURN, cloudflareInstanceId(runId));
@@ -62,7 +63,7 @@ describe("step 19 expiry return run", () => {
     expect((await coordinator().status()).locks).toEqual([]);
     for (const { token } of await surfaceReturnDrafts(w.runtime, w.tenant)) {
       const body = new URLSearchParams({ token, decision: "approve" });
-      const page = await call(new Request("https://expiry-tracking.invalid/expiry-return/review", { method: "POST", body }));
+      const page = await call(new Request("https://expiry-tracking.invalid/expiry-return/review", { method: "POST", body, headers: SIGNED_IN }));
       expect(page.status).toBe(200);
     }
     await run.waitForStatus("complete");
@@ -82,8 +83,8 @@ describe("step 19 expiry return run", () => {
       await prepareShopDrafts(w.runtime, shop);
       if (decided) {
         const [first, second] = await surfaceReturnDrafts(w.runtime, w.tenant);
-        await decideReturnDraft(w.runtime, first.token, "approve");
-        await decideReturnDraft(w.runtime, second.token, "reject");
+        await decideReturnDraft(w.runtime, first.token, "approve", w.tenant);
+        await decideReturnDraft(w.runtime, second.token, "reject", w.tenant);
       }
       await closeRun(w.runtime, { runId, companyId, shopIds: [SHOP] });
       const before = await w.store.listRecords(companyId, matterIdOf(runId, SHOP));
@@ -101,13 +102,13 @@ describe("step 19 expiry return run", () => {
     const runId = runOf("half-co");
     await prepareShopDrafts(w.runtime, { runId, companyId: "half-co", period: "2027-01", shopId: SHOP, ownerSubject: OWNER, asOf: "2027-01-01" });
     const [first] = await surfaceReturnDrafts(w.runtime, w.tenant);
-    await decideReturnDraft(w.runtime, first.token, "approve");
+    await decideReturnDraft(w.runtime, first.token, "approve", w.tenant);
     await using run = await watch(runId);
     await cron();
     await run.waitForStepResult({ name: "relay prepared drafts" });
     const [last] = await surfaceReturnDrafts(w.runtime, w.tenant);
     const body = new URLSearchParams({ token: last.token, decision: "reject" });
-    await call(new Request("https://expiry-tracking.invalid/expiry-return/review", { method: "POST", body }));
+    await call(new Request("https://expiry-tracking.invalid/expiry-return/review", { method: "POST", body, headers: SIGNED_IN }));
     await run.waitForStatus("complete");
     expect(await run.getOutput()).toEqual({ status: "reviewed", runId, drafts: 2, approved: 1 });
   });
@@ -135,7 +136,7 @@ describe("step 19 expiry return run", () => {
       if (!answered && filter.shopId === undefined && drafts.length === 2) {
         answered = true; // The check before the wait has seen two open drafts.
         const waiting = structuredClone(drafts);
-        for (const { token } of await surfaceReturnDrafts(w.runtime, w.tenant)) await decideReturnDraft(w.runtime, token, "approve");
+        for (const { token } of await surfaceReturnDrafts(w.runtime, w.tenant)) await decideReturnDraft(w.runtime, token, "approve", w.tenant);
         return waiting;
       }
       return drafts;
@@ -198,7 +199,7 @@ describe("step 19 expiry return run", () => {
     await cron();
     await run.waitForStepResult({ name: "relay prepared drafts" });
     const [surfaced] = await surfaceReturnDrafts(w.runtime, w.tenant);
-    await decideReturnDraft(w.runtime, surfaced.token, "approve");
+    await decideReturnDraft(w.runtime, surfaced.token, "approve", w.tenant);
     expect(await (await call(await confirmation(w))).json()).toMatchObject({ status: "accepted" });
     expect(await (await call(await confirmation(w))).json()).toMatchObject({ status: "duplicate" });
     expect((await call(await confirmation(w, { companyId: "victim-co" }))).status).toBe(401);
@@ -219,12 +220,17 @@ describe("step 19 expiry return run", () => {
       draftId: draft.draftId, expect: { status: "pending", version: 1 }, records: [], events: [],
       patch: { lines: [{ ...draft.lines[0], medicine: "<script>x</script>" }], updatedAt: JAN_1 },
     });
-    const page = await call(new Request(url));
+    const page = await call(new Request(url, { headers: SIGNED_IN }));
     const html = await page.text();
     expect(html).toContain("&lt;script&gt;");
     expect(html).not.toContain("<script>");
     expect(html).toContain("DRAFT");
     expect((await w.store.getDraft("page-co", draft.draftId))?.status).toBe("pending");
-    expect((await call(new Request("https://expiry-tracking.invalid/expiry-return/review?token=bad"))).status).toBe(403);
+    expect((await call(new Request("https://expiry-tracking.invalid/expiry-return/review?token=bad", { headers: SIGNED_IN }))).status).toBe(403);
+    // Signed out: the page sends you to sign in. A post from another site is refused.
+    const signedOut = await call(new Request("https://expiry-tracking.invalid/expiry-return/review?token=bad", { redirect: "manual" }));
+    expect([signedOut.status, signedOut.headers.get("location")]).toEqual([303, "/app?next=%2Fexpiry-return%2Freview%3Ftoken%3Dbad"]);
+    const foreign = { ...SIGNED_IN, origin: "https://evil.example" };
+    expect((await call(new Request("https://expiry-tracking.invalid/expiry-return/review", { method: "POST", body: new URLSearchParams({ token: "bad", decision: "approve" }), headers: foreign }))).status).toBe(403);
   });
 });

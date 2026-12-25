@@ -1,9 +1,12 @@
 /** What the run needs from outside: our database, the DSoR door, the signing keys and a clock. */
 import { createApprovalSigner, type ApprovalSigner } from "../approvals/link.ts";
+import { customerCore, openCustomerAuth } from "../customer/runtime.ts";
 import { Door } from "../dsor/door.ts";
 import { NativeNeonAdapter } from "../dsor/native-neon-adapter.ts";
+import type { SignedIn } from "../dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
+import { signedInAs } from "../tenant/tenant.ts";
 import { NeonRunStore } from "./neon-run-store.ts";
 import type { RunStore } from "./run-store.ts";
 
@@ -17,6 +20,8 @@ export type ExpiryRuntime = {
   signer: ApprovalSigner;
   now(): number;
   webhookSecretFor(companyId: string): Promise<Uint8Array | null>;
+  /** Who is signed in on this request, for the review page. */
+  signedIn(request: Request): Promise<SignedIn | null>;
 };
 
 /** Set by the founder with `cf workers secrets update`. PUBLIC_BASE_URL is only the Worker's address. */
@@ -60,6 +65,16 @@ export async function expiryRuntime(env: Cloudflare.Env): Promise<ExpiryRuntime 
     }),
     signer,
     now,
+    async signedIn(request) {
+      const core = await customerCore(env);
+      if (core === null) return null;
+      const { auth, close } = openCustomerAuth(env);
+      try {
+        return await signedInAs(auth, core.port, request);
+      } finally {
+        await close();
+      }
+    },
     // One key per company, so a sender for one company can never sign for another.
     async webhookSecretFor(companyId) {
       const key = await crypto.subtle.importKey(

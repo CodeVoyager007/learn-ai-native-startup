@@ -1,4 +1,5 @@
 /** Connects the run to the Worker's fetch, scheduled and queue events. */
+import { handleCustomer } from "../customer/http.ts";
 import { handleExpiryRequest } from "./http.ts";
 import { consumeEvent, relayOutbox } from "./outbox.ts";
 import { REVIEW_EVENT_TYPE } from "./review.ts";
@@ -22,6 +23,8 @@ async function notifyReviewed(env: Cloudflare.Env, runId: string): Promise<void>
 }
 
 export async function handleFetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext): Promise<Response> {
+  const answered = await handleCustomer(request, env, ctx);
+  if (answered !== null) return answered;
   return handleExpiryRequest(request, () => requireExpiryRuntime(env), (runtime, companyId) => {
     // If this fails, the row stays unpublished and the company's next relay sends it.
     ctx.waitUntil(relayOutbox({ store: runtime.store, queue: env.EXPIRY_OUTBOX, companyId, now: runtime.now() }));

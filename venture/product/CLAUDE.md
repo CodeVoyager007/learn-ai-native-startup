@@ -9,6 +9,7 @@ Expiry tracking for small independent medical stores. The MVP slice is **slice A
 - `@earendil-works/pi-ai` 1.8.x (installed 1.8.0)
 - `@openai/agents` 0.23.x (installed 0.23.2)
 - `zod` 4.x (installed 4.6.7)
+- `better-auth` 1.7.32, exact (founder approved, 25 December 2026)
 - `cf` 1.0.x (installed 1.0.0)
 - Node 24 (installed 24.22.1)
 
@@ -30,6 +31,13 @@ Do not upgrade or swap these versions without the founder's approval.
   - **Signed webhook:** distributor confirmation, simulated for now.
   - **Coordinator, one Durable Object:** a safety cap of Rs 500 a month and Rs 10 a run, a lock per company and month, and the stop switch. Only the founder uses the switch, through the `expiry-admin` Workflow, which has no web address.
   - **Limits of the run:** it is internal only and sends nothing. Approving a return draft records the approval and does not change stock.
+- **Customer door (step 20):**
+  - **Who is calling:** `src/tenant/tenant.ts` is the only place that works out the person, company and role, from the Better Auth session. Membership is read from the database on every request. No route, tool or prompt takes a company ID.
+  - **Who may do what:** `src/tenant/roles.ts` is the only role table (founder's decision, 25 December 2026). All three roles may send a bill or propose a return. The owner approves anything, a reviewer only what someone else sent, a viewer nothing. An operation not in the table is refused.
+  - **Approval links:** each names one person and works only while that person is signed in to that company. The sender and the model never see a link meant for someone else.
+  - **WhatsApp (`src/whatsapp/`):** Meta's signature is checked first. One inbox object per phone handles each message ID once. A number is linked with a one-time code from the signed-in app. Free text goes only to someone who wrote in the last 24 hours. A send that cannot be confirmed is never repeated.
+  - **Database roles:** the account in `DATABASE_URL` can skip row-level security, so every query first switches to `expiry_app` (company records) or `expiry_auth` (sign-in tables), see `src/neon-roles.ts`. Never query without that switch.
+  - **Two membership tables:** Better Auth owns `auth_member`; database triggers copy each change to `memberships`. Change people only through Better Auth.
 - **Accounts holding data:** the founder's Cloudflare account (Worker, Durable Objects, bill photos) and the founder's Neon account (ledger, case files, auth); Google Gemini processes photos and text; WhatsApp (Meta) carries messages. Retention and pilot codes: `../docs/data-permission.md`.
 
 ## Dependencies to avoid (and why)
@@ -50,6 +58,7 @@ Do not upgrade or swap these versions without the founder's approval.
 ## Commands (run in WSL Ubuntu, from `venture/product/`)
 
 - `npm test`: Vitest in the Workers runtime, recorded or scripted model answers, no key.
+- Neon tests: `node --env-file=.dev.vars node_modules/vitest/vitest.mjs run --no-file-parallelism test/contract`. They empty the dev branch, so run `node --env-file=.dev.vars scripts/demo-run.mjs seed` afterwards.
 - `npm run typecheck`: `cf workers types && tsc --noEmit`.
 - `npm run types`: regenerate Worker types after a config change.
 - `cf` commands: the agent runs them only with the founder's permission. Secrets are set by the founder in their own terminal.

@@ -15,7 +15,7 @@ import {
 } from "@earendil-works/pi-ai";
 import { createModels, createProvider } from "@earendil-works/pi-ai/models";
 import type { ListExpiringStockView } from "../dsor/types.ts";
-import { formatDraftRead, formatList } from "./format.ts";
+import { formatDraftRead, formatList, formatReturnProposed, OWNER_ASKED } from "./format.ts";
 
 const OUT_OF_SCOPE_TEXT =
   "I can only read distributor bill photos, propose returns, and list batches expiring in the next 30 days. " +
@@ -70,12 +70,12 @@ function respondToToolResult(toolName: string | undefined, payload: ToolPayload)
     const status = stringField(payload, "status");
     if (status === "draft_saved") {
       const draft = payload.draft;
-      return text(formatDraftRead(draft && typeof draft === "object" ? (draft as never) : null, stringField(payload, "linkUrl")));
+      return text(formatDraftRead(draft && typeof draft === "object" ? (draft as never) : null, stringField(payload, "linkUrl") || null));
     }
     if (status === "duplicate") {
       const message = stringField(payload, "message");
-      if (payload.differs === true && typeof payload.linkUrl === "string") {
-        return text(`${message}\nCorrection link: ${payload.linkUrl}`);
+      if (payload.differs === true) {
+        return text(`${message}\n${typeof payload.linkUrl === "string" ? `Correction link: ${payload.linkUrl}` : OWNER_ASKED}`);
       }
       return text(message);
     }
@@ -85,11 +85,8 @@ function respondToToolResult(toolName: string | undefined, payload: ToolPayload)
   if (toolName === "record_return") {
     if (payload.ok !== true) return text(errorText(payload));
     if (stringField(payload, "status") === "proposal_saved") {
-      const line = (payload.line ?? {}) as { batch?: unknown; medicine?: unknown; quantity?: unknown };
-      return text(
-        `Return of ${String(line.quantity ?? "")} of batch ${String(line.batch ?? "")} (${String(line.medicine ?? "")}) ` +
-          `is waiting for your confirmation. Confirm here: ${stringField(payload, "linkUrl")}`,
-      );
+      const line = payload.line as { batch: string; medicine: string; quantity: number };
+      return text(formatReturnProposed(line, stringField(payload, "linkUrl") || null));
     }
     return text(stringField(payload, "message"));
   }

@@ -57,6 +57,15 @@ const tables = [
   "return_drafts",
   "outbox",
   "handled_events",
+  "whatsapp_link_codes",
+  "auth_user",
+  "auth_session",
+  "auth_account",
+  "auth_verification",
+  "auth_organization",
+  "auth_member",
+  "auth_invitation",
+  "auth_rate_limit",
 ];
 
 const sql = neon(connectionString);

@@ -7,7 +7,7 @@
 import { buildApprovalUrl, type ApprovalTokenPayload } from "../approvals/link.ts";
 import { formatDisplayDate } from "../dates.ts";
 import { sha256HexOf } from "../dsor/canonical.ts";
-import type { TenantContext } from "../dsor/types.ts";
+import type { SignedIn, TenantContext } from "../dsor/types.ts";
 import type { CaseEntry } from "./case-file.ts";
 import { draftPreparedData, linesFor } from "./prepare.ts";
 import type { OutboxEvent, ReturnDraftRecord } from "./run-store.ts";
@@ -57,10 +57,12 @@ export function describeReturnDrafts(drafts: readonly SurfacedDraft[]): string {
 
 type Opened = { payload: ApprovalTokenPayload; tokenHash: string; draft: ReturnDraftRecord };
 
-async function open(runtime: ExpiryRuntime, token: string): Promise<Opened | "link_not_valid" | "already_decided"> {
+/** The link names one person, who must be the one signed in. */
+async function open(runtime: ExpiryRuntime, token: string, person: SignedIn): Promise<Opened | "link_not_valid" | "already_decided"> {
   const verified = await runtime.signer.verify(token, runtime.now());
   if (!verified.ok || verified.payload.mode !== "return") return "link_not_valid";
   const { payload } = verified;
+  if (payload.cid !== person.companyId || payload.sub !== person.subject) return "link_not_valid";
   const draft = await runtime.store.getDraft(payload.cid, payload.pid);
   if (draft === null || draft.shopId !== payload.sid) return "link_not_valid";
   if (draft.status !== "pending") return "already_decided";
@@ -73,8 +75,9 @@ async function open(runtime: ExpiryRuntime, token: string): Promise<Opened | "li
 export async function openReturnDraft(
   runtime: ExpiryRuntime,
   token: string,
+  person: SignedIn,
 ): Promise<{ status: "open"; draft: ReturnDraftRecord } | { status: "link_not_valid" | "already_decided" }> {
-  const opened = await open(runtime, token);
+  const opened = await open(runtime, token, person);
   return typeof opened === "string" ? { status: opened } : { status: "open", draft: opened.draft };
 }
 
@@ -86,8 +89,9 @@ export async function decideReturnDraft(
   runtime: ExpiryRuntime,
   token: string,
   decision: "approve" | "reject",
+  person: SignedIn,
 ): Promise<DraftDecision> {
-  const opened = await open(runtime, token);
+  const opened = await open(runtime, token, person);
   if (typeof opened === "string") return { status: opened };
   const { payload, tokenHash, draft } = opened;
   const { companyId, shopId, runId, draftId, distributor, matterId, version } = draft;

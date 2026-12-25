@@ -13,10 +13,11 @@ import { createRegistry, defineExtension, Harness, ROOT_CONVERSATION_ID, section
 import { openDurableObjectSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/cloudflare";
 import type { Harness as HarnessType, Task, TaskId, Wake } from "@earendil-works/pi-durable";
 import { createApprovalSigner } from "../approvals/link.ts";
+import { customerCore, type CustomerCore } from "../customer/runtime.ts";
 import { Door } from "../dsor/door.ts";
 import { FakeAdapter, type FakeAdapterState } from "../dsor/fake-adapter.ts";
 import type { FakeHook } from "../dsor/port.ts";
-import type { OpenApprovalResult, StoreSnapshot, SubmitApprovalInput, TenantContext } from "../dsor/types.ts";
+import type { OpenApprovalResult, SignedIn, StoreSnapshot, SubmitApprovalInput, TenantContext } from "../dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { createConfirmBillTool } from "../tools/confirm-bill.ts";
@@ -33,9 +34,13 @@ import {
 } from "./approval-task.ts";
 import { describeReturnDrafts, surfaceReturnDrafts } from "../expiry-run/owner-review.ts";
 import { expiryRuntime } from "../expiry-run/runtime.ts";
+import { karachiDate } from "../expiry-run/schedule.ts";
+import { SendRefused, type Media } from "../whatsapp/graph.ts";
 import { SliceHost, type OutboxState } from "./host.ts";
-import { SLICE_SYSTEM_PROMPT } from "./prompt.ts";
+import type { RecordedPhotoRead } from "./photo-reader.ts";
+import { LIVE_SYSTEM_PROMPT, SLICE_SYSTEM_PROMPT } from "./prompt.ts";
 import type {
+  IssueLinkInput,
   ResendApprovalRpcInput,
   ResendApprovalRpcResult,
   ReceiveMessageInput,
@@ -47,6 +52,7 @@ import type {
   SliceTranscriptEntry,
   SubmitApprovalRpcInput,
   SubmitApprovalRpcResult,
+  WhatsAppInput,
 } from "./protocol.ts";
 import { createSliceScriptedModels } from "./scripted-model.ts";
 import { SliceJobDoc } from "./state.ts";
@@ -60,6 +66,10 @@ const SIGNER_KEY = "slice:signer-key";
 const CLOCK_BASE_KEY = "slice:clock-base";
 const CLOCK_OFFSET_KEY = "slice:clock-offset";
 const OUTBOX_KEY = "slice:outbox";
+const NAME_KEY = "live:name";
+const PHOTO_PART_BYTES = 1024 * 1024; // one stored value holds at most 2 MB
+const WINDOW_MS = 24 * 60 * 60 * 1000;
+const MAX_TEXT = 4000;
 
 const UNLINKED_REPLY =
   "This number is not linked to a shop. Nothing was recorded. Ask the shop owner for a linking code.";
@@ -92,6 +102,19 @@ function emptyStoreSnapshot(): StoreSnapshot {
   };
 }
 
+/** WhatsApp refuses long texts, so they are cut at line ends. */
+export function splitText(text: string, max = MAX_TEXT): string[] {
+  const parts: string[] = [];
+  let rest = text;
+  while (rest.length > max) {
+    const line = rest.lastIndexOf("\n", max);
+    const cut = line > 0 ? line : max;
+    parts.push(rest.slice(0, cut));
+    rest = rest.slice(cut).replace(/^\n/, "");
+  }
+  return rest === "" ? parts : [...parts, rest];
+}
+
 export class SliceWorker extends DurableObject implements SliceRpc {
   #ctx: DurableObjectState;
   #harness!: HarnessType;
@@ -99,6 +122,11 @@ export class SliceWorker extends DurableObject implements SliceRpc {
   #host!: SliceHost;
   #approvalTask!: Task<ApprovalTaskInput, ApprovalTaskState, null, object>;
   #configured = false;
+  /** Set where the real ledger, models and WhatsApp are used. Null in step 18's local tests. */
+  #core: CustomerCore | null = null;
+  #fake: FakeAdapter | null = null;
+  #instructions = SLICE_SYSTEM_PROMPT;
+  #deliveries: Promise<void> = Promise.resolve();
   #clockBaseMs = Date.now();
   #clockOffsetMs = 0;
   #lockChain: Promise<void> = Promise.resolve();
@@ -120,8 +148,16 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       if (typeof savedBase === "number") this.#clockBaseMs = savedBase;
       if (typeof savedOffset === "number") this.#clockOffsetMs = savedOffset;
 
+      if (savedConfig === undefined) this.#core = await customerCore(env);
+      if (this.#core !== null) this.#instructions = LIVE_SYSTEM_PROMPT;
+
       const savedOutbox = (await ctx.storage.get(OUTBOX_KEY)) as OutboxState | undefined;
+      for (const message of savedOutbox?.messages ?? []) {
+        if (message.delivery === "sending") message.delivery = "unknown";
+      }
       this.#host = new SliceHost({
+        sends: this.#core !== null,
+        onAppend: () => void this.#deliver(),
         outbox: savedOutbox ?? { messages: [], keys: [] },
         persistOutbox: async (state) => {
           await this.#ctx.storage.put(OUTBOX_KEY, state);
@@ -134,9 +170,17 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         await this.#activate(savedConfig, { ...savedAdapter, hooks: {} }, new Uint8Array(savedKey));
       }
 
+      if (this.#core !== null) {
+        const name = ctx.id.name ?? ((await ctx.storage.get(NAME_KEY)) as string | undefined);
+        if (name !== undefined) {
+          await ctx.storage.put(NAME_KEY, name);
+          this.#goLive(this.#core, name);
+        }
+      }
+
       const extension = defineExtension({
         name: "expiry-slice",
-        sections: [section("slice", () => SLICE_SYSTEM_PROMPT, { tag: false })],
+        sections: [section("slice", () => this.#instructions, { tag: false })],
         tools: [
           createReadBillPhotoTool(this.#host),
           createSaveBillDraftTool(this.#host, this.#approvalTask),
@@ -149,7 +193,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       const registry = createRegistry();
       registry.install(extension);
 
-      const { models, modelRef } = createSliceScriptedModels();
+      const { models, modelRef } = this.#core ?? createSliceScriptedModels();
       this.#modelRef = modelRef;
 
       const storage = await openDurableObjectSqliteStorage(ctx.storage);
@@ -172,6 +216,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
   }
 
   #clockNow(): number {
+    if (this.#core !== null) return this.#core.now();
     return this.#clockBaseMs + this.#clockOffsetMs;
   }
 
@@ -189,8 +234,98 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       now: () => this.#clockNow(),
       approvalTtlMs: config.approvalTtlMs ?? DEFAULT_APPROVAL_TTL_MS,
     });
-    this.#host.setRuntime(config, adapter, door);
+    this.#fake = adapter;
+    this.#host.setRuntime(
+      {
+        companyId: config.companyId,
+        asOf: config.asOf,
+        withinDays: config.withinDays,
+        conversation: this.#ctx.id.name ?? "",
+        readPhoto: async (photoRef) => config.photoReads[photoRef],
+        phoneOf: async (subject) => (subject === config.ownerSubject ? config.linkedNumber : null),
+      },
+      adapter,
+      door,
+    );
     this.#configured = true;
+  }
+
+  /** The company is in this object's own name, which our code made from the linked number's member. */
+  #goLive(core: CustomerCore, name: string): void {
+    const companyId = /^company:([A-Za-z0-9_-]+):conversation:/.exec(name)?.[1];
+    if (companyId === undefined) throw new Error("this conversation's name has no company");
+    this.#host.setRuntime(
+      {
+        companyId,
+        get asOf() {
+          return karachiDate(core.now());
+        },
+        withinDays: 30,
+        conversation: name,
+        readPhoto: (photoRef) => this.#readPhoto(core, photoRef),
+        phoneOf: async (subject) => (await core.numbers.phoneOf(companyId, subject))?.phone ?? null,
+      },
+      core.port,
+      core.door,
+    );
+    this.#configured = true;
+  }
+
+  // ---------- photos and WhatsApp ----------
+
+  async #savePhoto(photoRef: string, photo: Media): Promise<void> {
+    const { storage } = this.#ctx;
+    if ((await storage.get(`photo:${photoRef}`)) !== undefined) return;
+    const parts = Math.ceil(photo.bytes.length / PHOTO_PART_BYTES);
+    for (let i = 0; i < parts; i += 1) {
+      await storage.put(`photo-part:${photoRef}:${i}`, photo.bytes.slice(i * PHOTO_PART_BYTES, (i + 1) * PHOTO_PART_BYTES));
+    }
+    await storage.put(`photo:${photoRef}`, { mime: photo.mime, parts, size: photo.bytes.length });
+  }
+
+  /** Read once and kept, so the draft is saved from exactly what was shown. */
+  async #readPhoto(core: CustomerCore, photoRef: string): Promise<RecordedPhotoRead | undefined> {
+    const { storage } = this.#ctx;
+    const kept = (await storage.get(`photo-read:${photoRef}`)) as RecordedPhotoRead | undefined;
+    if (kept !== undefined) return kept;
+    const info = (await storage.get(`photo:${photoRef}`)) as { mime: string; parts: number; size: number } | undefined;
+    if (info === undefined) return undefined;
+    const bytes = new Uint8Array(info.size);
+    for (let i = 0; i < info.parts; i += 1) {
+      bytes.set((await storage.get(`photo-part:${photoRef}:${i}`)) as Uint8Array, i * PHOTO_PART_BYTES);
+    }
+    const read = await core.readPhoto({ bytes, mime: info.mime });
+    await storage.put(`photo-read:${photoRef}`, read);
+    return read;
+  }
+
+  /** Sends what is waiting, one at a time and at most once each. */
+  #deliver(): Promise<void> {
+    const core = this.#core;
+    if (core === null || core.whatsapp === null) return Promise.resolve();
+    const { sender } = core.whatsapp;
+    const run = this.#deliveries.then(async () => {
+      for (const { id, to, text } of this.#host.outbox.filter((m) => m.delivery === "waiting")) {
+        const last = await core.numbers.lastInbound(to);
+        // WhatsApp allows free text only within 24 hours of the person's own message.
+        if (last === null || core.now() - last >= WINDOW_MS) {
+          await this.#host.setDelivery(id, "held");
+          continue;
+        }
+        await this.#host.setDelivery(id, "sending");
+        try {
+          for (const part of splitText(text)) await sender.sendText(to, part);
+          await this.#host.setDelivery(id, "sent");
+        } catch (error) {
+          await this.#host.setDelivery(id, error instanceof SendRefused ? "refused" : "unknown");
+          console.error("a WhatsApp message was not confirmed as sent", error instanceof Error ? error.message : "unknown error");
+        }
+      }
+    });
+    this.#deliveries = run.catch((error) => {
+      console.error("WhatsApp messages are still waiting", error instanceof Error ? error.message : "unknown error");
+    });
+    return this.#deliveries;
   }
 
   #persistAdapter(state: FakeAdapterState): Promise<void> {
@@ -225,6 +360,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     await this.#arm({ ...this.#harness.wake(), active: true });
     this.#harness.resume();
     await this.#waitUntilResting(2000);
+    await this.#deliver();
   }
 
   async #waitUntilResting(timeoutMs: number): Promise<void> {
@@ -247,7 +383,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
 
   async #root() {
     return await this.#harness.root(BACKGROUND_CONTEXT, {
-      agent: { model: this.#modelRef, instructions: SLICE_SYSTEM_PROMPT },
+      agent: { model: this.#modelRef, instructions: this.#instructions },
     });
   }
 
@@ -295,6 +431,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
   // ---------- RPC: setup and inspection ----------
 
   async configure(config: SliceConfig): Promise<{ ok: true }> {
+    if (this.#core !== null) throw new Error("configure is only for local tests on the made-up ledger");
     return await this.#withLock(async () => {
       const adapter = new FakeAdapter({
         onPersist: (next) => this.#persistAdapter(next),
@@ -317,7 +454,6 @@ export class SliceWorker extends DurableObject implements SliceRpc {
             phone: config.linkedNumber,
             shopId: config.shopId,
             subject: config.ownerSubject,
-            role: "owner",
           },
         ],
         stock: config.stock.map((row) => ({
@@ -379,7 +515,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       nowMs: this.#clockNow(),
       wake,
       store: await adapter.snapshot(config.companyId),
-      refusals: await adapter.listRefusals(),
+      refusals: this.#fake === null ? [] : await adapter.listRefusals(),
       outbox: this.#host.outbox,
       transcript,
       liveTasks,
@@ -397,7 +533,8 @@ export class SliceWorker extends DurableObject implements SliceRpc {
 
   async testSetStoreHook(input: { hook: FakeHook | null }): Promise<{ ok: true }> {
     return await this.#withLock(async () => {
-      const adapter = this.#host.adapter;
+      const adapter = this.#fake;
+      if (adapter === null) throw new Error("hooks are only for the made-up ledger");
       adapter.setHook(this.#host.config.companyId, input.hook);
       await adapter.flush();
       await this.#persistAdapter(adapter.exportState());
@@ -408,7 +545,25 @@ export class SliceWorker extends DurableObject implements SliceRpc {
   // ---------- RPC: the conversation ----------
 
   async receiveMessage(input: ReceiveMessageInput): Promise<ReceiveMessageResult> {
-    return await this.#withLock(async () => {
+    return await this.#withLock(() => this.#converse({ ...input, turn: crypto.randomUUID() }));
+  }
+
+  /** Called by the phone's inbox, perhaps twice for one message. The message id makes the second a no-op. */
+  async receiveWhatsApp(input: WhatsAppInput): Promise<void> {
+    if (this.#core === null) throw new Error("the customer door is not set up here");
+    await this.#withLock(async () => {
+      const { messageId, from, text, photo } = input;
+      if (photo !== undefined) await this.#savePhoto(messageId, photo);
+      const result = await this.#converse({ from, text, turn: messageId, ...(photo === undefined ? {} : { photoRef: messageId }) });
+      if (result.refused) {
+        await this.#host.appendOutbox({ to: from, proposalId: null, kind: "refusal", text: result.reply, dedupeKey: `refusal:${messageId}` });
+      }
+      await this.#deliver();
+    });
+  }
+
+  async #converse(input: ReceiveMessageInput & { turn: string }): Promise<ReceiveMessageResult> {
+      this.#host.turn = input.turn;
       const door = this.#host.door;
       const resolved = await door.resolveCaller(input.from);
       if (!resolved.ok) {
@@ -419,6 +574,9 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         await door.logRefusal(input.from, "forbidden_caller", resolved.error.code);
         return { reply: resolved.error.message, refused: true };
       }
+      if (resolved.tenant.companyId !== this.#host.config.companyId) {
+        throw new Error("this conversation belongs to another company");
+      }
 
       await this.#harness.commit(async (tx) => {
         const job = await tx.doc(SliceJobDoc);
@@ -427,24 +585,22 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       }, BACKGROUND_CONTEXT);
 
       const root = await this.#root();
-      const outboxBefore = this.#host.outbox.length;
-
       await this.#arm({ ...this.#harness.wake(), active: true });
-      const submission = await root.submit({ type: "input", content: input.text }, BACKGROUND_CONTEXT);
+      const submission = await root.submit({ type: "input", content: input.text, requestId: input.turn }, BACKGROUND_CONTEXT);
       const settled = await submission.wait(BACKGROUND_CONTEXT);
       const reply =
         settled.status === "done" && settled.type === "input"
           ? await this.#readAnswerText(settled.answer)
           : "";
 
-      const appended = this.#host.outbox.slice(outboxBefore);
-      if (!appended.some((message) => message.kind === "draft_link")) {
+      const answered = this.#host.outbox.some((m) => m.turn === input.turn && m.kind === "draft_link" && m.to === input.from);
+      if (!answered) {
         await this.#host.appendOutbox({
           to: input.from,
           proposalId: null,
           kind: "info",
-          text: reply,
-          dedupeKey: `info:${crypto.randomUUID()}`,
+          text: reply === "" ? "I could not answer that. Please try again in a few minutes." : reply,
+          dedupeKey: `info:${input.turn}`,
         });
       }
 
@@ -452,8 +608,8 @@ export class SliceWorker extends DurableObject implements SliceRpc {
 
       await this.#waitUntilResting(2000);
       await this.#arm(this.#harness.wake());
+      this.#host.turn = undefined;
       return { reply };
-    });
   }
 
   /** Shows waiting return drafts with fresh links. A failure here never breaks the chat. */
@@ -468,16 +624,16 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         proposalId: null,
         kind: "return_drafts",
         text: describeReturnDrafts(drafts),
-        dedupeKey: `return-drafts:${crypto.randomUUID()}`,
+        dedupeKey: `return-drafts:${this.#host.turn ?? crypto.randomUUID()}`,
       });
     } catch (error) {
       console.error("return drafts were not shown", error instanceof Error ? error.message : "unknown error");
     }
   }
 
-  async openApprovalLink(input: { token: string }): Promise<OpenApprovalResult> {
+  async openApprovalLink(input: { token: string; signedIn: SignedIn }): Promise<OpenApprovalResult> {
     return await this.#withLock(async () => {
-      return await this.#host.door.openApprovalLink(input.token, { asOf: this.#host.config.asOf });
+      return await this.#host.door.openApprovalLink(input.token, { asOf: this.#host.config.asOf, signedIn: input.signedIn });
     });
   }
 
@@ -493,7 +649,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
 
       let result;
       try {
-        result = await door.submitApprovalLink(input.token, submitInput, { asOf: config.asOf });
+        result = await door.submitApprovalLink(input.token, submitInput, { asOf: config.asOf, signedIn: input.signedIn });
       } catch (error) {
         return {
           status: "error" as const,
@@ -551,12 +707,14 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         };
       }
 
+      // The answer to the approver comes back on the page; this tells the sender on WhatsApp.
       if (input.wait === false) {
         return { status: result.status, reply: null };
       }
 
       await this.#harness.waitForTask(taskId, BACKGROUND_CONTEXT);
       await this.#waitUntilResting(2000);
+      await this.#deliver();
 
       const finalMessages = this.#host.outbox.filter(
         (message) =>
@@ -573,8 +731,6 @@ export class SliceWorker extends DurableObject implements SliceRpc {
 
   async resendApproval(input: ResendApprovalRpcInput): Promise<ResendApprovalRpcResult> {
     return await this.#withLock(async () => {
-      const config = this.#host.config;
-      const adapter = this.#host.adapter;
       const door = this.#host.door;
 
       const resolved = await door.resolveCaller(input.from);
@@ -586,11 +742,38 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         );
         return { ok: false as const, error: resolved.error };
       }
+      return this.#reissue(resolved.tenant, input.proposalId, { notify: input.from, sendLinkTo: input.from });
+    });
+  }
 
-      const before = await adapter.getProposal(config.companyId, input.proposalId);
+  /** A fresh link for a signed-in owner or reviewer. They get it on the page, so no message is sent. */
+  async issueApprovalLink({ signedIn, proposalId }: IssueLinkInput): Promise<ResendApprovalRpcResult> {
+    return await this.#withLock(async () => {
+      const { config, adapter } = this.#host;
+      const membership = signedIn.companyId === config.companyId ? await adapter.getMembership(config.companyId, signedIn.subject) : undefined;
+      const proposal = await adapter.getProposal(config.companyId, proposalId);
+      if (membership === undefined || proposal === undefined) {
+        return { ok: false as const, error: { code: "PROPOSAL_NOT_FOUND" as const, message: "That approval request was not found for this shop.", retry: "none" as const } };
+      }
+      const tenant: TenantContext = {
+        companyId: config.companyId, shopId: proposal.shopId, subject: signedIn.subject, role: membership.role,
+        auth: { method: "session", detail: "signed-in session" },
+      };
+      const notify = (await config.phoneOf(proposal.subject)) ?? "";
+      return this.#reissue(tenant, proposalId, { notify, sendLinkTo: "" });
+    });
+  }
+
+  async #reissue(
+    tenant: TenantContext,
+    requested: string,
+    to: { notify: string; sendLinkTo: string },
+  ): Promise<ResendApprovalRpcResult> {
+      const { config, adapter, door } = this.#host;
+      const before = await adapter.getProposal(config.companyId, requested);
       const oldTaskId = before?.taskId ?? null;
 
-      const result = await door.resendApproval(resolved.tenant, input.proposalId);
+      const result = await door.resendApproval(tenant, requested);
       if (!result.ok) {
         return { ok: false as const, error: result.error };
       }
@@ -608,7 +791,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       await this.#arm({ ...this.#harness.wake(), active: true });
       const newTaskId = await root.commit(
         async (tx) =>
-          await tx.createTask(this.#approvalTask, approvalTaskInput(link, input.from, config.companyId), {
+          await tx.createTask(this.#approvalTask, approvalTaskInput(link, to.notify, config.companyId), {
             ownership: { kind: "conversation" },
           }),
         BACKGROUND_CONTEXT,
@@ -620,7 +803,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         await adapter.saveProposal(proposal);
       }
       await this.#host.appendOutbox({
-        to: input.from,
+        to: to.sendLinkTo,
         proposalId,
         kind: "draft_link",
         text: link.url,
@@ -628,7 +811,6 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       });
       await this.#waitUntilResting(2000);
       await this.#arm(this.#harness.wake());
-      return { ok: true as const, reply: `Here is a new approval link: ${link.url}`, token: link.token };
-    });
+      return { ok: true as const, reply: `Here is a new approval link: ${link.url}`, token: link.token, url: link.url };
   }
 }

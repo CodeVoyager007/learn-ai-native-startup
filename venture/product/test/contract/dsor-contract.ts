@@ -13,7 +13,8 @@ import type {
 
 export const CO = { companyId: "company-a", shopId: "shop-a", subject: "owner-a", phone: "demo-phone-a" };
 export const AS_OF = "2026-12-24";
-export const RUNTIME = { asOf: AS_OF };
+/** The owner, signed in. */
+export const RUNTIME = { asOf: AS_OF, signedIn: { companyId: CO.companyId, subject: CO.subject } };
 
 export function companySetup(overrides: Partial<PortSetup> = {}): PortSetup {
   return {
@@ -21,7 +22,7 @@ export function companySetup(overrides: Partial<PortSetup> = {}): PortSetup {
     name: "Company A (made-up)",
     shops: [{ shopId: CO.shopId, name: "Shop A (made-up)" }],
     memberships: [{ subject: CO.subject, role: "owner", shopIds: [CO.shopId] }],
-    linkedNumbers: [{ phone: CO.phone, shopId: CO.shopId, subject: CO.subject, role: "owner" }],
+    linkedNumbers: [{ phone: CO.phone, shopId: CO.shopId, subject: CO.subject }],
     stock: [],
     ...overrides,
   };
@@ -120,7 +121,7 @@ export async function saveDraftAndApprove(
   const submitted = await h.door.submitApprovalLink(
     saved.link.token,
     { decision: "approve", lines: args.lines },
-    RUNTIME,
+    { ...RUNTIME, signedIn: { companyId: tenant.companyId, subject: tenant.subject } },
   );
   if (submitted.status === "error") {
     throw new Error(`submitApprovalLink failed: ${submitted.error.code}: ${submitted.error.message}`);
@@ -583,16 +584,16 @@ export function defineDoorContract(factory: ContractFactory): void {
       expect((await h.port.snapshot(CO.companyId)).postings.length).toBe(1);
     });
 
-    it("DSOR-APR-02: a staff role without authority cannot confirm a bill", async () => {
+    it("DSOR-APR-02: a viewer cannot confirm a bill, and can only propose a return", async () => {
       await h.seed(
         companySetup({
           memberships: [
             { subject: CO.subject, role: "owner", shopIds: [CO.shopId] },
-            { subject: "staff-a", role: "staff", shopIds: [CO.shopId] },
+            { subject: "staff-a", role: "viewer", shopIds: [CO.shopId] },
           ],
           linkedNumbers: [
-            { phone: CO.phone, shopId: CO.shopId, subject: CO.subject, role: "owner" },
-            { phone: "demo-phone-staff", shopId: CO.shopId, subject: "staff-a", role: "staff" },
+            { phone: CO.phone, shopId: CO.shopId, subject: CO.subject },
+            { phone: "demo-phone-staff", shopId: CO.shopId, subject: "staff-a" },
           ],
         }),
       );
@@ -607,8 +608,8 @@ export function defineDoorContract(factory: ContractFactory): void {
       expect(res.ok).toBe(false);
       if (!res.ok) expect(res.error.code).toBe("FORBIDDEN");
       const staffReturn = await h.door.recordReturn(staff, { batch: "DEMO-X", quantity: 1 }, RUNTIME);
-      expect(staffReturn.ok).toBe(false);
-      if (!staffReturn.ok) expect(staffReturn.error.code).toBe("FORBIDDEN");
+      // Allowed to ask, but this batch is not on the shelf, so nothing is proposed.
+      expect(staffReturn.ok ? staffReturn.data.status : staffReturn.error.code).not.toBe("FORBIDDEN");
       expect((await h.port.snapshot(CO.companyId)).postings.length).toBe(0);
     });
 

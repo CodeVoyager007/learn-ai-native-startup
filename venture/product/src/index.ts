@@ -4,6 +4,7 @@ import type { OutboxEvent } from "./expiry-run/run-store.ts";
 export { PiWorker } from "./pi-worker.ts";
 export { SdkWorker } from "./sdk-worker.ts";
 export { SliceWorker } from "./slice/slice-worker.ts";
+export { WhatsAppInbox } from "./whatsapp/inbox-object.ts";
 export { ExpiryCoordinator } from "./expiry-run/coordinator-object.ts";
 export { ExpiryAdminWorkflow } from "./expiry-run/admin-workflow.ts";
 export { ExpiryReturnWorkflow } from "./expiry-run/workflow.ts";

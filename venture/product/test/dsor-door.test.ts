@@ -34,11 +34,11 @@ async function setup(): Promise<Ctx> {
     shops: [{ shopId: SHOP, name: "Shop A (made-up)" }],
     memberships: [
       { subject: OWNER, role: "owner", shopIds: [SHOP] },
-      { subject: STAFF, role: "staff", shopIds: [SHOP] },
+      { subject: STAFF, role: "viewer", shopIds: [SHOP] },
     ],
     linkedNumbers: [
-      { phone: OWNER_PHONE, shopId: SHOP, subject: OWNER, role: "owner" },
-      { phone: STAFF_PHONE, shopId: SHOP, subject: STAFF, role: "staff" },
+      { phone: OWNER_PHONE, shopId: SHOP, subject: OWNER },
+      { phone: STAFF_PHONE, shopId: SHOP, subject: STAFF },
     ],
     stock: [],
   });
@@ -392,7 +392,7 @@ describe("approval link through the door", () => {
       companyId: COMPANY,
       shops: [{ shopId: SHOP }],
       memberships: [{ subject: OWNER, role: "owner", shopIds: [SHOP] }],
-      linkedNumbers: [{ phone: OWNER_PHONE, shopId: SHOP, subject: OWNER, role: "owner" }],
+      linkedNumbers: [{ phone: OWNER_PHONE, shopId: SHOP, subject: OWNER }],
       stock: [
         { shopId: SHOP, medicine: "Paracetamol 500mg (made-up)", batch: "DEMO-S01", expiry: "2027-01-05", quantity: 12, unitPricePkr: "85.00" },
       ],

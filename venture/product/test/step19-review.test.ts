@@ -38,12 +38,21 @@ describe("step 19 return drafts", () => {
     const first = await known(world);
     const second = await known(world);
     expect(second.expiresAt).toBe(world.clock.now + 86_400_000);
-    expect(await decideReturnDraft(world.runtime, first.token, "approve")).toEqual({ status: "link_not_valid" });
-    expect(await decideReturnDraft(world.runtime, second.token, "approve")).toMatchObject({ status: "approved" });
-    expect(await decideReturnDraft(world.runtime, second.token, "approve")).toEqual({ status: "already_decided" });
+    expect(await decideReturnDraft(world.runtime, first.token, "approve", world.tenant)).toEqual({ status: "link_not_valid" });
+    expect(await decideReturnDraft(world.runtime, second.token, "approve", world.tenant)).toMatchObject({ status: "approved" });
+    expect(await decideReturnDraft(world.runtime, second.token, "approve", world.tenant)).toEqual({ status: "already_decided" });
     const events = await world.store.listUnpublished(A, 10);
     expect(events.filter((e) => e.type === "draft.decided")).toHaveLength(1);
     expect((await world.store.listRecords(A, MATTER)).at(-1)).toMatchObject({ type: "owner_approved", origin: "confirmed" });
+  });
+
+  it("refuses the link for anyone but the signed-in person it names", async () => {
+    const world = await makeWorld(A);
+    await prepare(world);
+    const { token } = await known(world);
+    for (const person of [{ companyId: A, subject: "demo-viewer" }, { companyId: "other-company", subject: OWNER }]) {
+      expect(await decideReturnDraft(world.runtime, token, "approve", person)).toEqual({ status: "link_not_valid" });
+    }
   });
 
   it("refuses an expired link", async () => {
@@ -51,7 +60,7 @@ describe("step 19 return drafts", () => {
     await prepare(world);
     const { token } = await known(world);
     world.clock.now += 86_400_000;
-    expect(await decideReturnDraft(world.runtime, token, "approve")).toEqual({ status: "link_not_valid" });
+    expect(await decideReturnDraft(world.runtime, token, "approve", world.tenant)).toEqual({ status: "link_not_valid" });
   });
 
   it("rebuilds a draft when stock changed instead of approving the old one", async () => {
@@ -59,13 +68,13 @@ describe("step 19 return drafts", () => {
     await prepare(world);
     const { token } = await known(world);
     await sellOne(world, "sale-1");
-    expect(await decideReturnDraft(world.runtime, token, "approve")).toEqual({ status: "stale_rebuilt" });
+    expect(await decideReturnDraft(world.runtime, token, "approve", world.tenant)).toEqual({ status: "stale_rebuilt" });
     const [draft] = await world.store.listDrafts(A, { runId: RUN });
     expect(draft).toMatchObject({ status: "pending", version: 2, tokenHash: null });
     expect(draft.lines[0].quantity).toBe(5);
     const versions = (await world.store.listRecords(A, MATTER)).filter((r) => r.data.draftId === draft.draftId);
     expect(versions.map((r) => r.superseded)).toEqual([true, false]);
-    expect(await decideReturnDraft(world.runtime, (await known(world)).token, "approve")).toMatchObject({ status: "approved" });
+    expect(await decideReturnDraft(world.runtime, (await known(world)).token, "approve", world.tenant)).toMatchObject({ status: "approved" });
   });
 
   it("closes a rebuilt draft that has nothing left", async () => {
@@ -73,19 +82,19 @@ describe("step 19 return drafts", () => {
     await prepare(world);
     const { token } = await known(world);
     for (let i = 0; i < 6; i += 1) await sellOne(world, `sale-${i}`);
-    expect(await decideReturnDraft(world.runtime, token, "approve")).toEqual({ status: "nothing_left" });
+    expect(await decideReturnDraft(world.runtime, token, "approve", world.tenant)).toEqual({ status: "nothing_left" });
     expect((await world.store.listUnpublished(A, 10)).some((e) => e.type === "draft.decided")).toBe(true);
   });
 
-  it("checks authority again when the link is used, and gives staff no links", async () => {
+  it("checks authority again when the link is used, and gives a viewer no links", async () => {
     const world = await makeWorld(A);
     await prepare(world);
-    const staff = { ...world.tenant, subject: "demo-staff", role: "staff" as const };
-    expect(await surfaceReturnDrafts(world.runtime, staff)).toEqual([]);
+    const viewer = { ...world.tenant, subject: "demo-viewer", role: "viewer" as const };
+    expect(await surfaceReturnDrafts(world.runtime, viewer)).toEqual([]);
     const { token } = await known(world);
     world.adapter.updateMembership(A, OWNER, { status: "revoked" });
     for (const decision of ["approve", "reject"] as const) {
-      expect(await decideReturnDraft(world.runtime, token, decision)).toEqual({ status: "forbidden" });
+      expect(await decideReturnDraft(world.runtime, token, decision, world.tenant)).toEqual({ status: "forbidden" });
     }
     expect((await world.store.listDrafts(A, {})).every((d) => d.status === "pending")).toBe(true);
   });

@@ -5,6 +5,7 @@
  * and the in-memory fake adapter.
  */
 import { neon } from "@neondatabase/serverless";
+import { AS_LEDGER } from "../neon-roles.ts";
 import { canonicalJson, sha256Hex } from "./canonical.ts";
 import { multiplyMoney } from "../money.ts";
 import type {
@@ -150,13 +151,14 @@ export class NativeNeonAdapter implements DsorPort {
   async #run(settings: Record<string, string>, specs: SqlSpec[]): Promise<Row[][]> {
     const entries = Object.entries(settings);
     const results = await this.#sql.transaction((txn) => {
-      const queries = entries.map(([name, value]) =>
-        txn.query("select set_config($1::text, $2::text, true)", [name, value]),
-      );
+      const queries = [txn.query(AS_LEDGER)];
+      for (const [name, value] of entries) {
+        queries.push(txn.query("select set_config($1::text, $2::text, true)", [name, value]));
+      }
       for (const spec of specs) queries.push(txn.query(spec.text, spec.params ?? []));
       return queries;
     });
-    return results.slice(entries.length) as unknown as Row[][];
+    return results.slice(entries.length + 1) as unknown as Row[][];
   }
 
   #tenantCheckSpecs(ctx: TenantContext): SqlSpec[] {
@@ -494,14 +496,13 @@ export class NativeNeonAdapter implements DsorPort {
     }
     for (const link of setup.linkedNumbers) {
       specs.push({
-        text: `insert into linked_numbers (phone, company_id, shop_id, subject, role)
-               values ($1, $2, $3, $4, $5)
+        text: `insert into linked_numbers (phone, company_id, shop_id, subject)
+               values ($1, $2, $3, $4)
                on conflict (phone) do update set
                  company_id = excluded.company_id,
                  shop_id = excluded.shop_id,
-                 subject = excluded.subject,
-                 role = excluded.role`,
-        params: [link.phone, setup.companyId, link.shopId, link.subject, link.role],
+                 subject = excluded.subject`,
+        params: [link.phone, setup.companyId, link.shopId, link.subject],
       });
     }
     for (const row of setup.stock) {
@@ -583,8 +584,7 @@ export class NativeNeonAdapter implements DsorPort {
       { "app.company_id": "", "app.lookup_phone": phoneNumber },
       [
         {
-          text: `select company_id, shop_id, subject, role
-                   from linked_numbers where phone = $1`,
+          text: "select company_id, shop_id, subject from linked_numbers where phone = $1",
           params: [phoneNumber],
         },
       ],
@@ -595,7 +595,6 @@ export class NativeNeonAdapter implements DsorPort {
       companyId: text(row.company_id),
       shopId: text(row.shop_id),
       subject: text(row.subject),
-      role: text(row.role) as Role,
     };
   }
 
@@ -628,8 +627,21 @@ export class NativeNeonAdapter implements DsorPort {
         params: [companyId, subject],
       },
     ]);
-    const row = rows[0];
-    if (!row) return undefined;
+    return rows[0] ? this.#mapMembership(rows[0]) : undefined;
+  }
+
+  async listMemberships(companyId: string): Promise<MembershipRecord[]> {
+    const [rows] = await this.#run({ "app.company_id": companyId }, [
+      {
+        text: `select company_id, subject, role, status, shop_ids::text AS shop_ids
+                 from memberships where company_id = $1 order by ord`,
+        params: [companyId],
+      },
+    ]);
+    return rows.map((row) => this.#mapMembership(row));
+  }
+
+  #mapMembership(row: Row): MembershipRecord {
     return {
       companyId: text(row.company_id),
       subject: text(row.subject),
@@ -1626,7 +1638,7 @@ export class NativeNeonAdapter implements DsorPort {
         params: [companyId],
       },
       {
-        text: `select phone, company_id, shop_id, subject, role
+        text: `select phone, company_id, shop_id, subject
                  from linked_numbers where company_id = $1 order by phone`,
         params: [companyId],
       },
@@ -1721,7 +1733,6 @@ export class NativeNeonAdapter implements DsorPort {
         companyId: text(row.company_id),
         shopId: text(row.shop_id),
         subject: text(row.subject),
-        role: text(row.role) as Role,
       };
     }
     return {

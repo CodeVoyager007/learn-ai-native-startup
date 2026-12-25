@@ -4,6 +4,7 @@
  * transaction at once, so anything conditional is decided inside the SQL.
  */
 import { neon } from "@neondatabase/serverless";
+import { AS_LEDGER } from "../neon-roles.ts";
 import type { RuleCitation } from "../dsor/types.ts";
 import { toCaseRow, type CaseEntry, type StoredCaseRow } from "./case-file.ts";
 import {
@@ -74,10 +75,11 @@ export class NeonRunStore implements RunStore {
 
   async #run(setting: { name: string; value: string }, specs: Spec[]): Promise<Row[][]> {
     const results = await this.#sql.transaction((txn) => [
+      txn.query(AS_LEDGER),
       txn.query("select set_config($1::text, $2::text, true)", [setting.name, setting.value]),
       ...specs.map((spec) => txn.query(spec.text, spec.params)),
     ]);
-    return results.slice(1) as unknown as Row[][];
+    return results.slice(2) as unknown as Row[][];
   }
 
   #tenant(companyId: string, specs: Spec[]): Promise<Row[][]> {

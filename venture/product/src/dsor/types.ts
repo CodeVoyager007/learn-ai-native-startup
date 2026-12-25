@@ -3,7 +3,7 @@
  * All money values are exact decimal strings in PKR.
  */
 
-export type Role = "owner" | "manager" | "staff";
+export type Role = "owner" | "reviewer" | "viewer";
 
 export type StockBatch = {
   medicine: string;
@@ -61,7 +61,7 @@ export type BillRecord = {
 };
 
 export type TenantAuth = {
-  method: "linked_number" | "approval_link" | "scheduled_run";
+  method: "linked_number" | "approval_link" | "scheduled_run" | "session";
   detail: string;
 };
 
@@ -73,12 +73,15 @@ export type TenantContext = {
   auth: TenantAuth;
 };
 
+/** Who a phone number belongs to. Their role always comes from their membership. */
 export type LinkedIdentity = {
   companyId: string;
   shopId: string;
   subject: string;
-  role: Role;
 };
+
+/** The person signed in to the app, from the tenant module. */
+export type SignedIn = { companyId: string; subject: string };
 
 export type CompanyStatus = "active" | "suspended" | "closed";
 
@@ -309,6 +312,8 @@ export type RecordedBillRead = {
   distributor: string | null;
   invoiceNumber: string | null;
   billDate: string | null;
+  /** The shop the bill says it is made out to, when the photo shows one. */
+  billedTo?: string | null;
   lines: Array<{
     medicine: string | null;
     batch: string | null;
@@ -350,7 +355,12 @@ export type ProposalRecord = {
   proposalId: string;
   companyId: string;
   shopId: string;
+  /** Who sent it. */
   subject: string;
+  /** Who its current link is for, and in the end who decided it. Older records have none: the sender. */
+  approver?: string;
+  /** The conversation object whose task waits for the decision. */
+  conversation?: string;
   mode: ProposalMode;
   status: ProposalStatus;
   createdAt: number;
@@ -556,6 +566,8 @@ export type OpenApprovalResult =
 
 export type ApprovalLinkInfo = {
   proposalId: string;
+  /** The one person this link works for. */
+  approver: string;
   mode: ProposalMode;
   version: number;
   linkId: string;
@@ -567,6 +579,7 @@ export type ApprovalLinkInfo = {
 
 export type SaveBillDraftOutcome =
   | { status: "no_readable_lines"; message: string }
+  | { status: "other_shop"; message: string }
   | { status: "needs_owner_info"; missing: string[]; message: string }
   | {
       status: "duplicate";

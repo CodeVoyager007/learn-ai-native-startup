@@ -33,7 +33,7 @@ The host app owns the chat, the model choice and the screen on face 2. We own th
 
 - **One tool layer (slice, step 18; on face 2 later, step 21):** `read_bill_photo`, `save_bill_draft`, `confirm_bill`, `record_return`, `list_expiring_stock` (`../spec.md` section 3). Both faces call these tools; no face has its own copy.
 - **Skills:** none in the slice. The domain rules live in the KSoR and reach code through DSoR controls. Skills over MCP are later (step 39).
-- **Role contract and approvals (slice, step 20; extended later):** the owner confirms through the signed link; the worker cannot approve its own proposal; roles (owner, manager, accountant) arrive with Better Auth in step 20. Accountant sign-off on high-stakes output is later.
+- **Role contract and approvals (slice, step 20; extended later):** the owner confirms through the signed link; the worker cannot approve its own proposal; roles are owner, reviewer and viewer, in one table in code (`src/tenant/roles.ts`, step 20). Accountant sign-off on high-stakes output is later.
 - **Memory that remembers but never decides (slice for conversation state, step 18):** per-conversation Durable Object state and Neon records. Semantic memory with pgvector is later (steps 32 and 43). Memory never authorizes, prices or decides.
 - **Screens:** the signed approval page (slice, step 20); MCP App screens (later, steps 22 and 38).
 - **Paid check:** pilot is free; the paid check is later (step 37).
@@ -43,7 +43,7 @@ The host app owns the chat, the model choice and the screen on face 2. We own th
 ### Layer 3: trust (ours)
 
 - **Sign-in, companies and roles (slice, step 20):** Better Auth with the organization plugin; on face 1 the shop is set by the linked WhatsApp number and the signed link; on face 2 it is set by the signed-in user. The enterprise SSO plugin is later.
-- **Tenant module and forced row-level security (slice, steps 18 to 20):** every Neon transaction sets the shop; the cross-tenant suite is later (step 30) and must keep passing in every later step.
+- **Tenant module and forced row-level security (slice, steps 18 to 20):** every Neon transaction sets the shop and switches to a database role that cannot skip row-level security; the cross-tenant suite is later (step 30) and must keep passing in every later step.
 - **Role and authority re-checked in the database (slice, step 18):** inside the DSoR door, permission denied by default.
 - **Audit log, SSoR decisions and DSoR evidence (slice, steps 18 and 19):** every decision, refusal included, is recorded before any answer.
 - **Security review before any user (step 24);** privacy filter for personal data if needed (later, step 31); evals in Vitest and Promptfoo (slice, steps 6, 16, 18 and 24; connector evals step 34); production readiness (step 35).

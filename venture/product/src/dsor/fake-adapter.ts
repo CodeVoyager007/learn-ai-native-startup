@@ -220,7 +220,6 @@ export class FakeAdapter implements DsorPort {
         companyId: setup.companyId,
         shopId: link.shopId,
         subject: link.subject,
-        role: link.role,
       };
     }
     const now = Date.now();
@@ -346,6 +345,10 @@ export class FakeAdapter implements DsorPort {
   async getMembership(companyId: string, subject: string): Promise<MembershipRecord | undefined> {
     const membership = this.#state.companies[companyId]?.memberships.find((m) => m.subject === subject);
     return membership ? structuredClone(membership) : undefined;
+  }
+
+  async listMemberships(companyId: string): Promise<MembershipRecord[]> {
+    return structuredClone(this.#state.companies[companyId]?.memberships ?? []);
   }
 
   // ---------- ledger reads ----------

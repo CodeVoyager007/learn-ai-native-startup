@@ -7,6 +7,7 @@
  */
 import type { DsorPort } from "./port.ts";
 import type { AdmittedRules } from "../ksor/rules.ts";
+import { mayApprove, mayDo, type Operation } from "../tenant/roles.ts";
 import {
   buildApprovalUrl,
   type ApprovalSigner,
@@ -53,6 +54,7 @@ import type {
   ReturnDraft,
   ReturnExecutionResult,
   Role,
+  SignedIn,
   SaveBillDraftOutcome,
   StockRecord,
   SubmitApprovalInput,
@@ -61,6 +63,8 @@ import type {
 } from "./types.ts";
 
 export type DoorRuntime = { asOf: string };
+/** A link works only for the person it names, signed in to that company. */
+export type ApprovalRuntime = DoorRuntime & { signedIn: SignedIn };
 
 export type DoorOptions = {
   port: DsorPort;
@@ -75,6 +79,8 @@ const EDITABLE_BILL_FIELDS = ["medicine", "batch", "expiry", "quantity", "price"
 const DEFAULT_WITHIN_DAYS = 30;
 
 type NeedOwnerInfo = { status: "needs_owner_info"; missing: string[]; message: string };
+
+type Approver = { subject: string; role: Role };
 
 type AuthOutcome =
   | { ok: true }
@@ -385,7 +391,6 @@ export class Door {
       company.status !== "active" ||
       membership === undefined ||
       membership.status !== "active" ||
-      membership.role !== linked.role ||
       !membership.shopIds.includes(linked.shopId) ||
       !company.shops.some((shop) => shop.shopId === linked.shopId)
     ) {
@@ -404,7 +409,7 @@ export class Door {
         companyId: linked.companyId,
         shopId: linked.shopId,
         subject: linked.subject,
-        role: linked.role,
+        role: membership.role,
         auth: { method: "linked_number", detail: `linked number for ${linked.subject}` },
       },
     };
@@ -415,14 +420,15 @@ export class Door {
     if (proposal === undefined) {
       throw new Error(`Proposal ${proposalId} was not found for company ${companyId}`);
     }
-    const membership = await this.#port.getMembership(companyId, proposal.subject);
-    const role: Role = membership?.role ?? "owner";
+    const approver = proposal.approver ?? proposal.subject;
+    const membership = await this.#port.getMembership(companyId, approver);
     return {
       companyId: proposal.companyId,
       shopId: proposal.shopId,
-      subject: proposal.subject,
-      role,
-      auth: { method: "approval_link", detail: `approval link for ${proposal.subject}` },
+      subject: approver,
+      // Someone who is no longer a member gets the least role, and is refused by the next check.
+      role: membership?.role ?? "viewer",
+      auth: { method: "approval_link", detail: `approval link for ${approver}` },
     };
   }
 
@@ -439,8 +445,7 @@ export class Door {
 
   async #authorize(
     tenant: TenantContext,
-    op: string,
-    options: { roles?: Role[] } = {},
+    op: Operation,
   ): Promise<AuthOutcome> {
     const now = this.#now();
     const deny = async (
@@ -500,7 +505,7 @@ export class Door {
     ) {
       return deny("FORBIDDEN", "Shop is not assigned to this membership", "You are not allowed to act for this shop.");
     }
-    if (options.roles !== undefined && !options.roles.includes(tenant.role)) {
+    if (!mayDo(tenant.role, op)) {
       return deny(
         "FORBIDDEN",
         `Role ${tenant.role} lacks authority for ${op}`,
@@ -515,6 +520,21 @@ export class Door {
       );
     }
     return { ok: true };
+  }
+
+  /** Whether this person may do this now, checked in the database and recorded if refused. */
+  async may(tenant: TenantContext, op: Operation): Promise<boolean> {
+    return (await this.#authorize(tenant, op)).ok;
+  }
+
+  /** The owner approves their own; everyone else's goes to the shop's owner. */
+  async #defaultApprover(tenant: TenantContext): Promise<Approver> {
+    if (tenant.role === "owner") return { subject: tenant.subject, role: "owner" };
+    const owner = (await this.#port.listMemberships(tenant.companyId)).find(
+      (m) => m.role === "owner" && m.status === "active" && m.shopIds.includes(tenant.shopId),
+    );
+    if (owner === undefined) throw new Error("this shop has no active owner to approve");
+    return { subject: owner.subject, role: "owner" };
   }
 
   async #deny(
@@ -712,7 +732,7 @@ export class Door {
   /** Fresh stock for a return draft: expired, or expiring in the window. Reads only. */
   async listReturnCandidates(tenant: TenantContext, runtime: DoorRuntime): Promise<DoorResult<ReturnCandidatesView>> {
     const op = "list_return_candidates";
-    const auth = await this.#authorize(tenant, op, { roles: ["owner", "manager"] });
+    const auth = await this.#authorize(tenant, op);
     if (!auth.ok) return auth.result;
     if (!isValidIsoDate(runtime.asOf)) {
       return this.#deny(tenant, op, "VALIDATION_ERROR", "Invalid runtime as-of date", "The as-of date must be YYYY-MM-DD.");
@@ -778,7 +798,7 @@ export class Door {
 
   /** Whether this person may see and decide return drafts for this shop, checked in the database now. */
   async mayReviewReturns(tenant: TenantContext): Promise<boolean> {
-    return (await this.#authorize(tenant, "review_return_draft", { roles: ["owner", "manager"] })).ok;
+    return (await this.#authorize(tenant, "review_return_draft")).ok;
   }
 
   // ---------- bill drafts and duplicate detection ----------
@@ -816,6 +836,18 @@ export class Door {
         message: "This photo does not look like a distributor bill, so nothing was recorded.",
       };
       return { ok: true, data, decisionId: decision.decisionId };
+    }
+
+    const billedTo = input.read.billedTo ?? null;
+    if (billedTo !== null && !(await this.#isThisShop(tenant, billedTo))) {
+      const denied = await this.#deny(
+        tenant, "save_bill_draft", "FORBIDDEN", "The bill is made out to another shop", "This bill is for another shop.",
+      );
+      const data: SaveBillDraftOutcome = {
+        status: "other_shop",
+        message: `This bill is made out to "${billedTo}", not to your shop, so nothing was recorded.`,
+      };
+      return { ok: true, data, decisionId: denied.decisionId ?? "" };
     }
 
     if (!draft.lines.some((line) => isCompleteLine(line))) {
@@ -984,6 +1016,19 @@ export class Door {
     return { ok: true, data, decisionId: decision.decisionId };
   }
 
+  /** Spelling on bills varies, so one name may contain the other. */
+  async #isThisShop(tenant: TenantContext, billedTo: string): Promise<boolean> {
+    const plain = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    const asked = plain(billedTo);
+    if (asked === "") return true;
+    const company = await this.#port.getCompany(tenant.companyId);
+    const shop = company?.shops.find((s) => s.shopId === tenant.shopId);
+    return [company?.name, shop?.name].some((name) => {
+      const own = plain(name ?? "");
+      return own !== "" && (own === asked || (asked.length >= 5 && own.includes(asked)) || (own.length >= 5 && asked.includes(own)));
+    });
+  }
+
   async #createBillProposal(args: {
     tenant: TenantContext;
     mode: "bill" | "bill_correction";
@@ -1092,7 +1137,7 @@ export class Door {
       supersedesBillRevision: args.supersedes === null ? null : args.supersedes.revision,
     };
 
-    const link = await this.#issueApprovalLink(proposal, tenant.role, 1, now);
+    const link = await this.#issueApprovalLink(proposal, await this.#defaultApprover(tenant), 1, now);
     proposal.linkId = link.linkId;
     await this.#port.saveProposal(proposal);
 
@@ -1104,10 +1149,12 @@ export class Door {
 
   async #issueApprovalLink(
     proposal: ProposalRecord,
-    role: Role,
+    approver: Approver,
     version: number,
     now: number,
   ): Promise<ApprovalLinkInfo> {
+    const { subject, role } = approver;
+    proposal.approver = subject;
     const linkId = `link-${crypto.randomUUID()}`;
     const expiresAt = now + this.#approvalTtlMs;
     const signalKey = `${proposal.proposalId}:v${version}`;
@@ -1117,7 +1164,7 @@ export class Door {
       pid: proposal.proposalId,
       cid: proposal.companyId,
       sid: proposal.shopId,
-      sub: proposal.subject,
+      sub: subject,
       role,
       mode: proposal.mode,
       ver: version,
@@ -1130,7 +1177,7 @@ export class Door {
       proposalId: proposal.proposalId,
       companyId: proposal.companyId,
       shopId: proposal.shopId,
-      subject: proposal.subject,
+      subject,
       role,
       mode: proposal.mode,
       version,
@@ -1142,6 +1189,7 @@ export class Door {
     await this.#port.saveApprovalLink(record);
     return {
       proposalId: proposal.proposalId,
+      approver: subject,
       mode: proposal.mode,
       version,
       linkId,
@@ -1154,7 +1202,9 @@ export class Door {
 
   async #approvalAuthority(
     link: ApprovalLinkRecord,
+    signedIn: SignedIn,
   ): Promise<{ ok: true; role: Role } | { ok: false }> {
+    if (signedIn.companyId !== link.companyId || signedIn.subject !== link.subject) return { ok: false };
     const company = await this.#port.getCompany(link.companyId);
     if (company === undefined || company.status !== "active") return { ok: false };
     if (!company.shops.some((shop) => shop.shopId === link.shopId)) return { ok: false };
@@ -1170,7 +1220,7 @@ export class Door {
     return { ok: true, role: membership.role };
   }
 
-  async openApprovalLink(token: string, runtime: DoorRuntime): Promise<OpenApprovalResult> {
+  async openApprovalLink(token: string, runtime: ApprovalRuntime): Promise<OpenApprovalResult> {
     const now = this.#now();
     const verified = await this.#signer.verify(token, now);
     if (!verified.ok) {
@@ -1192,7 +1242,7 @@ export class Door {
       return { status: "invalid", message: "This approval link is not valid." };
     }
 
-    const authority = await this.#approvalAuthority(link);
+    const authority = await this.#approvalAuthority(link, runtime.signedIn);
     if (!authority.ok) {
       return {
         status: "forbidden",
@@ -1213,6 +1263,9 @@ export class Door {
     const proposal = await this.#port.getProposal(link.companyId, link.proposalId);
     if (proposal === undefined) {
       return { status: "invalid", message: "This approval link is not valid." };
+    }
+    if (!mayApprove({ role: authority.role, subject: link.subject }, proposal.subject)) {
+      return { status: "forbidden", message: "You are not allowed to open this approval link." };
     }
     if (proposal.status !== "pending_approval") {
       if (proposal.status === "expired") {
@@ -1291,7 +1344,7 @@ export class Door {
   async submitApprovalLink(
     token: string,
     input: SubmitApprovalInput,
-    runtime: DoorRuntime,
+    runtime: ApprovalRuntime,
   ): Promise<SubmitApprovalResult> {
     const now = this.#now();
     const verified = await this.#signer.verify(token, now);
@@ -1322,7 +1375,7 @@ export class Door {
       };
     }
 
-    const authority = await this.#approvalAuthority(link);
+    const authority = await this.#approvalAuthority(link, runtime.signedIn);
     if (!authority.ok) {
       const denied = await this.#deny(
         {
@@ -1370,6 +1423,23 @@ export class Door {
         status: "error",
         error: { code: "APPROVAL_INVALID", message: "This approval link is not valid.", retry: "none" },
       };
+    }
+    if (!mayApprove({ role: authority.role, subject: link.subject }, proposal.subject)) {
+      const denied = await this.#deny(
+        {
+          companyId: link.companyId,
+          shopId: link.shopId,
+          subject: link.subject,
+          role: authority.role,
+          auth: { method: "approval_link", detail: `approval link for ${link.subject}` },
+        },
+        "submit_approval",
+        "FORBIDDEN",
+        "A reviewer cannot approve what they sent",
+        "You cannot approve this. Ask the owner.",
+        { proposalId: link.proposalId },
+      );
+      return { status: "error", error: denied.error, ...(denied.decisionId ? { decisionId: denied.decisionId } : {}) };
     }
     if (proposal.status !== "pending_approval") {
       if (proposal.status === "expired") {
@@ -1481,7 +1551,7 @@ export class Door {
     const allowDecision = await this.#port.appendDecision({
       companyId: proposal.companyId,
       shopId: proposal.shopId,
-      subject: proposal.subject,
+      subject: link.subject,
       role: authority.role,
       op,
       outcome: "ALLOW",
@@ -1656,7 +1726,7 @@ export class Door {
     tenant: TenantContext,
     proposalId: string,
   ): Promise<DoorResult<{ proposalId: string; link: ApprovalLinkInfo }>> {
-    const auth = await this.#authorize(tenant, "resend_approval", { roles: ["owner", "manager"] });
+    const auth = await this.#authorize(tenant, "resend_approval");
     if (!auth.ok) return auth.result;
 
     const proposal = await this.#port.getProposal(tenant.companyId, proposalId);
@@ -1677,6 +1747,17 @@ export class Door {
         "PROPOSAL_NOT_PENDING",
         "Proposal is not pending or expired",
         "This request was already decided, so a new link cannot be sent.",
+        { proposalId },
+      );
+    }
+
+    if (!mayApprove(tenant, proposal.subject)) {
+      return this.#deny(
+        tenant,
+        "resend_approval",
+        "FORBIDDEN",
+        "A reviewer cannot approve what they sent",
+        "You cannot approve what you sent yourself. Ask the owner.",
         { proposalId },
       );
     }
@@ -1704,9 +1785,8 @@ export class Door {
         await this.#port.updateApprovalLink(tenant.companyId, existing.linkId, { status: "revoked" });
       }
     }
-    const role: Role = links.length > 0 ? links[links.length - 1].role : tenant.role;
     const version = proposal.approvalVersion + 1;
-    const link = await this.#issueApprovalLink(proposal, role, version, now);
+    const link = await this.#issueApprovalLink(proposal, { subject: tenant.subject, role: tenant.role }, version, now);
 
     proposal.approvalVersion = version;
     proposal.expiresAt = link.expiresAt;
@@ -1783,7 +1863,7 @@ export class Door {
     input: { batch: string; quantity: number },
     runtime: DoorRuntime,
   ): Promise<DoorResult<RecordReturnOutcome>> {
-    const auth = await this.#authorize(tenant, "record_return", { roles: ["owner", "manager"] });
+    const auth = await this.#authorize(tenant, "record_return");
     if (!auth.ok) return auth.result;
 
     const now = this.#now();
@@ -1950,7 +2030,7 @@ export class Door {
       signalKey,
       linkId: null,
     };
-    const link = await this.#issueApprovalLink(proposal, tenant.role, 1, now);
+    const link = await this.#issueApprovalLink(proposal, await this.#defaultApprover(tenant), 1, now);
     proposal.linkId = link.linkId;
     await this.#port.saveProposal(proposal);
 
@@ -1968,7 +2048,7 @@ export class Door {
     input: { proposalId: string; lines?: readonly EditableLine[] },
     runtime: DoorRuntime,
   ): Promise<DoorResult<ConfirmBillOutcome>> {
-    const auth = await this.#authorize(tenant, "confirm_bill", { roles: ["owner", "manager"] });
+    const auth = await this.#authorize(tenant, "confirm_bill");
     if (!auth.ok) return auth.result;
 
     const now = this.#now();
@@ -1995,6 +2075,16 @@ export class Door {
         "Bill proposal not found for this shop",
         "That bill proposal was not found for this shop.",
         { proposalId: input.proposalId },
+      );
+    }
+    if (!mayApprove(tenant, proposal.subject)) {
+      return this.#deny(
+        tenant,
+        "confirm_bill",
+        "FORBIDDEN",
+        "A reviewer cannot approve what they sent",
+        "You cannot approve what you sent yourself. Ask the owner.",
+        { proposalId: proposal.proposalId },
       );
     }
     if (proposal.status !== "approved" && proposal.status !== "applied") {
@@ -2357,7 +2447,7 @@ export class Door {
     input: { proposalId: string },
     runtime: DoorRuntime,
   ): Promise<DoorResult<ConfirmReturnOutcome>> {
-    const auth = await this.#authorize(tenant, "confirm_return", { roles: ["owner", "manager"] });
+    const auth = await this.#authorize(tenant, "confirm_return");
     if (!auth.ok) return auth.result;
 
     const now = this.#now();
@@ -2384,6 +2474,16 @@ export class Door {
         "Return proposal not found for this shop",
         "That return proposal was not found for this shop.",
         { proposalId: input.proposalId },
+      );
+    }
+    if (!mayApprove(tenant, proposal.subject)) {
+      return this.#deny(
+        tenant,
+        "confirm_return",
+        "FORBIDDEN",
+        "A reviewer cannot approve what they sent",
+        "You cannot approve what you sent yourself. Ask the owner.",
+        { proposalId: proposal.proposalId },
       );
     }
     if (proposal.status !== "approved" && proposal.status !== "applied") {

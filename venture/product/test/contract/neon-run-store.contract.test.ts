@@ -57,9 +57,9 @@ describe.skipIf(url === "")("neon", () => {
       intentId: "sale-1", decisionId: "decision-sell", returnId: "sale-1", asOf: "2027-01-01", evidenceId: null,
       lines: [{ batch: "DEMO-S02", quantity: 1 }],
     });
-    expect(await decideReturnDraft(runtime, first.token, "approve")).toEqual({ status: "stale_rebuilt" });
+    expect(await decideReturnDraft(runtime, first.token, "approve", world.tenant)).toEqual({ status: "stale_rebuilt" });
     const [second] = await surfaceReturnDrafts(runtime, world.tenant);
-    expect(await decideReturnDraft(runtime, second.token, "approve")).toEqual({ status: "approved" });
+    expect(await decideReturnDraft(runtime, second.token, "approve", world.tenant)).toEqual({ status: "approved" });
     expect(await closeRun(runtime, { runId, companyId: "test-company", shopIds: [SHOP] })).toEqual({ status: "reviewed", drafts: 1, approved: 1 });
     const matter = resumeMatter(await runtime.store.listRecords("test-company", matterIdOf(runId, SHOP)));
     expect(matter).toMatchObject({ status: "ended", outcome: "reviewed", drafts: [{ status: "approved" }] });

@@ -9,6 +9,7 @@ import { obj } from "@earendil-works/pi-schema";
 import { sha256HexOf } from "../dsor/canonical.ts";
 import { normalizeBillRead } from "../dsor/door.ts";
 import { startApprovalTask, type ApprovalTaskInput, type ApprovalTaskState } from "../slice/approval-task.ts";
+import { formatDraftRead } from "../slice/format.ts";
 import type { SliceHost } from "../slice/host.ts";
 import { toRecordedBillRead } from "../slice/photo-reader.ts";
 import { SliceJobDoc } from "../slice/state.ts";
@@ -32,7 +33,7 @@ export function createSaveBillDraftTool(
       const config = host.config;
       const door = host.door;
       const photoRef = job.photoRef ?? "";
-      const recorded = photoRef !== "" ? config.photoReads[photoRef] : undefined;
+      const recorded = photoRef !== "" ? await config.readPhoto(photoRef) : undefined;
       const read = toRecordedBillRead(recorded ?? { is_bill: false, lines: [] });
 
       const resolved = await door.resolveCaller(job.from);
@@ -51,7 +52,7 @@ export function createSaveBillDraftTool(
 
       const data = result.data;
 
-      if (data.status === "no_readable_lines") {
+      if (data.status === "no_readable_lines" || data.status === "other_shop") {
         return {
           output: [{ type: "text", text: JSON.stringify({ ok: true, status: data.status, message: data.message }) }],
         };
@@ -90,14 +91,15 @@ export function createSaveBillDraftTool(
             ],
           };
         }
-        await startApprovalTask({
+        const linkUrl = await startApprovalTask({
           host,
           approvalTask,
           api,
           context,
           link: data.correctionLink,
           to: job.from,
-          companyId: config.companyId,
+          sender: resolved.tenant,
+          message: (url) => `${data.message}\nCorrection link: ${url}`,
         });
         return {
           output: [
@@ -110,24 +112,24 @@ export function createSaveBillDraftTool(
                 recordedOn: data.recordedOn,
                 message: data.message,
                 proposalId: data.correctionLink.proposalId,
-                linkUrl: data.correctionLink.url,
+                linkUrl,
               }),
             },
           ],
         };
       }
 
-      await startApprovalTask({
+      const draft = normalizeBillRead(read);
+      const linkUrl = await startApprovalTask({
         host,
         approvalTask,
         api,
         context,
         link: data.link,
         to: job.from,
-        companyId: config.companyId,
+        sender: resolved.tenant,
+        message: (url) => formatDraftRead(draft, url),
       });
-      const proposal = await host.adapter.getProposal(config.companyId, data.proposalId);
-      const draft = proposal?.draft ?? normalizeBillRead(read);
       return {
         output: [
           {
@@ -137,7 +139,7 @@ export function createSaveBillDraftTool(
               status: "draft_saved",
               proposalId: data.proposalId,
               mode: data.mode,
-              linkUrl: data.link.url,
+              linkUrl,
               uncertainCount: data.uncertainCount,
               recordedLines: data.recordedLines,
               draft,

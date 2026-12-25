@@ -75,6 +75,8 @@ export interface DsorPort {
   resolveLinkedNumber(phoneNumber: string): Promise<LinkedIdentity | undefined>;
   getCompany(companyId: string): Promise<CompanyRecord | undefined>;
   getMembership(companyId: string, subject: string): Promise<MembershipRecord | undefined>;
+  /** Oldest first. */
+  listMemberships(companyId: string): Promise<MembershipRecord[]>;
 
   // ----- ledger reads (tenant-scoped) -----
   readStock(ctx: TenantContext): Promise<StockRead>;
@@ -147,6 +149,6 @@ export type PortSetup = {
   status?: CompanyStatus;
   shops: Array<{ shopId: string; name?: string }>;
   memberships: Array<{ subject: string; role: Role; status?: "active" | "revoked"; shopIds: string[] }>;
-  linkedNumbers: Array<{ phone: string; shopId: string; subject: string; role: Role }>;
+  linkedNumbers: Array<{ phone: string; shopId: string; subject: string }>;
   stock: FakeSeedStock[];
 };

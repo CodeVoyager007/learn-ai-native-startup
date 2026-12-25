@@ -14,7 +14,7 @@ import {
   type ToolExecutionApi,
 } from "@earendil-works/pi-durable";
 import { obj, str } from "@earendil-works/pi-schema";
-import type { ApprovalLinkInfo, ProposalMode } from "../dsor/types.ts";
+import type { ApprovalLinkInfo, ProposalMode, TenantContext } from "../dsor/types.ts";
 import type { SliceHost } from "./host.ts";
 
 export const APPROVAL_TASK_KIND = "app.slice.approval";
@@ -37,8 +37,8 @@ export type ApprovalTaskInput = {
 
 export type ApprovalTaskState = { phase: "wait" } | { phase: "decide" };
 
-export const REJECTED_TEXT = "The owner rejected this request, so nothing was recorded.";
-export const EXPIRED_TEXT = "This approval link expired before the owner decided. Nothing was recorded.";
+export const REJECTED_TEXT = "This request was rejected, so nothing was recorded.";
+export const EXPIRED_TEXT = "This approval link expired before anyone decided. Nothing was recorded.";
 
 export function approvalTaskInput(link: ApprovalLinkInfo, to: string, companyId: string): ApprovalTaskInput {
   return {
@@ -128,8 +128,9 @@ export function createApprovalTask(host: SliceHost): Task<ApprovalTaskInput, App
 }
 
 /**
- * Creates the approval task from a tool call, records its id on the proposal
- * and queues the link message for the owner.
+ * Creates the approval task from a tool call, records its id on the proposal and queues
+ * the link for the one person it names. Gives the sender's own link, or null when
+ * someone else has to approve: the sender, and the model, then never see it.
  */
 export async function startApprovalTask(args: {
   host: SliceHost;
@@ -138,9 +139,11 @@ export async function startApprovalTask(args: {
   context: Context;
   link: ApprovalLinkInfo;
   to: string;
-  companyId: string;
-}): Promise<void> {
-  const { host, approvalTask, api, context, link, to, companyId } = args;
+  sender: TenantContext;
+  message: (url: string) => string;
+}): Promise<string | null> {
+  const { host, approvalTask, api, context, link, to, sender, message } = args;
+  const { companyId } = sender;
   const taskId = await api.createTask(
     approvalTask,
     approvalTaskInput(link, to, companyId),
@@ -150,13 +153,16 @@ export async function startApprovalTask(args: {
   const proposal = await host.adapter.getProposal(companyId, link.proposalId);
   if (proposal !== undefined) {
     proposal.taskId = Number(taskId);
+    proposal.conversation = host.config.conversation;
     await host.adapter.saveProposal(proposal);
   }
+  const own = link.approver === sender.subject;
   await host.appendOutbox({
-    to,
+    to: own ? to : ((await host.config.phoneOf(link.approver)) ?? ""),
     proposalId: link.proposalId,
     kind: "draft_link",
-    text: link.url,
+    text: message(link.url),
     dedupeKey: `draft_link:${link.proposalId}:v${link.version}`,
   });
+  return own ? link.url : null;
 }

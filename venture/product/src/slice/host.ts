@@ -4,9 +4,10 @@
  * durable outbox (what would be sent to the owner's WhatsApp number).
  */
 import type { Door } from "../dsor/door.ts";
-import type { FakeAdapter } from "../dsor/fake-adapter.ts";
+import type { DsorPort } from "../dsor/port.ts";
 import { formatBillRecorded, formatReturnConfirmed } from "./format.ts";
-import type { OutboxKind, OutboxMessage, SliceConfig } from "./protocol.ts";
+import type { RecordedPhotoRead } from "./photo-reader.ts";
+import type { OutboxKind, OutboxMessage } from "./protocol.ts";
 
 export type OutboxState = {
   messages: OutboxMessage[];
@@ -26,15 +27,36 @@ export type ApprovalCompletion = {
   text: string;
 };
 
+/** What a conversation knows about its shop. Fixed values in tests, live ones on WhatsApp. */
+export type HostConfig = {
+  readonly companyId: string;
+  readonly asOf: string;
+  readonly withinDays?: number;
+  /** This object's name, so the app can find the task that waits for a decision. */
+  readonly conversation: string;
+  readPhoto(photoRef: string): Promise<RecordedPhotoRead | undefined>;
+  phoneOf(subject: string): Promise<string | null>;
+};
+
+const KEEP_MESSAGES = 100;
+const KEEP_KEYS = 500;
+
 export type SliceHostOptions = {
+  /** True where messages really go to WhatsApp. */
+  sends: boolean;
+  onAppend: () => void;
   outbox: OutboxState;
   persistOutbox: (state: OutboxState) => void | Promise<void>;
   now: () => number;
 };
 
 export class SliceHost {
-  #config: SliceConfig | undefined;
-  #adapter: FakeAdapter | undefined;
+  #config: HostConfig | undefined;
+  #adapter: DsorPort | undefined;
+  readonly #sends: boolean;
+  readonly #onAppend: () => void;
+  /** The incoming message being answered. */
+  turn: string | undefined;
   #door: Door | undefined;
   #outbox: OutboxState;
   #persistOutbox: (state: OutboxState) => void | Promise<void>;
@@ -50,20 +72,22 @@ export class SliceHost {
     };
     this.#persistOutbox = options.persistOutbox;
     this.#now = options.now;
+    this.#sends = options.sends;
+    this.#onAppend = options.onAppend;
   }
 
-  setRuntime(config: SliceConfig, adapter: FakeAdapter, door: Door): void {
+  setRuntime(config: HostConfig, adapter: DsorPort, door: Door): void {
     this.#config = config;
     this.#adapter = adapter;
     this.#door = door;
   }
 
-  get config(): SliceConfig {
+  get config(): HostConfig {
     if (this.#config === undefined) throw new Error("Slice conversation is not configured.");
     return this.#config;
   }
 
-  get adapter(): FakeAdapter {
+  get adapter(): DsorPort {
     if (this.#adapter === undefined) throw new Error("Slice conversation is not configured.");
     return this.#adapter;
   }
@@ -83,7 +107,8 @@ export class SliceHost {
   }
 
   async appendOutbox(input: OutboxAppendInput): Promise<void> {
-    if (this.#outbox.keys.includes(input.dedupeKey)) return;
+    // Nobody to tell: that person has no linked number, and finds it in the app.
+    if (input.to === "" || this.#outbox.keys.includes(input.dedupeKey)) return;
     const message: OutboxMessage = {
       id: crypto.randomUUID(),
       at: this.#now(),
@@ -91,13 +116,28 @@ export class SliceHost {
       proposalId: input.proposalId,
       kind: input.kind,
       text: input.text,
+      ...(this.turn === undefined ? {} : { turn: this.turn }),
+      ...(this.#sends ? { delivery: "waiting" as const } : {}),
     };
     this.#outbox.messages.push(message);
     this.#outbox.keys.push(input.dedupeKey);
-    await this.#persist({
-      messages: this.#outbox.messages.map((m) => ({ ...m })),
-      keys: [...this.#outbox.keys],
-    });
+    if (this.#sends) {
+      this.#outbox.messages = this.#outbox.messages.filter((m, i, all) => m.delivery === "waiting" || i >= all.length - KEEP_MESSAGES);
+      this.#outbox.keys = this.#outbox.keys.slice(-KEEP_KEYS);
+    }
+    await this.#save();
+    this.#onAppend();
+  }
+
+  async setDelivery(id: string, delivery: OutboxMessage["delivery"]): Promise<void> {
+    const message = this.#outbox.messages.find((m) => m.id === id);
+    if (message === undefined) return;
+    message.delivery = delivery;
+    await this.#save();
+  }
+
+  #save(): Promise<void> {
+    return this.#persist({ messages: this.#outbox.messages.map((m) => ({ ...m })), keys: [...this.#outbox.keys] });
   }
 
   #persist(state: OutboxState): Promise<void> {

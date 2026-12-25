@@ -1,0 +1,136 @@
+/** The signed-in app and the approval page: one small page, no framework. Data is only ever set as text. */
+
+const STYLE = `
+:root{color-scheme:light dark}*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem}
+section{border:1px solid #8886;border-radius:.5rem;padding:1rem;margin:1rem 0}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5rem}
+input,select,button{font:inherit;padding:.5rem;margin:.2rem 0;max-width:100%}
+label{display:block;margin:.4rem 0}label input,label select{display:block;width:100%}
+button{cursor:pointer;margin-right:.5rem}.check{outline:2px solid #c60}
+.note{min-height:1.5rem;font-weight:600;white-space:pre-wrap}ul{padding-left:1.2rem}`;
+
+const SCRIPT = `
+const main=document.querySelector("main"),note=document.querySelector(".note"),query=new URLSearchParams(location.search);
+const say=(text)=>{note.textContent=text||""};
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props||{});e.append(...kids);return e}
+async function call(path,body){
+  const r=await fetch(path,body===undefined?{}:{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(data.error||data.message||"That did not work."),{status:r.status});
+  return data;
+}
+const api=(path,body)=>call("/api/v1"+path,body);
+function button(text,run){const b=el("button",{type:"button",textContent:text});b.onclick=async()=>{b.disabled=true;say("");try{await run()}catch(e){say(e.message)}finally{b.disabled=false}};return b}
+function form(fields,text,run){
+  const f=el("form"),inputs={};
+  for(const [name,label,props,options] of fields){
+    const i=options?el("select",{},...options.map(o=>el("option",{value:o,textContent:o}))):el("input",Object.assign({required:true},props));
+    inputs[name]=i;f.append(el("label",{textContent:label},i));
+  }
+  const b=el("button",{textContent:text});f.append(b);
+  f.onsubmit=async(e)=>{e.preventDefault();b.disabled=true;say("");try{await run(Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,i.value])))}catch(x){say(x.message)}finally{b.disabled=false}};
+  return f;
+}
+const box=(title,...kids)=>el("section",{},el("h2",{textContent:title}),...kids);
+const list=(items)=>el("ul",{},...items.map(i=>el("li",{},...[].concat(i))));
+
+function signIn(){
+  const email=["email","Email",{type:"email",autocomplete:"email"}];
+  main.replaceChildren(
+    box("Sign in",form([email,["password","Password",{type:"password",autocomplete:"current-password"}]],"Sign in",async v=>{await call("/api/auth/sign-in/email",v);start()})),
+    box("New here?",form([["name","Your name",{autocomplete:"name"}],email,["password","Password, at least 10 characters",{type:"password",minLength:10,autocomplete:"new-password"}]],"Create account",async v=>{await call("/api/auth/sign-up/email",v);start()})));
+}
+function noCompany(){
+  const invite=query.get("invite");
+  main.replaceChildren(invite
+    ?box("You are invited to a shop",button("Join the shop",async()=>{await api("/invitations/accept",{invitationId:invite});history.replaceState(null,"","/app");query.delete("invite");start()}))
+    :box("Set up your shop",form([["name","Shop name, as it is printed on your bills",{maxLength:100}]],"Create shop",async v=>{await api("/company",v);start()})),signOut());
+}
+const signOut=()=>button("Sign out",async()=>{await call("/api/auth/sign-out",{});location.assign("/app")});
+
+async function home(me){
+  main.replaceChildren(el("p",{textContent:me.company+" · "+me.name+" · "+me.role}));
+  const add=(e)=>main.append(e);
+  const stock=await api("/expiring-stock");
+  const row=i=>i.medicine+", batch "+i.batch+", "+i.quantity+" pcs, expires "+i.expiry+", Rs "+i.lineValuePkr;
+  add(box("Expires within "+stock.withinDays+" days",stock.items.length?list(stock.items.map(row)):el("p",{textContent:"Nothing."}),
+    ...(stock.notForSale.length?[el("h2",{textContent:"Expired, not for sale"}),list(stock.notForSale.map(row))]:[])));
+  if(me.role!=="viewer"){
+    const {approvals}=await api("/approvals");
+    add(box("Waiting for approval",approvals.length?list(approvals.map(a=>[a.title+" ",me.role==="reviewer"&&a.sentByYou?"(you sent this, so the owner decides)":button("Check it",async()=>{location.assign((await api("/approvals/"+a.proposalId+"/link",{})).url)})])):el("p",{textContent:"Nothing."})));
+    const found=el("div");
+    add(box("Monthly return drafts",button("Show drafts",async()=>{const {drafts}=await api("/return-drafts",{});found.replaceChildren(drafts.length?list(drafts.map(d=>el("a",{href:d.url,textContent:(d.distributor||"Distributor not known")+", "+d.batches+" batches"}))):el("p",{textContent:"No drafts are waiting."}))}),
+      ...(me.role==="owner"?[button("Prepare this month's drafts",async()=>{const r=await api("/expiry-run",{});say("Started for "+r.period+". The drafts show here in a minute.")})]:[]),found));
+  }
+  const code=el("p");
+  add(box("WhatsApp",el("p",{textContent:!me.whatsapp?"WhatsApp is not set up yet.":me.phoneEnding?"Linked to the number ending "+me.phoneEnding+".":"No number is linked."}),
+    ...(me.whatsapp?[button("Link my number",async()=>{const r=await api("/whatsapp/link-code",{});code.textContent="From your phone, send this to our WhatsApp number within 10 minutes: LINK "+r.code+". By sending it you agree to get messages about your shop. Send STOP at any time to end them."})]:[]),
+    ...(me.phoneEnding?[button("Unlink",async()=>{await api("/whatsapp/unlink",{});start()})]:[]),code));
+  if(me.role==="owner"){
+    const {members}=await api("/members"),roles=["viewer","reviewer","owner"],link=el("p");
+    add(box("People",list(members.map(m=>[m.name+" ("+m.email+"), "+m.role+" ",...(m.email===me.email?[]:[...roles.filter(r=>r!==m.role).map(role=>button("Make "+role,async()=>{await api("/members/role",{userId:m.userId,role});start()})),button("Remove",async()=>{if(confirm("Remove "+m.name+"?")){await api("/members/remove",{userId:m.userId});start()}})])])),
+      form([["email","Invite by email",{type:"email"}],["role","Role",null,roles]],"Make invitation link",async v=>{link.textContent="Send them this link: "+(await api("/invitations",v)).url}),link));
+    add(box("Shop name",form([["name","Name, as it is printed on your bills",{value:me.company,maxLength:100}]],"Save",async v=>{await api("/settings",v);start()})));
+  }
+  add(signOut());
+}
+
+async function approval(token){
+  const {view}=await api("/approvals/open",{token});
+  const done=async(body)=>{const r=await api("/approvals/decide",Object.assign({token},body));main.replaceChildren(el("p",{className:"note",textContent:r.message||(r.status==="approved"?"Approved.":"Rejected. Nothing was recorded.")}),el("a",{href:"/app",textContent:"Back to the app"}))};
+  const reject=button("Reject",()=>done({decision:"reject"}));
+  if(view.returnLine){
+    const n=el("input",{type:"number",min:1,value:view.returnLine.quantity});
+    return main.replaceChildren(box("Return batch "+view.returnLine.batch,el("label",{textContent:"Quantity"},n),button("Approve",()=>done({decision:"approve",returnQuantity:Number(n.value)})),reject));
+  }
+  const bill=view.bill,fields=[["medicine","Medicine","text"],["batch","Batch","text"],["expiry","Expiry","date"],["quantity","Quantity","number"],["unitPricePkr","Price of one (Rs)","text"]];
+  const lines=bill.lines.map(line=>{
+    const inputs={};
+    const node=box("Line "+line.lineNo,...fields.map(([key,label,type])=>{
+      const doubt=(line.uncertainFields||[]).includes(key)||line[key]===null;
+      inputs[key]=el("input",{type,value:line[key]??"",className:doubt?"check":""});
+      return el("label",{textContent:label+(doubt?" (please check)":"")},inputs[key]);
+    }));
+    return {node,read:()=>({lineNo:line.lineNo,medicine:inputs.medicine.value,batch:inputs.batch.value,expiry:inputs.expiry.value,quantity:Number(inputs.quantity.value),unitPricePkr:inputs.unitPricePkr.value})};
+  });
+  main.replaceChildren(el("p",{textContent:(bill.distributor||"Distributor not read")+", bill "+(bill.invoiceNumber||"not read")+", "+(bill.billDate||"date not read")}),
+    el("p",{textContent:"Check every line against the paper bill. Nothing is recorded until you approve."}),...lines.map(l=>l.node),
+    button("Approve",()=>done({decision:"approve",lines:lines.map(l=>l.read())})),reject);
+}
+
+async function start(){
+  try{
+    const me=await api("/me");
+    const next=query.get("next");
+    if(next&&/^\\/(approvals|expiry-return\\/review)\\?token=[\\w.~%-]+$/.test(next))return location.replace(next);
+    const token=location.pathname==="/approvals"&&query.get("token");
+    await (token?approval(token):home(me));
+  }catch(e){
+    if(e.status===401)return signIn();
+    if(e.status===403&&location.pathname==="/app")return noCompany();
+    main.replaceChildren(el("a",{href:"/app",textContent:"Go to the app"}));say(e.message);
+  }
+}
+start();`;
+
+export function appPage(): Response {
+  const nonce = crypto.randomUUID();
+  return new Response(
+    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expiry tracking</title><style nonce="${nonce}">${STYLE}</style>
+<h1>Expiry tracking</h1><p class="note" role="status"></p><main>Loading…</main><script nonce="${nonce}">${SCRIPT}</script></html>`,
+    {
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        // The address can hold an approval link, so it never leaves this site.
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "content-security-policy":
+          `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; ` +
+          "form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      },
+    },
+  );
+}

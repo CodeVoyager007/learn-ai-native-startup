@@ -23,7 +23,7 @@ export function createReadBillPhotoTool(host: SliceHost) {
       }
       const recorded =
         job.photoRef !== null && job.photoRef !== ""
-          ? host.config.photoReads[job.photoRef]
+          ? await host.config.readPhoto(job.photoRef)
           : undefined;
       const read = toRecordedBillRead(recorded ?? { is_bill: false, lines: [] });
       return {

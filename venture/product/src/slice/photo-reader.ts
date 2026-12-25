@@ -25,6 +25,7 @@ export type RecordedPhotoRead = {
   distributor?: string | null;
   invoiceNumber?: string | null;
   billDate?: string | null;
+  billedTo?: string | null;
   lines: RecordedPhotoLine[];
 };
 
@@ -34,6 +35,7 @@ export function toRecordedBillRead(read: RecordedPhotoRead): RecordedBillRead {
     distributor: read.distributor ?? null,
     invoiceNumber: read.invoiceNumber ?? null,
     billDate: read.billDate ?? null,
+    billedTo: read.billedTo ?? null,
     lines: (read.lines ?? []).map((line, index) => ({
       lineNo: line.lineNo ?? index + 1,
       medicine: line.medicine ?? null,

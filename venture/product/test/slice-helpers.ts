@@ -29,6 +29,7 @@ import {
   TEST_SHOP_ID,
 } from "./slice-fixtures.ts";
 
+const OWNER_SIGNED_IN = { companyId: TEST_COMPANY_ID, subject: TEST_OWNER_SUBJECT };
 export const SLICE_BASE_CLOCK_MS = Date.parse("2026-12-24T09:00:00.000Z");
 
 export function makeConfig(overrides: Partial<SliceConfig> = {}): SliceConfig {
@@ -86,9 +87,9 @@ export function sendSliceMessage(
 
 export function submitSliceApproval(
   stub: SliceRpc,
-  input: SubmitApprovalRpcInput,
+  input: Omit<SubmitApprovalRpcInput, "signedIn">,
 ): Promise<SubmitApprovalRpcResult> {
-  return stub.submitApproval(input);
+  return stub.submitApproval({ ...input, signedIn: OWNER_SIGNED_IN });
 }
 
 export function resendSliceApproval(
@@ -99,7 +100,7 @@ export function resendSliceApproval(
 }
 
 export function openSliceLink(stub: SliceRpc, token: string): Promise<OpenApprovalResult> {
-  return stub.openApprovalLink({ token });
+  return stub.openApprovalLink({ token, signedIn: OWNER_SIGNED_IN });
 }
 
 export function setSliceHook(stub: SliceRpc, hook: FakeHook | null): Promise<{ ok: true }> {

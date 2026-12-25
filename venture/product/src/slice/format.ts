@@ -92,11 +92,21 @@ function formatDraftLine(line: PhotoLineDraft): string {
   return `- ${line.lineNo}. ${medicine} — batch ${batch} — expires ${expiry} — qty ${quantity} — ${price}${check}`;
 }
 
-export function formatDraftRead(draft: BillDraft | null, linkUrl: string): string {
+export const OWNER_ASKED = "The shop's owner has been asked to approve it.";
+
+export function formatReturnProposed(line: { quantity: number; batch: string; medicine: string }, linkUrl: string | null): string {
+  return (
+    `Return of ${line.quantity} of batch ${line.batch} (${line.medicine}) is waiting for ${linkUrl === null ? "approval" : "your confirmation"}. ` +
+    (linkUrl === null ? OWNER_ASKED : `Confirm here: ${linkUrl}`)
+  );
+}
+
+export function formatDraftRead(draft: BillDraft | null, linkUrl: string | null): string {
+  const next = linkUrl === null ? OWNER_ASKED : `Confirm or correct here: ${linkUrl}`;
   if (draft === null) {
     return (
       "I read the bill photo but could not keep a draft. Nothing was recorded.\n" +
-      `Confirm or correct here: ${linkUrl}`
+      next
     );
   }
   return [
@@ -107,6 +117,6 @@ export function formatDraftRead(draft: BillDraft | null, linkUrl: string): strin
     ...draft.lines.map(formatDraftLine),
     "",
     "Please check every line against the paper bill before confirming.",
-    `Confirm or correct here: ${linkUrl}`,
+    next,
   ].join("\n");
 }

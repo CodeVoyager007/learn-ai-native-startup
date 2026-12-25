@@ -7,6 +7,7 @@ import type {
   EditableLine,
   OpenApprovalResult,
   RefusalLogEntry,
+  SignedIn,
   StockBatch,
   StockClass,
   StoreSnapshot,
@@ -52,7 +53,26 @@ export type OutboxKind =
   | "info"
   | "refusal";
 
+/**
+ * What happened to a WhatsApp send. "sending" is saved before the call, so after a crash the
+ * message is "unknown" and is never sent again. "held": the person has not written in 24 hours.
+ */
+export type Delivery = "waiting" | "sending" | "sent" | "held" | "refused" | "unknown";
+
+export type WhatsAppInput = {
+  messageId: string;
+  from: string;
+  text: string;
+  photo?: { bytes: Uint8Array; mime: string };
+};
+
+export type IssueLinkInput = { signedIn: SignedIn; proposalId: string };
+
 export type OutboxMessage = {
+  /** Set only where messages really go to WhatsApp. */
+  delivery?: Delivery;
+  /** The incoming message this answers. */
+  turn?: string;
   id: string;
   at: number;
   to: string;
@@ -63,6 +83,8 @@ export type OutboxMessage = {
 
 export type SubmitApprovalRpcInput = {
   token: string;
+  /** From the tenant module, never from the request. */
+  signedIn: SignedIn;
   decision: "approve" | "reject";
   lines?: readonly EditableLine[];
   returnQuantity?: number;
@@ -80,7 +102,7 @@ export type ResendApprovalRpcInput = {
 };
 
 export type ResendApprovalRpcResult =
-  | { ok: true; reply: string; token: string }
+  | { ok: true; reply: string; token: string; url: string }
   | { ok: false; error: DoorError };
 
 export type AdvanceClockInput = { ms: number };
@@ -111,9 +133,11 @@ export type SliceStateView = {
 export type SliceRpc = {
   configure(config: SliceConfig): Promise<{ ok: true }>;
   receiveMessage(input: ReceiveMessageInput): Promise<ReceiveMessageResult>;
-  openApprovalLink(input: { token: string }): Promise<OpenApprovalResult>;
+  openApprovalLink(input: { token: string; signedIn: SignedIn }): Promise<OpenApprovalResult>;
   submitApproval(input: SubmitApprovalRpcInput): Promise<SubmitApprovalRpcResult>;
   resendApproval(input: ResendApprovalRpcInput): Promise<ResendApprovalRpcResult>;
+  receiveWhatsApp(input: WhatsAppInput): Promise<void>;
+  issueApprovalLink(input: IssueLinkInput): Promise<ResendApprovalRpcResult>;
   advanceClock(input: AdvanceClockInput): Promise<{ nowMs: number }>;
   describeState(): Promise<SliceStateView>;
   testSetStoreHook(input: { hook: FakeHook | null }): Promise<{ ok: true }>;

@@ -21,7 +21,7 @@ function seedA(): PortSetup {
     name: "Company A (made-up)",
     shops: [{ shopId: A.shopId, name: "Shop A (made-up)" }],
     memberships: [{ subject: A.subject, role: "owner", shopIds: [A.shopId] }],
-    linkedNumbers: [{ phone: A.phone, shopId: A.shopId, subject: A.subject, role: "owner" }],
+    linkedNumbers: [{ phone: A.phone, shopId: A.shopId, subject: A.subject }],
     stock: [
       { shopId: A.shopId, medicine: "Shared Name (made-up)", batch: "SHARED-BATCH", expiry: "2027-01-05", quantity: 12, unitPricePkr: "85.00" },
     ],
@@ -34,7 +34,7 @@ function seedB(): PortSetup {
     name: "Company B (made-up)",
     shops: [{ shopId: B.shopId, name: "Shop B (made-up)" }],
     memberships: [{ subject: B.subject, role: "owner", shopIds: [B.shopId] }],
-    linkedNumbers: [{ phone: B.phone, shopId: B.shopId, subject: B.subject, role: "owner" }],
+    linkedNumbers: [{ phone: B.phone, shopId: B.shopId, subject: B.subject }],
     stock: [
       { shopId: B.shopId, medicine: "Shared Name (made-up)", batch: "SHARED-BATCH", expiry: "2027-01-05", quantity: 12, unitPricePkr: "85.00" },
     ],

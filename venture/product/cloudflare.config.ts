@@ -19,6 +19,10 @@ export default defineConfig({
         worker: "expiry-tracking",
         exportName: "SliceWorker",
       }),
+      WHATSAPP_INBOX: bindings.durableObject({
+        worker: "expiry-tracking",
+        exportName: "WhatsAppInbox",
+      }),
       EXPIRY_COORDINATOR: bindings.durableObject({
         worker: "expiry-tracking",
         exportName: "ExpiryCoordinator",
@@ -34,7 +38,7 @@ export default defineConfig({
         exportName: "ExpiryAdminWorkflow",
       }),
       EXPIRY_OUTBOX: bindings.queue({ name: "expiry-tracking-outbox" }),
-      // The secrets are listed in src/expiry-run/runtime.ts and must not be declared here:
+      // The secrets are listed in src/expiry-run/runtime.ts and src/customer/runtime.ts, and must not be declared here:
       // a declared secret is loaded from .dev.vars into every test, and the Neon contract
       // tests empty the database they are given.
     },
@@ -51,6 +55,7 @@ export default defineConfig({
       PiWorker: exports.durableObject({ storage: "sqlite" }),
       SdkWorker: exports.durableObject({ storage: "sqlite" }),
       SliceWorker: exports.durableObject({ storage: "sqlite" }),
+      WhatsAppInbox: exports.durableObject({ storage: "sqlite" }),
       ExpiryCoordinator: exports.durableObject({ storage: "sqlite" }),
       ExpiryReturnWorkflow: exports.workflow({ name: "expiry-return" }),
       ExpiryAdminWorkflow: exports.workflow({ name: "expiry-admin" }),

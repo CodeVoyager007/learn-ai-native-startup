@@ -6,6 +6,7 @@
 import { defineTool, type Task } from "@earendil-works/pi-durable";
 import { int, obj, str } from "@earendil-works/pi-schema";
 import { startApprovalTask, type ApprovalTaskInput, type ApprovalTaskState } from "../slice/approval-task.ts";
+import { formatReturnProposed } from "../slice/format.ts";
 import type { SliceHost } from "../slice/host.ts";
 import { SliceJobDoc } from "../slice/state.ts";
 
@@ -47,14 +48,15 @@ export function createRecordReturnTool(
           ],
         };
       }
-      await startApprovalTask({
+      const linkUrl = await startApprovalTask({
         host,
         approvalTask,
         api,
         context,
         link: data.link,
         to: job.from,
-        companyId: config.companyId,
+        sender: resolved.tenant,
+        message: (url) => formatReturnProposed(data.line, url),
       });
       return {
         output: [
@@ -64,7 +66,7 @@ export function createRecordReturnTool(
               ok: true,
               status: "proposal_saved",
               proposalId: data.proposalId,
-              linkUrl: data.link.url,
+              linkUrl,
               line: data.line,
             }),
           },

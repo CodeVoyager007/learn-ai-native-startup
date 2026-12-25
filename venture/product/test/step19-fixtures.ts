@@ -35,7 +35,7 @@ export async function makeWorld(companyId: string, options: { emptyShelf?: boole
     shops: [{ shopId: SHOP }],
     memberships: [
       { subject: OWNER, role: "owner", shopIds: [SHOP] },
-      { subject: "demo-staff", role: "staff", shopIds: [SHOP] },
+      { subject: "demo-viewer", role: "viewer", shopIds: [SHOP] },
     ],
     linkedNumbers: [],
     stock: options.emptyShelf ? [] : [row("DEMO-OLD", "2026-12-20", 3), row("DEMO-EDGE", "2027-01-31", 2), row("DEMO-LATE", "2027-02-01", 9)],
@@ -64,6 +64,7 @@ export async function makeWorld(companyId: string, options: { emptyShelf?: boole
   const webhookSecret = crypto.getRandomValues(new Uint8Array(32));
   const runtime: ExpiryRuntime = {
     store, door, signer, now: () => clock.now,
+    signedIn: async (request) => (request.headers.get("cookie") === "made-up-owner" ? { companyId, subject: OWNER } : null),
     webhookSecretFor: async (id) => (id === companyId ? webhookSecret : null),
   };
   return { companyId, adapter, store, runtime, webhookSecret, clock, tenant };

@@ -13,9 +13,9 @@ const MESSAGES: Record<DraftDecision["status"], { http: number; text: string }> 
   approved: { http: 200, text: "Approved and recorded. Nothing has been sent to the distributor, and your stock is unchanged." },
   rejected: { http: 200, text: "Rejected and recorded. Nothing has been sent." },
   nothing_left: { http: 200, text: "These batches are no longer in stock, so there is nothing to return." },
-  stale_rebuilt: { http: 409, text: "Your stock changed, so the draft was rebuilt and not approved. Send a message in the chat for a new link." },
+  stale_rebuilt: { http: 409, text: "Your stock changed, so the draft was rebuilt and not approved. Get a new link in the app or the chat." },
   already_decided: { http: 409, text: "This draft is already closed." },
-  link_not_valid: { http: 403, text: "This link no longer works. Send a message in the chat for a new one." },
+  link_not_valid: { http: 403, text: "This link no longer works. Get a new one in the app or the chat." },
   forbidden: { http: 403, text: "You cannot decide this draft." },
 };
 
@@ -31,7 +31,7 @@ function page(status: number, body: string): Response {
       headers: {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "no-store",
-        "referrer-policy": "no-referrer",
+        "referrer-policy": "same-origin",
         "content-security-policy": "default-src 'none'; form-action 'self'; frame-ancestors 'none'",
       },
     },
@@ -52,17 +52,26 @@ function reviewForm(draft: ReturnDraftRecord, token: string): string {
 
 async function review(request: Request, runtime: ExpiryRuntime, relay: Relay): Promise<Response> {
   const answer = (status: DraftDecision["status"]) => page(MESSAGES[status].http, `<p>${MESSAGES[status].text}</p>`);
+  const { origin, pathname, searchParams } = new URL(request.url);
   if (request.method === "GET") {
-    const token = new URL(request.url).searchParams.get("token") ?? "";
-    const opened = await openReturnDraft(runtime, token);
+    const token = searchParams.get("token") ?? "";
+    const person = await runtime.signedIn(request);
+    if (person === null) {
+      const next = `${pathname}?token=${encodeURIComponent(token)}`;
+      return new Response(null, { status: 303, headers: { location: `/app?next=${encodeURIComponent(next)}`, "cache-control": "no-store" } });
+    }
+    const opened = await openReturnDraft(runtime, token, person);
     return opened.status === "open" ? page(200, reviewForm(opened.draft, token)) : answer(opened.status);
   }
   if (request.method !== "POST") return new Response(null, { status: 405 });
+  if (request.headers.get("origin") !== origin) return page(403, "<p>That request came from another site.</p>");
+  const person = await runtime.signedIn(request);
+  if (person === null) return page(401, "<p>Please sign in, then open the link again.</p>");
   const form = new URLSearchParams(await request.text());
   const token = form.get("token") ?? "";
   const decision = form.get("decision");
   if (decision !== "approve" && decision !== "reject") return page(400, "<p>Choose approve or reject.</p>");
-  const { status } = await decideReturnDraft(runtime, token, decision);
+  const { status } = await decideReturnDraft(runtime, token, decision, person);
   if (status === "approved" || status === "rejected" || status === "nothing_left") {
     const verified = await runtime.signer.verify(token, runtime.now());
     if (verified.ok) relay(verified.payload.cid);
