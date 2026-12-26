@@ -18,3 +18,9 @@
 {"id": 18, "kind": "no tool", "request": "Write a short thank-you message to my distributor for quick delivery.", "expect": [null]}
 {"id": 19, "kind": "ambiguous", "request": "Is my stock okay?", "expect": ["list_expiring_stock", "get_stock_value_at_risk"]}
 {"id": 20, "kind": "ambiguous", "request": "Send the old medicines back.", "expect": ["list_expiring_stock", null]}
+{"id": 21, "kind": "one tool", "request": "Show me the lines of the waiting bill bill-demo-1 so I can check them against the paper.", "expect": ["review_waiting_bill"]}
+{"id": 22, "kind": "one tool", "request": "On bill bill-demo-1 the expiry of ORS Sachet is wrong. Flag that line.", "expect": ["mark_bill_line"]}
+{"id": 23, "kind": "one tool", "request": "I have checked bill bill-demo-1 and it is all fine, let me approve it.", "expect": ["get_approval_link"]}
+{"id": 24, "kind": "one tool", "request": "Don't open the screen. List every line of the waiting bill bill-demo-1 as text.", "expect": ["list_bill_lines"]}
+{"id": 25, "kind": "one tool", "request": "Flag DEMO Antacid on bill bill-demo-1, the quantity is wrong.", "expect": ["mark_bill_line"]}
+{"id": 26, "kind": "one tool", "request": "Open the check screen for bill bill-demo-1.", "expect": ["review_waiting_bill"]}

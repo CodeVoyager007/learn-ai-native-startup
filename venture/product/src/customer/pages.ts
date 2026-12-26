@@ -1,4 +1,5 @@
-/** The signed-in app and the approval page: one small page, no framework. Data is only ever set as text. */
+/** The signed-in app and the approval page: one small page. Data is only ever set as text. */
+import { SCREEN_CSS, SIGNED_PAGE_SCRIPT } from "../screens/screens.generated.ts";
 
 const STYLE = `
 :root{color-scheme:light dark}*{box-sizing:border-box}
@@ -92,26 +93,15 @@ async function home(me){
 }
 
 async function approval(token){
-  const {view}=await api("/approvals/open",{token});
+  const {view,marks}=await api("/approvals/open",{token});
   const done=async(body)=>{const r=await api("/approvals/decide",Object.assign({token},body));main.replaceChildren(el("p",{className:"note",textContent:r.message||(r.status==="approved"?"Approved.":"Rejected. Nothing was recorded.")}),el("a",{href:"/app",textContent:"Back to the app"}))};
   const reject=button("Reject",()=>done({decision:"reject"}));
   if(view.returnLine){
     const n=el("input",{type:"number",min:1,value:view.returnLine.quantity});
     return main.replaceChildren(box("Return batch "+view.returnLine.batch,el("label",{textContent:"Quantity"},n),button("Approve",()=>done({decision:"approve",returnQuantity:Number(n.value)})),reject));
   }
-  const bill=view.bill,fields=[["medicine","Medicine","text"],["batch","Batch","text"],["expiry","Expiry","date"],["quantity","Quantity","number"],["unitPricePkr","Price of one (Rs)","text"]];
-  const lines=bill.lines.map(line=>{
-    const inputs={};
-    const node=box("Line "+line.lineNo,...fields.map(([key,label,type])=>{
-      const doubt=(line.uncertainFields||[]).includes(key)||line[key]===null;
-      inputs[key]=el("input",{type,value:line[key]??"",className:doubt?"check":""});
-      return el("label",{textContent:label+(doubt?" (please check)":"")},inputs[key]);
-    }));
-    return {node,read:()=>({lineNo:line.lineNo,medicine:inputs.medicine.value,batch:inputs.batch.value,expiry:inputs.expiry.value,quantity:Number(inputs.quantity.value),unitPricePkr:inputs.unitPricePkr.value})};
-  });
-  main.replaceChildren(el("p",{textContent:(bill.distributor||"Distributor not read")+", bill "+(bill.invoiceNumber||"not read")+", "+(bill.billDate||"date not read")}),
-    el("p",{textContent:"Check every line against the paper bill. Nothing is recorded until you approve."}),...lines.map(l=>l.node),
-    button("Approve",()=>done({decision:"approve",lines:lines.map(l=>l.read())})),reject);
+  // The bill itself is the same React screen people see in Claude and ChatGPT (src/screens/).
+  billScreen.showBill(main,{bill:view.bill,marks,onDecide:done});
 }
 
 async function start(){
@@ -131,12 +121,13 @@ async function start(){
 }
 start();`;
 
-export function appPage(): Response {
+/** The approval page also carries the bill screen, which the other pages do not need. */
+export function appPage(withBillScreen = false): Response {
   const nonce = crypto.randomUUID();
   return new Response(
     `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Expiry tracking</title><style nonce="${nonce}">${STYLE}</style>
-<h1>Expiry tracking</h1><p class="note" role="status"></p><main>Loading…</main><script nonce="${nonce}">${SCRIPT}</script></html>`,
+<title>Expiry tracking</title><style nonce="${nonce}">${STYLE}${withBillScreen ? SCREEN_CSS : ""}</style>
+<h1>Expiry tracking</h1><p class="note" role="status"></p><main>Loading…</main>${withBillScreen ? `<script nonce="${nonce}">${SIGNED_PAGE_SCRIPT}</script>` : ""}<script nonce="${nonce}">${SCRIPT}</script></html>`,
     {
       headers: {
         "content-type": "text/html; charset=utf-8",

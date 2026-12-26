@@ -9,7 +9,7 @@ export const getApprovalLinkTool = sharedTool({
   op: "resend_approval",
   description:
     "Gives the signed page where the signed-in person can check and approve or reject one waiting bill or return. A new link cancels the earlier one. " +
-    "Use after list_pending_approvals or propose_return, when the person wants to review or approve an item. " +
+    "Use after list_pending_approvals or propose_return, when the person wants to approve or correct an item, or to open a return. Not for only looking at a bill's lines: use review_waiting_bill or list_bill_lines. " +
     "Do not say an item is approved: approving never happens in the chat, only on that page. The link works only for this person, for 24 hours.",
   readOnly: false,
   input: z.strictObject({

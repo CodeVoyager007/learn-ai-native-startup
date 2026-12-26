@@ -11,6 +11,7 @@ Expiry tracking for small independent medical stores. The MVP slice is **slice A
 - `zod` 4.x (installed 4.6.7)
 - `better-auth` 1.7.32, exact (founder approved, 25 December 2026)
 - `@better-auth/mcp` 1.7.32, exact, and `@modelcontextprotocol/server` 2.4.0, exact (founder approved, 26 December 2026). Move `@better-auth/mcp` only together with `better-auth`
+- `@modelcontextprotocol/ext-apps` 2.2.0, `react` and `react-dom` 19.3.1, exact; for development `@types/react` 19.3.4, `@types/react-dom` 19.3.0 and `playwright-core` 1.66.1, exact (founder approved, 26 December 2026)
 - `cf` 1.0.x (installed 1.0.0)
 - Node 24 (installed 24.22.1)
 
@@ -37,13 +38,21 @@ Do not upgrade or swap these versions without the founder's approval.
   - **Who may do what:** `src/tenant/roles.ts` is the only role table (founder's decision, 25 December 2026). All three roles may send a bill or propose a return. The owner approves anything, a reviewer only what someone else sent, a viewer nothing. An operation not in the table is refused.
   - **Approval links:** each names one person and works only while that person is signed in to that company. The sender and the model never see a link meant for someone else.
   - **WhatsApp (`src/whatsapp/`):** Meta's signature is checked first. One inbox object per phone handles each message ID once. A number is linked with a one-time code from the signed-in app. Free text goes only to someone who wrote in the last 24 hours. A send that cannot be confirmed is never repeated.
+  - **Where it runs:** next to the Neon database in Singapore (`placement` in `cloudflare.config.ts`). One token call makes over 20 database trips, and Claude hangs up after about 10 seconds. If the database moves, move this too.
   - **Database roles:** the account in `DATABASE_URL` can skip row-level security, so every query first switches to `expiry_app` (company records) or `expiry_auth` (sign-in tables), see `src/neon-roles.ts`. Never query without that switch.
   - **Connector (step 21, `src/mcp/`):** a stateless MCP server at `/mcp` for Claude and ChatGPT. The founder's design is in `docs/mcp-tools.md`.
-    - Its five tools are defined once in `src/tools/` with `sharedTool`. The WhatsApp worker takes the name, description and input of `list_expiring_stock` and `propose_return` from the same definitions. Add a tool there, never in `src/mcp/`.
+    - Its tools are defined once in `src/tools/` with `sharedTool`. The WhatsApp worker takes the name, description and input of `list_expiring_stock` and `propose_return` from the same definitions. Add a tool there, never in `src/mcp/`.
     - Each call checks the token, reads the membership from the database, then checks the role table. The token names a person, never a shop.
     - No tool can approve. `get_approval_link` only hands over the signed page.
     - Viewers see expiring-stock prices but not the approvals list or bill amounts (founder's decision, 26 December 2026).
     - Every call logs one line: company, tool, outcome, correlation ID. Never record contents.
+  - **Bill screen (step 22, `src/screens/`, `src/review/`):** the founder's design is in `docs/screens.md`.
+    - One React component, `bill-review.tsx`, is both the screen in Claude and ChatGPT and the bill part of the signed page. Standard MCP Apps API only, never a call that works in one app.
+    - The screen accepts or flags lines. It never approves and never corrects a value. The same check works by text through `list_bill_lines`, which is linked to no screen, and `mark_bill_line`.
+    - `save_bill_line_mark` is hidden from the model and checked like any other tool. Hidden is not protected.
+    - A person's marks live in their own object, named `org:<companyId>:user:<userId>` from the sign-in. It holds item IDs, line numbers and marks, never bill contents.
+    - One answer stays within 24 KB (`RESULT_BUDGET_BYTES`); a longer bill comes in parts.
+    - After changing `src/screens/` or `src/review/lines.ts`, run `npm run build:screens`. Never edit `screens.generated.ts`.
   - **Two membership tables:** Better Auth owns `auth_member`; database triggers copy each change to `memberships`. Change people only through Better Auth.
 - **Accounts holding data:** the founder's Cloudflare account (Worker, Durable Objects, bill photos) and the founder's Neon account (ledger, case files, auth); Google Gemini processes photos and text; WhatsApp (Meta) carries messages. Retention and pilot codes: `../docs/data-permission.md`.
 
@@ -64,10 +73,12 @@ Do not upgrade or swap these versions without the founder's approval.
 
 ## Commands (run in WSL Ubuntu, from `venture/product/`)
 
-- `npm test`: Vitest in the Workers runtime, recorded or scripted model answers, no key.
+- `npm test`: Vitest in the Workers runtime, recorded or scripted model answers, no key; then the screen tests.
+- `npm run test:screens`: the bill screen in a real browser. In WSL it uses Windows' own Node and Edge; on Linux, Chromium.
+- `npm run build:screens`: bundles the screens.
 - Neon tests: `node --env-file=.dev.vars node_modules/vitest/vitest.mjs run --no-file-parallelism test/contract`. They empty the dev branch, so run `node --env-file=.dev.vars scripts/demo-run.mjs seed` afterwards.
-- `node --env-file=.dev.vars scripts/score-tool-selection.mjs`: does the model pick the right connector tool? Twenty requests in `evals/tool-selection.jsonl`, about 90 seconds. Run it after changing a tool's description.
-- `npm run typecheck`: `cf workers types && tsc --noEmit`.
+- `node --env-file=.dev.vars scripts/score-tool-selection.mjs`: does the model pick the right connector tool? The requests are in `evals/tool-selection.jsonl`, about two minutes. Run it after changing a tool's description.
+- `npm run typecheck`: `cf workers types`, then `tsc` for the Worker and for the screens.
 - `npm run types`: regenerate Worker types after a config change.
 - `cf` commands: the agent runs them only with the founder's permission. Secrets are set by the founder in their own terminal.
 

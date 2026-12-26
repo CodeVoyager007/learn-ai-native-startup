@@ -12,5 +12,6 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
+  "exclude": ["src/screens/*.tsx", "test/screens/browser"],
   "include": ["src", "test", "reports", "cloudflare.config.ts", ".cloudflare/types"]
 }

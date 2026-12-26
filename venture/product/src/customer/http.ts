@@ -35,7 +35,7 @@ export async function handleCustomer(request: Request, env: Cloudflare.Env, ctx:
 
   const core = await customerCore(env);
   if (core === null) return null;
-  if (page) return appPage();
+  if (page) return appPage(pathname === APPROVALS_PATH);
   if (pathname === WHATSAPP_PATH) return core.whatsapp === null ? null : handleWhatsApp(request, env, core.whatsapp);
 
   const { auth, close } = openCustomerAuth(env, connect || mcp || CONTINUES.has(pathname));

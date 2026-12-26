@@ -8,7 +8,7 @@ import { sharedTool } from "./shared.ts";
 const NOTE = "Bill amounts are what the AI read from the photo. Nobody has checked them yet.";
 
 /** Null unless every line has a price and quantity, because a part total would mislead. */
-function amountOf(draft: ProposalRecord["draft"]): string | null {
+export function amountOf(draft: ProposalRecord["draft"]): string | null {
   if (!("lines" in draft) || draft.lines.length === 0) return null;
   const values: string[] = [];
   for (const { quantity, unitPricePkr } of draft.lines) {

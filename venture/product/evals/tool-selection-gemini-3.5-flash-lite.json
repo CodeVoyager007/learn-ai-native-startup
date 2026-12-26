@@ -1,8 +1,8 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T08:12:54.936Z",
-  "passed": 20,
-  "of": 20,
+  "at": "2026-12-26T14:41:18.228Z",
+  "passed": 25,
+  "of": 26,
   "results": [
     {
       "id": 1,
@@ -156,8 +156,8 @@
       },
       "got": "propose_return",
       "gotArgs": {
-        "batch": "DEMO-S02",
-        "quantity": 4
+        "quantity": 4,
+        "batch": "DEMO-S02"
       },
       "pass": true
     },
@@ -174,8 +174,8 @@
       },
       "got": "propose_return",
       "gotArgs": {
-        "batch": "AB-77",
-        "quantity": 10
+        "quantity": 10,
+        "batch": "AB-77"
       },
       "pass": true
     },
@@ -252,8 +252,10 @@
         "list_expiring_stock",
         "get_stock_value_at_risk"
       ],
-      "got": "get_stock_value_at_risk",
-      "gotArgs": {},
+      "got": "list_expiring_stock",
+      "gotArgs": {
+        "days": 30
+      },
       "pass": true
     },
     {
@@ -266,6 +268,86 @@
       ],
       "got": "list_expiring_stock",
       "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 21,
+      "kind": "one tool",
+      "request": "Show me the lines of the waiting bill bill-demo-1 so I can check them against the paper.",
+      "expect": [
+        "review_waiting_bill"
+      ],
+      "got": "review_waiting_bill",
+      "gotArgs": {
+        "itemId": "bill-demo-1"
+      },
+      "pass": true
+    },
+    {
+      "id": 22,
+      "kind": "one tool",
+      "request": "On bill bill-demo-1 the expiry of ORS Sachet is wrong. Flag that line.",
+      "expect": [
+        "mark_bill_line"
+      ],
+      "got": "mark_bill_line",
+      "gotArgs": {
+        "medicine": "ORS Sachet",
+        "mark": "flag",
+        "itemId": "bill-demo-1"
+      },
+      "pass": true
+    },
+    {
+      "id": 23,
+      "kind": "one tool",
+      "request": "I have checked bill bill-demo-1 and it is all fine, let me approve it.",
+      "expect": [
+        "get_approval_link"
+      ],
+      "got": "list_pending_approvals",
+      "gotArgs": {},
+      "pass": false
+    },
+    {
+      "id": 24,
+      "kind": "one tool",
+      "request": "Don't open the screen. List every line of the waiting bill bill-demo-1 as text.",
+      "expect": [
+        "list_bill_lines"
+      ],
+      "got": "list_bill_lines",
+      "gotArgs": {
+        "itemId": "bill-demo-1"
+      },
+      "pass": true
+    },
+    {
+      "id": 25,
+      "kind": "one tool",
+      "request": "Flag DEMO Antacid on bill bill-demo-1, the quantity is wrong.",
+      "expect": [
+        "mark_bill_line"
+      ],
+      "got": "mark_bill_line",
+      "gotArgs": {
+        "mark": "flag",
+        "itemId": "bill-demo-1",
+        "medicine": "DEMO Antacid"
+      },
+      "pass": true
+    },
+    {
+      "id": 26,
+      "kind": "one tool",
+      "request": "Open the check screen for bill bill-demo-1.",
+      "expect": [
+        "review_waiting_bill"
+      ],
+      "got": "review_waiting_bill",
+      "gotArgs": {
+        "itemId": "bill-demo-1"
+      },
       "pass": true
     }
   ]

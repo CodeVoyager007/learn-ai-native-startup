@@ -1,4 +1,4 @@
-// Scores whether a model picks the right connector tool first, for the 20 requests in
+// Scores whether a model picks the right connector tool first, for the requests in
 // evals/tool-selection.jsonl. It uses the real tool names, descriptions, inputs and server
 // instructions, and runs no tool. The Gemini key comes from the environment.
 //   node --env-file=.dev.vars scripts/score-tool-selection.mjs [model]
@@ -19,7 +19,8 @@ if (!model) throw new Error(`no such model: ${modelId}`);
 
 const file = new URL("../evals/tool-selection.jsonl", import.meta.url);
 const requests = readFileSync(file, "utf8").trim().split("\n").map((line) => JSON.parse(line));
-const tools = MCP_TOOLS.map((tool) => ({ name: tool.name, description: tool.description, parameters: parametersOf(tool) }));
+// AI apps hide the screen's own tools from the model.
+const tools = MCP_TOOLS.filter((tool) => tool.ui?.visibility?.includes("model") ?? true).map((tool) => ({ name: tool.name, description: tool.description, parameters: parametersOf(tool) }));
 const systemPrompt =
   "You are a helpful general assistant in a chat app. The person has connected one connector. Use its tools when they help; otherwise just answer.\n\n" +
   `Connector instructions: ${INSTRUCTIONS}`;

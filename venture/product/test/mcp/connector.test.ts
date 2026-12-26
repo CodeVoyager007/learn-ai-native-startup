@@ -1,4 +1,4 @@
-/** Step 21: the five tools through /mcp, signed in with OAuth. Everyone and everything here is made up. */
+/** Step 21: the connector's tools through /mcp, signed in with OAuth. Everyone and everything here is made up. */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ROLE_TABLE } from "../../src/tenant/roles.ts";
 import { MCP_TOOLS } from "../../src/tools/index.ts";
@@ -18,6 +18,11 @@ const WANTED = {
   list_pending_approvals: { readOnlyHint: true, destructiveHint: false },
   propose_return: { readOnlyHint: false, destructiveHint: false },
   get_approval_link: { readOnlyHint: false, destructiveHint: false },
+  // Step 22, checking one waiting bill.
+  review_waiting_bill: { readOnlyHint: true, destructiveHint: false },
+  list_bill_lines: { readOnlyHint: true, destructiveHint: false },
+  mark_bill_line: { readOnlyHint: false, destructiveHint: false },
+  save_bill_line_mark: { readOnlyHint: false, destructiveHint: false },
 };
 
 async function shop() {
@@ -39,13 +44,13 @@ async function pendingBill(w: Awaited<ReturnType<typeof shop>>, over = {}) {
 }
 
 describe("step 21 tool list", () => {
-  it("offers exactly the founder's five tools, with honest hints, tight inputs and structured output", async () => {
+  it("offers exactly the founder's tools, with honest hints, tight inputs and structured output", async () => {
     const w = await shop();
     const { result } = await rpc(w, w.owner, "tools/list");
     expect(result.tools.map((t: any) => t.name).sort()).toEqual(Object.keys(WANTED).sort());
     for (const tool of result.tools) {
       expect(tool.annotations).toMatchObject(WANTED[tool.name as keyof typeof WANTED]);
-      expect(tool.description).toMatch(/Use (this )?(when|for|after)/);
+      expect(tool.description).toMatch(/Use(d by)? (this |the bill screen's )?(when|for|after|Accept)/);
       expect(tool.description).toMatch(/(Do not|Not) /);
       expect(tool.outputSchema.type).toBe("object");
       expect(tool.inputSchema.additionalProperties).toBe(false);
@@ -62,7 +67,7 @@ describe("step 21 tool list", () => {
     for (const days of [0, 91, 1.5, "30"]) {
       expect((await callTool(w, w.owner, "list_expiring_stock", { days })).result?.isError ?? true).toBe(true);
     }
-    const good = { list_expiring_stock: {}, get_stock_value_at_risk: {}, list_pending_approvals: {}, propose_return: { batch: "ALPHA-1", quantity: 1 }, get_approval_link: { itemId: "ret-x" } };
+    const good = { list_expiring_stock: {}, get_stock_value_at_risk: {}, list_pending_approvals: {}, propose_return: { batch: "ALPHA-1", quantity: 1 }, get_approval_link: { itemId: "ret-x" }, review_waiting_bill: { itemId: "bill-x" }, list_bill_lines: { itemId: "bill-x" }, mark_bill_line: { itemId: "bill-x", lineNo: 1, mark: "flag" }, save_bill_line_mark: { itemId: "bill-x", lineNo: 1, mark: "flag" } };
     for (const [name, args] of Object.entries(good)) {
       const tried = await callTool(w, w.owner, name, { ...args, companyId: w.b });
       expect([name, tried.result?.isError ?? tried.error !== undefined]).toEqual([name, true]);
@@ -260,7 +265,7 @@ describe("step 21 resources and prompt", () => {
   it("offers the report, the approved rule with its version, and one prompt that makes no return by itself", async () => {
     const w = await shop();
     const { result: listed } = await rpc(w, w.owner, "resources/list");
-    expect(listed.resources.map((r: any) => r.uri).sort()).toEqual(["expiry://report/next-30-days", "expiry://rules/expired-medicines"]);
+    expect(listed.resources.map((r: any) => r.uri).sort()).toEqual(["expiry://report/next-30-days", "expiry://rules/expired-medicines", "ui://expiry-tracking/bill-review-v1.html"]);
     const rule = (await rpc(w, w.owner, "resources/read", { uri: "expiry://rules/expired-medicines" })).result.contents[0].text;
     expect(rule).toContain("Drugs Act, 1976");
     expect(rule).toMatch(/KSoR .*0\.0\.82/);

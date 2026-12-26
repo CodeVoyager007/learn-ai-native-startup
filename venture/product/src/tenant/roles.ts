@@ -19,6 +19,9 @@ export const ROLE_TABLE = {
   // Approving. mayApprove() below also stops a reviewer approving their own.
   list_approvals: APPROVERS,
   resend_approval: APPROVERS,
+  // Checking a waiting bill line by line (step 22). It approves nothing.
+  review_bill: APPROVERS,
+  mark_bill_line: APPROVERS,
   confirm_bill: APPROVERS,
   confirm_return: APPROVERS,
   // The monthly return drafts are prepared by the schedule, so nobody "sent" them.

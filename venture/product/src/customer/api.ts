@@ -9,6 +9,7 @@ import { requireExpiryRuntime } from "../expiry-run/runtime.ts";
 import { karachiDate } from "../expiry-run/schedule.ts";
 import { startExpiryRun } from "../expiry-run/starter.ts";
 import { cloudflareWorkflowPort } from "../expiry-run/workflow-id.ts";
+import { reviewDraftOf } from "../review/draft.ts";
 import type { Auth } from "../tenant/auth.ts";
 import { ROLES, type Operation } from "../tenant/roles.ts";
 import { resolveCaller, type Person } from "../tenant/tenant.ts";
@@ -131,7 +132,9 @@ const ROUTES: Route[] = [
       const { token } = await bodyOf(c.request, z.strictObject({ token: Token }));
       const result = await (await conversationForLink(c, token)).openApprovalLink({ token, signedIn: signedIn(c) });
       if (result.status !== "open") throw new Refused(result.status === "already_used" ? 409 : 403, result.message);
-      return json({ status: "open", view: result.view });
+      // The person's own checks from the chat. The page works without them.
+      const marks = await reviewDraftOf(c.env, c.tenant).marksOf(result.view.proposalId).catch(() => ({}));
+      return json({ status: "open", view: result.view, marks });
     },
   },
   {
@@ -140,6 +143,9 @@ const ROUTES: Route[] = [
       const input = await bodyOf(c.request, Decide);
       const result = await (await conversationForLink(c, input.token)).submitApproval({ ...input, signedIn: signedIn(c) });
       if (result.status === "error") throw new Refused(statusOf(result.error.code), result.error.message);
+      const verified = await c.core.signer.verify(input.token, c.core.now());
+      // Already decided, so a failure here must not look like one. The draft also forgets by itself after 30 days.
+      if (verified.ok) await reviewDraftOf(c.env, c.tenant).forget(verified.payload.pid).catch(() => {});
       return json({ status: result.status, message: result.reply });
     },
   },

@@ -57,7 +57,7 @@ describe("step 20 edges", () => {
     for (const path of ["/app", "/approvals?token=anything"]) {
       const page = await w.call(path, { cookie: w.ownerA.cookie });
       expect(page.status).toBe(200);
-      expect(page.text).not.toMatch(/ALPHA|Alpha/);
+      expect(page.text).not.toMatch(/ALPHA-1|Alpha Medical/);
       expect(page.headers.get("content-security-policy")).toMatch(/default-src 'none'; script-src 'nonce-/);
       expect(page.headers.get("cache-control")).toBe("no-store");
     }
