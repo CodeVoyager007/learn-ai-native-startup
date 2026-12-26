@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openCustomerAuth } from "../../src/customer/runtime.ts";
 import { env } from "cloudflare:test";
+import config from "../../cloudflare.config.ts?raw";
 import { BASE, overrideCustomer, twoCompanies } from "../tenant/world.ts";
 import { callTool, CALLBACK, rpc, signInMcp } from "./client.ts";
 
@@ -23,6 +24,19 @@ describe("step 21 sign-in", () => {
       issuer: `${BASE}/api/auth`, authorization_endpoint: `${BASE}/api/auth/oauth2/authorize`, token_endpoint: `${BASE}/api/auth/oauth2/token`,
       registration_endpoint: `${BASE}/api/auth/oauth2/register`, code_challenge_methods_supported: ["S256"],
     });
+  });
+
+  // Claude hung up after about 10 seconds: one token call asks the database over 20 questions,
+  // and each one crossed the world because the Worker ran near Claude, not near the database.
+  it("runs next to the database, so an AI app gets its token before it gives up", () => {
+    expect(config).toMatch(/placement: \{ region: "aws:ap-southeast-1" \}/);
+  });
+
+  it("signs in an AI app that uses a client secret, as Claude does", async () => {
+    const w = await twoCompanies();
+    const { token, refresh } = await signInMcp(w, w.ownerA, true, "client_secret_post");
+    expect(refresh).toBeTruthy();
+    expect((await callTool(w, token, "list_expiring_stock")).status).toBe(200);
   });
 
   it("refuses an expired, changed or made-up token, and the app's own cookie", async () => {

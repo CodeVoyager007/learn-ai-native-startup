@@ -74,6 +74,7 @@ All in `venture/product/test/mcp/`.
 - The approvals list does not show the monthly return drafts from step 19.
 - Stock that was partly sold still counts in full, because sales are not recorded. Every money answer says so.
 - The CPU limit on Workers Free (10 ms per request) is still open from step 20. None of about 200 live requests on 26 December hit it, but AI app sign-in could under load. Sign-in calls took up to 3.7 seconds, and ten calls at once up to 5.2 seconds.
+- Sign-in CPU is still 114 to 143 ms per token call, against the 10 ms Workers Free limit. Cloudflare has not stopped one yet (26 December 2026).
 - There is no staging Worker, so a mistake in a deploy reaches the live app at once, as it did today.
 
 ## Co-founder talk

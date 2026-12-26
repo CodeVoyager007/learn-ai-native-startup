@@ -5,18 +5,21 @@ export const CALLBACK = "https://ai-app.example/callback";
 const RESOURCE = `${BASE}/mcp`;
 const b64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 
-export async function register(w: TenantWorld, name = "Made-up AI app") {
+/** ChatGPT registers without a secret ("none"). Claude asks for one and sends it back with the code. */
+export type ClientKind = "none" | "client_secret_post";
+
+export async function register(w: TenantWorld, name = "Made-up AI app", kind: ClientKind = "none") {
   const made = await w.call("/api/auth/oauth2/register", {
-    body: { client_name: name, redirect_uris: [CALLBACK], token_endpoint_auth_method: "none", grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] },
+    body: { client_name: name, redirect_uris: [CALLBACK], token_endpoint_auth_method: kind, grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] },
     headers: { "cf-connecting-ip": `192.0.2.${1 + Math.floor(Math.random() * 250)}` },
   });
   if (made.status >= 300) throw new Error(`register failed: ${made.status} ${made.text}`);
-  return made.json.client_id as string;
+  return { clientId: made.json.client_id as string, secret: made.json.client_secret as string | undefined };
 }
 
 /** Register, authorize, consent, then swap the code for tokens. */
-export async function signInMcp(w: TenantWorld, person: Person, accept = true) {
-  const clientId = await register(w);
+export async function signInMcp(w: TenantWorld, person: Person, accept = true, kind: ClientKind = "none") {
+  const { clientId, secret } = await register(w, undefined, kind);
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
   const challenge = b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   const query = new URLSearchParams({
@@ -31,7 +34,7 @@ export async function signInMcp(w: TenantWorld, person: Person, accept = true) {
   const code = back.searchParams.get("code");
   if (code === null) return { clientId, refused: back.searchParams.get("error"), token: "", refresh: "" };
   const swapped = await w.call("/api/auth/oauth2/token", {
-    body: new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: CALLBACK, client_id: clientId, code_verifier: verifier, resource: RESOURCE }).toString(),
+    body: new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: CALLBACK, client_id: clientId, code_verifier: verifier, resource: RESOURCE, ...(secret ? { client_secret: secret } : {}) }).toString(),
     headers: { "content-type": "application/x-www-form-urlencoded" },
   });
   if (swapped.status !== 200) throw new Error(`token failed: ${swapped.status} ${swapped.text}`);

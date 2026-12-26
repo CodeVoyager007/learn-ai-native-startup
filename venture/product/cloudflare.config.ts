@@ -5,6 +5,8 @@ export default defineConfig({
   worker: {
     name: "expiry-tracking",
     compatibilityDate: "2026-12-24",
+    // Next to the Neon database in Singapore. If the database moves, move this too.
+    placement: { region: "aws:ap-southeast-1" },
     entrypoint,
     env: {
       PI_WORKER: bindings.durableObject({
