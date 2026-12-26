@@ -1,4 +1,4 @@
-/** Runs only when DATABASE_URL names the Neon dev branch with migration 0003 applied. Made-up people; it removes them. */
+/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 and 0004 applied. Made-up people; it removes them. */
 import { env } from "cloudflare:test";
 import { neon } from "@neondatabase/serverless";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -16,6 +16,8 @@ const COMPANY_TABLES = [
 ];
 const SIGN_IN_TABLES = [
   "auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit",
+  "auth_jwks", "auth_oauth_client", "auth_oauth_resource", "auth_oauth_client_resource", "auth_oauth_refresh_token", "auth_oauth_access_token",
+  "auth_oauth_consent", "auth_oauth_client_assertion",
 ];
 
 type Person = { id: string; headers: Headers };
@@ -89,6 +91,49 @@ describe.skipIf(url === "")("neon customer door", () => {
     for (const table of SIGN_IN_TABLES) await expect(as("expiry_app", a, `select 1 from ${table}`)).rejects.toThrow(/permission denied/);
     for (const table of COMPANY_TABLES) await expect(as("expiry_auth", a, `select 1 from ${table}`)).rejects.toThrow(/permission denied/);
   });
+
+  it("keeps an AI app's registration and a person's yes in the sign-in tables", async () => {
+    // Stops before the token: a signing key made with this test's secret would break the real sign-in.
+    const connector = openAuth({ databaseUrl: url, secret: crypto.randomUUID() + crypto.randomUUID(), baseUrl: BASE, connector: true });
+    try {
+      const post = (path: string, body: unknown, headers = new Headers()) => {
+        headers.set("content-type", "application/json");
+        headers.set("origin", BASE);
+        headers.set("cf-connecting-ip", `made-up-${run}`);
+        return connector.auth.handler(new Request(`${BASE}/api/auth${path}`, { method: "POST", headers, body: JSON.stringify(body) }));
+      };
+      const callback = "https://ai-app.example/callback";
+      const made = (await (await post("/oauth2/register", { client_name: `Made-up AI app ${run}`, redirect_uris: [callback], token_endpoint_auth_method: "none" })).json()) as { client_id: string };
+      const signedIn = await connector.auth.api.signUpEmail({ body: { name: "app", email: `neon-app-${run}@example.com`, password: crypto.randomUUID() }, returnHeaders: true });
+      const cookie = signedIn.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+      const query = new URLSearchParams({
+        response_type: "code", client_id: made.client_id, redirect_uri: callback, code_challenge: "x".repeat(43), code_challenge_method: "S256", state: "s", resource: `${BASE}/mcp`,
+      });
+      const asked = await connector.auth.handler(new Request(`${BASE}/api/auth/oauth2/authorize?${query}`, { headers: { cookie } }));
+      const question = new URL(asked.headers.get("location")!, BASE);
+      expect(question.pathname).toBe("/connect");
+      const agreed = (await (await post("/oauth2/consent", { accept: true, oauth_query: question.search.slice(1) }, new Headers({ cookie }))).json()) as { url: string };
+      expect(new URL(agreed.url).searchParams.get("code")).toBeTruthy();
+      const [consent] = await sql.query('select resources, scopes from auth_oauth_consent where "clientId" = $1', [made.client_id]);
+      expect(consent).toMatchObject({ resources: [`${BASE}/mcp`], scopes: expect.arrayContaining(["openid"]) });
+    } finally {
+      await connector.close();
+      await sql.query("delete from auth_oauth_client where name = $1", [`Made-up AI app ${run}`]);
+      await sql.query("delete from auth_oauth_resource where identifier = $1", [`${BASE}/mcp`]);
+    }
+  });
+
+  it("answers many questions at the same moment, and keeps the audit chain whole", async () => {
+    const before = (await adapter.listAudit(a)).length;
+    const ask = () => adapter.appendDecision({
+      companyId: a, shopId: "main", subject: ownerA.id, role: "owner", op: "list_expiring_stock", outcome: "ALLOW", reasonCode: null, reason: null,
+      ruleCitations: [], proposalId: null, idempotencyKey: null, inputHash: null,
+    });
+    const answers = await Promise.allSettled(Array.from({ length: 10 }, ask));
+    expect(answers.filter((r) => r.status === "rejected")).toEqual([]);
+    expect((await adapter.listAudit(a)).length).toBe(before + 10);
+    expect(await adapter.verifyAuditChain(a)).toEqual({ ok: true });
+  }, 30_000);
 
   it("uses a linking code once, before it expires, and never moves another member's number", async () => {
     const now = Date.now();

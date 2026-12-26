@@ -1,0 +1,32 @@
+/**
+ * One definition per tool, used by both faces: the WhatsApp worker and the connector in
+ * Claude and ChatGPT. The caller's shop and role come from the tenant module, never from input.
+ */
+import { unsafe } from "@earendil-works/pi-schema";
+import { z } from "zod";
+import type { CustomerCore } from "../customer/runtime.ts";
+import type { TenantContext } from "../dsor/types.ts";
+import type { Operation } from "../tenant/roles.ts";
+
+export type ToolCall = { env: Cloudflare.Env; core: CustomerCore; tenant: TenantContext };
+
+/** The summary is written by our code from numbers and dates, so no text from a bill can get into it. */
+export type ToolAnswer = { ok: true; summary: string; data: Record<string, unknown> } | { ok: false; message: string };
+
+export type SharedTool<I extends z.ZodObject = z.ZodObject> = {
+  name: string;
+  title: string;
+  /** The row of the role table that decides who may call it. */
+  op: Operation;
+  description: string;
+  readOnly: boolean;
+  input: I;
+  output: z.ZodObject;
+  run(call: ToolCall, args: z.output<I>): Promise<ToolAnswer>;
+};
+
+export const sharedTool = <I extends z.ZodObject>(tool: SharedTool<I>): SharedTool<I> => tool;
+
+/** The same input rules as JSON Schema, for the worker's harness. */
+export const parametersOf = <I extends z.ZodObject>(tool: SharedTool<I>) =>
+  unsafe<z.input<I>>(z.toJSONSchema(tool.input, { io: "input" }) as Record<string, unknown>);

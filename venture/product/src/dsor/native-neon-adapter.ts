@@ -138,6 +138,8 @@ function parseOptionalJson<T>(value: unknown): T | undefined {
   return value === null || value === undefined ? undefined : parseJson<T>(value);
 }
 
+const APPEND_TRIES = 12;
+
 export class NativeNeonAdapter implements DsorPort {
   readonly #sql: NeonSql;
 
@@ -211,6 +213,24 @@ export class NativeNeonAdapter implements DsorPort {
              values ($1, (select coalesce(max(seq), 0) + 1 from events where company_id = $1), $2, $3::jsonb, $4)`,
       params: [companyId, type, detail === undefined ? null : JSON.stringify(detail), at],
     };
+  }
+
+  /**
+   * For writes that only add a record. Two at the same moment pick the same next number in the
+   * company's audit chain, and Postgres refuses the later one whole, so nothing of it was saved
+   * and it may run again. Any other error is passed on. Never use this for a stock or bill write.
+   */
+  async #appendInTurn<T>(append: () => Promise<T>): Promise<T> {
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await append();
+      } catch (error) {
+        const { code, constraint } = error as { code?: string; constraint?: string };
+        const numberTaken = code === "23505" && (constraint === "audit_log_pkey" || constraint === "events_pkey");
+        if (!numberTaken || attempt === APPEND_TRIES) throw error;
+        await new Promise((resolve) => setTimeout(resolve, Math.random() * 60 * attempt));
+      }
+    }
   }
 
   async #auditHead(companyId: string): Promise<{ seq: number; prevHash: string }> {
@@ -1246,54 +1266,58 @@ export class NativeNeonAdapter implements DsorPort {
       at?: number;
     },
   ): Promise<DecisionRecord> {
-    const { decisionId: maybeId, at: maybeAt, ...rest } = decision;
-    const decisionId = maybeId ?? `dec-${crypto.randomUUID()}`;
-    const at = maybeAt ?? Date.now();
-    const base = { ...rest, decisionId, at };
-    const head = await this.#auditHead(decision.companyId);
-    const audit = await this.#auditSpec(decision.companyId, head, "decision", at, base);
-    const record: DecisionRecord = { ...base, auditSeq: audit.entry.seq, hash: audit.entry.hash };
-    await this.#run({ "app.company_id": decision.companyId }, [
-      audit.spec,
-      {
-        text: `insert into decisions (decision_id, company_id, shop_id, subject, role, op,
-                 outcome, reason_code, reason, rule_citations, proposal_id, idempotency_key,
-                 input_hash, at, audit_seq, hash)
-               values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11, $12, $13, $14, $15, $16)`,
-        params: [
-          decisionId,
+    return this.#appendInTurn(async () => {
+      const { decisionId: maybeId, at: maybeAt, ...rest } = decision;
+      const decisionId = maybeId ?? `dec-${crypto.randomUUID()}`;
+      const at = maybeAt ?? Date.now();
+      const base = { ...rest, decisionId, at };
+      const head = await this.#auditHead(decision.companyId);
+      const audit = await this.#auditSpec(decision.companyId, head, "decision", at, base);
+      const record: DecisionRecord = { ...base, auditSeq: audit.entry.seq, hash: audit.entry.hash };
+      await this.#run({ "app.company_id": decision.companyId }, [
+        audit.spec,
+        {
+          text: `insert into decisions (decision_id, company_id, shop_id, subject, role, op,
+                   outcome, reason_code, reason, rule_citations, proposal_id, idempotency_key,
+                   input_hash, at, audit_seq, hash)
+                 values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11, $12, $13, $14, $15, $16)`,
+          params: [
+            decisionId,
+            decision.companyId,
+            decision.shopId,
+            decision.subject,
+            decision.role,
+            decision.op,
+            decision.outcome,
+            decision.reasonCode ?? null,
+            decision.reason ?? null,
+            JSON.stringify(decision.ruleCitations),
+            decision.proposalId ?? null,
+            decision.idempotencyKey ?? null,
+            decision.inputHash ?? null,
+            at,
+            audit.entry.seq,
+            audit.entry.hash,
+          ],
+        },
+        this.#eventSpec(
           decision.companyId,
-          decision.shopId,
-          decision.subject,
-          decision.role,
-          decision.op,
-          decision.outcome,
-          decision.reasonCode ?? null,
-          decision.reason ?? null,
-          JSON.stringify(decision.ruleCitations),
-          decision.proposalId ?? null,
-          decision.idempotencyKey ?? null,
-          decision.inputHash ?? null,
-          at,
-          audit.entry.seq,
-          audit.entry.hash,
-        ],
-      },
-      this.#eventSpec(
-        decision.companyId,
-        "decision_recorded",
-        { decisionId, op: record.op, outcome: record.outcome },
-        Date.now(),
-      ),
-    ]);
-    return record;
+          "decision_recorded",
+          { decisionId, op: record.op, outcome: record.outcome },
+          Date.now(),
+        ),
+      ]);
+      return record;
+    });
   }
 
   async appendAudit(companyId: string, entry: AuditAppend): Promise<AuditEntry> {
-    const head = await this.#auditHead(companyId);
-    const audit = await this.#auditSpec(companyId, head, entry.kind, entry.at, entry.data);
-    await this.#run({ "app.company_id": companyId }, [audit.spec]);
-    return audit.entry;
+    return this.#appendInTurn(async () => {
+      const head = await this.#auditHead(companyId);
+      const audit = await this.#auditSpec(companyId, head, entry.kind, entry.at, entry.data);
+      await this.#run({ "app.company_id": companyId }, [audit.spec]);
+      return audit.entry;
+    });
   }
 
   async listAudit(companyId: string): Promise<AuditEntry[]> {
@@ -1330,46 +1354,48 @@ export class NativeNeonAdapter implements DsorPort {
   async appendEvidence(
     evidence: Omit<EvidenceRecord, "evidenceId" | "createdAt"> & { evidenceId?: string; createdAt?: number },
   ): Promise<EvidenceRecord> {
-    const evidenceId = evidence.evidenceId ?? `ev-${crypto.randomUUID()}`;
-    const createdAt = evidence.createdAt ?? Date.now();
-    const record: EvidenceRecord = {
-      evidenceId,
-      companyId: evidence.companyId,
-      shopId: evidence.shopId,
-      proposalId: evidence.proposalId,
-      kind: evidence.kind,
-      ref: evidence.ref,
-      contentHash: evidence.contentHash,
-      createdAt,
-    };
-    if (evidence.summary !== undefined) record.summary = structuredClone(evidence.summary);
-    const head = await this.#auditHead(evidence.companyId);
-    const audit = await this.#auditSpec(evidence.companyId, head, "evidence", createdAt, {
-      evidenceId,
-      kind: record.kind,
-      ref: record.ref,
-      proposalId: record.proposalId,
+    return this.#appendInTurn(async () => {
+      const evidenceId = evidence.evidenceId ?? `ev-${crypto.randomUUID()}`;
+      const createdAt = evidence.createdAt ?? Date.now();
+      const record: EvidenceRecord = {
+        evidenceId,
+        companyId: evidence.companyId,
+        shopId: evidence.shopId,
+        proposalId: evidence.proposalId,
+        kind: evidence.kind,
+        ref: evidence.ref,
+        contentHash: evidence.contentHash,
+        createdAt,
+      };
+      if (evidence.summary !== undefined) record.summary = structuredClone(evidence.summary);
+      const head = await this.#auditHead(evidence.companyId);
+      const audit = await this.#auditSpec(evidence.companyId, head, "evidence", createdAt, {
+        evidenceId,
+        kind: record.kind,
+        ref: record.ref,
+        proposalId: record.proposalId,
+      });
+      await this.#run({ "app.company_id": evidence.companyId }, [
+        {
+          text: `insert into evidence (evidence_id, company_id, shop_id, proposal_id, kind,
+                   ref, content_hash, summary, created_at)
+                 values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9)`,
+          params: [
+            evidenceId,
+            evidence.companyId,
+            evidence.shopId,
+            evidence.proposalId ?? null,
+            evidence.kind,
+            evidence.ref,
+            evidence.contentHash,
+            evidence.summary === undefined ? null : JSON.stringify(evidence.summary),
+            createdAt,
+          ],
+        },
+        audit.spec,
+      ]);
+      return record;
     });
-    await this.#run({ "app.company_id": evidence.companyId }, [
-      {
-        text: `insert into evidence (evidence_id, company_id, shop_id, proposal_id, kind,
-                 ref, content_hash, summary, created_at)
-               values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9)`,
-        params: [
-          evidenceId,
-          evidence.companyId,
-          evidence.shopId,
-          evidence.proposalId ?? null,
-          evidence.kind,
-          evidence.ref,
-          evidence.contentHash,
-          evidence.summary === undefined ? null : JSON.stringify(evidence.summary),
-          createdAt,
-        ],
-      },
-      audit.spec,
-    ]);
-    return record;
   }
 
   async getEvidence(companyId: string, evidenceId: string): Promise<EvidenceRecord | undefined> {
@@ -1395,46 +1421,48 @@ export class NativeNeonAdapter implements DsorPort {
   async appendCaseRecord(
     record: Omit<CaseRecord, "recordId" | "recordedAt"> & { recordId?: string; recordedAt?: number },
   ): Promise<CaseRecord> {
-    const recordId = record.recordId ?? `rec-${crypto.randomUUID()}`;
-    const recordedAt = record.recordedAt ?? Date.now();
-    const full: CaseRecord = { ...record, recordId, recordedAt };
-    const head = await this.#auditHead(record.companyId);
-    const audit = await this.#auditSpec(record.companyId, head, "case_record", recordedAt, {
-      recordId,
-      caseId: full.caseId,
-      type: full.type,
-      origin: full.origin,
-      status: full.status,
-      supersedesId: full.supersedesId,
-      evidenceId: full.evidenceId,
+    return this.#appendInTurn(async () => {
+      const recordId = record.recordId ?? `rec-${crypto.randomUUID()}`;
+      const recordedAt = record.recordedAt ?? Date.now();
+      const full: CaseRecord = { ...record, recordId, recordedAt };
+      const head = await this.#auditHead(record.companyId);
+      const audit = await this.#auditSpec(record.companyId, head, "case_record", recordedAt, {
+        recordId,
+        caseId: full.caseId,
+        type: full.type,
+        origin: full.origin,
+        status: full.status,
+        supersedesId: full.supersedesId,
+        evidenceId: full.evidenceId,
+      });
+      await this.#run({ "app.company_id": record.companyId }, [
+        {
+          text: `insert into case_records (record_id, case_id, company_id, shop_id, type, origin,
+                   data, status, supersedes_id, occurred_at, recorded_at, ksor_versions,
+                   dsor_intent_id, dsor_decision_id, evidence_id)
+                 values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, $12::jsonb, $13, $14, $15)`,
+          params: [
+            recordId,
+            full.caseId,
+            full.companyId,
+            full.shopId,
+            full.type,
+            full.origin,
+            full.data === undefined ? null : JSON.stringify(full.data),
+            full.status,
+            full.supersedesId ?? null,
+            full.occurredAt,
+            recordedAt,
+            JSON.stringify(full.ksorVersions ?? []),
+            full.dsorIntentId ?? null,
+            full.dsorDecisionId ?? null,
+            full.evidenceId ?? null,
+          ],
+        },
+        audit.spec,
+      ]);
+      return full;
     });
-    await this.#run({ "app.company_id": record.companyId }, [
-      {
-        text: `insert into case_records (record_id, case_id, company_id, shop_id, type, origin,
-                 data, status, supersedes_id, occurred_at, recorded_at, ksor_versions,
-                 dsor_intent_id, dsor_decision_id, evidence_id)
-               values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, $12::jsonb, $13, $14, $15)`,
-        params: [
-          recordId,
-          full.caseId,
-          full.companyId,
-          full.shopId,
-          full.type,
-          full.origin,
-          full.data === undefined ? null : JSON.stringify(full.data),
-          full.status,
-          full.supersedesId ?? null,
-          full.occurredAt,
-          recordedAt,
-          JSON.stringify(full.ksorVersions ?? []),
-          full.dsorIntentId ?? null,
-          full.dsorDecisionId ?? null,
-          full.evidenceId ?? null,
-        ],
-      },
-      audit.spec,
-    ]);
-    return full;
   }
 
   async listCaseRecords(companyId: string, filter?: { caseId?: string }): Promise<CaseRecord[]> {

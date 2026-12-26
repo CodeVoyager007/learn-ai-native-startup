@@ -1,20 +1,43 @@
 /**
- * Tool list_expiring_stock: lists this shop's saleable batches expiring within
- * the window, with exact PKR worth, through the DSoR door. The shop and as-of
- * come from the conversation runtime, never from the model's arguments.
+ * Tool list_expiring_stock: this shop's batches that expired or expire within the window,
+ * through the DSoR door. The shop and as-of date come from the runtime, never from the
+ * model's arguments.
  */
 import { defineTool } from "@earendil-works/pi-durable";
-import { int, obj, opt } from "@earendil-works/pi-schema";
+import { z } from "zod";
 import type { SliceHost } from "../slice/host.ts";
 import { SliceJobDoc } from "../slice/state.ts";
+import { parametersOf, sharedTool } from "./shared.ts";
+import { Days, Entry, stockWindow, Window } from "./stock-window.ts";
 
-export const LIST_EXPIRING_STOCK_TOOL_NAME = "list_expiring_stock";
+export const listExpiringStockTool = sharedTool({
+  name: "list_expiring_stock",
+  title: "Expiring stock",
+  op: "list_expiring_stock",
+  description:
+    "Lists this shop's medicine batches that expire within the given days, and those that have already expired, with batch, expiry date, quantity and price. " +
+    "Use for \"what's expiring\", \"what has expired\", or to find a batch before proposing a return. " +
+    "Not for bills or approvals, and not for the total money at risk (get_stock_value_at_risk).",
+  readOnly: true,
+  input: z.strictObject({ days: Days }),
+  output: Window.extend({ expiring: z.array(Entry), expired: z.array(Entry) }),
+  async run(call, { days }) {
+    const found = await stockWindow(call, days);
+    if (!found.ok) return found;
+    const { window, expiring, expired } = found;
+    return {
+      ok: true,
+      summary: `As of ${window.asOf}: ${expiring.length} batches expire by ${window.throughDate} (${window.days} days), and ${expired.length} have already expired and are not for sale.`,
+      data: { ...window, expiring, expired },
+    };
+  },
+});
 
 export function createListExpiringStockTool(host: SliceHost) {
   return defineTool({
-    name: LIST_EXPIRING_STOCK_TOOL_NAME,
-    description: "List this shop's saleable stock batches that expire within the next 30 days (default), with quantity and worth in PKR.",
-    parameters: obj({ withinDays: opt(int({ minimum: 1, maximum: 90 })) }),
+    name: listExpiringStockTool.name,
+    description: listExpiringStockTool.description,
+    parameters: parametersOf(listExpiringStockTool),
     replay: "safe",
     execute: async (args, api, context) => {
       const job = await api.snapshot(SliceJobDoc, context);
@@ -29,7 +52,7 @@ export function createListExpiringStockTool(host: SliceHost) {
       }
       const result = await door.listExpiringStock(
         resolved.tenant,
-        { withinDays: args.withinDays ?? config.withinDays },
+        { withinDays: args.days ?? config.withinDays },
         { asOf: config.asOf },
       );
       if (!result.ok) {

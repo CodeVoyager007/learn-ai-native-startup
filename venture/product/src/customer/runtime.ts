@@ -39,7 +39,7 @@ const NEEDED = ["DATABASE_URL", "BETTER_AUTH_SECRET", "EXPIRY_APPROVAL_KEY", "PU
 const WHATSAPP = ["WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN"] as const;
 type Secrets = Partial<Record<(typeof NEEDED)[number] | (typeof WHATSAPP)[number], string>>;
 
-type Override = { core(): Promise<CustomerCore>; auth(): AuthHandle };
+type Override = { core(): Promise<CustomerCore>; auth(connector: boolean): AuthHandle };
 let override: Override | null = null;
 
 /** Tests only: replaces Neon, the models and the secrets with made-up ones. */
@@ -98,13 +98,14 @@ export async function requireCustomerCore(env: Cloudflare.Env): Promise<Customer
   return core;
 }
 
-export function openCustomerAuth(env: Cloudflare.Env): AuthHandle {
-  if (override !== null) return override.auth();
+export function openCustomerAuth(env: Cloudflare.Env, connector = false): AuthHandle {
+  if (override !== null) return override.auth(connector);
   const secrets = secretsOf(env);
   if (secrets === null) throw new Error("the customer door is not set up in this environment");
   return openAuth({
     databaseUrl: secrets.DATABASE_URL,
     secret: secrets.BETTER_AUTH_SECRET,
     baseUrl: new URL(secrets.PUBLIC_BASE_URL).origin,
+    connector,
   });
 }

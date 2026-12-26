@@ -35,11 +35,26 @@ function form(fields,text,run){
 const box=(title,...kids)=>el("section",{},el("h2",{textContent:title}),...kids);
 const list=(items)=>el("ul",{},...items.map(i=>el("li",{},...[].concat(i))));
 
+// An AI app that wants to connect sends the person here with a signed question in the address.
+const asking=query.has("sig")?{oauth_query:location.search.slice(1)}:{};
+const signedIn=(r)=>{if(r.redirect&&r.url)location.assign(r.url);else start()};
+async function connect(){
+  const me=await api("/me").catch(e=>{if(e.status===403)throw new Error("Set up or join your shop in the app first, then connect again.");throw e});
+  const app=await call("/api/auth/oauth2/public-client?client_id="+encodeURIComponent(query.get("client_id")||""));
+  let host="an address we could not read";try{host=new URL(query.get("redirect_uri")).host}catch{}
+  const answer=async(accept)=>{location.assign((await call("/api/auth/oauth2/consent",Object.assign({accept},asking))).url)};
+  main.replaceChildren(box("Connect an AI app?",
+    el("p",{textContent:"An app that calls itself “"+(app.client_name||"no name")+"” wants to connect. It will send you back to "+host+"."}),
+    el("p",{textContent:"You are signed in as "+me.name+", "+me.role+" of "+me.company+"."}),
+    list([me.role==="viewer"?"It can read your expiring stock and its value.":"It can read your expiring stock, its value, and what is waiting for approval.","It can make return drafts.","It cannot approve anything. You do that on our own page."]),
+    el("p",{textContent:"What it reads goes to that AI app's company. Say no if you did not start this."}),
+    button("Allow",()=>answer(true)),button("No",()=>answer(false))));
+}
 function signIn(){
   const email=["email","Email",{type:"email",autocomplete:"email"}];
   main.replaceChildren(
-    box("Sign in",form([email,["password","Password",{type:"password",autocomplete:"current-password"}]],"Sign in",async v=>{await call("/api/auth/sign-in/email",v);start()})),
-    box("New here?",form([["name","Your name",{autocomplete:"name"}],email,["password","Password, at least 10 characters",{type:"password",minLength:10,autocomplete:"new-password"}]],"Create account",async v=>{await call("/api/auth/sign-up/email",v);start()})));
+    box("Sign in",form([email,["password","Password",{type:"password",autocomplete:"current-password"}]],"Sign in",async v=>signedIn(await call("/api/auth/sign-in/email",Object.assign(v,asking))))),
+    box("New here?",form([["name","Your name",{autocomplete:"name"}],email,["password","Password, at least 10 characters",{type:"password",minLength:10,autocomplete:"new-password"}]],"Create account",async v=>signedIn(await call("/api/auth/sign-up/email",Object.assign(v,asking))))));
 }
 function noCompany(){
   const invite=query.get("invite");
@@ -101,6 +116,8 @@ async function approval(token){
 
 async function start(){
   try{
+    if(location.pathname==="/connect")return await connect();
+    if(location.pathname==="/app"&&query.has("sig"))return signIn();
     const me=await api("/me");
     const next=query.get("next");
     if(next&&/^\\/(approvals|expiry-return\\/review)\\?token=[\\w.~%-]+$/.test(next))return location.replace(next);

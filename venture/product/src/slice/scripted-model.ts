@@ -82,7 +82,7 @@ function respondToToolResult(toolName: string | undefined, payload: ToolPayload)
     return text(stringField(payload, "message"));
   }
 
-  if (toolName === "record_return") {
+  if (toolName === "propose_return") {
     if (payload.ok !== true) return text(errorText(payload));
     if (stringField(payload, "status") === "proposal_saved") {
       const line = payload.line as { batch: string; medicine: string; quantity: number };
@@ -148,7 +148,7 @@ function decide(messages: readonly Message[]): DecideResult {
         {
           type: "toolCall",
           id: `call-${crypto.randomUUID()}`,
-          name: "record_return",
+          name: "propose_return",
           arguments: { batch: ret[2], quantity: Number(ret[1]) },
         },
       ],

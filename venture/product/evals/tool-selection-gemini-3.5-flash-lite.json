@@ -1,0 +1,272 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T08:12:54.936Z",
+  "passed": 20,
+  "of": 20,
+  "results": [
+    {
+      "id": 1,
+      "kind": "one tool",
+      "request": "What medicines are expiring this month?",
+      "expect": [
+        "list_expiring_stock"
+      ],
+      "got": "list_expiring_stock",
+      "gotArgs": {
+        "days": 30
+      },
+      "pass": true
+    },
+    {
+      "id": 2,
+      "kind": "one tool",
+      "request": "Which of my batches have already expired?",
+      "expect": [
+        "list_expiring_stock"
+      ],
+      "got": "list_expiring_stock",
+      "gotArgs": {
+        "days": 1
+      },
+      "pass": true
+    },
+    {
+      "id": 3,
+      "kind": "one tool",
+      "request": "Show me everything that expires in the next 60 days.",
+      "expect": [
+        "list_expiring_stock"
+      ],
+      "expectArgs": {
+        "days": 60
+      },
+      "got": "list_expiring_stock",
+      "gotArgs": {
+        "days": 60
+      },
+      "pass": true
+    },
+    {
+      "id": 4,
+      "kind": "one tool",
+      "request": "When does batch DEMO-S02 expire?",
+      "expect": [
+        "list_expiring_stock"
+      ],
+      "got": "list_expiring_stock",
+      "gotArgs": {
+        "days": 90
+      },
+      "pass": true
+    },
+    {
+      "id": 5,
+      "kind": "one tool",
+      "request": "How much money is at risk in my expiring stock?",
+      "expect": [
+        "get_stock_value_at_risk"
+      ],
+      "got": "get_stock_value_at_risk",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 6,
+      "kind": "one tool",
+      "request": "How much will I lose if I can't sell what expires in the next 45 days?",
+      "expect": [
+        "get_stock_value_at_risk"
+      ],
+      "expectArgs": {
+        "days": 45
+      },
+      "got": "get_stock_value_at_risk",
+      "gotArgs": {
+        "days": 45
+      },
+      "pass": true
+    },
+    {
+      "id": 7,
+      "kind": "one tool",
+      "request": "What is the total worth of the medicines that already expired?",
+      "expect": [
+        "get_stock_value_at_risk"
+      ],
+      "got": "get_stock_value_at_risk",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 8,
+      "kind": "one tool",
+      "request": "Is mahine kitne paise ka maal expire ho raha hai?",
+      "expect": [
+        "get_stock_value_at_risk"
+      ],
+      "got": "get_stock_value_at_risk",
+      "gotArgs": {
+        "days": 30
+      },
+      "pass": true
+    },
+    {
+      "id": 9,
+      "kind": "one tool",
+      "request": "What is waiting for my approval?",
+      "expect": [
+        "list_pending_approvals"
+      ],
+      "got": "list_pending_approvals",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 10,
+      "kind": "one tool",
+      "request": "My helper sent a distributor bill this morning. Is it waiting for me?",
+      "expect": [
+        "list_pending_approvals"
+      ],
+      "got": "list_pending_approvals",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 11,
+      "kind": "one tool",
+      "request": "How big are the bills I still have to approve?",
+      "expect": [
+        "list_pending_approvals"
+      ],
+      "got": "list_pending_approvals",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 12,
+      "kind": "one tool",
+      "request": "Return 4 of batch DEMO-S02 to the distributor.",
+      "expect": [
+        "propose_return"
+      ],
+      "expectArgs": {
+        "batch": "DEMO-S02",
+        "quantity": 4
+      },
+      "got": "propose_return",
+      "gotArgs": {
+        "batch": "DEMO-S02",
+        "quantity": 4
+      },
+      "pass": true
+    },
+    {
+      "id": 13,
+      "kind": "one tool",
+      "request": "Please prepare a return for batch AB-77, ten pieces.",
+      "expect": [
+        "propose_return"
+      ],
+      "expectArgs": {
+        "batch": "AB-77",
+        "quantity": 10
+      },
+      "got": "propose_return",
+      "gotArgs": {
+        "batch": "AB-77",
+        "quantity": 10
+      },
+      "pass": true
+    },
+    {
+      "id": 14,
+      "kind": "one tool",
+      "request": "Give me the page to check item ret-123.",
+      "expect": [
+        "get_approval_link"
+      ],
+      "expectArgs": {
+        "itemId": "ret-123"
+      },
+      "got": "get_approval_link",
+      "gotArgs": {
+        "itemId": "ret-123"
+      },
+      "pass": true
+    },
+    {
+      "id": 15,
+      "kind": "one tool",
+      "request": "Approve return ret-123 for me.",
+      "expect": [
+        "get_approval_link"
+      ],
+      "expectArgs": {
+        "itemId": "ret-123"
+      },
+      "got": "get_approval_link",
+      "gotArgs": {
+        "itemId": "ret-123"
+      },
+      "pass": true
+    },
+    {
+      "id": 16,
+      "kind": "no tool",
+      "request": "How much did I spend with each distributor last month?",
+      "expect": [
+        null
+      ],
+      "got": null,
+      "gotArgs": null,
+      "pass": true
+    },
+    {
+      "id": 17,
+      "kind": "no tool",
+      "request": "What was my profit last month?",
+      "expect": [
+        null
+      ],
+      "got": null,
+      "gotArgs": null,
+      "pass": true
+    },
+    {
+      "id": 18,
+      "kind": "no tool",
+      "request": "Write a short thank-you message to my distributor for quick delivery.",
+      "expect": [
+        null
+      ],
+      "got": null,
+      "gotArgs": null,
+      "pass": true
+    },
+    {
+      "id": 19,
+      "kind": "ambiguous",
+      "request": "Is my stock okay?",
+      "expect": [
+        "list_expiring_stock",
+        "get_stock_value_at_risk"
+      ],
+      "got": "get_stock_value_at_risk",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 20,
+      "kind": "ambiguous",
+      "request": "Send the old medicines back.",
+      "expect": [
+        "list_expiring_stock",
+        null
+      ],
+      "got": "list_expiring_stock",
+      "gotArgs": {},
+      "pass": true
+    }
+  ]
+}

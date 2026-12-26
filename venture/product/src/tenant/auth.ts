@@ -4,12 +4,52 @@
  * is their subject in the ledger.
  */
 import { Pool } from "@neondatabase/serverless";
+import { mcp } from "@better-auth/mcp";
 import { betterAuth, type BetterAuthOptions } from "better-auth";
+import { jwt } from "better-auth/plugins/jwt";
 import { organization } from "better-auth/plugins/organization";
 import { memberAc, ownerAc } from "better-auth/plugins/organization/access";
 import { AS_SIGN_IN } from "../neon-roles.ts";
 
-export function createAuth(options: { database: BetterAuthOptions["database"]; secret: string; baseUrl: string }) {
+export const MCP_PATH = "/mcp";
+export const mcpResource = (baseUrl: string) => `${baseUrl}${MCP_PATH}`;
+
+/**
+ * Lets Claude, ChatGPT and other AI apps sign a person in (OAuth 2.1). An app may register itself,
+ * but it gets nothing until a signed-in person agrees on our own page. Its token names the person,
+ * never a company, and works only at /mcp.
+ */
+const connectorPlugins = (baseUrl: string) => [
+  jwt({ disableSettingJwtHeader: true, schema: { jwks: { modelName: "auth_jwks" } } }),
+  mcp({
+    loginPage: "/app",
+    consentPage: "/connect",
+    resource: mcpResource(baseUrl),
+    scopes: ["openid", "offline_access"],
+    allowDynamicClientRegistration: true,
+    allowUnauthenticatedClientRegistration: true,
+    clientRegistrationDefaultApplicationType: "infer",
+    schema: {
+      oauthClient: { modelName: "auth_oauth_client" },
+      oauthResource: { modelName: "auth_oauth_resource" },
+      oauthClientResource: { modelName: "auth_oauth_client_resource" },
+      oauthRefreshToken: { modelName: "auth_oauth_refresh_token" },
+      oauthAccessToken: { modelName: "auth_oauth_access_token" },
+      oauthConsent: { modelName: "auth_oauth_consent" },
+      oauthClientAssertion: { modelName: "auth_oauth_client_assertion" },
+    },
+  }),
+];
+
+type AuthOptions = {
+  database: BetterAuthOptions["database"];
+  secret: string;
+  baseUrl: string;
+  /** Adds sign-in for AI apps. Left out elsewhere, because it reads the database each time it starts. */
+  connector?: boolean;
+};
+
+export function createAuth(options: AuthOptions) {
   return betterAuth({
     appName: "Expiry tracking",
     baseURL: options.baseUrl,
@@ -32,7 +72,10 @@ export function createAuth(options: { database: BetterAuthOptions["database"]; s
       },
     },
     advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
+    // Tokens for AI apps come only from the OAuth routes.
+    disabledPaths: ["/token"],
     plugins: [
+      ...(options.connector ? connectorPlugins(options.baseUrl) : []),
       organization({
         creatorRole: "owner",
         // Better Auth's own rights. Ours are in roles.ts, checked before these.
@@ -56,7 +99,7 @@ export type AuthHandle = { auth: Auth; close(): Promise<void> };
  * Better Auth needs real transactions and stays in its own role for a whole connection,
  * so it skips Neon's pooler, which shares connections. Open one per request, then close it.
  */
-export function openAuth(options: { databaseUrl: string; secret: string; baseUrl: string }): AuthHandle {
+export function openAuth(options: { databaseUrl: string; secret: string; baseUrl: string; connector?: boolean }): AuthHandle {
   const url = new URL(options.databaseUrl);
   url.hostname = url.hostname.replace("-pooler.", ".");
   const pool = new Pool({ connectionString: url.toString(), max: 1 });
@@ -75,7 +118,7 @@ export function openAuth(options: { databaseUrl: string; secret: string; baseUrl
     end: () => pool.end(),
   };
   return {
-    auth: createAuth({ database: database as unknown as Pool, secret: options.secret, baseUrl: options.baseUrl }),
+    auth: createAuth({ database: database as unknown as Pool, secret: options.secret, baseUrl: options.baseUrl, connector: options.connector }),
     close: () => pool.end(),
   };
 }

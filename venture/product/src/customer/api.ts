@@ -9,22 +9,14 @@ import { requireExpiryRuntime } from "../expiry-run/runtime.ts";
 import { karachiDate } from "../expiry-run/schedule.ts";
 import { startExpiryRun } from "../expiry-run/starter.ts";
 import { cloudflareWorkflowPort } from "../expiry-run/workflow-id.ts";
-import type { SliceRpc } from "../slice/protocol.ts";
 import type { Auth } from "../tenant/auth.ts";
 import { ROLES, type Operation } from "../tenant/roles.ts";
 import { resolveCaller, type Person } from "../tenant/tenant.ts";
 import { hashLinkCode, LINK_CODE_TTL_MS, newLinkCode } from "../whatsapp/numbers.ts";
+import { Refused, waitingConversation } from "./conversations.ts";
 import type { CustomerCore } from "./runtime.ts";
 
 const MAX_BODY = 64 * 1024;
-
-export class Refused extends Error {
-  readonly status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
@@ -82,19 +74,6 @@ async function memberIdOf({ auth, tenant }: Context, userId: string): Promise<st
   return member.id;
 }
 
-const conversation = ({ env }: Context, name: string) =>
-  env.SLICE_WORKER.get(env.SLICE_WORKER.idFromName(name)) as unknown as SliceRpc;
-
-/** The object whose task waits for this decision. A link for another company stops here. */
-async function waitingConversation(c: Context, proposalId: string) {
-  const proposal = await c.core.port.getProposal(c.tenant.companyId, proposalId);
-  if (proposal === undefined) throw new Refused(404, "That approval request was not found for your shop.");
-  if (!proposal.conversation?.startsWith(`company:${c.tenant.companyId}:conversation:`)) {
-    throw new Refused(409, "That request can no longer be approved here. Please send the bill again.");
-  }
-  return conversation(c, proposal.conversation);
-}
-
 async function conversationForLink(c: Context, token: string) {
   const verified = await c.core.signer.verify(token, c.core.now());
   if (!verified.ok) {
@@ -103,7 +82,7 @@ async function conversationForLink(c: Context, token: string) {
   if (verified.payload.cid !== c.tenant.companyId || verified.payload.sub !== c.tenant.subject) {
     throw new Refused(403, "This link is for someone else. Sign in as the person it was sent to.");
   }
-  return waitingConversation(c, verified.payload.pid);
+  return waitingConversation(c.env, c.core.port, c.tenant, verified.payload.pid);
 }
 
 const signedIn = ({ tenant }: Context) => ({ companyId: tenant.companyId, subject: tenant.subject });
@@ -169,7 +148,7 @@ const ROUTES: Route[] = [
     run: async (c) => {
       await bodyOf(c.request, Empty);
       const proposalId = c.params[0];
-      const result = await (await waitingConversation(c, proposalId)).issueApprovalLink({ signedIn: signedIn(c), proposalId });
+      const result = await (await waitingConversation(c.env, c.core.port, c.tenant, proposalId)).issueApprovalLink({ signedIn: signedIn(c), proposalId });
       if (!result.ok) throw new Refused(statusOf(result.error.code), result.error.message);
       return json({ url: result.url }, 201);
     },

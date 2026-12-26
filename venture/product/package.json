@@ -16,10 +16,12 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@better-auth/mcp": "1.7.32",
     "@earendil-works/chord": "1.8.0",
     "@earendil-works/pi-ai": "1.8.0",
     "@earendil-works/pi-durable": "1.8.0",
     "@earendil-works/pi-schema": "1.8.0",
+    "@modelcontextprotocol/server": "2.4.0",
     "@neondatabase/serverless": "1.2.2",
     "@openai/agents": "0.23.2",
     "agents": "0.35.1",

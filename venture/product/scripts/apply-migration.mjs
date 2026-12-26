@@ -66,6 +66,14 @@ const tables = [
   "auth_member",
   "auth_invitation",
   "auth_rate_limit",
+  "auth_jwks",
+  "auth_oauth_client",
+  "auth_oauth_resource",
+  "auth_oauth_client_resource",
+  "auth_oauth_refresh_token",
+  "auth_oauth_access_token",
+  "auth_oauth_consent",
+  "auth_oauth_client_assertion",
 ];
 
 const sql = neon(connectionString);

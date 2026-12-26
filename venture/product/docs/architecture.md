@@ -11,7 +11,7 @@ Tags used below: **slice** means built in the MVP, with the step that builds it 
 Everything below the ownership line is ours: one Cloudflare Worker, one codebase, one core. Two faces call it:
 
 - **Face 1, the standalone AI Worker (slice, step 18).** Runs on Pi Durable in Cloudflare Durable Objects, one object per conversation with SQLite storage. The shop owner talks to it on WhatsApp (slice, step 20) and confirms or corrects bills on a signed approval link (slice, steps 18 to 20).
-- **Face 2, the MCP connector and apps (later, steps 21 to 23, 38 to 40).** A stateless, multi-tenant remote MCP server in the same Worker, with OAuth sign-in and screens in Claude and ChatGPT, calling the same core. No rule, prompt logic or data access is copied into a face.
+- **Face 2, the MCP connector (step 21) and apps (later, steps 22, 23, 38 to 40).** A stateless, multi-tenant remote MCP server in the same Worker, with OAuth sign-in and screens in Claude and ChatGPT, calling the same core. No rule, prompt logic or data access is copied into a face.
 
 The host app owns the chat, the model choice and the screen on face 2. We own the tools, rules, records and approvals below the line.
 
@@ -21,7 +21,7 @@ The host app owns the chat, the model choice and the screen on face 2. We own th
 
 - **WhatsApp owner chat (slice, step 20):** bill photos in, read list and signed approval link out. Messaging limits, templates and opt-in are set up in step 20.
 - **Signed approval link (slice, steps 18 to 20):** single-use page tied to one bill draft and one shop, expires after 24 hours.
-- **Claude and ChatGPT MCP connector and MCP Apps (later, steps 21, 22, 38, 39, 40):** the host AI apps; we own the connector and screens.
+- **Claude and ChatGPT MCP connector (step 21) and MCP Apps (later, steps 22, 38, 39, 40):** the host AI apps; we own the connector and screens.
 - **Schedules, email, own site and API (later, not in this slice):** reminders by schedule are out of scope (`../../docs/scope.md`).
 
 ### Layer 1: the two faces (ours)
@@ -31,7 +31,7 @@ The host app owns the chat, the model choice and the screen on face 2. We own th
 
 ### Layer 2: the product core (ours)
 
-- **One tool layer (slice, step 18; on face 2 later, step 21):** `read_bill_photo`, `save_bill_draft`, `confirm_bill`, `record_return`, `list_expiring_stock` (`../spec.md` section 3). Both faces call these tools; no face has its own copy.
+- **One tool layer (slice, step 18; on face 2 since step 21):** `read_bill_photo`, `save_bill_draft`, `confirm_bill`, `propose_return` (called `record_return` until step 21), `list_expiring_stock` (`../spec.md` section 3), and for face 2 `get_stock_value_at_risk`, `list_pending_approvals` and `get_approval_link` (`mcp-tools.md`). Both faces use the same definitions; no face has its own copy.
 - **Skills:** none in the slice. The domain rules live in the KSoR and reach code through DSoR controls. Skills over MCP are later (step 39).
 - **Role contract and approvals (slice, step 20; extended later):** the owner confirms through the signed link; the worker cannot approve its own proposal; roles are owner, reviewer and viewer, in one table in code (`src/tenant/roles.ts`, step 20). Accountant sign-off on high-stakes output is later.
 - **Memory that remembers but never decides (slice for conversation state, step 18):** per-conversation Durable Object state and Neon records. Semantic memory with pgvector is later (steps 32 and 43). Memory never authorizes, prices or decides.

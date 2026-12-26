@@ -68,6 +68,19 @@ export type WhatsAppInput = {
 
 export type IssueLinkInput = { signedIn: SignedIn; proposalId: string };
 
+/** From the connector. The person comes from the tenant module, never from the tool's input. */
+export type ProposeReturnInput = { signedIn: SignedIn; shopId: string; batch: string; quantity: number };
+
+export type ProposeReturnResult =
+  | {
+      ok: true;
+      status: "waiting_for_approval" | "already_waiting";
+      itemId: string;
+      line: { batch: string; medicine: string; expiry: string; quantity: number };
+      youMayApprove: boolean;
+    }
+  | { ok: false; message: string };
+
 export type OutboxMessage = {
   /** Set only where messages really go to WhatsApp. */
   delivery?: Delivery;
@@ -138,6 +151,7 @@ export type SliceRpc = {
   resendApproval(input: ResendApprovalRpcInput): Promise<ResendApprovalRpcResult>;
   receiveWhatsApp(input: WhatsAppInput): Promise<void>;
   issueApprovalLink(input: IssueLinkInput): Promise<ResendApprovalRpcResult>;
+  proposeReturn(input: ProposeReturnInput): Promise<ProposeReturnResult>;
   advanceClock(input: AdvanceClockInput): Promise<{ nowMs: number }>;
   describeState(): Promise<SliceStateView>;
   testSetStoreHook(input: { hook: FakeHook | null }): Promise<{ ok: true }>;

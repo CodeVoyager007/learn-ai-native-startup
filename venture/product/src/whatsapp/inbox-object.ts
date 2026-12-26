@@ -8,6 +8,7 @@ import { DurableObject } from "cloudflare:workers";
 import { requireCustomerCore, type CustomerCore } from "../customer/runtime.ts";
 import type { LinkedIdentity } from "../dsor/types.ts";
 import type { SliceRpc } from "../slice/protocol.ts";
+import { conversationName } from "./conversation-name.ts";
 import type { Media } from "./graph.ts";
 import { hashLinkCode } from "./numbers.ts";
 import type { InboundMessage } from "./webhook.ts";
@@ -26,10 +27,6 @@ type Queued = { message: InboundMessage; tries: number; answered?: true };
 const NAMES_A_COMPANY = /\b(company|shop|store|organi[sz]ation|org|tenant)[\s_-]*id\b/i;
 const OWN_SHOP_ONLY = "I only work for your own shop, the one this number is linked to. Please ask again without a company or shop ID.";
 const FAILED = "Something went wrong on our side, so I could not finish that. Please check the app before you send it again.";
-
-export function conversationName(companyId: string, subject: string): string {
-  return `company:${companyId}:conversation:whatsapp-${subject}`;
-}
 
 export class WhatsAppInbox extends DurableObject<Cloudflare.Env> {
   async accept(message: InboundMessage): Promise<void> {

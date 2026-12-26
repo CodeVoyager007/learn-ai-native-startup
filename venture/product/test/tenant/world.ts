@@ -99,7 +99,9 @@ export type Person = { email: string; cookie: string; userId: string };
 
 export async function tenantWorld() {
   const db: Rows = Object.fromEntries(
-    ["auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit"].map((k) => [k, []]),
+    ["auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit",
+      "auth_jwks", "auth_oauth_client", "auth_oauth_resource", "auth_oauth_client_resource", "auth_oauth_refresh_token", "auth_oauth_access_token",
+      "auth_oauth_consent", "auth_oauth_client_assertion"].map((k) => [k, []]),
   );
   const numbers = new MemoryNumbers();
   const fake = new FakeAdapter();
@@ -125,12 +127,13 @@ export async function tenantWorld() {
   const secret = crypto.randomUUID() + crypto.randomUUID();
   overrideCustomer({
     core: async () => core,
-    auth: () => ({ auth: createAuth({ database: memoryAdapter(db), secret, baseUrl: BASE }), close: async () => {} }),
+    auth: (connector) => ({ auth: createAuth({ database: memoryAdapter(db), secret, baseUrl: BASE, connector }), close: async () => {} }),
   });
 
-  const call = async (path: string, init: { method?: string; cookie?: string; body?: unknown; headers?: Record<string, string> } = {}) => {
+  const call = async (path: string, init: { method?: string; cookie?: string; body?: unknown; headers?: Record<string, string>; redirect?: "manual"; noOrigin?: boolean } = {}) => {
     const ctx = createExecutionContext();
     const headers = new Headers({ origin: BASE, "cf-connecting-ip": "192.0.2.1", ...init.headers });
+    if (init.noOrigin) headers.delete("origin");
     if (init.cookie) headers.set("cookie", init.cookie);
     const request: RequestInit = { method: init.method ?? (init.body === undefined ? "GET" : "POST"), headers };
     if (init.body !== undefined) {
@@ -166,8 +169,8 @@ export async function tenantWorld() {
     if (accepted.status !== 200) throw new Error(`accept failed: ${accepted.status} ${accepted.text}`);
     return person;
   };
-  const stock = (companyId: string, batch: string): void => {
-    const row: FakeSeedStock = { shopId: "main", medicine: `Medicine ${batch} (made-up)`, batch, expiry: "2027-01-10", quantity: 5, unitPricePkr: "45.00" };
+  const stock = (companyId: string, batch: string, expiry = "2027-01-10"): void => {
+    const row: FakeSeedStock = { shopId: "main", medicine: `Medicine ${batch} (made-up)`, batch, expiry, quantity: 5, unitPricePkr: "45.00" };
     fake.seedCompany({ companyId, shops: [{ shopId: "main" }], memberships: [], linkedNumbers: [], stock: [row] });
   };
   return { db, fake, port, core, clock, sent, photos, numbers, call, signUp, company, join, stock };

@@ -17,13 +17,13 @@ import { customerCore, type CustomerCore } from "../customer/runtime.ts";
 import { Door } from "../dsor/door.ts";
 import { FakeAdapter, type FakeAdapterState } from "../dsor/fake-adapter.ts";
 import type { FakeHook } from "../dsor/port.ts";
-import type { OpenApprovalResult, SignedIn, StoreSnapshot, SubmitApprovalInput, TenantContext } from "../dsor/types.ts";
+import type { ApprovalLinkInfo, OpenApprovalResult, SignedIn, StoreSnapshot, SubmitApprovalInput, TenantContext } from "../dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { createConfirmBillTool } from "../tools/confirm-bill.ts";
 import { createListExpiringStockTool } from "../tools/list-expiring-stock.ts";
 import { createReadBillPhotoTool } from "../tools/read-bill-photo.ts";
-import { createRecordReturnTool } from "../tools/record-return.ts";
+import { createProposeReturnTool } from "../tools/propose-return.ts";
 import { createSaveBillDraftTool } from "../tools/save-bill-draft.ts";
 import {
   ApprovalSignal,
@@ -36,11 +36,15 @@ import { describeReturnDrafts, surfaceReturnDrafts } from "../expiry-run/owner-r
 import { expiryRuntime } from "../expiry-run/runtime.ts";
 import { karachiDate } from "../expiry-run/schedule.ts";
 import { SendRefused, type Media } from "../whatsapp/graph.ts";
+import { mayApprove } from "../tenant/roles.ts";
+import { formatReturnProposed } from "./format.ts";
 import { SliceHost, type OutboxState } from "./host.ts";
 import type { RecordedPhotoRead } from "./photo-reader.ts";
 import { LIVE_SYSTEM_PROMPT, SLICE_SYSTEM_PROMPT } from "./prompt.ts";
 import type {
   IssueLinkInput,
+  ProposeReturnInput,
+  ProposeReturnResult,
   ResendApprovalRpcInput,
   ResendApprovalRpcResult,
   ReceiveMessageInput,
@@ -101,6 +105,9 @@ function emptyStoreSnapshot(): StoreSnapshot {
     events: [],
   };
 }
+
+type ReturnLine = { batch: string; medicine: string; expiry: string; quantity: number };
+const lineOf = ({ batch, medicine, expiry, quantity }: ReturnLine): ReturnLine => ({ batch, medicine, expiry, quantity });
 
 /** WhatsApp refuses long texts, so they are cut at line ends. */
 export function splitText(text: string, max = MAX_TEXT): string[] {
@@ -185,7 +192,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
           createReadBillPhotoTool(this.#host),
           createSaveBillDraftTool(this.#host, this.#approvalTask),
           createConfirmBillTool(this.#host),
-          createRecordReturnTool(this.#host, this.#approvalTask),
+          createProposeReturnTool(this.#host, this.#approvalTask),
           createListExpiringStockTool(this.#host),
         ],
         tasks: [this.#approvalTask],
@@ -764,6 +771,72 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     });
   }
 
+  /** A return proposed from Claude or ChatGPT, in the person's own conversation object. */
+  async proposeReturn({ signedIn, shopId, batch, quantity }: ProposeReturnInput): Promise<ProposeReturnResult> {
+    return await this.#withLock(async () => {
+      const { config, adapter, door } = this.#host;
+      const membership = signedIn.companyId === config.companyId ? await adapter.getMembership(config.companyId, signedIn.subject) : undefined;
+      if (membership === undefined) return { ok: false as const, message: "You are not allowed to act for this shop." };
+      const tenant: TenantContext = {
+        companyId: config.companyId, shopId, subject: signedIn.subject, role: membership.role,
+        auth: { method: "oauth", detail: "connector in an AI app" },
+      };
+      // An AI app may repeat a call, so the same return that is still waiting is given back.
+      const same = (await adapter.listProposals(config.companyId)).find(
+        (p) =>
+          p.mode === "return" && p.status === "pending_approval" && p.shopId === shopId && p.conversation !== undefined &&
+          p.expiresAt > this.#clockNow() && "batch" in p.draft &&
+          p.draft.batch.trim().toLowerCase() === batch.trim().toLowerCase() && p.draft.quantity === quantity,
+      );
+      if (same !== undefined) {
+        if (!(await door.may(tenant, "record_return"))) return { ok: false as const, message: "Your role does not allow that." };
+        return {
+          ok: true as const, status: "already_waiting" as const, itemId: same.proposalId,
+          line: lineOf(same.draft as ReturnLine), youMayApprove: mayApprove(tenant, same.subject),
+        };
+      }
+
+      const result = await door.recordReturn(tenant, { batch, quantity }, { asOf: config.asOf });
+      if (!result.ok) return { ok: false as const, message: result.error.message };
+      const { data } = result;
+      if (data.status === "refused") return { ok: false as const, message: data.message };
+      const { link, line, proposalId } = data;
+      await this.#waitForDecision(link, (await config.phoneOf(tenant.subject)) ?? "");
+      if (link.approver !== tenant.subject) {
+        await this.#host.appendOutbox({
+          to: (await config.phoneOf(link.approver)) ?? "",
+          proposalId,
+          kind: "draft_link",
+          text: formatReturnProposed(line, link.url),
+          dedupeKey: `draft_link:${proposalId}:v${link.version}`,
+        });
+      }
+      await this.#waitUntilResting(2000);
+      await this.#arm(this.#harness.wake());
+      return { ok: true as const, status: "waiting_for_approval" as const, itemId: proposalId, line: lineOf(line), youMayApprove: mayApprove(tenant, tenant.subject) };
+    });
+  }
+
+  /** Starts the task that sleeps until this link is used or expires, and notes it on the proposal. */
+  async #waitForDecision(link: ApprovalLinkInfo, notify: string): Promise<void> {
+    const { config, adapter } = this.#host;
+    const root = await this.#root();
+    await this.#arm({ ...this.#harness.wake(), active: true });
+    const taskId = await root.commit(
+      async (tx) =>
+        await tx.createTask(this.#approvalTask, approvalTaskInput(link, notify, config.companyId), {
+          ownership: { kind: "conversation" },
+        }),
+      BACKGROUND_CONTEXT,
+    );
+    const proposal = await adapter.getProposal(config.companyId, link.proposalId);
+    if (proposal !== undefined) {
+      proposal.taskId = Number(taskId);
+      proposal.conversation = config.conversation;
+      await adapter.saveProposal(proposal);
+    }
+  }
+
   async #reissue(
     tenant: TenantContext,
     requested: string,
@@ -787,21 +860,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         }
       }
 
-      const root = await this.#root();
-      await this.#arm({ ...this.#harness.wake(), active: true });
-      const newTaskId = await root.commit(
-        async (tx) =>
-          await tx.createTask(this.#approvalTask, approvalTaskInput(link, to.notify, config.companyId), {
-            ownership: { kind: "conversation" },
-          }),
-        BACKGROUND_CONTEXT,
-      );
-
-      const proposal = await adapter.getProposal(config.companyId, proposalId);
-      if (proposal !== undefined) {
-        proposal.taskId = Number(newTaskId);
-        await adapter.saveProposal(proposal);
-      }
+      await this.#waitForDecision(link, to.notify);
       await this.#host.appendOutbox({
         to: to.sendLinkTo,
         proposalId,

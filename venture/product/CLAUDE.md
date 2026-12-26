@@ -10,6 +10,7 @@ Expiry tracking for small independent medical stores. The MVP slice is **slice A
 - `@openai/agents` 0.23.x (installed 0.23.2)
 - `zod` 4.x (installed 4.6.7)
 - `better-auth` 1.7.32, exact (founder approved, 25 December 2026)
+- `@better-auth/mcp` 1.7.32, exact, and `@modelcontextprotocol/server` 2.4.0, exact (founder approved, 26 December 2026). Move `@better-auth/mcp` only together with `better-auth`
 - `cf` 1.0.x (installed 1.0.0)
 - Node 24 (installed 24.22.1)
 
@@ -17,7 +18,7 @@ Do not upgrade or swap these versions without the founder's approval.
 
 ## Architecture (decided in step 17; details in `docs/architecture.md`)
 
-- **One core, two faces, one Cloudflare Worker.** Face 1 (slice): standalone AI Worker on Pi Durable, one Durable Object per conversation, WhatsApp channel and signed approval link. Face 2 (later, steps 21 to 23 and 38 to 40): MCP connector and apps in Claude and ChatGPT, calling the same core and never duplicating a rule.
+- **One core, two faces, one Cloudflare Worker.** Face 1 (slice): standalone AI Worker on Pi Durable, one Durable Object per conversation, WhatsApp channel and signed approval link. Face 2: the MCP connector (step 21; apps come in steps 22, 23 and 38 to 40) in Claude and ChatGPT, calling the same core and never duplicating a rule.
 - **Shared core:** one tool layer, the tenant module, Neon for our own records with forced row-level security, one Workflow per business process, the role contract and approvals, replay-safe side effects (idempotency key saved with `api.memo()` before any outside call), the audit log and evals.
 - **Company and authority:** the shop comes from the linked number or the signed-in user, never from tool input, message text or the model. Authority is checked in code; the model never decides authority, and memory never decides anything.
 - **KSoR** (`venture/ksor/`): the domain expert's approved rules are the only source of business rules. The slice uses Rule 1, expired medicines removed from saleable stock (`knowledge/rules/01-expired-medicines-removed-from-saleable-stock.md`; Drugs Act 1976, section 23(1)(a)(vi)). A rule not yet in the KSoR is a draft and is shown as a draft.
@@ -37,6 +38,12 @@ Do not upgrade or swap these versions without the founder's approval.
   - **Approval links:** each names one person and works only while that person is signed in to that company. The sender and the model never see a link meant for someone else.
   - **WhatsApp (`src/whatsapp/`):** Meta's signature is checked first. One inbox object per phone handles each message ID once. A number is linked with a one-time code from the signed-in app. Free text goes only to someone who wrote in the last 24 hours. A send that cannot be confirmed is never repeated.
   - **Database roles:** the account in `DATABASE_URL` can skip row-level security, so every query first switches to `expiry_app` (company records) or `expiry_auth` (sign-in tables), see `src/neon-roles.ts`. Never query without that switch.
+  - **Connector (step 21, `src/mcp/`):** a stateless MCP server at `/mcp` for Claude and ChatGPT. The founder's design is in `docs/mcp-tools.md`.
+    - Its five tools are defined once in `src/tools/` with `sharedTool`. The WhatsApp worker takes the name, description and input of `list_expiring_stock` and `propose_return` from the same definitions. Add a tool there, never in `src/mcp/`.
+    - Each call checks the token, reads the membership from the database, then checks the role table. The token names a person, never a shop.
+    - No tool can approve. `get_approval_link` only hands over the signed page.
+    - Viewers see expiring-stock prices but not the approvals list or bill amounts (founder's decision, 26 December 2026).
+    - Every call logs one line: company, tool, outcome, correlation ID. Never record contents.
   - **Two membership tables:** Better Auth owns `auth_member`; database triggers copy each change to `memberships`. Change people only through Better Auth.
 - **Accounts holding data:** the founder's Cloudflare account (Worker, Durable Objects, bill photos) and the founder's Neon account (ledger, case files, auth); Google Gemini processes photos and text; WhatsApp (Meta) carries messages. Retention and pilot codes: `../docs/data-permission.md`.
 
@@ -59,6 +66,7 @@ Do not upgrade or swap these versions without the founder's approval.
 
 - `npm test`: Vitest in the Workers runtime, recorded or scripted model answers, no key.
 - Neon tests: `node --env-file=.dev.vars node_modules/vitest/vitest.mjs run --no-file-parallelism test/contract`. They empty the dev branch, so run `node --env-file=.dev.vars scripts/demo-run.mjs seed` afterwards.
+- `node --env-file=.dev.vars scripts/score-tool-selection.mjs`: does the model pick the right connector tool? Twenty requests in `evals/tool-selection.jsonl`, about 90 seconds. Run it after changing a tool's description.
 - `npm run typecheck`: `cf workers types && tsc --noEmit`.
 - `npm run types`: regenerate Worker types after a config change.
 - `cf` commands: the agent runs them only with the founder's permission. Secrets are set by the founder in their own terminal.
