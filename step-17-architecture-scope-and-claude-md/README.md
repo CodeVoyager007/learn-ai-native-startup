@@ -20,6 +20,10 @@ Before Claude Code (or Codex) writes your product, you decide what it is. In thi
 
 - [4.1 Six layers, six verbs](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/five-layers/). The book's architecture of every AI Worker: channels, runtime, memory, and the three governed records you map your product onto. Then [the SSoR tracks](https://agentfactory.panaversity.org/ai-worker-paradigm/the-architecture-in-one-picture/ssor-tracks/) for case files.
 
+**Optional reading (not graded):**
+
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study). The Founder's Playbook says what to build first; this one is about how a team builds it with Claude Code as the developer. Its habits carry over if you use Codex. It describes six stages (plan, design, build, test, deploy, maintain), each ending in a file the next stage reads, such as a plan before any code, so people review the plan and the tests rather than every line. Its **Build** section matches this step: keep `CLAUDE.md` short ("When Claude makes a mistake twice, the correction goes into CLAUDE.md"), and treat skills as advice, so a rule that must always hold needs a check that blocks. It is written for teams with an engineering department, so take the habits, not the setup. You still make the design calls and commit by hand. The article doesn't change what you build.
+
 **Official docs:**
 
 - [DSoR, the Data System of Record](https://github.com/panaversity/dsor). The specification for the governed door: one fixed pipeline of identity, authority, rules, approval and evidence for every action. Its reference code is not written yet, so you follow the specification, not a library.
@@ -140,7 +144,7 @@ Review venture/product/spec.md against book lesson 33.2 and the expert's rules i
 **6. Sessions and permission.**
 
 ```text
-Create venture/product/docs/sessions/template.md (what each session reads first, its goal, its "done when", and what it records) and an empty log.md. Then draft venture/docs/data-permission.md: what data the slice touches, why, where it is stored, who can see it and how long it is kept, and a short permission request I can send to pilot customers. Leave space for redacted copies of their replies, and never write a customer's name.
+Create venture/product/docs/sessions/template.md (what each session reads first, its goal, its "done when", the plan it writes for me to approve before it changes any code, and what it records) and an empty log.md. Then draft venture/docs/data-permission.md: what data the slice touches, why, where it is stored, who can see it and how long it is kept, and a short permission request I can send to pilot customers. Leave space for redacted copies of their replies, and never write a customer's name.
 ```
 
 **7. Talk it through with your co-founder.** Defend the scope. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.

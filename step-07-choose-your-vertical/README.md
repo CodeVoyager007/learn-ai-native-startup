@@ -87,7 +87,13 @@ And `venture/CLAUDE.md`, rewritten for the company: the vertical, the beachhead,
 You are my co-founder for this step. Read AGENTS.md, step-07-choose-your-vertical/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Name the work.**
+**2. Name the work.** Before you paste the prompt, write your own answers to these three questions in `NOTES.md`:
+
+- What can I build with AI that was impossible for me two years ago?
+- What work that once needed a large team could one or two people and their AI agents now do, for customers in any country?
+- Who could my first ten paying customers be, and how would I reach them?
+
+Your answers are ideas, not proof that anyone will pay. The eight tests in instruction 4 check them.
 
 ```text
 I want to build [your idea, or Ledger Desk]. Ask me questions, one at a time, until we can write the body of work in one sentence: what is done, for whom, how often, and what the buyer gets at the end. Push back if my answer is an industry rather than a body of work. Don't write any file yet.

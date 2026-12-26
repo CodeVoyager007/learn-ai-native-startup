@@ -8,6 +8,8 @@ The Launch stage asks whether your growth is repeatable with unit economics you 
 
 **Time:** about 8 hours.
 
+> ⏳ **Still waiting for a full month of usage?** Build and test everything else, run the statement on the days you have, add a `Waiting on time:` line to `NOTES.md`, tag the step and carry on. You can submit without waiting, and no marks are taken off for the missing month ([Steps that wait on time](../SUBMITTING.md#9-how-each-step-is-graded)). Never estimate the missing days.
+
 ## Learn first
 
 - [Chapter 37. The Economics of Digital FTEs](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/overview/), sections [37.1 Contribution, not profit](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/contribution-not-profit/), [37.2 The worked example](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-worked-example/), [37.3 The biggest line is people](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/), [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/) and [37.8 Build the contribution report with Claude Code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/build-the-contribution-report/).

@@ -8,6 +8,8 @@ The Scale stage's exit test is a company that keeps working without its founder 
 
 **Time:** about 10 hours, plus the week away.
 
+> ⏳ **Week away not over yet?** Do everything else, book the week, add a `Waiting on time:` line to `NOTES.md`, tag the step and carry on. You can submit without waiting, and no marks are taken off for the week still to come ([Steps that wait on time](../SUBMITTING.md#9-how-each-step-is-graded)). Never write up a week that hasn't happened.
+
 ## Learn first
 
 - [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), the Scale stage: delegating the operational layer, and handing off day-to-day tasks.

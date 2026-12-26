@@ -66,6 +66,7 @@ Each finished step is tagged `step-NN-done` in GitHub Desktop and pushed, and gr
 
 - **Stuck:** ask your AI in your step's session, then your study buddy, then your instructor ([If you get stuck or fall behind](../student-guide.md#if-you-get-stuck-or-fall-behind)).
 - **Missed a class:** finish the missed step at home from its workspace before the next class, and tell your instructor. Write and commit its main decision before you ask your AI about it ([If you miss a class](../semester-edition.md#if-you-miss-a-class)).
+- **Waiting on time:** steps 36 (a full month of usage) and 46 (the week away) can be tagged and submitted with only the wait left, with no marks off, as long as `NOTES.md` says so and nothing is estimated ([Steps that wait on time](../../SUBMITTING.md#9-how-each-step-is-graded)).
 - **Waiting on people:** start the next class's reading and work while you wait, but don't tag a gate step until its evidence is in ([Real people take time](../student-guide.md#real-people-take-time-start-early)).
 - **Go straight to your instructor, not your AI,** if a key or password may have been exposed, if a spending limit was hit and you don't know why, if a real person's details reached a file or a commit, or if something touches grading or the exam rules.
 

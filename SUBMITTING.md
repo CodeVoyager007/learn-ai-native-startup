@@ -114,6 +114,8 @@ You submit through the form, and your work is judged from your fork. **On your o
 - the step's evidence, as its checklist asks: anonymized interview files, screenshots (`claude.png`, `chatgpt.png` and others the step names), reports and redacted agreements;
 - for a milestone step, the link to its defence video at the top of `NOTES.md`.
 
+A step that is finished except for a wait on the calendar (steps 36 and 46) can be submitted now: see **Steps that wait on time** in [section 9](#9-how-each-step-is-graded).
+
 **The form asks for:** your name and contact details, where you study and your student ID; your fork's URL (or your private repository's URL, with the grader account added); the last step you completed; your product's production URL (from step 26); and the link to your latest project defence video. A founding pair submits once each, with the same fork URL.
 
 ## 9. How each step is graded
@@ -136,6 +138,15 @@ Each step is graded out of 10, and passes at 7.
 **Skills are graded; traction is reported.** Your grade and the PCSF-F credential rest on the founder skills you showed, with real evidence and honest decisions, never on how far your company got. What your company actually achieved (paying customers, revenue, measured contribution, whether it runs without you) is reported separately, as it is, in the traction summary of step 51. A graduate with an honestly parked idea and a graduate with a growing company can both pass; their portfolios show the difference.
 
 **Proxy evidence.** Not every founder reaches paying customers inside the academy. Where a step asks for revenue or a commitment, a signed letter of intent, a written pilot agreement or a paid pilot invoice counts, as the step says. A verbal promise doesn't.
+
+**Steps that wait on time.** Two steps can't finish until calendar time has passed: step 36 needs a full month of pilot usage, and step 46 needs a real week away. Don't hold back your submission for them. You may submit with the waiting part still open, and **no marks are taken off for it**, when all of these are true:
+
+- **Only the wait is left.** Everything in the step that doesn't need the wait is done, committed and tagged `step-NN-done` as usual: for step 36, the tested contribution code, the sensitivity runner and the statement run on the days you have; for step 46, the bottleneck map, the workers you handed operations to with their contracts and escalation paths, and the week away's dates and who may be reached for what.
+- **It is running, and the grader can see it.** The usage rows are being collected, or the week away is booked with your partner or helper.
+- **You say so.** The top of the step's `NOTES.md` has a `Waiting on time:` line: what is left, why it needs time, and the date it will be ready.
+- **Nothing is filled in early.** No estimated month, no week away written up before it happens, no back-dated log. Filling the gap is fabrication, an automatic fail.
+
+The grader marks the rest of the step and doesn't deduct for the open part, and the same holds for later steps that report the result (step 51's numbers and week-away result). Because your fork is graded once, as it stands when it is graded, finishing the open part later doesn't change your grade. Finish it anyway: your company needs the month's numbers and the week away, and step 51's traction summary reports them as they are. This rule covers only waits the step itself requires. It doesn't cover people you haven't contacted yet, or short gaps such as the three days between step 54's mock sittings: do those before you submit.
 
 **Project defence (steps 6, 15, 24, 27, 35, 42 and 51):** these steps end a milestone, and each needs a recorded defence (section 10). It is pass or fail: a step that needs one doesn't pass without it. A failed defence can be re-recorded once.
 

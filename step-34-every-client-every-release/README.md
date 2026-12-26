@@ -17,6 +17,10 @@ Your product now lives inside other companies' AI apps, and those apps change wi
 - [20.16 How do today's products do this?, "How to show your connector's screen in your app"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#how-to-show-your-connectors-screen-in-your-app). What Claude and ChatGPT support today, and how to connect and test in each.
 - [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/). Core MCP plus extensions as one connector, and the common mistakes to test for.
 
+**Optional reading (not graded):**
+
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), its **Test** and **Deploy** sections. It suggests a small eval set (20 to 50 tasks) that runs in CI whenever `CLAUDE.md`, skills or hooks change, with every production incident turned into a new eval, and it keeps the production deploy for a person to approve: "The agent does everything up to the production gate and nothing past it." Compare that with the eval gate you build in this step. The article doesn't change what you build.
+
 **Official docs:**
 
 - [Claude API: MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector). Calling your remote MCP server from the Claude API, so the eval set runs automatically.
