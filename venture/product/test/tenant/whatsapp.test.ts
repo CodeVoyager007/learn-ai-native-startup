@@ -119,6 +119,20 @@ describe("step 20 WhatsApp channel", () => {
     expect((await w.call("/api/v1/approvals", { cookie: w.ownerA.cookie })).json.approvals).toHaveLength(1);
   });
 
+  it("answers a message Meta delivers again only once, also after it was handled", async () => {
+    const w = await twoCompanies();
+    await linkPhone(w, w.ownerA, "demo-phone-a");
+    const before = w.sent.length;
+    // The inbox answers this one itself, so no later check can hide a repeat.
+    const say = { from: "demo-phone-a", type: "audio", id: "wamid.again" };
+    await whatsapp(w, say);
+    await until(() => w.sent[before]);
+    await settle();
+    await whatsapp(w, say);
+    await settle();
+    expect(w.sent.slice(before)).toHaveLength(1);
+  });
+
   it("stops when the person says STOP, and explains what it cannot read", async () => {
     const w = await twoCompanies();
     await linkPhone(w, w.ownerA, "demo-phone-a");

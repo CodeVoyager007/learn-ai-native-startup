@@ -123,6 +123,24 @@ describe("step 20 company walls", () => {
     expect((await until(() => w.sent[before])).text).not.toContain("ALPHA-1");
   });
 
+  it("trusts the ledger over the sign-in tables when a person is revoked or a company is suspended", async () => {
+    const w = await twoCompanies();
+    const { port } = w;
+    const ledgerSays = (method: "getMembership" | "getCompany", status: string) => {
+      w.core.port = new Proxy(port, {
+        get: (target, prop) => {
+          const value = Reflect.get(target, prop);
+          if (prop !== method) return value;
+          return async (...args: unknown[]) => ({ ...(await (value as (...a: unknown[]) => Promise<object>)(...args)), status });
+        },
+      });
+      return w.call("/api/v1/me", { cookie: w.ownerA.cookie });
+    };
+    expect((await ledgerSays("getMembership", "active")).status).toBe(200);
+    expect((await ledgerSays("getMembership", "revoked")).status).toBe(403);
+    expect((await ledgerSays("getCompany", "suspended")).status).toBe(403);
+  });
+
   it("refuses everyone who is not signed in, and posts from another site", async () => {
     const w = await twoCompanies();
     for (const path of ["/api/v1/me", "/api/v1/expiring-stock", "/api/v1/approvals", "/api/v1/members"]) {
