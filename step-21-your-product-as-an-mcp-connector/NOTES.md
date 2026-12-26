@@ -28,13 +28,13 @@ The WhatsApp tool `record_return` is now called `propose_return`, so both faces 
 - Sign-in tests on the Neon dev branch: 7 of 7 passed. The other 42 Neon tests were not run, because they empty the database the live app uses
 - Typecheck and `cf build`: clean
 - Migration `0004` applied to the dev branch: all 39 tables have forced row-level security
-- Claude and ChatGPT: **not connected yet**
+- Claude and ChatGPT: **both connected**, 26 December 2026 (`claude.png`, `chatgpt.png`)
 
 ### On the live Worker
 
-Deployed three times on 26 December 2026. The first version, `a5416053-6478-44c1-a8cf-b64e8ac958fe`, had the two faults below, and the second, `24ab0f05-f4c2-4465-b759-5bf3b8fd0e13`, fixed them. The live one is `e39a5182-d627-45f2-8c4b-09b0a4a81c67`, with the new wording from the co-founder talk. To go back to step 20: `99339e56-bb7e-49cb-906e-288da8aa5e53`. Never go back to `a5416053`.
+Deployed four times on 26 December 2026. The first version, `a5416053-6478-44c1-a8cf-b64e8ac958fe`, had the two faults below, and the second, `24ab0f05-f4c2-4465-b759-5bf3b8fd0e13`, fixed them. The third, `e39a5182-d627-45f2-8c4b-09b0a4a81c67`, had the new wording from the co-founder talk. The fourth, `02f892fa-e4f3-4556-966f-38ae142d013f`, let Claude connect. To go back one version: `e39a5182`. To go back to step 20: `99339e56-bb7e-49cb-906e-288da8aa5e53`. Never go back to `a5416053`.
 
-A small script signed in the way an AI app does, with three made-up people in two made-up shops, since deleted. All 28 checks passed on the live version: the five tools, both resources and the prompt answered; the value at risk matched the ledger exactly; a return draft left the stock unchanged; the other shop, a viewer, a removed member and a changed token were refused where they should be; and ten calls at once all worked.
+A small script signed in the way an AI app does, with three made-up people in two made-up shops, since deleted. All 28 checks passed on the third version: the five tools, both resources and the prompt answered; the value at risk matched the ledger exactly; a return draft left the stock unchanged; the other shop, a viewer, a removed member and a changed token were refused where they should be; and ten calls at once all worked.
 
 **MCP Inspector:** the official one, 2.21.0, in command-line mode against the second version, with a made-up shop since deleted. All 13 checks passed: the five tools, both resources, the prompt, their lists, a wrong input refused with a clear reason, and no answer without signing in. My script signed in and gave it the token, so the Inspector's own sign-in screen was not tried.
 
@@ -43,13 +43,15 @@ A small script signed in the way an AI app does, with three made-up people in tw
 - **The app's pages stopped loading.** A wrongly escaped quote mark in the new "Connect an AI app?" page broke the script that all pages share. The tests only checked the server side. Opening the page in Edge showed it. `test/tenant/pages.test.ts` now catches this kind of mistake, and the fixed page works in Edge with made-up data.
 - **Calls at the same moment failed.** Of ten at once on the first version, four worked. Each answer adds a line to the shop's audit chain, and two at once picked the same next number. The database refused the later one, so nothing wrong was saved. These record-only writes now take the next number and try again; stock changes never do. The Neon test "answers many questions at the same moment, and keeps the audit chain whole" covers it.
 
+**Claude could not connect at first; fixed in the fourth version.** ChatGPT connected, but Claude gave up after I pressed Allow. The Worker ran near Claude in the US and the database is in Singapore. One token call makes about 23 database trips, so it took 11.4 seconds, and Claude hung up. The Worker now runs next to the database, and the same call took 0.4 seconds. Two tests in `sign-in.test.ts` cover it.
+
 ### Checklist items and the tests that prove them
 
 All in `venture/product/test/mcp/`.
 
 | Checklist item | Test |
 | --- | --- |
-| Signed in through Better Auth | `sign-in.test.ts`, all six, including "refuses an expired, changed or made-up token, and the app's own cookie" |
+| Signed in through Better Auth | `sign-in.test.ts`, all eight, including "refuses an expired, changed or made-up token, and the app's own cookie" |
 | Same shared tool layer as the worker | `shared-layer.test.ts` |
 | Tight schema, structured output, correct annotations | `connector.test.ts`, "offers exactly the founder's five tools, with honest hints, tight inputs and structured output" and "refuses wrong input, and a company ID in any tool" |
 | Totals match the ledger, with period, as-of date and entries | "computes the value at risk in code, matching the ledger exactly, with its period, date and entries" |
