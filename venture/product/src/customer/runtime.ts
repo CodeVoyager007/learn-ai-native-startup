@@ -26,6 +26,8 @@ export type CustomerCore = {
   door: Door;
   signer: ApprovalSigner;
   numbers: NumberStore;
+  /** Seals the questions asked in a chat. Made from the approval key, but not usable as it. */
+  confirmKey: Uint8Array;
   baseUrl: string;
   now(): number;
   models: MutableModels;
@@ -72,6 +74,12 @@ function whatsappSetup(secrets: Secrets): WhatsAppSetup | null {
   };
 }
 
+async function keyFor(secret: string, use: string): Promise<Uint8Array> {
+  const text = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", text.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, text.encode(use)));
+}
+
 export async function customerCore(env: Cloudflare.Env): Promise<CustomerCore | null> {
   if (override !== null) return override.core();
   const secrets = secretsOf(env);
@@ -84,6 +92,7 @@ export async function customerCore(env: Cloudflare.Env): Promise<CustomerCore | 
   });
   return {
     port, signer, baseUrl, now,
+    confirmKey: await keyFor(secrets.EXPIRY_APPROVAL_KEY, "mcp-confirmation:v1"),
     door: new Door({ port, signer, now, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), approvalTtlMs: LINK_TTL_MS }),
     numbers: new NeonNumberStore(secrets.DATABASE_URL),
     ...createGeminiModels(secrets.GEMINI_API_KEY),

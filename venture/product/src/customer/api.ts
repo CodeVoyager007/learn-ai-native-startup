@@ -230,7 +230,7 @@ const ROUTES: Route[] = [
       const { store } = await requireExpiryRuntime(env);
       const period = karachiDate(core.now()).slice(0, 7);
       // One run per company and month: asking again finds the same run.
-      await startExpiryRun({ workflow: cloudflareWorkflowPort(env.EXPIRY_RETURN), store, companyId: tenant.companyId, period });
+      await startExpiryRun({ workflow: cloudflareWorkflowPort(env.EXPIRY_RETURN), store, companyId: tenant.companyId, period, startedBy: { subject: tenant.subject, requestId: crypto.randomUUID() } });
       return json({ status: "started", period }, 202);
     },
   },

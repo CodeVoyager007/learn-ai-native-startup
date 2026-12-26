@@ -6,7 +6,7 @@
  */
 import { requireMcpAuth } from "@better-auth/mcp";
 import { RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
-import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
+import { McpServer, type CallToolResult, type InputRequiredResult, type ServerContext } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { Refused } from "../customer/conversations.ts";
 import type { CustomerCore } from "../customer/runtime.ts";
@@ -18,7 +18,9 @@ import { mcpResource, type Auth } from "../tenant/auth.ts";
 import { resolveTokenCaller } from "../tenant/tenant.ts";
 import { MCP_TOOLS } from "../tools/index.ts";
 import { listExpiringStockTool } from "../tools/list-expiring-stock.ts";
+import { asOffered, codecFor, confirmed } from "./confirm.ts";
 import { INSTRUCTIONS } from "./instructions.ts";
+import { addLongWork, asTask, EXTENSIONS, knowsTasks } from "./long-work.ts";
 import { resultOf, type SharedTool, type ToolAnswer, type ToolCall } from "../tools/shared.ts";
 
 const REPORT_URI = "expiry://report/next-30-days";
@@ -33,10 +35,11 @@ const PROMPT =
 const refusal = (text: string): CallToolResult => ({ isError: true, content: [{ type: "text", text }] });
 
 /** One line per call: who by company, what and how it ended. Never a record, a name or a token. */
-async function logged<T>(call: ToolCall, tool: string, run: (correlationId: string) => Promise<{ outcome: "ok" | "refused"; value: T }>): Promise<T> {
+type Outcome = "ok" | "refused" | "asked";
+async function logged<T>(call: ToolCall, tool: string, run: (correlationId: string) => Promise<{ outcome: Outcome; value: T }>): Promise<T> {
   const correlationId = crypto.randomUUID();
   const start = Date.now();
-  let outcome: "ok" | "refused" | "error" = "error";
+  let outcome: Outcome | "error" = "error";
   try {
     const done = await run(correlationId);
     outcome = done.outcome;
@@ -46,8 +49,10 @@ async function logged<T>(call: ToolCall, tool: string, run: (correlationId: stri
   }
 }
 
+const NOT_ALLOWED = "Your role in this shop does not allow that. Ask the owner.";
+
 async function answerOf(tool: SharedTool, call: ToolCall, args: Record<string, unknown>): Promise<ToolAnswer> {
-  if (!(await call.core.door.may(call.tenant, tool.op))) return { ok: false, message: "Your role in this shop does not allow that. Ask the owner." };
+  if (!(await call.core.door.may(call.tenant, tool.op))) return { ok: false, message: NOT_ALLOWED };
   try {
     return await tool.run(call, args);
   } catch (error) {
@@ -56,12 +61,22 @@ async function answerOf(tool: SharedTool, call: ToolCall, args: Record<string, u
   }
 }
 
-const runTool = (tool: SharedTool, call: ToolCall, args: Record<string, unknown>) =>
-  logged<CallToolResult>(call, tool.name, async (correlationId) => {
+const runTool = (tool: SharedTool, person: ToolCall, given: Record<string, unknown>, ctx: ServerContext) =>
+  logged<CallToolResult | InputRequiredResult>(person, tool.name, async (correlationId) => {
+    const call = { ...person, requestId: correlationId };
     try {
+      let args = given;
+      if (tool.confirm !== undefined) {
+        // Someone who may not do it is refused before they are asked anything.
+        if (!(await call.core.door.may(call.tenant, tool.op))) return { outcome: "refused", value: refusal(NOT_ALLOWED) };
+        const asked = await confirmed(tool, call, given, ctx);
+        if (!asked.proceed) return asked;
+        args = asked.args;
+      }
       const answer = await answerOf(tool, call, args);
       if (!answer.ok) return { outcome: "refused", value: refusal(answer.message) };
-      return { outcome: "ok", value: resultOf(answer) };
+      const result = resultOf(answer);
+      return { outcome: "ok", value: answer.job !== undefined && knowsTasks(ctx) ? asTask(answer.job, result) : result };
     } catch (error) {
       console.error("an MCP tool failed", correlationId, error instanceof Error ? error.name : "unknown error");
       throw new Error(`Something went wrong, so this is not confirmed. Check the app before trying again. Reference: ${correlationId}`);
@@ -78,17 +93,22 @@ async function ruleText(): Promise<string> {
 }
 
 function serverFor(call: ToolCall): McpServer {
-  const server = new McpServer({ name: "expiry-tracking", title: "Expiry tracking", version: "1.0.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer(
+    { name: "expiry-tracking", title: "Expiry tracking", version: "1.0.0" },
+    { instructions: INSTRUCTIONS, capabilities: { extensions: EXTENSIONS }, requestState: { verify: codecFor(call).verify } },
+  );
+  addLongWork(server, call, logged);
 
   for (const tool of MCP_TOOLS) {
+    const { description, input, output } = asOffered(tool);
     server.registerTool(
       tool.name,
       {
-        title: tool.title, description: tool.description, inputSchema: tool.input, outputSchema: tool.output,
+        title: tool.title, description, inputSchema: input, outputSchema: output,
         annotations: { title: tool.title, readOnlyHint: tool.readOnly, destructiveHint: false, openWorldHint: false },
         ...(tool.ui ? { _meta: { ui: tool.ui } } : {}),
       },
-      (args) => runTool(tool, call, args as Record<string, unknown>),
+      (args, ctx) => runTool(tool, call, args as Record<string, unknown>, ctx),
     );
   }
 
@@ -137,7 +157,7 @@ export async function handleMcp(request: Request, env: Cloudflare.Env, core: Cus
   const serve = requireMcpAuth(auth as unknown as Parameters<typeof requireMcpAuth>[0], async (verified, claims) => {
     const caller = await resolveTokenCaller(auth, core.port, claims.sub);
     if (caller.kind !== "member") return problem(403, "This account does not belong to a shop. Set up or join one in the app, then try again.");
-    const call: ToolCall = { env, core, tenant: caller.tenant };
+    const call: ToolCall = { env, core, tenant: caller.tenant, shopName: caller.companyName, requestId: "" };
     // The token itself goes no further than this point.
     return handler.fetch(verified, { authInfo: { token: "", clientId: String(claims.azp), scopes: [], extra: { call } } });
   }, { resource: mcpResource(core.baseUrl) });

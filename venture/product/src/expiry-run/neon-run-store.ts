@@ -9,7 +9,9 @@ import type { RuleCitation } from "../dsor/types.ts";
 import { toCaseRow, type CaseEntry, type StoredCaseRow } from "./case-file.ts";
 import {
   assertOneCompany,
+  type DeliveredEvent,
   type DraftTransition,
+  type EventPosition,
   type OutboxEvent,
   type ReturnDraftRecord,
   type ReturnLine,
@@ -114,6 +116,16 @@ export class NeonRunStore implements RunStore {
       { text: "select instance_id from expiry_runs where company_id = $1 and run_id = $2", params: [companyId, runId] },
     ]);
     return rows.length === 0 ? null : String(rows[0].instance_id);
+  }
+
+  async startedAt(companyId: string, runId: string): Promise<number | null> {
+    const [rows] = await this.#tenant(companyId, [
+      {
+        text: "select (extract(epoch from started_at) * 1000)::double precision as at from expiry_runs where company_id = $1 and run_id = $2",
+        params: [companyId, runId],
+      },
+    ]);
+    return rows.length === 0 ? null : Math.round(Number(rows[0].at));
   }
 
   async recordStart(runId: string, instanceId: string): Promise<void> {
@@ -259,6 +271,22 @@ export class NeonRunStore implements RunStore {
         params: [companyId, eventIds, at],
       },
     ]);
+  }
+
+  async listDelivered(companyId: string, types: OutboxEvent["type"][], after: EventPosition, limit: number): Promise<DeliveredEvent[]> {
+    const [rows] = await this.#tenant(companyId, [
+      {
+        text: `select o.event_id, o.type, o.payload->>'runId' as run_id, h.handled_at
+                 from outbox o join handled_events h on h.company_id = o.company_id and h.event_id = o.event_id
+                where o.company_id = $1 and o.type = any($2::text[])
+                  and (h.handled_at, o.event_id) > ($3::double precision, $4::text)
+                order by h.handled_at, o.event_id limit $5`,
+        params: [companyId, types, after.at, after.eventId, limit],
+      },
+    ]);
+    return rows.map((row) => ({
+      eventId: String(row.event_id), type: row.type as DeliveredEvent["type"], runId: String(row.run_id), at: Number(row.handled_at),
+    }));
   }
 
   async wasConsumed(companyId: string, eventId: string): Promise<boolean> {

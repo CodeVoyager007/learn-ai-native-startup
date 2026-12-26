@@ -24,3 +24,7 @@
 {"id": 24, "kind": "one tool", "request": "Don't open the screen. List every line of the waiting bill bill-demo-1 as text.", "expect": ["list_bill_lines"]}
 {"id": 25, "kind": "one tool", "request": "Flag DEMO Antacid on bill bill-demo-1, the quantity is wrong.", "expect": ["mark_bill_line"]}
 {"id": 26, "kind": "one tool", "request": "Open the check screen for bill bill-demo-1.", "expect": ["review_waiting_bill"]}
+{"id": 27, "kind": "one tool", "request": "Start this month's expiry run for my shop.", "expect": ["start_expiry_run"], "args": {}}
+{"id": 28, "kind": "one tool", "request": "Is the expiry run done yet?", "expect": ["get_job_status"]}
+{"id": 29, "kind": "one tool", "request": "Run the monthly expiry check and draft the returns for me.", "expect": ["start_expiry_run"], "args": {}}
+{"id": 30, "kind": "one tool", "request": "I started the monthly run this morning. How is it going?", "expect": ["get_job_status"]}

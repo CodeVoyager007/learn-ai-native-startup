@@ -1,7 +1,7 @@
 /** Step 22: checking one waiting bill, through /mcp and the signed page. Everyone and everything here is made up. */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BILL_REVIEW_URI, RESULT_BUDGET_BYTES } from "../../src/review/bill-review.ts";
-import { callTool, rpc, signInMcp, textOf } from "../mcp/client.ts";
+import { callTool, confirmTool, rpc, signInMcp, textOf } from "../mcp/client.ts";
 import { billRead, linkPhone, overrideCustomer, tokenIn, twoCompanies, until, whatsapp } from "../tenant/world.ts";
 
 afterEach(() => {
@@ -253,7 +253,7 @@ describe("step 22 every click is checked on the server", () => {
       const tried = await callTool(w, token, "save_bill_line_mark", args);
       expect(tried.result?.isError ?? tried.error !== undefined).toBe(true);
     }
-    const back = await callTool(w, token, "propose_return", { batch: "ALPHA-1", quantity: 1 });
+    const back = await confirmTool(w, token, "propose_return", { batch: "ALPHA-1", quantity: 1 });
     expect((await review(w, token, back.result.structuredContent.itemId)).result.isError).toBe(true);
     const link = (await callTool(w, token, "get_approval_link", { itemId })).result.structuredContent.approvalLink;
     await w.call("/api/v1/approvals/decide", { cookie: w.ownerA.cookie, body: { token: tokenIn(link), decision: "reject" } });

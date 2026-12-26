@@ -6,12 +6,16 @@
 import { defineTool, type Task } from "@earendil-works/pi-durable";
 import { z } from "zod";
 import { conversationOf } from "../customer/conversations.ts";
+import { karachiDate } from "../expiry-run/schedule.ts";
 import { startApprovalTask, type ApprovalTaskInput, type ApprovalTaskState } from "../slice/approval-task.ts";
 import { formatReturnProposed } from "../slice/format.ts";
 import type { SliceHost } from "../slice/host.ts";
 import { SliceJobDoc } from "../slice/state.ts";
 import { conversationName } from "../whatsapp/conversation-name.ts";
+import { clip, oneLine } from "./review-waiting-bill.ts";
 import { parametersOf, sharedTool } from "./shared.ts";
+
+const NEXT = "Use list_expiring_stock with days 90 to see the batches and quantities. Batches that have already expired are returned from Monthly return drafts in the app.";
 
 export const proposeReturnTool = sharedTool({
   name: "propose_return",
@@ -30,10 +34,22 @@ export const proposeReturnTool = sharedTool({
     itemId: z.string(), status: z.enum(["waiting_for_approval", "already_waiting"]),
     batch: z.string(), medicine: z.string(), expiry: z.string(), quantity: z.int(), youMayApprove: z.boolean(),
   }),
+  async confirm({ core, tenant, shopName }, { batch, quantity }) {
+    const found = await core.door.previewReturn(tenant, { batch, quantity }, { asOf: karachiDate(core.now()) });
+    if (!found.ok) return { ok: false, message: `${found.message} ${NEXT}` };
+    const name = (text: string) => oneLine(clip(text));
+    const to = found.distributor === null ? "its distributor" : name(found.distributor);
+    return {
+      ok: true,
+      question:
+        `Send a return request for ${quantity} of ${name(found.medicine)}, batch ${name(found.batch)}, to ${to} for ${shopName}? ` +
+        "This saves a draft that must be approved on its signed page. Nothing goes to the distributor yet, and stock does not change.",
+    };
+  },
   async run({ env, tenant }, { batch, quantity }) {
     const { companyId, shopId, subject } = tenant;
     const result = await conversationOf(env, conversationName(companyId, subject)).proposeReturn({ signedIn: { companyId, subject }, shopId, batch, quantity });
-    if (!result.ok) return { ok: false, message: `${result.message} Use list_expiring_stock with days 90 to see the batches and quantities. Batches that have already expired are returned from Monthly return drafts in the app.` };
+    if (!result.ok) return { ok: false, message: `${result.message} ${NEXT}` };
     const { status, itemId, line, youMayApprove } = result;
     return {
       ok: true,

@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import type { Counts, Marks, ReviewLine } from "../review/lines.ts";
 import { BillReview, type BillHead } from "./bill-review.tsx";
 
-type Review = BillHead & { itemId: string; canMark: boolean; totalLines: number; nextOffset: number | null; counts: Counts; lines: ReviewLine[] };
+type Review = BillHead & { itemId: string; canMark: boolean; totalLines: number; nextOffset: number | null; counts: Counts; jobStatus?: string | null; lines: ReviewLine[] };
 type Result = Awaited<ReturnType<App["callServerTool"]>>;
 
 const FAILED = "That did not reach our server, so nothing was saved. Try again.";
@@ -55,7 +55,7 @@ function Screen() {
     <BillReview
       bill={review} lines={review.lines} counts={review.counts} totalLines={review.totalLines} message={message}
       mode={{
-        kind: "chat", canMark: review.canMark, busy,
+        kind: "chat", canMark: review.canMark, busy, jobStatus: review.jobStatus ?? null,
         onMark: (lineNo, mark) => void ask("save_bill_line_mark", { itemId, lineNo, mark }, (data) => {
           const marks = data.marks as Marks;
           setReview((r) => r && { ...r, counts: data.counts as Counts, lines: r.lines.map((l) => ({ ...l, mark: marks[l.lineNo] ?? null })) });

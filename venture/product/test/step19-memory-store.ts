@@ -2,7 +2,9 @@
 import { toCaseRow, type CaseRow, type Matter, type StoredCaseRow } from "../src/expiry-run/case-file.ts";
 import {
   assertOneCompany,
+  type DeliveredEvent,
   type DraftTransition,
+  type EventPosition,
   type OutboxEvent,
   type ReturnDraftRecord,
   type RunChange,
@@ -13,12 +15,12 @@ type Shop = { shopId: string; ownerSubject: string | null };
 
 export class MemoryRunStore implements RunStore {
   #companies = new Map<string, Shop[]>();
-  #starts = new Map<string, string>();
+  #starts = new Map<string, { instanceId: string; at: number }>();
   #matters = new Map<string, Matter>();
   #records: CaseRow[] = [];
   #drafts: ReturnDraftRecord[] = [];
   #outbox: Array<{ event: OutboxEvent; publishedAt: number | null }> = [];
-  #consumed = new Set<string>();
+  #consumed = new Map<string, number>();
 
   reset(): void {
     this.#companies.clear();
@@ -41,10 +43,13 @@ export class MemoryRunStore implements RunStore {
     return structuredClone(this.#companies.get(companyId) ?? []);
   }
   async findStart(runId: string) {
-    return this.#starts.get(runId) ?? null;
+    return this.#starts.get(runId)?.instanceId ?? null;
   }
   async recordStart(runId: string, instanceId: string) {
-    if (!this.#starts.has(runId)) this.#starts.set(runId, instanceId);
+    if (!this.#starts.has(runId)) this.#starts.set(runId, { instanceId, at: Date.now() });
+  }
+  async startedAt(companyId: string, runId: string): Promise<number | null> {
+    return runId.startsWith(`company:${companyId}:`) ? (this.#starts.get(runId)?.at ?? null) : null;
   }
 
   async commit(companyId: string, change: RunChange) {
@@ -103,6 +108,14 @@ export class MemoryRunStore implements RunStore {
   async markPublished(companyId: string, eventIds: string[], at: number) {
     for (const x of this.#outbox) if (x.event.companyId === companyId && eventIds.includes(x.event.eventId)) x.publishedAt = at;
   }
+  async listDelivered(companyId: string, types: OutboxEvent["type"][], after: EventPosition, limit: number): Promise<DeliveredEvent[]> {
+    return this.#outbox
+      .filter(({ event }) => event.companyId === companyId && types.includes(event.type))
+      .map(({ event }) => ({ eventId: event.eventId, type: event.type, runId: event.payload.runId, at: this.#consumed.get(JSON.stringify([companyId, event.eventId])) ?? -1 }))
+      .filter((e) => e.at > after.at || (e.at === after.at && e.eventId > after.eventId))
+      .sort((a, b) => a.at - b.at || (a.eventId < b.eventId ? -1 : 1))
+      .slice(0, limit);
+  }
   async wasConsumed(companyId: string, eventId: string) {
     return this.#consumed.has(JSON.stringify([companyId, eventId]));
   }
@@ -110,7 +123,7 @@ export class MemoryRunStore implements RunStore {
     const key = JSON.stringify([companyId, input.eventId]);
     if (this.#consumed.has(key)) return false;
     await this.commit(companyId, { records: input.records });
-    this.#consumed.add(key);
+    this.#consumed.set(key, input.at);
     return true;
   }
 }

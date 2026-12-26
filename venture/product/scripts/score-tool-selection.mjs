@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import { createModels } from "@earendil-works/pi-ai";
 import { googleProvider } from "@earendil-works/pi-ai/providers/google";
 import { INSTRUCTIONS } from "../src/mcp/instructions.ts";
+import { asOffered } from "../src/mcp/confirm.ts";
 import { MCP_TOOLS } from "../src/tools/index.ts";
 import { parametersOf } from "../src/tools/shared.ts";
 
@@ -20,7 +21,8 @@ if (!model) throw new Error(`no such model: ${modelId}`);
 const file = new URL("../evals/tool-selection.jsonl", import.meta.url);
 const requests = readFileSync(file, "utf8").trim().split("\n").map((line) => JSON.parse(line));
 // AI apps hide the screen's own tools from the model.
-const tools = MCP_TOOLS.filter((tool) => tool.ui?.visibility?.includes("model") ?? true).map((tool) => ({ name: tool.name, description: tool.description, parameters: parametersOf(tool) }));
+const tools = MCP_TOOLS.filter((tool) => tool.ui?.visibility?.includes("model") ?? true).map((tool) => ({ ...tool, ...asOffered(tool) }))
+  .map((tool) => ({ name: tool.name, description: tool.description, parameters: parametersOf(tool) }));
 const systemPrompt =
   "You are a helpful general assistant in a chat app. The person has connected one connector. Use its tools when they help; otherwise just answer.\n\n" +
   `Connector instructions: ${INSTRUCTIONS}`;

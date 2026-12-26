@@ -8,6 +8,7 @@ import type { ReturnCandidatesView } from "../dsor/types.ts";
 import { matterIdOf, type CaseEntry, type ExpiryCaseType } from "./case-file.ts";
 import type { ReturnDraftRecord, ReturnLine } from "./run-store.ts";
 import type { ExpiryRuntime } from "./runtime.ts";
+import type { StartedBy } from "./starter.ts";
 
 export type ShopRun = {
   runId: string;
@@ -16,6 +17,7 @@ export type ShopRun = {
   shopId: string;
   ownerSubject: string;
   asOf: string;
+  startedBy?: StartedBy;
 };
 
 export type ShopStock = { view: ReturnCandidatesView; decisionId: string };
@@ -70,15 +72,44 @@ function writer(runtime: ExpiryRuntime, run: Pick<ShopRun, "runId" | "companyId"
   return { matterId, now, record };
 }
 
+const NO_LONGER = "The person who started this run may no longer start runs for this shop, so it stopped before making any drafts.";
+
+/**
+ * Asked again in the database before each step that matters, because a run can outlive someone's place in the shop.
+ * A run from the monthly schedule was started by nobody: readShopStock checks the owner instead.
+ */
+export async function starterMayStill(runtime: ExpiryRuntime, run: ShopRun): Promise<boolean> {
+  if (run.startedBy === undefined) return true;
+  return runtime.door.may(
+    { companyId: run.companyId, shopId: run.shopId, subject: run.startedBy.subject, role: "owner", auth: { method: "scheduled_run", detail: run.runId } },
+    "start_expiry_run",
+  );
+}
+
+const startedData = ({ runId, period, startedBy }: ShopRun) =>
+  ({ runId, period, ...(startedBy ? { startedBy: startedBy.subject, requestId: startedBy.requestId } : {}) });
+const matterFor = (run: ShopRun, matterId: string, openedAt: number) =>
+  ({ matterId, companyId: run.companyId, shopId: run.shopId, runId: run.runId, period: run.period, openedAt });
+
+/** Writes down why this shop's run stopped. closeRun announces the ending. */
+export async function recordStopped(runtime: ExpiryRuntime, run: ShopRun): Promise<string> {
+  const { matterId, now, record } = writer(runtime, run);
+  await runtime.store.commit(run.companyId, {
+    matters: [matterFor(run, matterId, now)],
+    records: [record("started", "run_started", startedData(run)), record("ended", "run_ended", { status: "stopped", reason: NO_LONGER, drafts: 0, approved: 0 })],
+  });
+  return NO_LONGER;
+}
+
 /** Written before any draft exists, with the rules and stock evidence it relied on. */
 export async function recordPrepareDecision(runtime: ExpiryRuntime, run: ShopRun, stock: ShopStock): Promise<void> {
   const { matterId, now, record } = writer(runtime, run);
   const { asOf, throughDate, items, evidenceId, ruleCitations } = stock.view;
   const basis = { evidenceId, dsorDecisionId: stock.decisionId, ksorVersions: ruleCitations };
   await runtime.store.commit(run.companyId, {
-    matters: [{ matterId, companyId: run.companyId, shopId: run.shopId, runId: run.runId, period: run.period, openedAt: now }],
+    matters: [matterFor(run, matterId, now)],
     records: [
-      record("started", "run_started", { runId: run.runId, period: run.period }),
+      record("started", "run_started", startedData(run)),
       record("stock", "stock_checked", { asOf, throughDate, batches: items.length }, basis),
       record("decision", "prepare_decided", { decision: items.length === 0 ? "prepare nothing" : "prepare one draft per distributor" }, basis),
     ],

@@ -30,6 +30,7 @@ Every call works out the person, shop and role again on the server.
 - **Half-finished checks:** kept for that person only, for up to 30 days, and usable in another AI app. They are removed when that person decides the bill.
 - **Signed page:** the same component, with boxes to correct values. It shows the lines the person flagged in the chat.
 - **Safety:** bill text is shown as text, and the screen loads nothing from the internet.
+- **The monthly expiry run (step 23):** when one has started this month, one line says how it is going, on the screen and in the text answer. If that status can't be read, the bill still opens.
 - **Size:** one answer is at most 24 KB, a number Claude Code chose. A longer bill comes in parts.
 
 ## What the co-founder argued, before the build

@@ -4,7 +4,7 @@ import { ROLE_TABLE } from "../../src/tenant/roles.ts";
 import { MCP_TOOLS } from "../../src/tools/index.ts";
 import { sumMoney } from "../../src/money.ts";
 import { billRead, linkPhone, overrideCustomer, twoCompanies, until, whatsapp } from "../tenant/world.ts";
-import { callTool, rpc, signInMcp, textOf } from "./client.ts";
+import { callTool, confirmTool, rpc, signInMcp, textOf } from "./client.ts";
 
 afterEach(() => {
   overrideCustomer(null);
@@ -23,6 +23,9 @@ const WANTED = {
   list_bill_lines: { readOnlyHint: true, destructiveHint: false },
   mark_bill_line: { readOnlyHint: false, destructiveHint: false },
   save_bill_line_mark: { readOnlyHint: false, destructiveHint: false },
+  // Step 23, the long job.
+  start_expiry_run: { readOnlyHint: false, destructiveHint: false },
+  get_job_status: { readOnlyHint: true, destructiveHint: false },
 };
 
 async function shop() {
@@ -67,7 +70,8 @@ describe("step 21 tool list", () => {
     for (const days of [0, 91, 1.5, "30"]) {
       expect((await callTool(w, w.owner, "list_expiring_stock", { days })).result?.isError ?? true).toBe(true);
     }
-    const good = { list_expiring_stock: {}, get_stock_value_at_risk: {}, list_pending_approvals: {}, propose_return: { batch: "ALPHA-1", quantity: 1 }, get_approval_link: { itemId: "ret-x" }, review_waiting_bill: { itemId: "bill-x" }, list_bill_lines: { itemId: "bill-x" }, mark_bill_line: { itemId: "bill-x", lineNo: 1, mark: "flag" }, save_bill_line_mark: { itemId: "bill-x", lineNo: 1, mark: "flag" } };
+    const good = { list_expiring_stock: {}, get_stock_value_at_risk: {}, list_pending_approvals: {}, propose_return: { batch: "ALPHA-1", quantity: 1 }, get_approval_link: { itemId: "ret-x" }, review_waiting_bill: { itemId: "bill-x" }, list_bill_lines: { itemId: "bill-x" }, mark_bill_line: { itemId: "bill-x", lineNo: 1, mark: "flag" }, save_bill_line_mark: { itemId: "bill-x", lineNo: 1, mark: "flag" }, start_expiry_run: {}, get_job_status: {} };
+    expect(Object.keys(good).sort()).toEqual(Object.keys(WANTED).sort());
     for (const [name, args] of Object.entries(good)) {
       const tried = await callTool(w, w.owner, name, { ...args, companyId: w.b });
       expect([name, tried.result?.isError ?? tried.error !== undefined]).toEqual([name, true]);
@@ -141,10 +145,10 @@ describe("step 21 answers", () => {
 describe("step 21 returns and approval", () => {
   it("proposes a return, changes nothing, does not repeat it, and only the signed page approves it", async () => {
     const w = await shop();
-    const first = await callTool(w, w.owner, "propose_return", { batch: "ALPHA-1", quantity: 2 });
+    const first = await confirmTool(w, w.owner, "propose_return", { batch: "ALPHA-1", quantity: 2 });
     const { itemId, status } = first.result.structuredContent;
     expect(status).toBe("waiting_for_approval");
-    const again = await callTool(w, w.owner, "propose_return", { batch: "alpha-1", quantity: 2 });
+    const again = await confirmTool(w, w.owner, "propose_return", { batch: "alpha-1", quantity: 2 });
     expect(again.result.structuredContent).toMatchObject({ itemId, status: "already_waiting" });
     let book = await w.port.snapshot(w.a);
     expect(book.proposals).toHaveLength(1);
@@ -164,14 +168,14 @@ describe("step 21 returns and approval", () => {
   it("refuses a return that the stock cannot cover, and says what to do next", async () => {
     const w = await shop();
     for (const args of [{ batch: "ALPHA-1", quantity: 6 }, { batch: "NO-SUCH", quantity: 1 }]) {
-      const { result } = await callTool(w, w.owner, "propose_return", args);
+      const { result } = await confirmTool(w, w.owner, "propose_return", args);
       expect(result.isError).toBe(true);
       expect(textOf({ result })).toContain("list_expiring_stock");
     }
     // Expired stock has one route, the monthly drafts, so the tool points there (founder's decision, 26 December 2026).
     expect(MCP_TOOLS.find((t) => t.name === "propose_return")!.description).toContain("Monthly return drafts in the app");
     w.stock(w.a, "ALPHA-OLD", "2026-01-31");
-    const old = await callTool(w, w.owner, "propose_return", { batch: "ALPHA-OLD", quantity: 1 });
+    const old = await confirmTool(w, w.owner, "propose_return", { batch: "ALPHA-OLD", quantity: 1 });
     expect(old.result.isError).toBe(true);
     expect(textOf(old)).toContain("Monthly return drafts in the app");
   });
@@ -180,7 +184,7 @@ describe("step 21 returns and approval", () => {
     const w = await shop();
     const viewer = (await signInMcp(w, w.viewer)).token;
     const reviewer = (await signInMcp(w, w.reviewer)).token;
-    const mine = await callTool(w, reviewer, "propose_return", { batch: "ALPHA-1", quantity: 1 });
+    const mine = await confirmTool(w, reviewer, "propose_return", { batch: "ALPHA-1", quantity: 1 });
     const { itemId } = mine.result.structuredContent;
     for (const token of [viewer, reviewer]) {
       const tried = await callTool(w, token, "get_approval_link", { itemId });
@@ -195,12 +199,12 @@ describe("step 21 company walls", () => {
   it("reaches only the signed-in person's shop, through every tool, resource and the prompt", async () => {
     const w = await shop();
     const b = (await signInMcp(w, w.ownerB)).token;
-    const { itemId } = (await callTool(w, b, "propose_return", { batch: "BRAVO-1", quantity: 1 })).result.structuredContent;
+    const { itemId } = (await confirmTool(w, b, "propose_return", { batch: "BRAVO-1", quantity: 1 })).result.structuredContent;
     const seen = [
       await callTool(w, w.owner, "list_expiring_stock", { days: 90 }),
       await callTool(w, w.owner, "get_stock_value_at_risk", { days: 90 }),
       await callTool(w, w.owner, "list_pending_approvals"),
-      await callTool(w, w.owner, "propose_return", { batch: "BRAVO-1", quantity: 1 }),
+      await confirmTool(w, w.owner, "propose_return", { batch: "BRAVO-1", quantity: 1 }),
       await callTool(w, w.owner, "get_approval_link", { itemId }),
       await rpc(w, w.owner, "resources/read", { uri: "expiry://report/next-30-days" }),
       await rpc(w, w.owner, "resources/read", { uri: `expiry://report/next-30-days?companyId=${w.b}` }),

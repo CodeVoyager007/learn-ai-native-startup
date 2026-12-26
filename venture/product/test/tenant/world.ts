@@ -111,7 +111,7 @@ export async function tenantWorld() {
   const photos: Record<string, RecordedPhotoRead> = {};
   const signer = await createApprovalSigner(crypto.getRandomValues(new Uint8Array(32)), { baseUrl: `${BASE}/approvals` });
   const core: CustomerCore = {
-    port, numbers, signer, baseUrl: BASE, now: () => clock.now,
+    port, numbers, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
     door: new Door({ port, signer, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), now: () => clock.now, approvalTtlMs: 86_400_000 }),
     ...createSliceScriptedModels(),
     // The "photo" bytes are only a key into recorded reads.

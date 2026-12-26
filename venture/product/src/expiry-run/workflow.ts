@@ -7,7 +7,7 @@ import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloud
 import { NonRetryableError } from "cloudflare:workflows";
 import { expiryCoordinator, RUN_COST_PKR } from "./coordinator-object.ts";
 import { relayOutbox } from "./outbox.ts";
-import { closeRun, readShopStock, recordPrepareDecision, reviewAlreadyOver, saveDrafts, type RunStatus, type ShopRun } from "./prepare.ts";
+import { closeRun, readShopStock, recordPrepareDecision, recordStopped, reviewAlreadyOver, saveDrafts, starterMayStill, type RunStatus, type ShopRun } from "./prepare.ts";
 import { awaitOwnerReview } from "./review.ts";
 import { requireExpiryRuntime } from "./runtime.ts";
 import { karachiDate } from "./schedule.ts";
@@ -15,7 +15,7 @@ import { expiryRunId, type ExpiryRunParams } from "./starter.ts";
 import { cloudflareInstanceId } from "./workflow-id.ts";
 
 export type ExpiryRunOutput = {
-  status: RunStatus | "not_run";
+  status: RunStatus | "not_run" | "stopped";
   runId: string;
   drafts: number;
   approved: number;
@@ -28,7 +28,7 @@ const WAIT_FOR_COORDINATOR = { retries: { limit: 72, delay: "1 hour", backoff: "
 
 export class ExpiryReturnWorkflow extends WorkflowEntrypoint<Cloudflare.Env, ExpiryRunParams> {
   override async run(event: Readonly<WorkflowEvent<ExpiryRunParams>>, step: WorkflowStep): Promise<ExpiryRunOutput> {
-    const { runId, companyId, period } = event.payload;
+    const { runId, companyId, period, startedBy } = event.payload;
     if (runId !== expiryRunId(companyId, period) || event.instanceId !== cloudflareInstanceId(runId)) {
       throw new NonRetryableError("the run id, company, period and instance id do not match");
     }
@@ -53,6 +53,7 @@ export class ExpiryReturnWorkflow extends WorkflowEntrypoint<Cloudflare.Env, Exp
     const shopIds: string[] = [];
     const shopsWithoutOwner: string[] = [];
     let drafts = 0;
+    let stopped: string | null = null;
     try {
       const asOf = await step.do("read the Karachi date", async () => karachiDate(runtime.now()));
       const shops = await step.do("list shops", async () => runtime.store.listShops(companyId));
@@ -61,10 +62,21 @@ export class ExpiryReturnWorkflow extends WorkflowEntrypoint<Cloudflare.Env, Exp
           shopsWithoutOwner.push(shopId);
           continue;
         }
-        const run: ShopRun = { runId, companyId, period, shopId, ownerSubject, asOf };
+        const run: ShopRun = { runId, companyId, period, shopId, ownerSubject, asOf, ...(startedBy ? { startedBy } : {}) };
         const stock = await step.do(`check stock: ${shopId}`, async () => readShopStock(runtime, run));
-        await step.do(`record the decision: ${shopId}`, async () => recordPrepareDecision(runtime, run, stock));
-        drafts += (await step.do(`save drafts: ${shopId}`, async () => saveDrafts(runtime, run, stock))).drafts;
+        // The check is inside each step, so a step that is retried later asks again. Only a refusal is saved as
+        // something new: runs that were already waiting when this was added carry on as before.
+        const decided = await step.do(`record the decision: ${shopId}`, async () => {
+          if (!(await starterMayStill(runtime, run))) return "refused" as const;
+          await recordPrepareDecision(runtime, run, stock);
+        });
+        const saved = decided === "refused" ? decided : await step.do(`save drafts: ${shopId}`, async () =>
+          (await starterMayStill(runtime, run)) ? saveDrafts(runtime, run, stock) : ("refused" as const));
+        if (saved === "refused") {
+          stopped = await step.do(`stop: ${shopId}`, async () => recordStopped(runtime, run));
+          break;
+        }
+        drafts += saved.drafts;
         shopIds.push(shopId);
       }
     } finally {
@@ -85,6 +97,6 @@ export class ExpiryReturnWorkflow extends WorkflowEntrypoint<Cloudflare.Env, Exp
     }
     const closed = await step.do("close the run", async () => closeRun(runtime, { runId, companyId, shopIds }));
     await relay("relay the ending");
-    return { runId, ...closed, ...(shopsWithoutOwner.length > 0 ? { shopsWithoutOwner } : {}) };
+    return { runId, ...closed, ...(stopped === null ? {} : { status: "stopped", reason: stopped }), ...(shopsWithoutOwner.length > 0 ? { shopsWithoutOwner } : {}) };
   }
 }

@@ -52,4 +52,10 @@ export async function rpc(w: TenantWorld, token: string | null, method: string, 
 }
 
 export const callTool = (w: TenantWorld, token: string, name: string, args: unknown = {}) => rpc(w, token, "tools/call", { name, arguments: args });
+/** Step 23: asks, then says yes with the code, the way an app without forms does. A refusal comes back as it is. */
+export async function confirmTool(w: TenantWorld, token: string, name: string, args: Record<string, unknown> = {}) {
+  const asked = await callTool(w, token, name, args);
+  const code = asked.result?.structuredContent?.needsConfirmation?.confirmationCode as string | undefined;
+  return code === undefined ? asked : callTool(w, token, name, { ...args, confirmationCode: code });
+}
 export const textOf = (answer: { result?: any }): string => (answer.result?.content ?? []).map((c: { text?: string }) => c.text ?? "").join("\n");

@@ -37,7 +37,7 @@ Checked in code on every call, from `src/tenant/roles.ts`.
 | `propose_return` | yes | yes | yes | no | no |
 | `get_approval_link` | yes | only for what someone else sent | no | no | no |
 
-Step 22 added four tools for checking a waiting bill; see `screens.md`.
+Step 22 added four tools for checking a waiting bill; see `screens.md`. Step 23 added `start_expiry_run` (owner only) and `get_job_status` (owner and reviewer), and `propose_return` now asks the person first; see `long-work.md`.
 
 No tool is destructive, because none can approve, delete or change stock. No tool takes a company, shop or user ID.
 

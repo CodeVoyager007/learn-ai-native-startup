@@ -353,6 +353,9 @@ function linesShownFromDraft(draft: BillDraft): PhotoLineDraft[] {
   return structuredClone(draft.lines);
 }
 
+type ReturnRefusal = Extract<RecordReturnOutcome, { status: "refused" }>["reason"];
+type ReturnCheck = { ok: true; row: StockRecord } | { ok: false; reason: ReturnRefusal; message: string; extra: Record<string, unknown> };
+
 export class Door {
   readonly #port: DsorPort;
   readonly #rules: AdmittedRules;
@@ -1858,6 +1861,78 @@ export class Door {
 
   // ---------- returns ----------
 
+  /** The one set of checks for a return, used before the question and again when it is recorded. */
+  async #checkReturn(tenant: TenantContext, input: { batch: string; quantity: number }, asOf: string): Promise<ReturnCheck> {
+    const batch = typeof input.batch === "string" ? input.batch.trim() : "";
+    const no = (reason: ReturnRefusal, message: string, extra: Record<string, unknown> = {}): ReturnCheck => ({ ok: false, reason, message, extra });
+    if (typeof input.quantity !== "number" || !Number.isInteger(input.quantity) || input.quantity < 1) {
+      return no(
+        "invalid_quantity",
+        "The return quantity must be a whole number of at least 1. Nothing was recorded.",
+      );
+    }
+    if (batch === "") {
+      return no("batch_not_found", "No batch was given for this return. Nothing was recorded.");
+    }
+
+    const stock = await this.#port.readStock(tenant);
+    const matching = stock.items.filter(
+      (row) => row.batch.trim().toLowerCase() === batch.toLowerCase() && row.quantity > 0,
+    );
+    if (matching.length === 0) {
+      return no(
+        "batch_not_found",
+        `Batch ${batch} was not found in this shop's stock. Nothing was recorded.`,
+      );
+    }
+    const saleable = matching.filter(
+      (row) => row.classification === "saleable" && row.expiry >= asOf,
+    );
+    if (saleable.length === 0) {
+      return no(
+        "not_in_saleable_stock",
+        `Batch ${batch} is expired, not for sale, so it is not in saleable stock. Nothing was recorded.`,
+      );
+    }
+    const groups = new Map<string, StockRecord[]>();
+    for (const row of saleable) {
+      const key = `${row.medicine.trim().toLowerCase()}|${row.expiry}`;
+      const list = groups.get(key);
+      if (list === undefined) groups.set(key, [row]);
+      else list.push(row);
+    }
+    if (groups.size > 1) {
+      return no(
+        "ambiguous_batch",
+        `Batch ${batch} matches more than one item in stock. Nothing was recorded.`,
+      );
+    }
+    const available = saleable.reduce((sum, row) => sum + row.quantity, 0);
+    if (input.quantity > available) {
+      return no(
+        "insufficient_quantity",
+        `You asked to return ${input.quantity} of batch ${batch}, but only ${available} in saleable stock. Nothing was recorded.`,
+        { available },
+      );
+    }
+    return { ok: true, row: saleable[0] };
+  }
+
+  /** What a return would be, for the question asked before it. Records nothing. The distributor is on the bill, so only someone who may see bills is told. */
+  async previewReturn(
+    tenant: TenantContext,
+    input: { batch: string; quantity: number },
+    runtime: DoorRuntime,
+  ): Promise<{ ok: true; medicine: string; batch: string; distributor: string | null } | { ok: false; message: string }> {
+    const auth = await this.#authorize(tenant, "record_return");
+    if (!auth.ok) return { ok: false, message: auth.result.error.message };
+    const checked = await this.#checkReturn(tenant, input, runtime.asOf);
+    if (!checked.ok) return { ok: false, message: checked.message };
+    const { medicine, batch, sourceBillKey } = checked.row;
+    const bill = sourceBillKey !== null && mayDo(tenant.role, "review_bill") ? await this.#port.readBillByKey(tenant, sourceBillKey) : undefined;
+    return { ok: true, medicine, batch, distributor: bill?.distributor ?? null };
+  }
+
   async recordReturn(
     tenant: TenantContext,
     input: { batch: string; quantity: number },
@@ -1886,7 +1961,7 @@ export class Door {
     const batch = typeof input.batch === "string" ? input.batch.trim() : "";
 
     const refuse = async (
-      reason: "not_in_saleable_stock" | "batch_not_found" | "ambiguous_batch" | "insufficient_quantity" | "invalid_quantity",
+      reason: ReturnRefusal,
       message: string,
       extra: Record<string, unknown> = {},
     ): Promise<DoorResult<RecordReturnOutcome>> => {
@@ -1912,58 +1987,9 @@ export class Door {
       };
     };
 
-    if (typeof input.quantity !== "number" || !Number.isInteger(input.quantity) || input.quantity < 1) {
-      return refuse(
-        "invalid_quantity",
-        "The return quantity must be a whole number of at least 1. Nothing was recorded.",
-      );
-    }
-    if (batch === "") {
-      return refuse("batch_not_found", "No batch was given for this return. Nothing was recorded.");
-    }
-
-    const stock = await this.#port.readStock(tenant);
-    const matching = stock.items.filter(
-      (row) => row.batch.trim().toLowerCase() === batch.toLowerCase() && row.quantity > 0,
-    );
-    if (matching.length === 0) {
-      return refuse(
-        "batch_not_found",
-        `Batch ${batch} was not found in this shop's stock. Nothing was recorded.`,
-      );
-    }
-    const saleable = matching.filter(
-      (row) => row.classification === "saleable" && row.expiry >= runtime.asOf,
-    );
-    if (saleable.length === 0) {
-      return refuse(
-        "not_in_saleable_stock",
-        `Batch ${batch} is expired, not for sale, so it is not in saleable stock. Nothing was recorded.`,
-      );
-    }
-    const groups = new Map<string, StockRecord[]>();
-    for (const row of saleable) {
-      const key = `${row.medicine.trim().toLowerCase()}|${row.expiry}`;
-      const list = groups.get(key);
-      if (list === undefined) groups.set(key, [row]);
-      else list.push(row);
-    }
-    if (groups.size > 1) {
-      return refuse(
-        "ambiguous_batch",
-        `Batch ${batch} matches more than one item in stock. Nothing was recorded.`,
-      );
-    }
-    const available = saleable.reduce((sum, row) => sum + row.quantity, 0);
-    if (input.quantity > available) {
-      return refuse(
-        "insufficient_quantity",
-        `You asked to return ${input.quantity} of batch ${batch}, but only ${available} in saleable stock. Nothing was recorded.`,
-        { available },
-      );
-    }
-
-    const row = saleable[0];
+    const checked = await this.#checkReturn(tenant, input, runtime.asOf);
+    if (!checked.ok) return refuse(checked.reason, checked.message, checked.extra);
+    const row = checked.row;
     const line: ReturnDraft & { medicine: string; expiry: string } = {
       batch: row.batch,
       medicine: row.medicine,

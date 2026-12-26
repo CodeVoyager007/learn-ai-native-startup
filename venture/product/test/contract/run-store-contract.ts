@@ -61,9 +61,29 @@ export function defineRunStoreContract(name: string, create: () => Promise<RunSt
 
     it("keeps one start record per run", async () => {
       expect(await h.store.findStart(RUN)).toBeNull();
+      expect(await h.store.startedAt(A, RUN)).toBeNull();
       await h.store.recordStart(RUN, RUN);
       await h.store.recordStart(RUN, RUN);
       expect(await h.store.findStart(RUN)).toBe(RUN);
+      expect(await h.store.startedAt(A, RUN)).toBeGreaterThan(Date.now() - 3_600_000);
+      expect(await h.store.startedAt(B, RUN)).toBeNull();
+    });
+
+    it("lists delivered events in order, after a position, of the types asked for, for one company", async () => {
+      const ended = { ...event("e3"), type: "run.ended" } as OutboxEvent;
+      await h.store.commit(A, { events: [event("e1"), event("e2"), ended, event("e4")] });
+      await h.store.commit(B, { events: [event("e1", B)] });
+      const listed = async (companyId: string, after: { at: number; eventId: string }, limit = 10) =>
+        (await h.store.listDelivered(companyId, ["drafts.prepared"], after, limit)).map((e) => e.eventId);
+      const start = { at: AT, eventId: "" };
+      // Written to the outbox is not delivered.
+      expect(await listed(A, start)).toEqual([]);
+      for (const [eventId, at] of [["e2", AT + 1], ["e1", AT + 1], ["e3", AT + 2], ["e4", AT + 3]] as const) await h.store.consumeOnce(A, { eventId, at, records: [] });
+      expect(await listed(A, start)).toEqual(["e1", "e2", "e4"]);
+      expect(await listed(A, start, 1)).toEqual(["e1"]);
+      expect(await listed(A, { at: AT + 1, eventId: "e1" })).toEqual(["e2", "e4"]);
+      expect(await listed(B, start)).toEqual([]);
+      expect(await h.store.listDelivered(A, ["run.ended"], start, 10)).toEqual([{ eventId: "e3", type: "run.ended", runId: RUN, at: AT + 2 }]);
     });
 
     it("writes the change and its event together, and a repeat changes nothing", async () => {

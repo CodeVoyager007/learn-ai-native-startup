@@ -7,13 +7,22 @@ import type { CallToolResult } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import type { CustomerCore } from "../customer/runtime.ts";
 import type { TenantContext } from "../dsor/types.ts";
+import type { JobStatus } from "../expiry-run/job-status.ts";
 import type { Operation } from "../tenant/roles.ts";
 
-export type ToolCall = { env: Cloudflare.Env; core: CustomerCore; tenant: TenantContext };
+export type ToolCall = {
+  env: Cloudflare.Env;
+  core: CustomerCore;
+  tenant: TenantContext;
+  /** For questions put to the person. Never for deciding anything. */
+  shopName: string;
+  /** The same ID as in our log, so a job can be traced to the request that started it. */
+  requestId: string;
+};
 
 /** The summary is written by our code from numbers and dates, so no text from a bill can get into it. */
 export type ToolAnswer =
-  | { ok: true; summary: string; data: Record<string, unknown>; /** The records in readable words, instead of JSON. */ records?: string }
+  | { ok: true; summary: string; data: Record<string, unknown>; /** The records in readable words, instead of JSON. */ records?: string; /** Work that goes on after this answer. */ job?: JobStatus }
   | { ok: false; message: string };
 
 /** Shop records inside a text answer. "<" is escaped so no record can close the wrapper. */
@@ -42,6 +51,11 @@ export type SharedTool<I extends z.ZodObject = z.ZodObject> = {
   ui?: { resourceUri?: string; visibility?: ("model" | "app")[] };
   input: I;
   output: z.ZodObject;
+  /**
+   * For a tool whose effect cannot be undone: the question the person must say yes to first, naming the shop and the effect.
+   * Null when nothing would change. It changes nothing itself.
+   */
+  confirm?(call: ToolCall, args: z.output<I>): Promise<{ ok: true; question: string | null } | { ok: false; message: string }>;
   run(call: ToolCall, args: z.output<I>): Promise<ToolAnswer>;
 };
 

@@ -53,6 +53,12 @@ Do not upgrade or swap these versions without the founder's approval.
     - A person's marks live in their own object, named `org:<companyId>:user:<userId>` from the sign-in. It holds item IDs, line numbers and marks, never bill contents.
     - One answer stays within 24 KB (`RESULT_BUDGET_BYTES`); a longer bill comes in parts.
     - After changing `src/screens/` or `src/review/lines.ts`, run `npm run build:screens`. Never edit `screens.generated.ts`.
+  - **Long work (step 23, `src/mcp/confirm.ts`, `src/mcp/long-work.ts`, `src/expiry-run/job-status.ts`):** the founder's design is in `docs/long-work.md`.
+    - A tool whose effect can't be undone has a `confirm` in its `sharedTool` definition, which names the shop and the effect. `confirm.ts` asks with a form, or with two calls and a code. Never act on a yes without the seal, and never let a tool skip it.
+    - The seal ties the yes to one person, shop, tool and set of values for 10 minutes. The role is checked again on the second call.
+    - `jobStatusOf` is the only place that says how a run is going. Tasks, `get_job_status` and the bill screen all use it.
+    - An event holds a job ID and one short sentence, never record contents, and is served only after the Queue delivered it.
+    - The run checks that its starter still may, inside each step that matters. Put the same check in any new step that writes.
   - **Two membership tables:** Better Auth owns `auth_member`; database triggers copy each change to `memberships`. Change people only through Better Auth.
 - **Accounts holding data:** the founder's Cloudflare account (Worker, Durable Objects, bill photos) and the founder's Neon account (ledger, case files, auth); Google Gemini processes photos and text; WhatsApp (Meta) carries messages. Retention and pilot codes: `../docs/data-permission.md`.
 

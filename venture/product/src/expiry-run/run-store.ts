@@ -55,6 +55,10 @@ export type OutboxEvent = {
   };
 }[keyof OutboxPayloads];
 
+/** An event the Queue has delivered, and when. Read in this order, so a reader can continue after the last one it saw. */
+export type DeliveredEvent = { eventId: string; type: OutboxEvent["type"]; runId: string; at: number };
+export type EventPosition = { at: number; eventId: string };
+
 /** Written in one transaction. Every id is fixed by the caller, so a repeat changes nothing. */
 export type RunChange = {
   matters?: Matter[];
@@ -75,6 +79,8 @@ export type DraftTransition = {
 
 export interface RunStore extends StartStore {
   listActiveCompanies(): Promise<string[]>;
+  /** When the run was started, in ms, or null when this company has no such run. */
+  startedAt(companyId: string, runId: string): Promise<number | null>;
   listShops(companyId: string): Promise<Array<{ shopId: string; ownerSubject: string | null }>>;
   /** Returns how many of the events were new. */
   commit(companyId: string, change: RunChange): Promise<number>;
@@ -85,6 +91,8 @@ export interface RunStore extends StartStore {
   listRecords(companyId: string, matterId: string): Promise<StoredCaseRow[]>;
   listUnpublished(companyId: string, limit: number): Promise<OutboxEvent[]>;
   markPublished(companyId: string, eventIds: string[], at: number): Promise<void>;
+  /** Events of these types that the Queue consumer has handled, after this position, oldest first. */
+  listDelivered(companyId: string, types: OutboxEvent["type"][], after: EventPosition, limit: number): Promise<DeliveredEvent[]>;
   wasConsumed(companyId: string, eventId: string): Promise<boolean>;
   /** Marks the event handled and writes its records together. False when already handled. */
   consumeOnce(companyId: string, input: { eventId: string; at: number; records: CaseEntry[] }): Promise<boolean>;

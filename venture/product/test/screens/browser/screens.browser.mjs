@@ -24,7 +24,7 @@ before(async () => {
 after(() => browser?.close());
 
 /** Stands in for our server: the same line rules, with the marks kept here. */
-async function chat({ canMark = true, theme = "light", width = 900, lines = LINES, pageSize = 100, refuse = null, linkOpens = true } = {}) {
+async function chat({ canMark = true, theme = "light", width = 900, lines = LINES, pageSize = 100, refuse = null, linkOpens = true, jobStatus = null } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
   const page = await context.newPage();
   const seen = { calls: [], links: [], requests: [], errors: [], gate: null };
@@ -35,7 +35,7 @@ async function chat({ canMark = true, theme = "light", width = 900, lines = LINE
     const all = reviewLines(lines, marks), part = all.slice(offset, offset + pageSize), next = offset + part.length;
     return { isError: false, content: [{ type: "text", text: "as text" }], structuredContent: {
       itemId: "bill-1", distributor: PLANTED, invoiceNumber: "INV-1", billDate: "2026-12-25", totalPkr: null, canMark,
-      totalLines: all.length, nextOffset: next < all.length ? next : null, counts: countsOf(all), lines: part,
+      totalLines: all.length, nextOffset: next < all.length ? next : null, counts: countsOf(all), jobStatus, lines: part,
     } };
   };
   await page.exposeFunction("onTool", async ({ name, arguments: args }) => {
@@ -80,6 +80,16 @@ describe("the bill screen in an AI app", () => {
     assert.equal(await s.screen.getByRole("button", { name: /^(approve|reject)/i }).count(), 0);
     assert.equal(await s.screen.getByText("Nothing is approved here.").count(), 1);
     await s.close();
+  });
+
+  it("shows how the monthly expiry run is going, and nothing when there is no run (step 23)", async () => {
+    const running = await chat({ jobStatus: "2 return drafts are waiting for you." });
+    assert.equal(await running.screen.getByText("Monthly expiry run: 2 return drafts are waiting for you.").count(), 1);
+    assert.ok((await contrast(running.screen.locator(".job"))) >= 4.5);
+    await running.close();
+    const none = await chat();
+    assert.equal(await none.screen.locator(".job").count(), 0);
+    await none.close();
   });
 
   it("shows HTML and script from a bill as plain text, and asks the network for nothing", async () => {

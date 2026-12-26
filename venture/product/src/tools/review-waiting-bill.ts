@@ -1,5 +1,6 @@
 /** One waiting bill, line by line. review_waiting_bill opens the screen; list_bill_lines gives the same lines as text and opens nothing. */
 import { z } from "zod";
+import { jobLine } from "../expiry-run/job-status.ts";
 import { BILL_REVIEW_URI, linesWithMarks, RESULT_BUDGET_BYTES, waitingBill } from "../review/bill-review.ts";
 import { countsOf, FIELD_NAMES, FIELDS, type ReviewLine } from "../review/lines.ts";
 import { amountOf } from "./list-pending-approvals.ts";
@@ -23,11 +24,11 @@ const input = z.strictObject({
 });
 
 type Answer = Extract<ToolAnswer, { ok: true }>;
-type Part = { text: string; lines: ReviewLine[]; head: { distributor: string | null; invoiceNumber: string | null; billDate: string | null }; totalPkr: string | null; canMark: boolean; totalLines: number; nextOffset: number | null; counts: ReturnType<typeof countsOf> };
+type Part = { text: string; lines: ReviewLine[]; head: { distributor: string | null; invoiceNumber: string | null; billDate: string | null }; totalPkr: string | null; canMark: boolean; totalLines: number; nextOffset: number | null; counts: ReturnType<typeof countsOf>; jobStatus: string | null };
 
 /** As many lines as fit the payload budget, from `offset` on, in the shape the tool asks for. */
 async function partOfBill(call: ToolCall, { itemId, offset }: z.output<typeof input>, shape: (part: Part) => Omit<Answer, "ok">): Promise<Answer> {
-  const { bill, canMark } = await waitingBill(call, itemId);
+  const [{ bill, canMark }, jobStatus] = await Promise.all([waitingBill(call, itemId), jobLine(call.env, call.tenant, call.core.now())]);
   const all = await linesWithMarks(call, itemId, bill);
   const counts = countsOf(all);
   const totalPkr = amountOf(bill);
@@ -41,7 +42,7 @@ async function partOfBill(call: ToolCall, { itemId, offset }: z.output<typeof in
       `Distributor: ${oneLine(head.distributor)}\nBill number: ${oneLine(head.invoiceNumber)}\nBill date: ${oneLine(head.billDate)}\n` +
       `Total of the lines, worked out from what the AI read: ${totalPkr === null ? "not known, because a price or quantity could not be read" : `Rs ${totalPkr}`}\n\n` +
       lines.map(asText).join("\n");
-    return { ok: true, ...shape({ text, lines, head, totalPkr, canMark, totalLines: all.length, nextOffset: next < all.length ? next : null, counts }) };
+    return { ok: true, ...shape({ text, lines, head, totalPkr, canMark, totalLines: all.length, nextOffset: next < all.length ? next : null, counts, jobStatus }) };
   };
 
   const size = (answer: Answer) => new TextEncoder().encode(JSON.stringify(resultOf(answer))).length;
@@ -54,11 +55,12 @@ async function partOfBill(call: ToolCall, { itemId, offset }: z.output<typeof in
   return answer;
 }
 
-const summaryOf = (itemId: string, { canMark, totalLines, nextOffset, counts }: Part, whatNext: string) =>
+const summaryOf = (itemId: string, { canMark, totalLines, nextOffset, counts, jobStatus }: Part, whatNext: string) =>
   `Bill ${itemId}: ${totalLines} lines, ${counts.doubtful} doubtful, ${counts.accepted} accepted, ${counts.flagged} flagged, ${counts.unchecked} not checked yet. ` +
   "Nothing is approved here. " +
   (canMark ? whatNext : "You sent this bill, so you can read it but not mark it. The shop's owner checks and approves it. ") +
-  (nextOffset === null ? "" : `This is a part: call again with offset ${nextOffset} for the next lines.`);
+  (nextOffset === null ? "" : `This is a part: call again with offset ${nextOffset} for the next lines. `) +
+  (jobStatus === null ? "" : `Separately, tell the person: ${jobStatus}`);
 
 export const reviewWaitingBillTool = sharedTool({
   name: "review_waiting_bill",
@@ -75,18 +77,20 @@ export const reviewWaitingBillTool = sharedTool({
   output: z.object({
     itemId: z.string(), distributor: z.string().nullable(), invoiceNumber: z.string().nullable(), billDate: z.string().nullable(), totalPkr: z.string().nullable(),
     canMark: z.boolean(), totalLines: z.int(), nextOffset: z.int().nullable(), counts: Counts,
+    /** The monthly expiry run, for apps that cannot receive events. */
+    jobStatus: z.string().nullable(),
     lines: z.array(z.object({
       lineNo: z.int(), medicine: z.string().nullable(), batch: z.string().nullable(), expiry: z.string().nullable(), quantity: z.number().nullable(), unitPricePkr: z.string().nullable(),
       doubtful: z.array(z.enum(FIELDS)), mark: MarkName.nullable(),
     })),
   }),
   run: (call, args) => partOfBill(call, args, (part) => {
-    const { text, lines, head, totalPkr, canMark, totalLines, nextOffset, counts } = part;
+    const { text, lines, head, totalPkr, canMark, totalLines, nextOffset, counts, jobStatus } = part;
     return {
       summary: summaryOf(args.itemId, part,
         "If the person sees no screen, list every line for them, doubtful ones first, and ask which to accept or flag by medicine name; save each with mark_bill_line. Use get_approval_link only when they ask to correct a value or approve. "),
       records: text,
-      data: { itemId: args.itemId, ...head, totalPkr, canMark, totalLines, nextOffset, counts, lines },
+      data: { itemId: args.itemId, ...head, totalPkr, canMark, totalLines, nextOffset, counts, jobStatus, lines },
     };
   }),
 });
@@ -102,13 +106,13 @@ export const listBillLinesTool = sharedTool({
     "Show every line. Save what the person decides with mark_bill_line. Approves nothing. Not for returns or bills already approved.",
   readOnly: true,
   input,
-  output: z.object({ itemId: z.string(), canMark: z.boolean(), totalLines: z.int(), nextOffset: z.int().nullable(), counts: Counts, text: z.string() }),
+  output: z.object({ itemId: z.string(), canMark: z.boolean(), totalLines: z.int(), nextOffset: z.int().nullable(), counts: Counts, jobStatus: z.string().nullable(), text: z.string() }),
   run: (call, args) => partOfBill(call, args, (part) => {
-    const { text, canMark, totalLines, nextOffset, counts } = part;
+    const { text, canMark, totalLines, nextOffset, counts, jobStatus } = part;
     return {
       summary: summaryOf(args.itemId, part, "Show the person every line, doubtful ones first, and ask which to accept or flag by medicine name; save each with mark_bill_line. "),
       records: text,
-      data: { itemId: args.itemId, canMark, totalLines, nextOffset, counts, text },
+      data: { itemId: args.itemId, canMark, totalLines, nextOffset, counts, jobStatus, text },
     };
   }),
 });

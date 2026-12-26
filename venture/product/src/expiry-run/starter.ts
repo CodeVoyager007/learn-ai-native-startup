@@ -3,7 +3,9 @@
  * The Workflow instance id is fixed by company and period, so Cloudflare
  * refuses a second create even when our own start record was never written.
  */
-export type ExpiryRunParams = { runId: string; companyId: string; period: string };
+/** The person who started a run by hand, and the request it came from. The monthly schedule has none. */
+export type StartedBy = { subject: string; requestId: string };
+export type ExpiryRunParams = { runId: string; companyId: string; period: string; startedBy?: StartedBy };
 
 export type WorkflowStartPort = {
   create(options: { id: string; params: ExpiryRunParams }): Promise<{ id: string }>;
@@ -38,8 +40,9 @@ export async function startExpiryRun(input: {
   store: StartStore;
   companyId: string;
   period: string;
+  startedBy?: StartedBy;
 }): Promise<StartResult> {
-  const { workflow, store, companyId, period } = input;
+  const { workflow, store, companyId, period, startedBy } = input;
   const runId = expiryRunId(companyId, period);
 
   const recorded = await store.findStart(runId);
@@ -48,7 +51,7 @@ export async function startExpiryRun(input: {
   let instanceId: string;
   let status: StartResult["status"];
   try {
-    instanceId = (await workflow.create({ id: runId, params: { runId, companyId, period } })).id;
+    instanceId = (await workflow.create({ id: runId, params: { runId, companyId, period, ...(startedBy ? { startedBy } : {}) } })).id;
     status = "started";
   } catch (createError) {
     // The id may be taken by an earlier attempt that died before recording.

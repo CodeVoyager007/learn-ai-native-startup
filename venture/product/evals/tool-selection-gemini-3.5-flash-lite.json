@@ -1,8 +1,8 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T14:41:18.228Z",
-  "passed": 25,
-  "of": 26,
+  "at": "2026-12-26T18:55:52.735Z",
+  "passed": 30,
+  "of": 30,
   "results": [
     {
       "id": 1,
@@ -26,7 +26,7 @@
       ],
       "got": "list_expiring_stock",
       "gotArgs": {
-        "days": 1
+        "days": 30
       },
       "pass": true
     },
@@ -94,7 +94,9 @@
         "get_stock_value_at_risk"
       ],
       "got": "get_stock_value_at_risk",
-      "gotArgs": {},
+      "gotArgs": {
+        "days": 30
+      },
       "pass": true
     },
     {
@@ -105,9 +107,7 @@
         "get_stock_value_at_risk"
       ],
       "got": "get_stock_value_at_risk",
-      "gotArgs": {
-        "days": 30
-      },
+      "gotArgs": {},
       "pass": true
     },
     {
@@ -156,8 +156,8 @@
       },
       "got": "propose_return",
       "gotArgs": {
-        "quantity": 4,
-        "batch": "DEMO-S02"
+        "batch": "DEMO-S02",
+        "quantity": 4
       },
       "pass": true
     },
@@ -174,8 +174,8 @@
       },
       "got": "propose_return",
       "gotArgs": {
-        "quantity": 10,
-        "batch": "AB-77"
+        "batch": "AB-77",
+        "quantity": 10
       },
       "pass": true
     },
@@ -292,9 +292,9 @@
       ],
       "got": "mark_bill_line",
       "gotArgs": {
-        "medicine": "ORS Sachet",
         "mark": "flag",
-        "itemId": "bill-demo-1"
+        "itemId": "bill-demo-1",
+        "medicine": "ORS Sachet"
       },
       "pass": true
     },
@@ -305,9 +305,11 @@
       "expect": [
         "get_approval_link"
       ],
-      "got": "list_pending_approvals",
-      "gotArgs": {},
-      "pass": false
+      "got": "get_approval_link",
+      "gotArgs": {
+        "itemId": "bill-demo-1"
+      },
+      "pass": true
     },
     {
       "id": 24,
@@ -332,8 +334,8 @@
       "got": "mark_bill_line",
       "gotArgs": {
         "mark": "flag",
-        "itemId": "bill-demo-1",
-        "medicine": "DEMO Antacid"
+        "medicine": "DEMO Antacid",
+        "itemId": "bill-demo-1"
       },
       "pass": true
     },
@@ -348,6 +350,52 @@
       "gotArgs": {
         "itemId": "bill-demo-1"
       },
+      "pass": true
+    },
+    {
+      "id": 27,
+      "kind": "one tool",
+      "request": "Start this month's expiry run for my shop.",
+      "expect": [
+        "start_expiry_run"
+      ],
+      "expectArgs": {},
+      "got": "start_expiry_run",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 28,
+      "kind": "one tool",
+      "request": "Is the expiry run done yet?",
+      "expect": [
+        "get_job_status"
+      ],
+      "got": "get_job_status",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 29,
+      "kind": "one tool",
+      "request": "Run the monthly expiry check and draft the returns for me.",
+      "expect": [
+        "start_expiry_run"
+      ],
+      "expectArgs": {},
+      "got": "start_expiry_run",
+      "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 30,
+      "kind": "one tool",
+      "request": "I started the monthly run this morning. How is it going?",
+      "expect": [
+        "get_job_status"
+      ],
+      "got": "get_job_status",
+      "gotArgs": {},
       "pass": true
     }
   ]

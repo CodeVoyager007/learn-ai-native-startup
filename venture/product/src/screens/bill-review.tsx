@@ -17,6 +17,8 @@ type Chat = {
   onOpenPage(): void;
   /** Null when every line is already here. */
   onMore: (() => void) | null;
+  /** How the monthly expiry run is going, or null when there is nothing to say. */
+  jobStatus: string | null;
 };
 type Sign = { kind: "sign"; onDecide(decision: Decision): Promise<void> };
 type Props = { bill: BillHead; lines: ReviewLine[]; counts: Counts; totalLines: number; message: string; mode: Chat | Sign };
@@ -117,6 +119,7 @@ export function BillReview({ bill, lines, counts, totalLines, message, mode }: P
       {mode.kind === "chat" ? (
         <>
           <p>{mode.canMark ? "Compare every line with the paper bill. Nothing is approved here." : "You sent this bill, so you can only read it. The shop's owner checks and approves it."}</p>
+          {mode.jobStatus && <p className="job"><strong>Monthly expiry run:</strong> {mode.jobStatus}</p>}
           {list}
           {mode.onMore && <button type="button" onClick={mode.onMore} aria-disabled={mode.busy}>Show more lines ({totalLines - lines.length} left)</button>}
           <p role="status" className="status">{message}</p>
