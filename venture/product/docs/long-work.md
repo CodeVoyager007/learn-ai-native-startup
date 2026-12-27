@@ -55,7 +55,7 @@ What each app really did is in the step's `NOTES.md`.
 
 ## Limits to say out loud
 
-- **The two calls depend on the AI app being honest.** The server cannot see whether a person said yes, only that the same app came back with the code. That is why nothing asked this way approves anything or changes stock.
+- **The two calls depend on the AI app being honest.** The server cannot see whether a person said yes, only that the same app came back with the code. On 27 December 2026 Claude started a run and saved a return draft without the person seeing the question; see the step's `NOTES.md`. That is why nothing asked this way approves anything or changes stock.
 - **No webhook events**, so ChatGPT cannot be told when a run finishes. The person has to ask.
 - **A task cannot be cancelled** from the chat.
 - **A stopped run is not started again in the same month**, because the month has one run. The next one starts on the 1st.
