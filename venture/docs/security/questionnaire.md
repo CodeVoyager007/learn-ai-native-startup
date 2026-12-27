@@ -25,11 +25,11 @@
 | 19 | What happens if there is a breach? | **Part.** We promise to tell the shop as soon as we know. There is no written plan and no alert yet; both are due before 4 January 2027. Pakistan's draft bill would ask for 72 hours | `docs/pilot-terms.md` |
 | 20 | Do you hold SOC 2 or ISO 27001? | **No** | We make no such claim. We compared the product with Pakistan's draft data protection bill, which is not law yet: `docs/security/framework-review.md` |
 | 21 | Can the AI act without us? | **Yes, it is prevented.** It can make drafts only. A person approves on a signed page | `test/security-injection.test.ts`; `evals/redteam/` |
-| 22 | Is personal data hidden before the AI sees it? | **Gap** | Step 31 is not done |
+| 22 | Is personal data hidden before the AI sees it? | **Part.** In typed text, phone and bank account numbers, emails and CNICs are taken out. **Names are not:** our rules found 0 of 51 in a made-up test. A photo goes whole | `venture/product/docs/privacy-filter-eval.md`; `test/privacy/rules.test.ts` |
 | 23 | Do you check your packages for known problems? | **Part.** By hand, on 27 December 2026: none found | `docs/security-review.md` |
 | 24 | Who can see our bills? | **Yes, all are named.** In the app: the shop's owner and staff, and on our side the founder only. Outside it: WhatsApp carries the photo, Cloudflare stores it, Google reads it, and Neon stores what was read from it | `docs/security/subprocessors.md`; `docs/privacy-notice.md` |
 | 25 | Is there an API, and what can a key do? | **Part.** Built and tested, not live. It only reads the key's own shop. The owner can stop a key at once, and only its hash is kept | `src/customer/public-api.ts`; `test/platform/public-api.test.ts` |
 
 ## The count
 
-7 yes, 11 part, 6 gaps, and 1 plain "no". Question 12 counts as a part, and question 24 as a yes.
+7 yes, 12 part, 5 gaps, and 1 plain "no". Question 12 counts as a part, and question 24 as a yes.

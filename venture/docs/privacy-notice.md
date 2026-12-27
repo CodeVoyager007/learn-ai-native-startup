@@ -17,7 +17,7 @@ We are Expiry Tracking. This page says what we collect from your shop, why, wher
 - **Your network address and browser**, while you are signed in, to protect your account.
 - **Short notes of what you tell us about the app**, in our words and without your name, so we can fix it.
 
-We don't collect customers' or patients' details, your sales, or bank and card details. If a bill shows someone's personal number, please cover it before you send the photo.
+We don't collect customers' or patients' details, your sales, or bank and card details. If a bill shows someone's personal number, please cover it before you send the photo. If you type a person's name in a message, it goes to Google's AI with the message: we can't take names out yet, so please leave them out.
 
 ## Where it goes
 
