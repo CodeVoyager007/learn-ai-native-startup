@@ -115,118 +115,135 @@ Run our weekly pilot review as my co-founder, from the anonymized feedback and t
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 26` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-26.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder starts a pilot with a logistics company. Who should be the named sponsor? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 26` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** The founder's contact at the company, whoever that happens to be at the time
-- **B.** The company's IT contractor, who must approve any new software
-- **C.** The operations manager who wants the result and can approve paying for it
-- **D.** The junior clerk who will use it most; they know the daily work best
+#### Case 1: Swings and slides
 
-**2.** Which TWO belong in a pilot's contract of success? *Choose two.*
+> Spielwart, a startup in Kassel, builds an AI worker that writes safety reports on playgrounds. Its two pilot customers are inspection firms, which work for towns. The pilot runs in April and May.
+>
+> The first firm lost a town as a customer because its reports came too late. Its director then asked Spielwart for a pilot. The head of inspections, who leads the daily work, wants it too, and may approve costs of up to 5,000 euros a year. After the pilot, Spielwart will cost this firm 9,000 euros a year. The director decides about it on 5 June, when the budget closes.
+>
+> Each firm brings a file from its old system, with one row for each swing, slide and climbing frame. Since January, towns ask for a new kind of report. The first firm has one accepted report of this kind, from January. Renate, a freelance inspector, works for the first firm in April and May, and only then for the second.
+>
+> **Constraints**
+>
+> 1. A town answers about six weeks after it gets a report.
+> 2. One report covers a whole playground. If it misses one piece of equipment, the town refuses it.
+
+**1.** Who should sign as the first firm's sponsor? *Choose one.*
+
+- **A.** The director of the firm
+- **B.** An officer in the town
+- **C.** An inspector in the team
+- **D.** The head of inspections
+
+**2.** The first firm's contract of success needs a measure. Which one should it name? *Choose one.*
+
+- **A.** The share of the pilot's reports that the towns accept
+- **B.** The number of reports that the worker drafts in May
+- **C.** The share of May's reports, checked, that leave in three days
+- **D.** The hours that each inspector says the worker has saved
+
+**3.** The import checks the first firm's file. It refuses 14 of 1,900 rows, because they have no equipment number. The 14 rows belong to three playgrounds. What should happen next? *Choose one.*
+
+- **A.** Import nothing yet, and ask the firm to export a corrected file from its system
+- **B.** Import all 1,900 rows, with a number from Spielwart where one is missing
+- **C.** Import all playgrounds except these three, and ask the firm for the numbers
+- **D.** Import the 1,886 good rows now, and ask the firm for the missing numbers
+
+**4.** The director wants to know in the first week whether a town would accept the worker's reports. Which job should come first? *Choose one.*
+
+- **A.** A playground from this week, with the report sent to its town
+- **B.** A made-up playground, with six faults that the team has planted
+- **C.** The largest playground of last year, set beside its accepted report
+- **D.** A small playground from January, set beside its accepted report
+
+**5.** Both firms want Renate to use the product. How should Spielwart set up the access? *Choose one.*
+
+- **A.** Invite Renate from both firms now, and work in one firm at a time
+- **B.** Give Renate a role from Spielwart that can open both firms' records
+- **C.** Make a third company for Renate, which both firms share records with
+- **D.** Invite Renate from the first firm now, and from the second in June
+
+#### Single questions
+
+**6.** Which TWO belong in a pilot's contract of success? *Choose two.*
 
 - **A.** A list of every feature the pilot will include, with a date for each
 - **B.** The result, the date and how it will be measured
 - **C.** The number of support hours the founder will give each week
 - **D.** Who signs off, and the price after the pilot if it succeeds
 
-**3.** A pilot customer sends ten feedback messages in a week. How should the founder use them? *Choose one.*
+**7.** At four o'clock, a pilot customer finds a wrong total in a report that must go out at six. The founder has a fix by half past four. The checks on staging take twenty minutes, and a deploy takes five. What should the founder do? *Choose one.*
 
-- **A.** Read them before the agent does, log them through intake, and choose changes in a cycle
-- **B.** Reply to each with a thank-you, and file them to review at the monthly planning
-- **C.** Have the agent read and act on each one at once, so the customer sees fast changes every day
-- **D.** Wait until the pilot ends, then read them all together and plan the next version
+- **A.** Put the fix on production now, and run the checks after it
+- **B.** Correct this customer's total by hand in the database
+- **C.** Run the checks on staging, and then deploy to production
+- **D.** Tell the customer that the fix comes with Friday's release
 
-**4.** What is one iteration cycle in a pilot? *Choose one.*
+**8.** Exhibit: a pilot's iteration log.
 
-- **A.** One meeting with the sponsor to review how the pilot is going so far
-- **B.** One release of the product to production, with any changes it contains
-- **C.** One week of the pilot, with whatever the founder shipped during that week
-- **D.** Hear feedback, change the product, measure the effect, and log all three
-
-**5.** Why does the academy want the first pilot to have at least two customer companies? *Choose one.*
-
-- **A.** So the walls between tenants are tested with real use
-- **B.** So the founder can charge the second company a lower price as a test
-- **C.** So each company can compare its results with the other's
-- **D.** So the founder earns twice as much revenue in the pilot
-
-**6.** Where should every change go before it reaches a pilot customer? *Choose one.*
-
-- **A.** Straight to production, so the customer gets fixes faster
-- **B.** A staging copy of production, where it is checked first
-- **C.** A separate production for each customer, updated in turn
-- **D.** A preview deployment per change, shared with the customer to approve
-
-**7.** Exhibit: a pilot's iteration log.
-
-| Cycle | Heard | Changed | Measured |
+| Cycle | Heard | Changed | What happened |
 | --- | --- | --- | --- |
 | 1 | Matching misses split payments | Added split-payment matching | Misses down from 9 to 2 a week |
-| 2 | Review screen is slow | — | — |
+| 2 | Review screen is slow | Pictures load on a click | One customer says that it feels faster |
 
-What is missing from cycle 2? *Choose one.*
+What does cycle 2 still need? *Choose one.*
 
-- **A.** The customer's satisfaction score for cycle 2
-- **B.** Nothing: a heard problem is enough for one cycle
-- **C.** The change made and its measured effect
-- **D.** The name of the person who complained
+- **A.** A second customer who also says that it feels faster
+- **B.** The time that the screen needs, before and after
+- **C.** The name of the customer who said that it was slow
+- **D.** Nothing, as the customer has noticed the change
 
-**8.** A pilot customer asks for a large feature outside the slice. The scope document's evidence rule isn't met. What should the founder do? *Choose one.*
+**9.** A startup's scope document says, "A new feature needs requests from two customers, and it must serve the result in a contract of success." In the pilot, both customers ask for a calendar view. Both contracts are about fewer late deliveries, and both customers see late deliveries in a list today. What should the founder do? *Choose one.*
 
-- **A.** Build it at once; a pilot customer's request outweighs the scope rule
-- **B.** Build a smaller version of it now, so the customer sees progress without a full build
-- **C.** Promise it for next month, whether or not other customers have asked for it too
-- **D.** Log the request as evidence, explain the scope, and add it only when the rule is met
+- **A.** Log the requests, and tell both why the view waits
+- **B.** Build the view now, as two customers have asked for it
+- **C.** Build a small view for the customer who needs it more
+- **D.** Promise the view to both for the month after the pilot
 
-**9.** A pilot customer agrees to a case study. The founder wants to put their real numbers in the repository. What is the rule? *Choose one.*
+**10.** A pilot customer has signed: "You may publish our name, and the percentage of hours that we saved." The founder's draft also has a chart of the customer's monthly sales, because it shows how busy they were. The case study should go online tomorrow. What should the founder do? *Choose one.*
 
-- **A.** No customer data in the repository; the case study waits for written approval
-- **B.** Real numbers are fine because the customer already agreed to the pilot
-- **C.** Real numbers are fine if they are kept in a private branch of the repository
-- **D.** Real numbers are fine in the repository if the customer's name is removed
+- **A.** Publish all of it, as the customer has agreed to a case study
+- **B.** Keep the chart, but remove the numbers from its axis
+- **C.** Publish it without the chart, and with what was agreed
+- **D.** Put the chart in the private repository, and link to it
 
-**10.** Put these in order to start a pilot: (1) onboard the customer; (2) agree the contract of success with the sponsor; (3) deploy to production on your own accounts; (4) set up the feedback loop. *Choose one.*
+**11.** Put these in order for a pilot with a new customer: (1) bring the company in, up to its first finished job; (2) agree the contract of success with the sponsor; (3) make one change, and measure what it did; (4) read the first week's feedback yourself. *Choose one.*
 
-- **A.** 2, 1, 3, 4
-- **B.** 3, 1, 4, 2
-- **C.** 2, 3, 1, 4
-- **D.** 1, 2, 3, 4
-
-**11.** A new pilot company on a native-first product wants to bring in last year's bank statements and chart of accounts. How should onboarding do it? *Choose one.*
-
-- **A.** The founder loads the files straight into Neon with SQL, to save the customer the effort
-- **B.** The customer pastes each statement into the chat, and the worker records lines one by one
-- **C.** As an import of the export, validated and written through the governed door with its evidence
-- **D.** As a fresh start with no history, as imported records can't be trusted until a person re-checks them
+- **A.** 1, 2, 4, 3
+- **B.** 2, 1, 4, 3
+- **C.** 2, 4, 1, 3
+- **D.** 1, 4, 3, 2
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. C.** A sponsor wants the result and can say yes to paying. (A) a contact without authority can't make the pilot a sale; (B) IT can block, but doesn't own the result or the budget; (D) users matter, but they can't approve paying. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**1. A.** A sponsor wants the result and can say yes to paying. The price is above what the head of inspections may approve, and the director asked for the pilot. (B) judges the reports, but doesn't work for the customer and doesn't pay Spielwart. (C) knows best how the product feels in use, but can't decide about paying. (D) is close to the work and wants the pilot, but can't approve 9,000 euros. The yes would have to come from someone else. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [The sponsor and the contract of success](#the-sponsor-and-the-contract-of-success)
 
-**2. B, D.** A contract of success names what success is and how it is measured. Sign-off and the post-pilot price turn success into a sale. (A) features aren't success; the result, its measure and the price after are; (C) support is a service term; the contract of success is result, measure, sign-off and price. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**2. C.** The firm lost a town because its reports were late, and this number is complete before the director decides on 5 June. Only reports that the firm has checked count, so speed alone doesn't help. (A) is what counts in the end, and it is better when it is known in time. A town needs six weeks (constraint 1), so the answers to every report sent after 24 April come too late. (B) shows that the worker is busy. A hundred late drafts would count as a success. (D) rests on what people feel, and the firm didn't lose the town over hours. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [The sponsor and the contract of success](#the-sponsor-and-the-contract-of-success)
 
-**3. A.** The founder reads first, then hear, change, measure in a logged cycle. (B) thanking isn't iterating; (C) acting on every message at once loses the measure and the founder's judgment; (D) feedback is for iterating during the pilot. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**3. C.** A playground without all its rows would lead to a report that the town refuses (constraint 2). The other playgrounds are complete, and work on them can start. (A) is safe, but it holds up every playground because of three. (B) puts invented numbers into the firm's records, and nobody checks them against the real equipment. (D) is the usual way when each row stands alone. Here three playgrounds would look complete, and their reports would miss equipment. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**4. D.** An iteration cycle is hear, change, measure, in one logged loop. (A) a meeting can be part of hearing, not the whole cycle; (B) a release without hearing and measuring isn't a cycle; (C) a week isn't a cycle unless it heard, changed and measured. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**4. D.** Towns have asked for a new kind of report since January, and the one from January was accepted. It shows today what a town wants to see. (A) is real work, and it would be the best test if towns answered at once. Here the answer comes when the pilot is nearly over (constraint 1). (B) shows whether the worker finds faults. No town has ever said how a report on it must look. (C) is a harder test, and right when the rules stay the same. Here it shows what towns accepted before the change. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [What you will build](#what-you-will-build)
 
-**5. A.** Two real companies test isolation for real. (B) price tests aren't the reason; real use by two tenants tests the walls; (C) companies must never see each other's results; (D) revenue isn't the reason. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**5. D.** Until the end of May, Renate has no work at the second firm, and so no reason to see its records. In June the first firm ends the membership, and the second one starts it. (A) is right for a person who works for both firms in the same weeks. Here Renate could read the second firm's records two months too early. (B) opens both firms at once, and more than a member of one firm may see. That role belongs to neither firm. (C) copies two customers' records into one place, where nothing keeps them apart. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Step 20, What you will build](../step-20-the-customer-door/#what-you-will-build)
 
-**6. B.** Staging catches problems before customers see them. (A) untested changes reach customers first; (C) separate productions break the one core; (D) customers shouldn't be the testers; staging is checked first. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** A contract of success names what success is and how it is measured. Sign-off and the post-pilot price turn success into a sale. (A) features aren't success; the result, its measure and the price after are; (C) support is a service term; the contract of success is result, measure, sign-off and price. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** A cycle is only complete when it changes something and measures it. (A) satisfaction isn't the cycle's measure; (B) hearing alone isn't a cycle; (D) personal details don't belong in the log. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**7. C.** The checks and the deploy take 25 minutes, so the fix is live at about five, an hour before the report. (A) saves twenty minutes that nobody needs, and risks a second fault for every customer. (B) repairs one number without a record, and the next report is wrong again. (D) is right for a fault that can wait. This report goes out today. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**8. D.** The evidence rule protects the slice during the pilot. (A) it lets scope creep take over the pilot; (B) it still builds outside the slice before the evidence rule is met; (C) promises outside scope commit the company without evidence. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**8. B.** The screen was too slow, so the measure is its time, as the misses were in cycle 1. (A) adds another feeling, and still nobody knows what the change did. (C) is a personal detail that doesn't belong in the log. (D) takes a kind word as a result. The customer knew about the change, and may only be polite. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** The repository holds no customer data, and case studies need permission. (B) a pilot isn't permission to publish data; (C) private branches still hold the data in history; (D) numbers can identify a customer and are still their data. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**9. A.** Two customers have asked, so the first half of the rule is met. But the view doesn't serve the agreed result, so the second half isn't. (B) looks at the first half of the rule only. (C) costs less, but it still builds something that no contract needs. (D) is a promise about work that the evidence may never support. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**10. C.** Agree success first, deploy, onboard, then start listening in a loop. (A) onboarding before production is deployed can't work; (B) agreeing success after onboarding risks moving the goalposts; (D) onboarding before deploying has nothing to onboard to. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The signature covers the name and one percentage, and these can go online tomorrow. (A) stretches the permission to data that it doesn't name. (B) still shows how the customer's sales go up and down. (D) puts customer data in the repository, and a private one is no place for it either. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**11. C.** Existing records enter through the same governed door as everything else, with their evidence. (A) a hand edit in the database skips validation and the record of where the data came from; (B) it is slow and error-prone for a year of records; (D) history is part of the product's value, and the door's checks are what make imported records trustworthy. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
+**11. B.** Agree what success means, let the customer work with the product, listen, and then change one thing. (A) agrees the result when the first job has shown how it goes, so the goal can follow what is easy to reach; (C) reads feedback before anybody has used the product; (D) agrees on success last, when the numbers are known. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [The sponsor and the contract of success](#the-sponsor-and-the-contract-of-success)
 
 </details>
 
@@ -244,7 +261,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] At least three iteration cycles in `iteration-log.md`, each with what you heard, changed and saw
 - [ ] Tenant isolation: two real companies run on one production platform, and the cross-tenant suite passes against production with test users
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-26-done` and pushed

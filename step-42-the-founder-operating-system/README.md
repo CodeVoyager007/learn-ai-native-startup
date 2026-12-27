@@ -126,72 +126,90 @@ Ask me to list every decision I made this week. For each, ask whether it needed 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 42` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-42.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder audits everything they personally handle. Where should "reply to routine pilot questions about how to upload a file" go? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 42` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Founder-only until the pilot ends, then automate once the questions are known
-- **B.** Automate: a worker answers it from the approved help content, and escalates what it can't answer
-- **C.** Founder-only: customers expect the founder to answer them personally in the pilot
-- **D.** Delegate to a part-time assistant who forwards each question to the founder for the right answer to send
+#### Case 1: Upendo's two weeks
 
-**2.** Which task should stay founder-only? *Choose one.*
+> Upendo founded Pampu Plan in Mwanza. Village water groups use it to plan the repair of their hand pumps. Mwajuma is the office assistant. An AI Worker answers written messages from approved help pages.
+>
+> For two weeks, Upendo wrote down all their own work. Eighteen hours went to phone calls from water groups that wanted to know which dealer had a spare part. The dealers keep lists on paper and answer only by phone. Upendo also decided 22 discount requests. They arrive on a web form with the payment plan. Each group that pays a year ahead got 10 percent. Each group that pays monthly got nothing.
+>
+> Pampu Plan has 26 customers. Nineteen came through district water fairs, at a known cost. Contracts run for one year, and the first one ends in five months. The LTV in Upendo's plan assumes that each group stays for four years. The load test and the restore drill have passed.
+>
+> **Constraints**
+>
+> 1. The technicians note repairs on their phones. The notes reach the server every Wednesday evening, when the technicians are back in town.
+> 2. The team plans the week's repairs on Thursday at 2 p.m.
+> 3. From June to October, a village with a broken pump has no other water.
 
-- **A.** Deciding whether to change the company's price for all customers
-- **B.** Drafting replies to routine support questions from the approved help pages
-- **C.** Sorting incoming bug reports into severity levels using the written rules
-- **D.** Sending the weekly metrics brief to the founding pair every Monday morning
+**1.** Who or what should take over the calls about spare parts? *Choose one.*
 
-**3.** A founder's team asks the coding agent to build features from one-line requests. What does a minimum spec add? *Choose one.*
+- **A.** A stock page, which the dealers fill in each day
+- **B.** The AI Worker, with new approved help pages
+- **C.** Mwajuma, with the dealers' phone numbers
+- **D.** Upendo, until the same question comes back often
 
-- **A.** A rule that only the founder writes feature requests for the coding agent
-- **B.** A list of the agent's preferred coding patterns, so it writes code faster than before
-- **C.** The least written down before a build: the outcome, the cases and how it is checked
-- **D.** A full design document of at least twenty pages for every change, however small it is
+**2.** How should discount requests like these 22 be decided from now on? *Choose one.*
 
-**4.** Which TWO belong in a bug-triage decision tree? *Choose two.*
+- **A.** By Mwajuma, who gets the rule on one page
+- **B.** By Upendo, because prices are for the founder
+- **C.** By a fixed rule in the product's code
+- **D.** By the AI Worker, which weighs each reason
 
-- **A.** A rule that bugs reported by large customers always come first
-- **B.** A step where the founder reviews every bug before anyone acts
-- **C.** How severity is judged from customer impact
-- **D.** Who owns each kind of bug and how fast it must be handled
+**3.** The metrics brief will run on a schedule. When should it go out? *Choose one.*
 
-**5.** A weekly metrics brief runs on a schedule. What makes it useful? *Choose one.*
+- **A.** On Friday at 5 p.m.
+- **B.** On Thursday at 8 a.m.
+- **C.** On Wednesday at 4 p.m.
+- **D.** On Monday at 8 a.m.
 
-- **A.** It is written by the founder by hand each Friday, from their notes on the week
-- **B.** It lists every number the product records, so nothing important is ever missed
-- **C.** It goes out only when the numbers look good, so the team stays motivated
-- **D.** It is built from real usage data and shows the few numbers that matter, week on week
+**4.** Four bugs are reported on the morning of 12 August. Which one should the team repair first? *Choose one.*
 
-**6.** Exhibit: a founder's time audit.
+- **A.** The repair reminder for two pumps of one small group wasn't sent
+- **B.** The largest customer can't add a new technician to its account
+- **C.** The app has opened very slowly for every user since last night
+- **D.** The yearly report shows a wrong total cost for all 26 customers
 
-| Task | Hours a week | Who could do it |
+**5.** A month later, the audit's changes are in place. Upendo was away for two weeks, and the routine went on by written rules. The Launch gate asks for unit economics with evidence, a product that holds its load, and operations without the founder. What should Upendo decide? *Choose one.*
+
+- **A.** Go on to Scale, because each part of the gate has its evidence
+- **B.** Stay in Launch, because operations have always depended on Upendo
+- **C.** Stay in Launch, because nobody knows yet how long customers stay
+- **D.** Stay in Launch, because one channel isn't enough for growth
+
+#### Single questions
+
+**6.** A founder's partner sends feature requests to the coding agent in one line each. The last four features passed all their tests and had no bugs. Three of them have not been used by any customer since. The partner now writes a short template that every request must fill in. Which line would have helped most? *Choose one.*
+
+- **A.** Which customers met the problem, and what they do about it today
+- **B.** What must be true before the feature counts as done
+- **C.** What the feature does when a customer's data is missing or wrong
+- **D.** What the feature adds to the monthly bill for models and hosting
+
+**7.** At a startup of five people, each reported bug waits about three days. The reports are clear, and their severity is judged by a written rule. But nobody knows who should take a bug on the invoices or on the app. And nobody but the founder may stop the work on a feature to repair one. Which TWO changes let bugs move without the founder? *Choose two.*
+
+- **A.** A form that asks the customer for more details of the bug
+- **B.** A named owner for each part of the product
+- **C.** A weekly meeting that ranks all the open bugs
+- **D.** A rule that says which severity stops other work
+
+**8.** It is March, and a founder has time to hand over one task this month.
+
+| Task | Hours a week | What it needs |
 | --- | --- | --- |
-| Approving every refund under $20 | 4 | A rule in code |
-| Weekly investor update | 1 | Founder |
-| Answering setup questions | 6 | Help content and a worker |
-| Choosing next quarter's segment | 2 | Founder |
+| Prices for special orders | 6 | The founder's judgment of each order |
+| Quotes for standard orders | 5 | A price list, which is ready in May |
+| Comparing couriers' bills with trips | 4 | Two numbers that must be equal |
+| Questions about the scanner | 2 | The help page, which is ready |
 
-Which change frees the most founder time without losing control? *Choose one.*
+Which one should it be? *Choose one.*
 
-- **A.** Stop sending the investor update: investors rarely reply to it
-- **B.** Move setup questions to help content and a worker, and small refunds to a coded rule
-- **C.** Hand the segment choice to the coding agent; it can analyse markets quickly
-- **D.** Keep everything, but work through each task faster by using more templates and checklists
-
-**7.** A founder sets a sprint cadence for the team. What is the main purpose? *Choose one.*
-
-- **A.** A regular rhythm for planning, building and review, so work moves without the founder
-- **B.** To match the two-week sprints that investors expect to see in a startup's team
-- **C.** To set firm deadlines: teams work faster near the end of a sprint
-- **D.** To let the coding agent choose what to build in each sprint by itself
-
-**8.** Why does the academy treat the Launch gate's "operations run without the founder" as hard? *Choose one.*
-
-- **A.** Because first customers expect the founder to answer them personally in year one
-- **B.** Doing it yourself is quicker each time, until the company moves at the speed of your inbox
-- **C.** Because no company can run without its founder, so the test can never really be passed
-- **D.** Because AI tools can't run any operations unless the founder watches them all the time
+- **A.** Prices for special orders, to a sales assistant
+- **B.** Comparing the couriers' bills, to a rule in code
+- **C.** Questions about the scanner, to an AI Worker
+- **D.** Quotes for standard orders, to an AI Worker
 
 **9.** A worker handles routine refunds. A refund request is unusual and above its limit. What should happen? *Choose one.*
 
@@ -212,21 +230,21 @@ Which change frees the most founder time without losing control? *Choose one.*
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Routine, well-documented work is the first to automate, with a path to a person. (A) the questions are routine already; waiting keeps the founder the bottleneck; (C) personal replies to routine questions are the bottleneck to remove; (D) it adds a step without removing the founder. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**1. C.** The answer changes every day, and only a phone call to a dealer finds it. A person can do this by a simple written rule, and it needn't be Upendo. (A) would let a machine answer, but the dealers use paper and the phone, so it would stay empty. (B) is the best place for routine questions with a written answer. No help page can say what a dealer has today. (D) leaves the work with the founder. Eighteen hours in two weeks already show that it comes back. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
-**2. A.** A company-wide pricing decision is a founder's call. (B) routine replies can be automated with escalation; (C) triage by rule can be automated or delegated; (D) a scheduled report can run without the founder. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**2. C.** All 22 answers followed one rule, and the form already holds what the rule needs. Code can give the same answer at once, and nobody has to wait. (A) would free Upendo, but it gives a person work that needs neither a call nor a judgment. (B) is right for a new price or an unusual request. Here Upendo has made the same decision 22 times. (D) uses a model for a rule with two clear cases, and it may give two equal groups different answers. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
-**3. C.** It stops half-specified work reaching the agent. (A) it makes the founder the bottleneck again; (B) patterns help consistency, but the spec defines the work; (D) it is the opposite of minimum and slows every change. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**3. B.** The last week's repairs reach the server on Wednesday evening (constraint 1), and the team plans on Thursday afternoon (constraint 2). On Thursday morning the numbers are complete and still in time. (A) has complete numbers, but the week has been planned a day earlier without them. (C) gives a day to read it, but it comes just before the new notes arrive. (D) is the usual time, at the start of the week. The repairs of the last days would still be on the technicians' phones. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [What you will build](#what-you-will-build)
 
-**4. C, D.** Severity by impact decides the order. Owners and response times make triage run without the founder. (A) size isn't severity; (B) it makes the founder the bottleneck. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**4. A.** In August, such a village has no water at all (constraint 3), so a missed repair does the most harm. Severity follows the harm, and not the number or size of the customers. (B) touches the most important contract, but the customer's size isn't the severity of a bug. (C) disturbs everyone a little, but the work can still be done. (D) reaches every customer, and that often decides. But a wrong total can be corrected next week, and nobody goes without water. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
-**5. D.** A short, scheduled brief from real data keeps the founder informed without effort. (A) it should run without the founder, from real data; (B) too many numbers bury the few that matter; (C) hiding bad weeks defeats the point. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**5. C.** The gate asks for an LTV that can be defended. This one rests on four years for each group, and no contract has come to its end yet. Nobody has seen one group renew. (A) is right for operations and for production load. But the first part also needs an LTV with evidence, and the four years are a guess. (B) is often the part that fails. Here two weeks without Upendo went by the written rules, and this is real evidence. (D) asks for more than the gate does. One channel with a known cost is enough. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [The Launch gate](#the-launch-gate)
 
-**6. B.** Ten hours move to systems; the founder keeps the decisions that matter. (A) it frees one hour and harms trust; (C) a strategic choice stays with the founder; (D) templates help a little, but the founder stays the bottleneck. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**6. A.** The features were built well, but three of them solved nobody's problem. Evidence from customers would have stopped them before the build. (B) is right when the agent builds something other than what was meant. Here the features did what the requests said. (C) is right when features break in real use, but these had no bugs. (D) is worth knowing, and it helps when costs rise. A cheap feature that nobody uses is still wasted work. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [What you will build](#what-you-will-build)
 
-**7. A.** Cadence makes the work run on rhythm, not on the founder. (B) it serves the company, not investors; (C) the point is rhythm, not pressure; (D) people plan the sprint; agents do the work. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**7. B, D.** Bugs wait for an owner, and for leave to stop other work. A name and a rule settle both without the founder. (A) helps when the reports are too thin to act on, but these are clear. (C) is right for bugs that can wait, but it adds up to a week, and the written rule already ranks them. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [What you will build](#what-you-will-build)
 
-**8. B.** The habit of doing it yourself is what makes the founder the bottleneck. (A) customers expect answers, not necessarily from the founder; (C) the test is passed with evidence; it is hard, not impossible; (D) workers with rules and escalation run operations. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**8. B.** This frees four hours a week now. The two numbers are equal or they aren't, so code can decide, and it hands over only the bills that differ. (A) would free the most hours, but each order still needs the founder's judgment. (C) is easy to hand over too, but it frees only two hours. (D) would free five hours. The worker has no price list to follow before May. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
 **9. D.** Escalation paths let workers stop at their limits safely. (A) the customer isn't the authority; (B) "close to the limit" isn't within it; (C) the request still needs a decision by a person. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
@@ -248,7 +266,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the brief reads each company's figures under its own walls or an audited service identity, and shows no customer names
 - [ ] Defence 6 recorded and linked at the top of `NOTES.md`
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-42-done` and pushed

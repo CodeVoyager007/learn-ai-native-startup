@@ -130,7 +130,7 @@ Plan about 8 to 10 hours. Short of time? See [what to cut first](../semester-edi
 
 **1. Finish the work.** Step 2: instructions 5 to 7, then tag `step-02-done` and push; Step 3: instructions 4 to 7, then tag `step-03-done` and push. In short: Step 02's test with no key, the talk-through and the commit, tagged; step 03: let the AI write the code until your tests pass, review it with the checklist in `REVIEW.md`, talk it through and commit, tagged.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 2](https://panaversity.github.io/learn-ai-native-startup/practice/step-02.html) and [step 3](https://panaversity.github.io/learn-ai-native-startup/practice/step-03.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 2.

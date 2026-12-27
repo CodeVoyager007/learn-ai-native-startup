@@ -130,58 +130,82 @@ Play a customer trying to get a confident answer the documents don't support. As
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 32` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-32.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A customer asks "can we claim the van's fuel as a business cost?" Their policy document says "vehicle running costs for business use are reimbursable". A word search in Postgres finds nothing. Why does search by meaning with pgvector help? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 32` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** It ranks passages by how often the question's words appear, so rare words count more
-- **B.** It expands the question with synonyms, so "fuel" also matches "petrol"
-- **C.** It makes the model answer from its own knowledge whenever the documents are silent
-- **D.** It finds passages close in meaning to the question, even with none of its words
+#### Case 1: Night calls for fourteen towers
 
-**2.** A search tool finds no passage close enough to a question. What should it do? *Choose one.*
+> Tirada, a startup in Cebu, searches the rule books of apartment towers. Its first customer manages 14 towers. At night, two of this customer's staff answer the phone for all of them, from one office. They share one account. A staff member types the caller's question, and the screen shows at most three quoted passages. The staff member reads them, and then answers the caller. Nobody else can be asked before 8 a.m.
+>
+> Each tower has its own rule book. The rules are nearly the same in all of them, but fees and hours differ. A passage in the index is one whole page, with about nine rules. Callers use their own words, and never mention a rule's name or number.
+>
+> Ligaya, the founder, wrote 40 test questions while reading the books. Ten have no answer there, and five are answered only in another customer's books.
+>
+> **Constraints**
+>
+> 1. When the staff find no rule, a guard has to drive to the tower. That costs 1,500 pesos.
+> 2. New books count from 1 January and 1 July. Tirada gets them five weeks earlier. The night staff answer only for the present night. Questions about later dates go to the day office.
 
-- **A.** Return the nearest passage anyway: some answer beats no answer
-- **B.** Return the nearest passage with a note that it may not answer the question
-- **C.** Abstain: say plainly that the documents don't answer the question
-- **D.** Let the model answer from general knowledge, without saying so
+**1.** Ligaya tests the search in one tower's book. A low threshold brings the right passage for 92 percent of the questions that have one, often with wrong passages beside it. A high one brings it for 72 percent, and almost never a wrong one. Which setting fits? *Choose one.*
 
-**3.** A startup's business records are in Neon, and it embeds customers' documents with `bge-m3` on Workers AI. Where should it keep the embeddings? *Choose one.*
+- **A.** The low threshold, with only the closest passage shown
+- **B.** The low threshold, with all three passages shown
+- **C.** The high threshold, with a second search by words
+- **D.** The high threshold, with a plain "no rule found"
+
+**2.** Ligaya has one week for the search. Which change should come first? *Choose one.*
+
+- **A.** Move the passages to a vector database
+- **B.** Join each page with the page after it
+- **C.** Cut each page into passages of one rule
+- **D.** Add a search by words beside this one
+
+**3.** A caller asks what it costs to move out. The three passages show three different fees. How should the search change? *Choose one.*
+
+- **A.** Each passage shows the name of its tower
+- **B.** It shows only the fee that stands in most books
+- **C.** The staff member picks the caller's tower first
+- **D.** It uses only the tower that belongs to the account
+
+**4.** In late November, the new book of one tower arrives, approved by the customer. What should Tirada do with it? *Choose one.*
+
+- **A.** Put it in place of the old book on the same day
+- **B.** Add it now, with the first day of each rule shown
+- **C.** Add it now, and let the closest passage win
+- **D.** Keep it out until its first day, then change the books
+
+**5.** Ligaya has time to add ten questions to the test set. Which ten would teach her the most? *Choose one.*
+
+- **A.** Ten that only another customer's books can answer
+- **B.** Ten that none of the rule books can answer
+- **C.** Ten from last month's calls, as they were asked
+- **D.** Ten from the longest book, one for each chapter
+
+#### Single questions
+
+**6.** A startup's business records are in Neon, and it embeds customers' documents with `bge-m3` on Workers AI. Where should it keep the embeddings? *Choose one.*
 
 - **A.** In the same database and tables, under the same row-level security
 - **B.** In Workers KV, keyed by company, next to the documents
 - **C.** In each company's R2 bucket, loaded into memory when searched
 - **D.** In a separate vector index shared by all companies, with a company filter
 
-**4.** Which TWO should every answer from the search tool include? *Choose two.*
+**7.** A startup's expert changes some approved rules every few months. A customer's accountant often checks an old answer against the source that it used. Which TWO should every answer from the search tool include? *Choose two.*
 
 - **A.** A note that the answer may be wrong, on every answer
 - **B.** The document and line it relied on
-- **C.** The model's confidence as a percentage
+- **C.** The similarity score of the best passage
 - **D.** The version of an approved rule, where the answer rests on one
 
-**5.** pgvector searches for a supplier code like "SUP-4471" miss, while questions in plain words work well. What helps? *Choose one.*
+**8.** A startup answers questions for bakeries from its expert's rules. Rule 14 on allergens is approved in version 3. The expert still stands by it, and has written a version 4 with one more case. It is a draft until a colleague has checked it. A customer asks about allergens today. What should the search return? *Choose one.*
 
-- **A.** Hybrid search: meaning combined with search by words, for names and codes
-- **B.** Asking customers to describe the supplier in words instead of using its code
-- **C.** Longer passages, so each passage holds more codes at once
-- **D.** A higher similarity threshold, so only close matches come back
+- **A.** Version 4, as it is newer and covers more
+- **B.** Version 3, with its number
+- **C.** Both versions, with the draft marked as a draft
+- **D.** No rule, until version 4 is approved
 
-**6.** A founder changes how documents are split into passages. How do they know search didn't get worse? *Choose one.*
-
-- **A.** Try a dozen typical questions by hand and check that the answers still look about right
-- **B.** Ask the model to compare old and new passages and say which split is better
-- **C.** Run the fixed retrieval question set in CI, which checks the right passages are found
-- **D.** Wait for customers to report worse answers after the change ships
-
-**7.** The search covers the expert's approved rules. A draft rule exists in the knowledge record. What should search return? *Choose one.*
-
-- **A.** The draft first; it is the newest version of the rule
-- **B.** Only admitted, approved rules, never the draft
-- **C.** Whichever ranks higher by similarity to the question
-- **D.** Both, with the draft marked so the customer can choose
-
-**8.** Exhibit: retrieval question set results.
+**9.** Exhibit: retrieval question set results.
 
 | Version | Right passage found | Abstained correctly | Wrong answer given |
 | --- | --- | --- | --- |
@@ -195,19 +219,12 @@ What does the comparison show? *Choose one.*
 - **C.** More right passages, but more wrong answers and fewer correct abstentions; check the threshold
 - **D.** A clear failure: wrong answers rose, so the change should be reverted at once
 
-**9.** Why is a passage, not a whole document, the unit that is embedded and cited? *Choose one.*
+**10.** A founder adds search by meaning on Neon, and tests the wall between two made-up companies. Company A has three documents, all about leave. Company B has 40 documents, all about travel. Which test tells most about the wall? *Choose one.*
 
-- **A.** A short piece can be matched precisely and cited exactly
-- **B.** Embedding models accept limited length, so long documents can't be embedded at all
-- **C.** Passages can be deleted one by one when a customer asks
-- **D.** Whole documents are too expensive to store in a database
-
-**10.** A founder adds search by meaning with pgvector on Neon. Which test must join the cross-tenant suite? *Choose one.*
-
-- **A.** As Company A, ask about Company A's documents, and get the right passage
-- **B.** As Company A, ask about Company B's documents, and get no passage from B
-- **C.** Ask a question with no answer, and check that the tool abstains
-- **D.** Ask the same question twice, and check the answers match
+- **A.** A user of A asks about leave, and only passages from A come back
+- **B.** A user of B asks about travel, and the right passage comes back first
+- **C.** A user of A asks about travel, and B's passages rank below A's
+- **D.** A user of A asks about travel, and no passage from B comes back
 
 **11.** A customer uploads a 200-page expense policy to be searched by meaning. How should it be made searchable? *Choose one.*
 
@@ -221,25 +238,25 @@ What does the comparison show? *Choose one.*
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. D.** Embeddings place passages with similar meaning near each other, whatever the words. (A) that describes search by words, which found nothing here; (B) synonym lists help a little, but embeddings match meaning, not word lists; (C) it retrieves passages; answering from memory is what it avoids. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**1. B.** A staff member reads the passages before the caller gets an answer. All of them are rules from the caller's own book, so it is easy to see which one fits. A wrong one costs a few seconds. A missing one costs a night drive (constraint 1). (A) drops the right passage when a wrong one is closer. The nearest passage is only a candidate. (C) helps with codes and names. These callers use neither. (D) is right when the answer goes straight to a customer. Here a person stands in between, and 28 of 100 such callers would get nothing. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**2. C.** Abstaining instead of guessing is what makes the answers trustworthy. (A) a weak match passed off as an answer misleads the customer; (B) a weak passage with a hedge still invites a wrong answer; abstain below the threshold; (D) an uncited guess looks like a sourced answer. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**2. C.** A page with nine rules has a mixed meaning, so it matches no single question well. The staff must also find the line while the caller waits. (A) adds a second system to secure and pay for, with the same mixed pages in it. (B) gives more context, but it mixes even more rules in one passage. (D) is the right step when people search for codes or names. Callers here never mention any. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**3. A.** One store and one set of tenant rules for everything. (B) KV can't search by similarity, and it sits outside the database's tenant rules; (C) loading every embedding for each search is slow, and the tenant rules live in Neon; (D) a separate index needs its own tenant rules, and one forgotten filter leaks; Neon keeps one set. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**3. C.** One account serves all 14 towers, so only the caller can say which one it is. Then the search reads that book alone. (A) is good for every citation. But three passages can't cover 14 books, so the caller's tower may not be among them. (B) gives a fee that may be wrong for this tower. (D) is safe and simple when each tower has its own desk. The night team's one account belongs to no single tower. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
-**4. B, D.** A citation lets anyone check the answer. Citing the version shows which approved knowledge was used. (A) a blanket disclaimer replaces checking with hedging; (C) confidence isn't a source. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**4. D.** Until 1 January every night call is about the old book (constraint 2). A new rule could only take the place of a useful passage among the three on the screen. (A) removes the rules that count until the end of December. (B) is right when callers also ask about later dates. The night staff don't answer those, and each rule would then stand twice among three passages. (C) mixes two versions of a rule, and the closest passage may be the one that doesn't count yet. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
-**5. A.** Embeddings miss exact codes; word search catches them. (B) customers use codes; the search must handle them; (C) longer passages blur meaning and still miss codes; (D) a stricter threshold still can't match codes that embeddings don't place. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**5. C.** All her questions were written with the book open, so they sound like the book. Callers use their own words, and nothing in the set tests that yet. (A) test the wall between customers. Five questions do this now. (B) belong in every set, but the set has ten of them already. (D) would again be written from the book, in the book's words. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
-**6. C.** A fixed question set measures every change. (A) a few hand checks miss regressions a fixed set would catch; (B) the model's opinion isn't a measurement of retrieval; (D) customers find it after the harm. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**6. A.** One store and one set of tenant rules for everything. (B) KV can't search by similarity, and it sits outside the database's tenant rules; (C) loading every embedding for each search is slow, and the tenant rules live in Neon; (D) a separate index needs its own tenant rules, and one forgotten filter leaks; Neon keeps one set. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**7. B.** Only what the knowledge record admitted reaches search. (A) newest isn't approved; (C) similarity can't decide approval; (D) customers shouldn't see unapproved rules as answers. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**7. B, D.** The accountant can open the passage, and can see which version of a rule counted on that day. (A) the same warning on every answer helps nobody to check one of them; (C) a score helps the founder to set the threshold, but it doesn't show the accountant where the answer comes from. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** A gain in hits came with more confident wrong answers. (A) more retrieval came with more wrong answers, so it isn't clear; (B) a fixed set makes a shift of six meaningful enough to investigate; (D) it is mixed: retrieval improved, and the threshold may fix the rest. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**8. B.** Version 3 is approved and still right, so customers can rely on it today. (A) is newer, but nobody has approved it yet. (C) is useful for the expert's colleague. A customer would have to choose between two rules. (D) is right when the expert has withdrawn version 3. Here it hides a good answer. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Passages make matching sharper and citations checkable. (B) limits exist, but the reason is precise matching and exact citations; (C) deletion works either way; precision and citation are the reason; (D) storage isn't the main reason. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**9. C.** A gain in hits came with more confident wrong answers. (A) more retrieval came with more wrong answers, so it isn't clear; (B) a fixed set makes a shift of six meaningful enough to investigate; (D) it is mixed: retrieval improved, and the threshold may fix the rest. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** Search must respect the tenant wall like every store. (A) it tests search quality, not isolation; (C) it tests abstention, not isolation; (D) it tests consistency, not isolation. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**10. D.** For this question the closest passages belong to B. If the company's rule were missing, they would come back first. (A) looks like a test of the wall, but A's passages are the closest here anyway. It would pass without any wall. (B) shows that the search finds things, and says nothing about A. (C) is a leak: a passage from B must not come back at any rank. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
 **11. C.** Ingest runs in the background and idempotently, so a long job never blocks a tool call and a retry doesn't duplicate passages. (A) long work inside a tool call times out; (B) reading the whole policy each time costs more and can't cite a passage; (D) a manual step waits on the founder and doesn't scale. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
@@ -259,7 +276,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: a search never returns another company's passage, even the closest one, with a test
 - [ ] Your expert's approved rules are searched from what ksor admitted, cited with document and version, and a draft is never found
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-32-done` and pushed

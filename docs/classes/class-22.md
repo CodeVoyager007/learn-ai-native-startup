@@ -119,7 +119,7 @@ Plan about 15 to 17 hours. Short of time? See [what to cut first](../semester-ed
 
 **1. Finish the work.** Step 36: instructions 4 to 6, then tag `step-36-done` and push; Step 37: instructions 3 to 7, then tag `step-37-done` and push. In short: Step 36: sensitivity, the price floor and acquisition numbers, the value sheet, your decision on the line to attack, the talk-through and the commit, tagged; step 37: tests first, then billing, payment kept outside the AI, the paperwork, the talk-through and the commit, tagged.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 36](https://panaversity.github.io/learn-ai-native-startup/practice/step-36.html) and [step 37](https://panaversity.github.io/learn-ai-native-startup/practice/step-37.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 22.

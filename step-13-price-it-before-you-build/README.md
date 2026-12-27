@@ -109,51 +109,85 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 13` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-13.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder plans to set the price after building the product. What does the academy say goes wrong? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 13` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Each job may turn out to cost more than they can charge, once it is costly to change
-- **B.** Customers anchor on the first price they hear, so it must be set high from the start
-- **C.** The cost of building will be unknown, so the price can't recover the development spend
-- **D.** Competitors will copy the price as soon as it is published, so it must be kept secret
+#### Case 1: A file for each used car
 
-**2.** Which TWO lines belong in a cost model for one job of an AI Worker that reviews contracts? *Choose two.*
+> Hoda, a founder in Damietta, plans an AI Worker for people who deal in used cars. For each car sold, it prepares the papers for the new owner, which she calls a file. In nine interviews, dealers said that they pay a clerk $20 for each file today, and that includes the office's filing.
+>
+> Her cost model has these lines for one file. Model calls and runtime cost $2, as the founder of a similar tool told her. The traffic office takes $5 for a filing, and each car now has its own. Sherif, a retired traffic officer, reviews every file. He timed himself on ten old files, and they took 12 minutes each on average. He can review 400 files a month.
+>
+> **Constraints**
+>
+> 1. The traffic office accepts one filing for two cars, if the same dealer sold both that week.
+> 2. Sherif has a contract for one year. He gets $800 a month, however many files he reviews.
+> 3. With the worker, dealers still need the clerk to fetch the number plates. The clerks ask $6 for that.
+> 4. The office turns down about one car in ten, always because of the car's condition and never because of the papers. Clerks are paid for those cars too.
+
+**1.** A dealer sells 40 cars a month, and wants a file for each. How much should Hoda take from this customer's revenue to get Contribution I? *Choose one.*
+
+- **A.** $360, with a share of Sherif's pay on each file
+- **B.** $280, for model calls, runtime and filings
+- **C.** $80, for model calls and runtime alone
+- **D.** $1,080, with all of Sherif's pay for the month
+
+**2.** Hoda has time to try one change this month. Which one could add the most to the contribution of a file? *Choose one.*
+
+- **A.** A review screen that halves Sherif's time for a file
+- **B.** One filing at the office that covers two of the cars
+- **C.** A first price that is $1 higher for each car's file
+- **D.** A model that does the same work at half the cost
+
+**3.** Hoda wants the highest first price at which a dealer still spends less on a file than now. Which price is that? *Choose one.*
+
+- **A.** $13 a file
+- **B.** $19 a file
+- **C.** $15 a file
+- **D.** $7 a file
+
+**4.** Hoda's co-founder reads the labels in the cost model:
+
+```text
+Line                               Value    Label
+Clerk's price for a file today     $20      quoted
+Model calls and runtime, a file    $2       measured
+Sherif's review, a file            12 min   measured
+Clerk for the number plates        $6       quoted
+```
+
+Which label has to change? *Choose one.*
+
+- **A.** Clerk for number plates, to guessed
+- **B.** Model calls and runtime, to quoted
+- **C.** Clerk's price today, to measured
+- **D.** Sherif's review, from measured to guessed
+
+**5.** The offer has to say when a file counts as finished, so that Hoda can charge for it. Which moment fits? *Choose one.*
+
+- **A.** When the office puts the car in a new name
+- **B.** When the month begins, for all expected sales
+- **C.** When Sherif signs the papers as complete
+- **D.** When the worker has filled in every form
+
+#### Single questions
+
+**6.** Which TWO lines belong in a cost model for one job of an AI Worker that reviews contracts? *Choose two.*
 
 - **A.** The cost of the office the startup plans to rent once it raises money
 - **B.** Model tokens per job, by kind of work, at the model's prices
 - **C.** The founder's salary for the year, divided equally across all expected jobs
 - **D.** The minutes a person spends reviewing each contract, at their hourly cost
 
-**3.** A worker prepares payroll for small firms. The interviews show firms pay a bookkeeper about $120 a month for payroll. A founder sets the first price at $25 a payroll run, monthly. How did the founder anchor the price? *Choose one.*
-
-- **A.** On the cost of the model calls plus a fixed 20 percent margin on top
-- **B.** On what the largest competitor charges for a full payroll software suite
-- **C.** On what buyers spend today for the same result, and below it to make switching easy
-- **D.** On the founder's own judgment of what feels fair to charge a small business for the work
-
-**4.** A worker costs $0.40 in model calls and $0.10 in runtime per job, plus 6 minutes of review at $30 an hour. The price per accepted job is $8. What is Contribution I per job? *Choose one.*
+**7.** A worker costs $0.40 in model calls and $0.10 in runtime per job, plus 6 minutes of review at $30 an hour. The price per accepted job is $8. What is Contribution I per job? *Choose one.*
 
 - **A.** $2.00
 - **B.** $4.50
 - **C.** $5.00
 - **D.** $7.50
 
-**5.** A founder's cost model shows the review line is 70 percent of the cost of a job. What does a sensitivity check of this line tell the founder? *Choose one.*
-
-- **A.** How much the contribution moves as review minutes change, showing where improving pays most
-- **B.** How many customers the startup needs to break even on its fixed costs
-- **C.** Whether the model's price will change next year, so the founder can switch providers in time
-- **D.** Whether customers will accept the price, which only a sensitivity check of the price can show
-
-**6.** Why does the academy build the cost model as code with tests rather than in a spreadsheet? *Choose one.*
-
-- **A.** So the coding agent can maintain it; agents edit code more reliably than spreadsheets
-- **B.** Code recalculates faster than a spreadsheet, which matters as the model is rerun after interviews
-- **C.** Code is tested, changed in one place and rerun for scenarios, and later guesses become measurements
-- **D.** So the model can read live model prices from the provider's API each time it runs
-
-**7.** Exhibit: a founder's first contribution on paper for one customer, per month.
+**8.** Exhibit: a founder's first contribution on paper for one customer, per month.
 
 | Line | Amount |
 | --- | --- |
@@ -161,67 +195,60 @@ Negotiate with me: you are a buyer from my target profile who thinks my price is
 | Model and runtime | $40 |
 | Review: 40 × 10 min at $36/h | $240 |
 
-What is the biggest risk this table shows? *Choose one.*
+The founder can run one test this month. Which one could change the contribution of a result the most? *Choose one.*
 
-- **A.** Revenue is too low for this customer, so the founder should find larger customers first
-- **B.** Model costs are too high, so the founder should move to a cheaper model before the pilot
-- **C.** Model and runtime will grow fastest as usage grows, so they are the line to watch
-- **D.** Review is the biggest cost, so the margin depends on cutting review minutes without losing quality
+- **A.** Ten jobs, reviewed with a checklist that should halve the time
+- **B.** Ten jobs, run on a model that should cost half as much
+- **C.** Ten jobs from a customer who has twice as many of them
+- **D.** Ten jobs, run on a much stronger model at twice today's cost
 
-**8.** A founder sets a price "per seat per month" for a worker that files customs declarations. Interviews show customers think in declarations filed. What does the academy suggest? *Choose one.*
+**9.** A founder's worker files customs declarations. In the interviews, importers named what they pay an agent for one declaration. One importer needs 5 of them in a quiet month and 300 before a holiday. Each one costs the founder $4, mostly for review. Which first price fits? *Choose one.*
 
-- **A.** Charge by the hour of the worker's running time, which is the fairest measure of effort
-- **B.** Price per accepted result, a declaration filed, since customers buy the work, not seats
-- **C.** Keep per seat, and add a cap on declarations per seat to protect the margin
-- **D.** Charge a flat monthly fee for unlimited declarations, so the bill is predictable
+- **A.** $400 a month, with no limit on declarations
+- **B.** $90 a month for each employee who signs in
+- **C.** $9 for each declaration that is accepted
+- **D.** $25 for each hour in which the worker runs
 
-**9.** A founder's cost model has no tests. Which test is most valuable to write first? *Choose one.*
+**10.** A founder's cost model has no tests. Which test is most valuable to write first? *Choose one.*
 
-- **A.** That the model runs in under a second on the founder's laptop, whatever inputs it is given
+- **A.** The model's token prices are the same as those on the provider's page
 - **B.** A random set of inputs never makes the model throw an error
 - **C.** One job with known inputs gives a known cost and contribution, worked out by hand
 - **D.** The model's output is formatted with two decimal places in every field
 
-**10.** A founder's paper contribution is negative at the price customers pay today. What is the honest conclusion at this stage? *Choose one.*
+**11.** A founder's paper contribution is negative at the price customers pay today. What is the honest conclusion at this stage? *Choose one.*
 
 - **A.** Find what must change (review time, model, price or buyer) and test it before building
 - **B.** Build anyway: costs fall as the product grows and the margin will appear with volume
 - **C.** Cut the review line in half on paper; the worker will improve before launch
 - **D.** Raise the price to whatever makes the contribution positive, whatever buyers pay today
 
-**11.** In a founder's cost model, review takes 6 minutes per job (timed on the prototype), model calls cost $0.30 per job (an interviewee's figure for a similar tool), and the price is $25 (the founder's own estimate). Which labels are honest, in that order? *Choose one.*
-
-- **A.** Measured, quoted and guessed
-- **B.** Measured, measured and quoted
-- **C.** Quoted, measured and guessed
-- **D.** Guessed, quoted and measured
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. A.** Pricing before building shows whether a margin is possible while the idea is still cheap to change. (B) anchoring matters, but the reason to price first is checking a margin while the idea is cheap to change; (C) development is a fixed cost for the company model; the risk is each job costing more than it earns; (D) competition doesn't explain why pricing comes first. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**1. B.** One file causes $2 + $5 = $7, and 40 × $7 = $280. Sherif's $800 stays the same with or without this customer (constraint 2), so it belongs with the company's fixed costs. (A) adds $800 / 400 = $2 for each file. That is right when a reviewer is paid for each file, but Sherif isn't. (C) leaves out the office's $5, which every filing causes. (D) loads one customer with a cost that all customers share, and that this one doesn't cause. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Learn first](#learn-first)
 
-**2. B, D.** Model calls are one direct cost of a job. Review time is often the biggest line in an AI Worker's cost. (A) future fixed costs don't belong in a job's direct cost; (C) fixed costs belong in the company's model, not the cost of one job. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**2. B.** Two cars in one filing save $2.50 on each file (constraint 1). No other change adds more than $1. (A) looks best, because review is so often the biggest line. But Sherif's pay is fixed (constraint 2), so shorter reviews save no money now. (C) adds $1, and it has to be won from the buyer. (D) saves $1 at most, because model calls and runtime are only $2 together. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
-**3. C.** Anchoring on today's spend gives a price buyers recognize. (A) cost-plus ignores what the work is worth to the buyer; (B) a software suite isn't the same result, and the buyer may not use it; (D) feel isn't evidence; today's spend is. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**3. A.** The dealer will still pay the clerk $6 (constraint 3). $13 + $6 = $19, which is just below today's $20. (B) compares with the whole $20. With the clerk's $6, the dealer would spend $25. (C) comes to $21 with the clerk, $1 more than today. (D) only covers what a file costs Hoda, and a dealer would still save money at a higher price. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
-**4. B.** Review is 0.1 hour × $30 = $3.00; cost is $0.40 + $0.10 + $3.00 = $3.50; $8.00 − $3.50 = $4.50. (A) this prices the review at a full hour's work rather than 6 minutes; (C) this leaves out the model and runtime costs; (D) this leaves out the review time entirely. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**4. B.** Another founder gave Hoda the $2, and she hasn't run the worker on a file yet. A number from someone else is quoted, even when it is exact. (A) is right for a number that Hoda made up. This one comes from the clerks. (C) needs a count of real payments. Hoda has only what dealers told her. (D) would be right if Sherif had named a time from memory. He timed ten files. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
-**5. A.** Sensitivity shows which assumption moves the result most, so effort goes there. (B) break-even needs fixed costs and volume, not one line's sensitivity; (C) provider price changes are a different assumption; (D) acceptance comes from evidence about buyers, not sensitivity. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**5. C.** Sherif's signature shows that the papers are right, and that is all Hoda delivers. The office turns cars down only for their condition (constraint 4). (A) is the stronger promise when bad papers can cause a refusal. Here Hoda would lose one payment in ten for something that she can't change. (B) charges for a plan. The customer pays for files that may never be needed. (D) charges for work that nobody has checked. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**6. C.** A tested cost model stays correct as it changes, and measurements slot in later. (A) agents can edit either; the reason is tests, one place to change and reruns; (B) speed isn't the reason; correctness and reuse are; (D) live prices are one input; the reason is tests, reuse and swapping guesses for measurements. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** Model calls are one direct cost of a job. Review time is often the biggest line in an AI Worker's cost. (A) future fixed costs don't belong in a job's direct cost; (C) fixed costs belong in the company's model, not the cost of one job. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** Review at $240 dwarfs model cost at $40; it is the line that matters most. (A) volume helps, but each result carries the same review cost; the margin depends on review minutes; (B) model cost is the smallest line here; (C) they grow with jobs, as review does, but they are a sixth of review's cost. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**7. B.** Review is 0.1 hour × $30 = $3.00; cost is $0.40 + $0.10 + $3.00 = $3.50; $8.00 − $3.50 = $4.50. (A) this counts the 6 minutes at $1 a minute, and leaves out the model and runtime; (C) this leaves out the model and runtime costs; (D) this leaves out the review time entirely. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** Price per result matches what the customer values and what the company delivers. (A) customers don't buy hours of running; they buy results; (C) a cap protects cost but still charges for access, not the work customers think in; (D) a flat fee doesn't track the work, so heavy users can sink the margin. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**8. A.** Review costs $6 for each result, so half the time saves $3. No other test touches a number of that size. (B) looks at a line of $1 for each result, so it can save 50 cents. (C) brings more revenue, but each result carries the same costs as before. (D) is right when mistakes of the model cause most of the review, and nothing here says so. By itself it adds $1 to each result. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**9. C.** A hand-worked example catches formula mistakes in the core calculation. (A) speed isn't what goes wrong in a cost model; (B) a model that never crashes can still compute the wrong number; (D) formatting doesn't catch wrong numbers. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**9. C.** It is the unit in which importers already compare prices, and each one leaves $5. (A) is easy to plan, and it is right when the volume is steady. Here 300 declarations cost $1,200 against $400. (B) fits software that people use all day. Here two employees may file 5 or 300. (D) follows the founder's effort, but importers can't compare it with what they pay today, and most of the cost is review. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** A negative margin found early is cheap to act on. (B) hope isn't a plan; the assumption must be tested; (C) cutting a real cost on paper hides the problem; the improvement must be tested; (D) a price above what buyers spend needs evidence that they would pay it. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**10. C.** A hand-worked example catches formula mistakes in the core calculation. (A) prices need a date and a regular look, but the sum can still be wrong with the right prices; (B) a model that never crashes can still compute the wrong number; (D) formatting doesn't catch wrong numbers. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**11. A.** A number is measured when you timed or counted it, quoted when someone else gave it to you, and guessed otherwise. (B) an interviewee's figure is quoted, and the price is a guess until buyers confirm it; (C) the review time was timed on the prototype, so it is measured; (D) it reverses the first and last labels. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
+**11. A.** A negative margin found early is cheap to act on. (B) hope isn't a plan; the assumption must be tested; (C) cutting a real cost on paper hides the problem; the improvement must be tested; (D) a price above what buyers spend needs evidence that they would pay it. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -237,7 +264,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every assumption is labelled as measured, quoted by an interviewee, or guessed
 - [ ] The line that matters most is named, with how you will test it
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-13-done` and pushed

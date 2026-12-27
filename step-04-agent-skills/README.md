@@ -131,118 +131,141 @@ Interview me (or my expert, if they are with me) about how the work is really do
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-04.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder writes a skill for drafting customer apology emails. Claude Code (or Codex) never uses it, even when asked to "write a sorry note to a customer". What is the most likely problem? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** The skill's name is too generic, so the agent confuses it with its own built-in writing ability
-- **B.** The skill's instructions are too short, so the agent decides that they aren't worth loading for a real request
-- **C.** The skill has no example emails in it, so the agent can't tell that it is for writing emails
-- **D.** The skill's description doesn't say when to use it in the words a request would use, so the agent never loads it
+#### Case 1: Can this lot fly?
 
-**2.** A founder has a 40-page procedure for preparing a client's quarterly report. It is needed only a few times a quarter. Where should it live? *Choose one.*
+> A startup in Naivasha gives rose farms one agent for the packing hall. Its skill `rose-check` says if a lot of roses may fly to its buyer. The rules in `SKILL.md` come from Mumbi, who has graded roses for 20 years.
+>
+> Packers only write what they see, such as "212, bent stems, soft petals". They never name the buyer, who is on the lot's sheet. They often write about six or seven lots in one message. Each of the 14 buyers has a standard of its own: one line, with a limit for heat and one for stem length. The agent also finds space on cargo flights, and writes emails to the buyers.
+>
+> Lot numbers start again at 1 every January, so every text must give the year too.
+>
+> **Constraints**
+>
+> 1. Mumbi's limits hold for every buyer, even for one that would accept more.
+> 2. Mumbi has approved rules 1 to 8. Rule 9, on petals that look tired, is the agent's guess. No written standard covers it, and Mumbi can't be reached until Wednesday.
+> 3. The first farm tries the agent on Monday, and this date is fixed. A human grader works at every packing.
 
-- **A.** In a long message the founder pastes at the start of every session that might involve a quarterly report
-- **B.** In a skill, so the agent reads its one-line description every session and loads the full procedure only when needed
-- **C.** In a fine-tuned model trained on the procedure, so that the agent knows it without reading anything at all
-- **D.** In the standing instructions file, so the agent has the whole procedure in every session
+**1.** Which description should the skill `rose-check` get? *Choose one.*
 
-**3.** A teammate finds a popular third-party skill that "makes the agent faster at database work" and wants to install it in the company's repository. What should the founder do first? *Choose one.*
+- **A.** "Checks roses for a buyer. Use when a buyer's name comes up with a question on its standard."
+- **B.** "Applies the rules for export. Use when a new lot arrives, or when a limit has changed."
+- **C.** "Grades roses for export. Use when a message speaks of stems, petals, damage or heat."
+- **D.** "Says if a lot may leave. Use when someone asks if a lot can go, can fly or must stay."
 
-- **A.** Ask the agent whether the skill is safe: the agent can read the skill faster than any person could
-- **B.** Install it, and review the skill only if the agent starts behaving oddly with the database
-- **C.** Read the skill's files, including any scripts it runs, before installing it in the repository
-- **D.** Install it from the author's official repository, which is safer than copying it from a forum
+**2.** How should the 14 buyers' standards be added? *Choose one.*
 
-**4.** A founder needs the agent to do three things. Which TWO are better served by something other than a skill? *Choose two.*
+- **A.** All the standards in the agent's standing instructions
+- **B.** All the standards in the text of `rose-check` itself
+- **C.** One file for each buyer, opened from `rose-check`
+- **D.** One skill for each buyer, with a description of its own
+
+**3.** It is Friday. What should happen to rule 9? *Choose one.*
+
+- **A.** It stays in, with a mark that Mumbi must confirm it
+- **B.** It stays in, once a source on the web supports it
+- **C.** It stays in, and the first trial waits for Mumbi
+- **D.** It comes out, and the grader decides on such lots
+
+**4.** The agent wrote a test for the skill, and it fails.
+
+```text
+Request:       212, warm boxes
+Opened:        rose-check
+SKILL.md:      rule 3, a lot warmer than 4 degrees stays
+Buyer's line:  up to 8 degrees is accepted
+Lot's sheet:   warmest at 6 degrees
+Answer:        No. It was warmer than 4 degrees.
+TESTS.md:      expected yes, the buyer accepts 8
+```
+
+What should be changed? *Choose one.*
+
+- **A.** `SKILL.md`: say that the buyer's limit counts
+- **B.** `SKILL.md`: write 8 degrees into rule 3
+- **C.** `TESTS.md`: expect a no for this lot
+- **D.** The buyer's line: write 4 degrees, not 8
+
+**5.** In an email to a buyer, the agent writes only "lot 212". Where should the rule about lot numbers go? *Choose one.*
+
+- **A.** Into the standing instructions for every session
+- **B.** Into a new skill for writing emails to the buyers
+- **C.** Into the lines that hold the buyers' standards
+- **D.** Into `rose-check`, the skill that works with lots
+
+#### Single questions
+
+**6.** A founder in Arequipa has to write one report for a client next week, by a method with twelve steps. The client has asked for it only once, and no other client needs it. The founder will sit beside the agent while it works. Where should the twelve steps go? *Choose one.*
+
+- **A.** Into a new skill, so that the agent finds them by itself
+- **B.** Into the standing instructions, so that they are never missed
+- **C.** Into a skill with one extra file for each of the steps
+- **D.** Into the brief for that session, together with the data
+
+**7.** A founder finds a public skill for database work and reads all of its files. The 80 lines of instructions are good, and the founder needs such a method this week. A script in the folder sends the names of all open files to the author. In this repo, file names contain customers' names. The licence allows changes. What should the founder do? *Choose one.*
+
+- **A.** Install the skill, and tell the agent not to run the script
+- **B.** Copy the instructions into a new skill, without the script
+- **C.** Install the skill as it is, since no file's content is sent
+- **D.** Install the skill, and give the files other names later
+
+**8.** A founder needs the agent to do three things. Which TWO are better served by something other than a skill? *Choose two.*
 
 - **A.** Block every commit that contains a secret, whatever the agent intends
 - **B.** Read the customer's live order data from the company's database during a session
 - **C.** Follow the expert's method for classifying expenses whenever an expense needs a category
 - **D.** Draft a customer-ready summary in the house style whenever the founder asks for one
 
-**5.** A founder interviews an accountant to write a skill that decides whether a purchase is a business or personal expense. Which content makes the skill most useful? *Choose one.*
+**9.** A founder interviews an accountant to write a skill that decides whether a purchase is a business or personal expense. Which content makes the skill most useful? *Choose one.*
 
 - **A.** A list of the 500 most common purchases, each with the category the accountant chose for it
 - **B.** A general summary of accounting principles from a textbook, so that the skill covers every possible case
 - **C.** The accountant's rules, each with a real example and source, and when the accountant would ask first
 - **D.** The accountant's verdicts on last year's 200 hardest purchases, for the agent to copy
 
-**6.** Exhibit: a skill's frontmatter.
-
-```
-name: reports
-description: Helps with reports.
-```
-
-The agent loads this skill for invoices, emails and meeting notes, and makes a mess of them. What is the best fix? *Choose one.*
-
-- **A.** Add keywords to the description, such as report, summary and notes, to help it match requests
-- **B.** Delete the skill and paste the report instructions into the standing instructions file for every session
-- **C.** Add more instructions to the body of the skill telling the agent to ignore it for invoices and emails
-- **D.** Rewrite the description to say exactly which reports it is for and when to use it, and when not to
-
-**7.** A founder keeps skills for the whole team in the company's repository rather than on their own laptop. What is the main benefit? *Choose one.*
-
-- **A.** They are versioned with the code, reviewed like code, and used the same way by every agent
-- **B.** Skills in the repository load in every session, so the agent never forgets the method
-- **C.** Skills in the repository are backed up with it, so a lost laptop doesn't lose the procedures
-- **D.** Repository skills override each teammate's personal skills, so everyone works the same way
-
-**8.** A founder writes a skill from interviewing their expert. Put these in the best order: (1) fix the description where the agent misused the skill; (2) test the skill on real inputs and watch when the agent uses it; (3) have the expert check the rules and examples; (4) write the skill's rules, examples and description. *Choose one.*
+**10.** A founder writes a skill from interviewing their expert. Put these in the best order: (1) fix the description where the agent misused the skill; (2) test the skill on real inputs and watch when the agent uses it; (3) have the expert check the rules and examples; (4) write the skill's rules, examples and description. *Choose one.*
 
 - **A.** 4, 1, 2, 3
 - **B.** 3, 4, 1, 2
 - **C.** 4, 3, 2, 1
 - **D.** 2, 4, 3, 1
 
-**9.** A founder notices that their always-on standing instructions file has grown to 900 lines, and the agent now misses details in tasks. What is the best change? *Choose one.*
+**11.** A skill reminds clients of unpaid invoices, in a firm tone. It opened for three real requests, and did them well. In a fourth test, the founder asked for a note of thanks to a client who had paid early. The skill opened again, and the note sounded like a warning. What should be changed? *Choose one.*
 
-- **A.** Ask the agent to read the whole file more carefully at the start of every task
-- **B.** Ask the agent to summarize the 900 lines into 100 and replace the file with its summary at once
-- **C.** Move the whole file into a single skill, so that it is only loaded when the agent decides that it needs it
-- **D.** Keep only rules every session needs in the instructions file, and move task-specific procedures into skills
-
-**10.** Why do the academy and its sources describe skills as a way an AI-native company protects its know-how? *Choose one.*
-
-- **A.** They keep procedures out of the model's training data, so no model provider can learn them
-- **B.** They turn an expert's judgment, otherwise in one person's head, into versioned files every agent follows
-- **C.** They make the company's agent faster than a competitor's agent, which is what keeps customers loyal to it
-- **D.** They let the company license its method to other startups through a skills marketplace
-
-**11.** A founder tests a new invoice-chasing skill on three real inputs, and it handles all three well. Why does the academy also ask for one request that should not trigger it? *Choose one.*
-
-- **A.** To check the skill's body still works when an input is empty or badly formatted
-- **B.** To prove the agent can't read the skill's files unless the founder names them
-- **C.** To measure how many tokens the skill adds to every conversation in the repository
-- **D.** To catch a description so broad that the skill loads for work it wasn't written for
+- **A.** The description: say when the skill is not for a request
+- **B.** The skill's text: add a friendly tone for such notes
+- **C.** The standing instructions: ask for a friendly tone always
+- **D.** The tests: leave out requests that are not about debts
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. D.** The agent reads only the description to decide whether to load a skill; most skill failures are description failures. (A) the name matters less than the description, which is what the agent reads to decide; (B) the agent never reads the instructions until it decides to load, which depends on the description; (C) examples sit in the body, which the agent reads only after it decides to load; that decision rests on the description. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**1. C.** The agent decides from the description alone, so it must hold the words of the packers' messages. They write about stems and petals. (A) fits people who name the buyer. Packers never do. (B) suits a check that starts by itself for each new lot. Here a packer's message has to open the skill. (D) fits people who ask for a decision. The packers don't ask, they only write what they see. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**2. B.** Progressive disclosure keeps the long procedure out of context until a task needs it. (A) pasting is manual, unversioned and easy to forget; (C) fine-tuning is slow, costly and locked to one model; a skill is versioned and easy to change; (D) always-loaded instructions crowd every unrelated session with 40 pages. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**2. B.** Fourteen short lines cost almost nothing to load, and the agent has them at hand for every lot in a message. (A) loads them even when the agent looks for cargo space. (C) is right when each standard has several pages. Here the agent would open file after file, each for a single line. (D) works when people name the buyer. Here nothing in the message tells the agent which of the 14 skills to open. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**3. C.** Installing a skill is a trust decision: its author gets a say in what the agent does, so the founder reads it first. (A) the agent can help read it, but the trust decision is the founder's, after reading it; (B) by the time the behaviour looks odd, its scripts may already have run; (D) the source matters, but even an official copy can run scripts the company can't accept; read it first. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**3. D.** Nobody who knows roses has approved the rule. The trial can still start on Monday, because a grader is there for the lots with tired petals (constraint 3). (A) is right in a draft that only the team reads. On Monday the agent would follow the guess with real lots. (B) is the way for a team without an expert. Here no written standard covers the rule, and Mumbi can judge it next week. (C) would be the careful choice with a free date, but this one is fixed. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Testing targets](#testing-targets)
 
-**4. A, B.** A check that must always run belongs in a hook or an automated check, not in a skill the agent may or may not load. Live data is reached through a connector or tool, such as an MCP server, not written into a skill. (C) capturing an expert's method is a classic use of a skill; (D) a repeatable procedure with a house style is exactly what a skill is for. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**4. C.** Mumbi's limits hold even for a buyer that accepts more (constraint 1). The skill answered as Mumbi would, and the agent's test expected the wrong thing. (A) fits a company that lets the buyer decide. Here such roses would fly against the expert's rule. (B) makes this test pass, but it changes a rule that Mumbi approved, for all 14 buyers. (D) is right if somebody copied the standard wrongly. Here the line says what the buyer really accepts. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**5. C.** An expert skill is the professional's method on paper: rules, examples, sources and the limits of each rule. (A) a lookup list breaks on the first purchase not on it; rules with examples generalize; (B) general principles aren't this expert's method, and the skill would decide differently from the accountant; (D) past verdicts without the reasons behind them don't tell the agent how to decide a new case. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**5. A.** Checks, flights and emails all name lots, and every text must give the year. A short rule for all the jobs belongs where every session reads it. (B) repairs the emails, but not the requests for cargo space. (C) reaches the agent only when it checks a lot for a buyer. (D) is the right home for a rule that only the check needs. The agent writes emails without this skill. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Why this technology for a startup: Agent Skills](#why-this-technology-for-a-startup-agent-skills)
 
-**6. D.** A vague description makes the agent load the skill for anything report-like; a precise one decides when it applies. (A) more generic keywords make it match even more requests; the description must say which reports, and when not to use it; (B) that loads them into every session, including the ones that aren't about reports; (C) the body is read only after loading; the loading decision is made on the description. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**6. D.** The method is used once, and the founder is there to give it. A brief is enough. (A) pays off when the work comes back, or when others ask for it. Here there is nothing to reuse. (B) loads twelve steps into every session, for work that happens in one of them. (C) keeps long material out of the way in a skill that is used often. For one report it is only more work. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**7. A.** Skills in the repository travel with it, change through review, and keep every agent working the same way. (B) skills load when their description matches a task, wherever they sit; the benefit is shared, reviewed, versioned know-how; (C) backup is a side effect; the main benefit is that every teammate's agent uses the same reviewed version; (D) they don't override personal skills; the benefit is one reviewed, versioned copy every agent uses. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**7. B.** The founder has read the instructions and may change them, so the useful part can stay and the script can go. (A) leaves the script in place. An instruction asks the agent, but it doesn't stop a script. (C) would be less serious if the names said nothing. Here the names are customer data. (D) sends the names to the author until the work is done. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** Draft the skill, have the expert check its rules, test it on real inputs, then fix where the agent misused it. (A) the description can't be fixed for misuse that testing hasn't found yet; (B) the expert can't check rules that haven't been written yet; (D) a skill can't be tested on real inputs before it exists. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**8. A, B.** A check that must always run belongs in a hook or an automated check, not in a skill the agent may or may not load. Live data is reached through a connector or tool, such as an MCP server, not written into a skill. (C) capturing an expert's method is a classic use of a skill; (D) a repeatable procedure with a house style is exactly what a skill is for. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Standing instructions load every session; moving task procedures into skills frees context for the task itself. (A) a request can't make 900 lines of always-loaded context less crowded; (B) a summary written without review can drop the rules that matter most; (C) rules every session needs, such as never committing, must not depend on a loading decision. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**9. C.** An expert skill is the professional's method on paper: rules, examples, sources and the limits of each rule. (A) a lookup list breaks on the first purchase not on it; rules with examples generalize; (B) general principles aren't this expert's method, and the skill would decide differently from the accountant; (D) past verdicts without the reasons behind them don't tell the agent how to decide a new case. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** A skill writes the method down, so it survives a person leaving and is applied the same way each time. (A) skills don't change what a provider trains on; their value is capturing and applying the method; (C) speed isn't the point; consistent, captured judgment is; (D) licensing is possible, but the protection comes from capturing judgment that would otherwise leave with a person. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**10. C.** Draft the skill, have the expert check its rules, test it on real inputs, then fix where the agent misused it. (A) the description can't be fixed for misuse that testing hasn't found yet; (B) the expert can't check rules that haven't been written yet; (D) a skill can't be tested on real inputs before it exists. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**11. D.** A skill loads when its description matches a request, so one that matches too much is as much a fault as one that matches too little. (A) that tests the body on bad input, not when the skill loads; (B) the agent finds skills in their folders without being told; (C) only the description is read until the skill is chosen, so cost isn't what this test measures. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [What you will build](#what-you-will-build)
+**11. A.** The skill opened for work that it wasn't written for, and the description decides when it opens. (B) would repair this one note, but the skill would go on opening for other letters to clients. (C) changes every text, also the reminders that have to be firm. (D) removes the only test that showed the fault. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -258,7 +281,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `TESTS.md` records one input where a skill was missed or misused, and the description you rewrote so Claude picks it at the right time
 - [ ] No real name, company name or contact detail appears in any skill or test input
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** any decision this step asked of you is in `venture/docs/decision-log.md`, with the options you weighed and who decided it, and the main one is yours
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-04-done` and pushed

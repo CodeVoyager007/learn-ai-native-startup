@@ -118,117 +118,138 @@ Ask me to predict our activation, retention, revenue and referral numbers for th
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 25` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-25.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why does the academy ask founders to write product-market fit targets before the first user arrives? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 25` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** So the founder can't fool themselves by picking targets after seeing the numbers
-- **B.** So the dashboard can show progress from the very first day, before any user arrives
-- **C.** So customers know what the product promises them in its first month
-- **D.** So investors can see the targets before they decide to invest
+#### Case 1: Papers for each container
 
-**2.** Which TWO are false positives for product-market fit? *Choose two.*
+> Hai Trinh, a startup in Da Nang, builds an AI worker that prepares the export papers for containers of frozen fish. Its first 25 customers all belong to one exporters' association. Each of them ships about one container every 40 days. The founder writes the targets this week, before any of them starts.
+>
+> For each container, the worker drafts a set of papers. The exporter's clerk reads the set, corrects it and signs it, usually within an hour. Then the port office checks it, which takes two days. The office sends about one set in six back, and the worker has to prepare it again. No container leaves until the office has accepted its papers.
+>
+> **Constraints**
+>
+> 1. In the first year, the association pays the fee for each container that goes to Japan, which is about half of them. For other countries, an exporter pays alone, or the clerk writes the papers without the worker.
+> 2. Hai Trinh charges one price for a container whose papers are accepted, however many sets that takes.
+> 3. When a ship leaves early, there is no time to use the worker, and the clerk writes the papers alone.
 
-- **A.** A named group of customers who keep using it and pay without being pushed
-- **B.** Customers who refer others without being asked
-- **C.** Many sign-ups, few of whom ever get the value they came for
-- **D.** Revenue from a friend of the founder who pays to be supportive
+**1.** Which number should carry the main retention target? *Choose one.*
 
-**3.** A worker drafts customs declarations. What is the best activation event? *Choose one.*
+- **A.** Exporters with a second container within 60 days
+- **B.** Exporters who sign in at least once in each week
+- **C.** Exporters who use the worker again by Day 7 and Day 30
+- **D.** All containers prepared in the first 60 days
 
-- **A.** The customer inviting a colleague to the account
-- **B.** The first declaration the customer accepts and files
-- **C.** The customer's first sign-in to the connected AI app
-- **D.** The customer finishing the welcome tour and video
+**2.** The founder looks for the event that shows that an exporter is activated. Which one fits best? *Choose one.*
 
-**4.** Exhibit: usage over 30 days.
+- **A.** The worker finishes its first draft for the exporter
+- **B.** The exporter's clerk signs the first set and sends it off
+- **C.** The exporter brings in the records of an earlier container
+- **D.** The port office accepts the exporter's first set of papers
 
-| Jobs | Accepted without correction | Corrected |
-| --- | --- | --- |
-| 200 | 130 | 70 |
+**3.** The founder tries the monthly report on made-up numbers for 100 containers.
 
-What is the verified autonomy rate? *Choose one.*
+```text
+Draft signed unchanged, then accepted      54
+Draft corrected by clerk or office         18
+Worker gave up, and the clerk finished      8
+Ship left early                            20
+                                          ---
+Containers                                100
+```
 
-- **A.** 35 percent
-- **B.** 54 percent
-- **C.** 65 percent
-- **D.** 70 percent
+Which verified autonomy rate should the report show? *Choose one.*
 
-**5.** Why does every job get one correlation ID? *Choose one.*
+- **A.** 54 of 100, which is 54 percent
+- **B.** 54 of 72, which is 75 percent
+- **C.** 54 of 80, which is 67.5 percent
+- **D.** 72 of 80, which is 90 percent
 
-- **A.** It lets the customer find the job again later in the AI app's conversation history
-- **B.** It lets the founder delete all of one job's data in a single step when asked
-- **C.** It lets billing count how many jobs each customer runs per month against their plan
-- **D.** It follows the job through every part, so usage, cost and trace can be joined
+**4.** The founder wants to read from the usage rows whether the price covers the cost. What should get one correlation ID? *Choose one.*
 
-**6.** A founder sends the Sean Ellis survey to eight users and five say "very disappointed". How should they report it? *Choose one.*
+- **A.** A container, from its first draft until its papers are accepted
+- **B.** A call to the model, with the time and the number of its tokens
+- **C.** An exporter, for all the containers that it ships in one month
+- **D.** A set of papers, from its first draft until the clerk has signed it
+
+**5.** Which revenue target would tell the founder most about product-market fit? *Choose one.*
+
+- **A.** The association renews the deal for all 25 members
+- **B.** Ten exporters pay for containers to other countries
+- **C.** The full fee arrives for ten exporters in month four
+- **D.** Ten exporters say in month three that they will pay
+
+#### Single questions
+
+**6.** An app plans the night shift for bakeries. Before launch, the founder wrote: "Fit means that bakers who don't know me use it, and pay or bring others." Which TWO results after two months are false positives? *Choose two.*
+
+- **A.** Nine bakeries paid again in the second month, with no call from the founder
+- **B.** Fourteen bakers praised the plan in writing, and none made a second one
+- **C.** The founder's cousin pays the full fee for three shops, and uses it daily
+- **D.** Two bakers each brought in another bakery, which now plans every night
+
+**7.** A report counts companies that finished at least one job. In May, the first month, there were 40, and in June there were 40 again. The founder writes, "We keep our customers." But 25 of the 40 companies in June were new. How many of May's companies came back in June? *Choose one.*
+
+- **A.** 40 of 40, which is 100 percent
+- **B.** 25 of 40, which is 62.5 percent
+- **C.** 15 of 25, which is 60 percent
+- **D.** 15 of 40, which is 37.5 percent
+
+**8.** A founder sends the Sean Ellis survey to eight users and five say "very disappointed". How should they report it? *Choose one.*
 
 - **A.** 63 percent very disappointed, which clearly passes the 40 percent signal
 - **B.** 5 of 8 very disappointed, with the sample size stated, as one signal among others
 - **C.** Not at all: a survey of fewer than twenty people means nothing
 - **D.** As 5 of 8, and, being above 40 percent, as product-market fit reached
 
-**7.** Which retention measure tells a founder most about product-market fit? *Choose one.*
+**9.** A worker does three kinds of job for a fixed price each. Documents have 2 to 60 pages, and two models are used. The provider's bill says $90 for the month. The founder thinks that one kind of job costs more than its price. What shows it best? *Choose one.*
 
-- **A.** Cohort retention at Day 7 and Day 30
-- **B.** The number of features used per session
-- **C.** Total active users this month
-- **D.** The time each session lasts
+- **A.** The bill, divided by the number of jobs in the month
+- **B.** A row for each model call, with the job, kind and cost
+- **C.** One test job of each kind, with its cost times the number
+- **D.** The bill of each model, set beside the income of the month
 
-**8.** A founder wants a weekly report of the product's numbers. Where should the data come from? *Choose one.*
-
-- **A.** The model provider's bill, divided by the number of customers
-- **B.** Usage rows the product writes as jobs happen
-- **C.** A weekly email asking customers how much they used it
-- **D.** A weekly export of the AI app's conversation history
-
-**9.** Put these in order before launch: (1) write what a false positive would look like; (2) add usage rows with correlation IDs; (3) write the targets for activation, retention, revenue and referral; (4) prepare the weekly report and the survey. *Choose one.*
+**10.** Put these in order before launch: (1) write what a false positive would look like; (2) add usage rows with correlation IDs; (3) write the targets for activation, retention, revenue and referral; (4) prepare the weekly report and the survey. *Choose one.*
 
 - **A.** 1, 2, 4, 3
 - **B.** 2, 4, 3, 1
 - **C.** 4, 2, 1, 3
 - **D.** 3, 1, 2, 4
 
-**10.** A founder's dashboard shows 400 sign-ups in the first month. What should they check before celebrating? *Choose one.*
+**11.** A founder's dashboard shows 400 sign-ups in the first month. What should they check before celebrating? *Choose one.*
 
 - **A.** How many sign-ups used a company email address
 - **B.** How many sign-ups said they liked the website
 - **C.** How many activated and came back, by cohort
 - **D.** How many came from paid ads versus free channels
 
-**11.** Before launch, a founder adds a measure of how often a person had to correct the worker's output. What does it become in the Scale stage? *Choose one.*
-
-- **A.** The verified autonomy rate: work a person accepted without correcting it
-- **B.** The activation rate: the share of new companies that finish a first job
-- **C.** The Day 30 retention rate: companies still using the product a month later
-- **D.** The refund rate: jobs credited back because a customer disputed them
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. A.** Targets set in advance can't be bent to fit the result. (B) the dashboard needs targets, but honesty is the reason; (C) targets are internal measures, not customer promises; (D) investors may see them, but that isn't the reason. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**1. A.** An exporter ships only every 40 days, so a happy customer has nothing to do on Day 7 or Day 30. The second container is the first real chance to come back. (B) measures visits to the site. An exporter without a container has no reason to sign in. (C) fits a product that is needed every few days. Here nearly every exporter would look lost, even the happy ones. (D) mixes everyone together, so a few busy exporters can hide that the others left. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**2. C, D.** Sign-ups without activation look like demand and aren't. Revenue from a friend isn't evidence the market wants it. (A) that is a real signal; (B) referral without pushing is a real signal. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**2. D.** The exporter came for a container that can leave, and it can't leave before the office accepts the papers. One set in six still comes back after the clerk has signed. (A) shows that the worker ran. The clerk may still find that the draft is useless. (B) is a good event when nobody checks the papers after the clerk. Here a signed set can still fail. (C) is a step of the setup. The exporter has not received anything yet. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**3. B.** Activation is the first moment a customer gets the value they came for. (A) inviting can come before any value; (C) signing in isn't getting value; (D) finishing a tour isn't value delivered. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**3. C.** The worker never started on the 20 containers whose ships left early (constraint 3). It attempted the other 80, and 54 of those needed no correction. (A) counts 20 containers that the worker was never asked to do. (B) leaves out the 8 that the worker gave up. It tried them, so they stay in the count. (D) adds the 18 that a person had to correct. It shows how much was finished, and not how much was right alone. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [What you will build](#what-you-will-build)
 
-**4. C.** 130 accepted without correction out of 200 jobs is 65 percent. (A) this is the share corrected, not accepted without correction; (B) this divides 70 by 130, which mixes the two counts; (D) this reads the corrected count as a percentage. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**4. A.** The price is for one accepted container, and sets that come back are part of its cost (constraint 2). One ID for the container adds up all the work behind one price. (B) writes a row for each call, which is needed too, but nothing then ties the calls of one container together. (C) gives one sum for the month. The founder can't see which container cost more than its price. (D) is right when each set is paid for. Here the cost of a returned set would stand under another ID, and the container would look too cheap. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**5. D.** One ID ties together everything a job touched. (A) it is for the startup's systems; (B) deletion works by company and person; the ID's job is to join usage, cost and trace; (C) counting uses usage rows; the ID joins them. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**5. B.** Only for other countries does an exporter choose between its own money and its clerk (constraint 1). That payment shows that the exporter wants the worker. (A) shows that the association is happy. It doesn't show that an exporter would pay for the worker. (C) is a strong sign when each exporter pays for itself by then. Here the association may have paid for all ten. (D) counts a promise that costs nothing, while real payments can be counted from the first month. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**6. B.** A percentage from eight people means little without its sample size. (A) it hides that eight people answered; (C) report it honestly with its size; (D) eight answers can't settle it; report the size, as one signal among others. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**6. B, C.** The fourteen bakers gave praise, but none of them used the app again. The cousin really uses it and pays, but the founder's own rule leaves out people who know them. (A) is a payment without a push, from bakers with their own money. (D) is a referral that led to real use. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**7. A.** Retention by cohort shows whether each group keeps getting value. (B) feature counts aren't retention; (C) totals mix new sign-ups with churned users; (D) long sessions can mean confusion. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**7. D.** In June, 40 - 25 = 15 companies were not new. They are what is left of May's 40, so 15 / 40 = 37.5 percent. (A) compares two totals. New companies hide those that left. (B) is the share of new companies in June. (C) divides by the new companies, and they were not there in May. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** Usage rows are the measured record of what happened. (A) the bill isn't a measure of value delivered; (C) self-reports are inaccurate and late; (D) chat history isn't a usage record, and the product doesn't own it. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**8. B.** A percentage from eight people means little without its sample size. (A) it hides that eight people answered; (C) report it honestly with its size; (D) eight answers can't settle it; report the size, as one signal among others. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Targets, then false positives, then the data to measure them, then the reports. (A) false positives are defined against targets, which come first; (B) building reports before deciding what they measure risks measuring the wrong things; (C) targets come last here, after the data could shape them. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**9. B.** The rows add up to the real cost of each job, long or short, so the three kinds can be compared. (A) gives one average for all three kinds. (C) is a quick first guess when all jobs are alike. Here one document can be thirty times as long as another. (D) shows which model costs most, but not which kind of job. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** Sign-ups alone are a classic false positive. (A) email type doesn't show value; (B) liking isn't use; (D) source matters, but activation comes first. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**10. D.** Targets, then false positives, then the data to measure them, then the reports. (A) false positives are defined against targets, which come first; (B) building reports before deciding what they measure risks measuring the wrong things; (C) targets come last here, after the data could shape them. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**11. A.** Work accepted without correction is what the self-improvement platform later measures as verified autonomy. (B) activation is about first use; (C) retention is about staying; (D) disputes are billing events, a narrower signal. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [What you will build](#what-you-will-build)
+**11. C.** Sign-ups alone are a classic false positive. (A) email type doesn't show value; (B) liking isn't use; (D) source matters, but activation comes first. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -245,7 +266,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The Sean Ellis survey is ready, with answers stored without personal details
 - [ ] Tenant isolation: usage rows are under forced row-level security, and a test proves a company reads only its own
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-25-done` and pushed

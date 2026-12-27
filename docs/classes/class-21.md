@@ -96,7 +96,7 @@ Plan about 6 to 8 hours, plus the defence. Short of time? See [what to cut first
 
 **1. Finish the work.** Step 35: instructions 4 to 7, then tag `step-35-done` and push. In short: Restore and drill, the runbook and the incident drill, Defence 5 recorded, the talk-through and the commit, tagged `step-35-done`.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own page: [step 35](https://panaversity.github.io/learn-ai-native-startup/practice/step-35.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 21.

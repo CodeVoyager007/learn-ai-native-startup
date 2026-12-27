@@ -45,7 +45,7 @@ Getting paid tests everything before it: whether the value is real, whether the 
 
 In `venture/product/`:
 
-- Stripe in test mode: products and prices for your plans, customers per company, and usage reported per accepted result from usage rows (accepted means a person approved it), with idempotency keys so a result is never charged twice.
+- Stripe in test mode: products and prices for your plans, customers per company, and usage reported per accepted result from usage rows (accepted means a person approved it), with a unique key for each result in our own database, and idempotency keys on the reports, so a result is never charged twice (Stripe remembers a key for about a day).
 - A paid check in the tenant module: every API call, MCP call and process start checks the company's plan and limits on the server. Unpaid companies can read but not start new work. No payment ever happens inside a chat screen: the connector sends people to a payment page on your own site.
 - Disputes and credits: a customer can dispute a result; an upheld dispute issues a credit and marks the result rejected.
 - Tests: a rejected result is never charged; a repeated usage report charges once; an unpaid company can't start new work; one company's usage never appears on another's invoice.
@@ -109,7 +109,7 @@ Read the Stripe usage-based billing docs. Write failing tests: a rejected result
 **4. Payment stays outside the AI.**
 
 ```text
-Make sure no payment can be made inside a chat: when an unpaid company's user calls the MCP connector, the tool asks the person to pay through MCP URL-mode elicitation, which opens the payment page on our own site outside the chat, and returns a clear message with the same link for apps without elicitation. No card details ever pass through the chat or the model. Add a test. Then show me the whole flow in test mode: sign up, pay, run a job, have it accepted, see it metered, dispute it, see the credit.
+Make sure no payment can be made inside a chat: when an unpaid company's user calls the MCP connector, the tool asks the person to pay through MCP URL-mode elicitation, which opens the payment page on our own site outside the chat, and returns a clear message with a link to our plans page for apps without elicitation. If the connector is listed in a directory, follow its rules on payment links. No card details ever pass through the chat or the model. Add a test. Then show me the whole flow in test mode: sign up, pay, run a job, have it accepted, see it metered, dispute it, see the credit.
 ```
 
 **5. The paperwork.**
@@ -133,51 +133,89 @@ Play a customer disputing an invoice: 'Your worker's result was wrong, so we won
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 37` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-37.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup charges per accepted result. A customer rejects a report the worker drafted, and a person rewrites it. What should be billed? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 37` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** The cost of the model calls, passed on to the customer at cost
-- **B.** Nothing for the rejected draft; only results a person accepted are charged
-- **C.** The full price: a person had to finish a result the worker started
-- **D.** Half the price; the draft gave the reviewer a starting point
+#### Case 1: Rosters for dive resorts
 
-**2.** Where must the check that a company has paid happen? *Choose one.*
+> Lawod, in Cebu, plans the weekly staff rosters of dive resorts. A roster is accepted when the resort's manager approves it, and it costs 900 pesos. Managers often change an approved roster and approve it again, sometimes three times. The price is for one week at one resort, with all its changes.
+>
+> Small resorts pay by card before each month. Now Karagatan, a chain of nine resorts, wants to sign. Each of them is open all year and needs one roster a week. Karagatan's finance team sets its budget in January, and pays no bill that differs from the agreed amount. Its order form says that a bill is due after 45 days.
+>
+> A diving association in Thailand and Japan wants the rosters for its 150 resorts. Lawod expects 600,000 pesos a month from them.
+>
+> **Constraints**
+>
+> 1. Lawod answers for a roster that goes against the resort's staff list. The resort answers for what is in the list.
+> 2. For money from abroad, Lawod's own account costs 4 percent, and an accountant for foreign sales taxes 20,000 pesos a month. A merchant of record costs 10 percent, and handles these taxes.
 
-- **A.** In the AI app's billing settings, which block calls from unpaid workspaces
-- **B.** Once a month, when the invoice is sent, for all usage at once
-- **C.** On the server, on every call to the product, whatever the channel
-- **D.** In the plugin, which refuses to install for unpaid companies
+**1.** Each accepted roster writes one billing row, and Lawod's database refuses a second row with the same key. What should the key be made from? *Choose one.*
 
-**3.** A founder wants customers to pay inside a chat screen in an AI app. What does the academy say? *Choose one.*
+- **A.** The ID of the worker's run
+- **B.** The content of the roster
+- **C.** The ID of the approval
+- **D.** The resort and the week
 
-- **A.** Payment always happens outside the AI, never through a checkout inside a chat screen
-- **B.** It is fine if a person confirms the amount through elicitation first
-- **C.** It is the best option: customers who stay in the chat complete payment more often
-- **D.** It is fine if the screen is built with the standard MCP Apps API
+**2.** Which plan should Lawod offer to Karagatan? *Choose one.*
 
-**4.** Which TWO make metered billing reliable? *Choose two.*
+- **A.** A price for each manager who can sign in
+- **B.** A low fixed price, and more for busy months
+- **C.** The usual 900 pesos for each accepted roster
+- **D.** A fixed price a month for each resort
+
+**3.** Karagatan gets its first bill on 1 March. On 20 March no money has come, and one of its managers asks for next week's roster. What should the server do? *Choose one.*
+
+- **A.** Start the roster, and say nothing of the bill
+- **B.** Let the manager read, but start nothing new
+- **C.** Start the roster, but hold it until the money comes
+- **D.** Refuse every call until the money has come
+
+**4.** How should Lawod receive the money from Thailand and Japan? *Choose one.*
+
+- **A.** Through a merchant of record, for all sales abroad
+- **B.** Through its own account, with the accountant
+- **C.** Through whichever of the two each resort prefers
+- **D.** Through its own account, and see to the taxes later
+
+**5.** A manager won't pay for last week's roster, because a guide had to work on a day off. The staff list doesn't show this day off. How should Lawod handle the dispute? *Choose one.*
+
+- **A.** Give a credit for the one shift that was wrong
+- **B.** Keep the charge, and show what the list said
+- **C.** Give a credit for the roster, and mark it as rejected
+- **D.** Take the week out of the usage rows
+
+#### Single questions
+
+**6.** A startup checks a company's plan each time a person opens its connector. One company's plan ended at midnight. At 2 a.m. its import started from a schedule, as every night, and did paid work until 4 a.m. No person took part. What should change? *Choose one.*
+
+- **A.** The company's staff can't sign in once the plan has ended
+- **B.** The schedule of a company is deleted when its plan ends
+- **C.** The night's work is put on the next bill
+- **D.** The plan is also checked when a process starts
+
+**7.** A company has added a startup's connector by its URL. Its plan has ended, and a user asks for a new report in the chat. The AI app can ask the user for a confirmation, and it can open a web page if the user agrees. What should the founder build? *Choose one.*
+
+- **A.** A card form on a screen in the chat, built with the standard API
+- **B.** A question whether to open the startup's own payment page
+- **C.** A question whether to pay, and then a tool that takes the card number
+- **D.** The report first, and a payment link under the finished work
+
+**8.** Which TWO make metered billing reliable? *Choose two.*
 
 - **A.** Usage reported from the usage rows each job writes
 - **B.** A monthly invoice built from the payment processor's own usage estimate
 - **C.** An estimate of each customer's usage, billed in advance
 - **D.** A way to issue credits against disputed results
 
-**5.** A pilot ends with its contract of success met. What should the founder turn it into? *Choose one.*
+**9.** A pilot's contract of success names 90 percent of reports on time, and then a price of $600 a month. The pilot reached 93 percent. The team wants to keep the product. A new finance director signs the contracts now, and asks for "one more free month, to have a look". What should the founder offer? *Choose one.*
 
-- **A.** A free extension until the customer decides to pay
-- **B.** A renewal on an order form, at the price the contract named
-- **C.** A case study, without any change to the commercial terms
-- **D.** A new pilot with a fresh contract, to learn a little more
+- **A.** The free month, with the same goal as before
+- **B.** A price of $400 for the first half year
+- **C.** The order form at $600, and a talk about the pilot's results
+- **D.** A new pilot, with a goal that the director chooses
 
-**6.** A founder sells to customers abroad. What should they work out before the first invoice? *Choose one.*
-
-- **A.** The tax rules of the customer's country, taken from a detailed founders' forum post
-- **B.** Nothing yet; the payment processor handles every country's rules for them
-- **C.** A clause promising to absorb any foreign fees, so customers abroad aren't put off
-- **D.** How they will receive payments from abroad, checked with official sources and an adviser
-
-**7.** Exhibit: a plan design.
+**10.** Exhibit: a plan design.
 
 | Plan | Price | Limit |
 | --- | --- | --- |
@@ -192,51 +230,30 @@ A Starter customer has 26 accepted results this month. What do they pay? *Choose
 - **C.** $78
 - **D.** $199
 
-**8.** A customer disputes a result that turned out wrong. How should the system respond? *Choose one.*
-
-- **A.** Give the customer a free month of service, whatever the size of the error
-- **B.** Delete the usage row, so the result was never counted
-- **C.** Issue a credit against that result, recorded so meter and books agree
-- **D.** Refuse: the customer accepted the result at the time it was delivered
-
-**9.** A startup offers four plan shapes: per seat, per organization, subscription and per use. What should decide which a customer gets? *Choose one.*
-
-- **A.** How the customer values the work, with limits per customer, recorded as a decision
-- **B.** Whichever shape the main competitor uses, so that buyers can compare like with like
-- **C.** Whichever the coding agent recommends after reading the code and the costs
-- **D.** Whichever earns the startup the most revenue in the first month of sales
-
-**10.** Put these in order for getting paid: (1) check payment on the server on every call; (2) put the price live in test mode; (3) meter from usage rows; (4) write the order form and terms. *Choose one.*
-
-- **A.** 3, 2, 4, 1
-- **B.** 4, 1, 2, 3
-- **C.** 1, 3, 2, 4
-- **D.** 2, 3, 1, 4
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** The accepted result is the unit of charge. (A) the customer buys results, not model calls; (C) the customer buys accepted results; a rejected draft isn't one; (D) partial charges for rejected work blur the unit of charge. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**1. D.** One week at one resort is charged once, whatever changes later. A second approval days later finds the row there and adds nothing to the bill. A payment processor may forget a repeated key after a day or so, so this rule belongs in Lawod's own table. (A) is new each time the worker changes the roster, so the week is charged again. (B) changes as soon as one shift moves, and the same week then looks like a new one. (C) is right when each approval is a new piece of work. Here three approvals of one week would be charged three times. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
-**2. C.** A paid check on the server can't be skipped by a client. (A) the AI app's billing covers its own plan, not the startup's; (B) a monthly check lets unpaid use run all month; (D) installing is free; the work is checked on the server. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**2. D.** The finance team pays only a known amount. As each resort needs one roster every week, a fixed price still follows the work that is accepted. (A) is a known amount, but one manager per resort says little about the value of the rosters. (B) gives a different bill in busy months, and the finance team won't pay it. (C) ties the price to the result, and it suits the small resorts. But months have four or five weeks, so the bills would differ. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will learn](#what-you-will-learn)
 
-**3. A.** The paid check is on the server; payment is a separate, trusted flow. (B) a confirmation doesn't make a checkout in the chat appropriate; payment is a separate, trusted flow; (C) payment inside the chat isn't how the academy handles money; (D) a standard screen doesn't make an in-chat checkout appropriate. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**3. A.** The bill is due after 45 days, so on 20 March nothing is late. The plan is active, and the paid check has to know that. (B) is right for a company that hasn't paid what is due. Karagatan still has almost four weeks. (C) breaks the agreement as well. The resort needs the roster now, and its bill isn't late. (D) goes further than the product does with a late payer, who can still read. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
-**4. A, D.** Billing from the product's own usage rows ties charges to delivered work. Credits handle disputes without breaking the meter. (B) the processor doesn't know what work was delivered; the usage rows do; (C) an estimate isn't metering. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**4. B.** At 600,000 pesos a month, the own account costs 24,000 plus 20,000 for the accountant, so 44,000. A merchant of record costs 60,000. (A) is the simplest way, and it is cheaper while sales abroad are small. At this size it costs 16,000 pesos more each month. (C) needs the accountant as soon as one resort pays into the own account, and still pays 10 percent on the others. (D) looks cheapest, but the taxes are owed from the time of the sale, whether somebody deals with them or not. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Learn first](#learn-first)
 
-**5. B.** The contract of success becomes the renewal. (A) it trains the customer not to pay; (C) the case study can follow; the renewal comes first; (D) a met contract should convert, not restart. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**5. B.** The roster followed the list, and the resort answers for the list (constraint 1). The dispute isn't upheld, and the record shows why. (A) sounds fair, but nothing was sold by the shift, and Lawod made no mistake in it. (C) is right when a dispute is upheld. Here the worker did what the resort's own data said. (D) hides what happened. The rows and the bills would no longer agree. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
-**6. D.** Payments from abroad depend on the country; the academy sends founders to proper sources. (A) forums aren't official sources or qualified advice; (B) processors don't settle tax and receiving rules for the founder; (C) that is a pricing choice, not working out how to get paid. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**6. D.** The import went through a door that has no check. A check at each start closes it for schedules, calls and everything that comes later. (A) stops the people, but the schedule doesn't sign in. It would also stop them from reading their own data. (B) stops this one import. Other processes would still start, and the schedule must be built again when the company pays. (C) hopes for money from a company that has no plan. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
-**7. B.** $49 plus 6 results over the limit at $3 each, $18. (A) it ignores the 6 results over the limit; (C) it charges all 26 results at $3 each; (D) it moves the customer to Growth without their choice. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**7. B.** The person leaves the chat and pays on the startup's own page, so no card details pass through the chat or the model. The report starts after the server sees the plan. (A) looks simple for the user, but the standard API doesn't make a chat screen the place for card details. (C) asks politely, and then the card number goes through the model. (D) does paid work for a company without a plan. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**8. C.** Credits handle disputes cleanly. (A) a credit should match the disputed result; (B) deleting records breaks the audit trail; (D) a wrong result accepted in good faith still deserves review. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**8. A, D.** Billing from the product's own usage rows ties charges to delivered work. Credits handle disputes without breaking the meter. (B) the processor doesn't know what work was delivered; the usage rows do; (C) an estimate isn't metering. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Plans follow how customers buy, with the founder's reasoning logged. (B) copying a rival ignores how this startup's customers value the work; (C) the founder decides; the agent can challenge; (D) short-term revenue ignores how customers value the work. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The goal was met, so the agreed price is due. The director is new and needs to see the results, and that takes a talk, not a month. (A) tests again what has been proved, and it teaches the customer that work is free. (B) lowers a price that nobody has called too high. (D) is right when the director needs something that the pilot didn't test. Nothing here says so. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**10. D.** Price live in test mode, meter it, enforce it on every call, then the contract. (A) terms before enforcement is fine, but metering needs the price first; (B) checking payment before any price exists checks nothing; (C) the meter needs a price to charge. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**10. B.** $49 plus 6 results over the limit at $3 each, $18. (A) it ignores the 6 results over the limit; (C) it charges all 26 results at $3 each; (D) it moves the customer to Growth without their choice. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -253,7 +270,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] If a customer paid for real, a redacted invoice is in `venture/evidence/payments/`
 - [ ] Tenant isolation: one company's usage never appears on another's invoice, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-37-done` and pushed

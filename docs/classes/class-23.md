@@ -121,7 +121,7 @@ Plan about 19 to 21 hours. This is a heavy class: finish each build first, becau
 
 **1. Finish the work.** Step 38: instructions 4 to 8, then tag `step-38-done` and push; Step 39: instructions 4 to 7, then tag `step-39-done` and push. In short: Step 38: build the parts and the dashboard tool, measure the intents, try it in Claude and ChatGPT, the talk-through and the commit, tagged; step 39: build it, try it where it works, the talk-through and the commit, tagged.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 38](https://panaversity.github.io/learn-ai-native-startup/practice/step-38.html) and [step 39](https://panaversity.github.io/learn-ai-native-startup/practice/step-39.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 23.

@@ -120,44 +120,83 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 33` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-33.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A buyer's security team sends a questionnaire before signing. What is the academy's approach? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 33` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Answer the questionnaire once, carefully, and reuse those answers for every buyer from then on
-- **B.** Treat security as product work: controls in the product, answers kept current each release
-- **C.** Ask the buyer to accept the cloud host's certifications; the product runs on that host
-- **D.** Claim the buyer's framework to win the deal, then close the gaps after signing
+#### Case 1: Sixty questions by Friday
 
-**2.** Which TWO controls does the academy build into the product? *Choose two.*
+> Dakraam, two founders in Utrecht, sells an AI worker that plans repairs in rented homes. A housing association wants to sign. It has sent 60 questions about security, due on Friday. They ask for facts and evidence, and the association's own lawyer judges whether these are enough.
+>
+> The repairs are done by plumbers and painters from 30 small firms. Each person has an account, and all these accounts have the same rights. Every firm's manager has one too. Every change to a repair order goes through Dakraam's governed door, which records who made it and who approved it. Sign-ins and exports are recorded nowhere.
+>
+> Tenants send photos of the damage. Each repair has a guarantee of twelve months, and the firm's signed report settles disputes about it. Photos only help to plan the job.
+>
+> **Constraints**
+>
+> 1. The association's board decides on Monday. Its members get one page about security, and not the 60 answers.
+> 2. An open gap is accepted if it has an owner and a date. No data is loaded before 1 March.
+> 3. The association gives each worker a pass for its buildings, and takes it back on the last day. The firms' managers often sign lists of their staff without reading them.
 
-- **A.** Audit logging of who did what, for which company, and when
-- **B.** A written policy that staff must handle data with care
-- **C.** Access reviews and data retention rules
-- **D.** A security framework's badge shown on the pricing page
+**1.** Which audit log should Dakraam build? *Choose one.*
 
-**3.** A founder's subprocessor list names the cloud host and the database. What is missing? *Choose one.*
+- **A.** A record of each AI run, with its model and its cost
+- **B.** One new log for every act, with the repair orders in it
+- **C.** One for sign-ins, exports and other acts outside the door
+- **D.** A copy of the door's records that the association can search
+
+**2.** Once a month, somebody has to confirm the list of accounts. Who should that be? *Choose one.*
+
+- **A.** Each firm's manager, for the people of that firm
+- **B.** Each user, in reply to a short message
+- **C.** The association's administrator, for all firms
+- **D.** Dakraam's founders, from the last sign-ins
+
+**3.** It is Wednesday. The answers are nearly done, and one founder has two free days. What should be finished first? *Choose one.*
+
+- **A.** The page about security for the board
+- **B.** The job that deletes old photos
+- **C.** The monthly check of the accounts
+- **D.** The log of sign-ins and exports
+
+**4.** On Thursday, each answer has its evidence, and the open gaps are marked. Dakraam's own lawyer can read everything next Wednesday. What should the founders do? *Choose one.*
+
+- **A.** Send all the answers on Friday, as they are
+- **B.** Send them with a line that Dakraam follows the GDPR
+- **C.** Ask to send them once the lawyer has read them
+- **D.** Send the technical ones now, and the others later
+
+**5.** The retention policy needs a line for the tenants' photos. When should a photo be deleted? *Choose one.*
+
+- **A.** At the end of the association's contract
+- **B.** On the day when the repair order is closed
+- **C.** On the day when the tenant has moved out of the home
+- **D.** Twelve months after the repair, if no dispute is open
+
+#### Single questions
+
+**6.** A buyer's questionnaire asks: "Have you tested that you can restore our data?" The startup's host makes a backup every day. Nobody at the startup has restored one yet. The first test is planned for 12 May, and the contract would start on 1 April. Which TWO belong in the answer? *Choose two.*
+
+- **A.** That no restore has been tested so far
+- **B.** That a restore will be tested before the contract starts
+- **C.** The date of the first test, and who will run it
+- **D.** That the host's daily backups have been tested for this
+
+**7.** A founder's subprocessor list names the cloud host and the database. What is missing? *Choose one.*
 
 - **A.** The coding agent the founder uses to write code
 - **B.** The startup's accountant, who sees the startup's own invoices
 - **C.** The customers' own staff, who enter the data into the product
 - **D.** The model providers, which process customers' data too
 
-**4.** The coding agent maps the product to a framework's controls and says the product is "compliant". What should the founder do? *Choose one.*
+**8.** The coding agent maps the product to a framework's controls and says the product is "compliant". What should the founder do? *Choose one.*
 
 - **A.** Publish "compliant" on the website: the agent's mapping covered every control
 - **B.** Use the mapping to prepare, but have a qualified person review it before claiming anything
 - **C.** Ask a second AI to check the mapping, and claim compliance if both of them agree
 - **D.** Discard the mapping and start again by hand; AI output can't be used for compliance
 
-**5.** What is an audit log? *Choose one.*
-
-- **A.** A dashboard of each company's usage and costs, broken down by month
-- **B.** A file of the errors the product writes when something breaks
-- **C.** An append-only record of who did what, for which company, and when
-- **D.** A daily export of the database, kept for recovery
-
-**6.** Exhibit: a retention policy draft.
+**9.** Exhibit: a retention policy draft.
 
 | Data | Kept for |
 | --- | --- |
@@ -172,67 +211,46 @@ What should the founder question first? *Choose one.*
 - **C.** Deleting customer books 90 days after the contract ends
 - **D.** Its length: a one-page policy is easier for buyers to accept
 
-**7.** A founder's target buyers are clinics. Which framework should the review use? *Choose one.*
+**10.** A founder's target buyers are clinics. Which framework should the review use? *Choose one.*
 
 - **A.** The one the coding agent picks after reading the product's code and docs
 - **B.** The best-known general framework; every buyer recognises its name
 - **C.** The one the largest competitor lists on its security page
 - **D.** The one those buyers expect for health data, checked with a qualified adviser
 
-**8.** Why does the academy keep the security page and questionnaire answers in the repository? *Choose one.*
+**11.** A startup's contracts promise 30 days' notice before a new company receives customers' data. The release of 1 March contains code for a second model provider, but a setting keeps it off. The founder chooses between two providers at the end of April. The chosen one gets its first text on 1 June. When should the subprocessor list and the notice name it? *Choose one.*
 
-- **A.** So competitors can't read them: the repositories are private
-- **B.** So the coding agent can answer questionnaires alone
-- **C.** They change each release, so they are reviewed and updated like code
-- **D.** So the cloud host's auditors can check them during its yearly audit
-
-**9.** A buyer asks whether the product is certified. It isn't. What should the founder say? *Choose one.*
-
-- **A.** That certification is in progress; an audit is planned for next year
-- **B.** That it is "certification-ready", which most buyers take to mean certified
-- **C.** That certification isn't needed for a product like this
-- **D.** That it isn't certified, which controls are in place, and what the plan is
-
-**10.** Put these in order for compliance as product work: (1) build controls into the product; (2) review the code against the buyers' framework; (3) turn the gaps into a sequence of fixes; (4) write the security page and questionnaire answers. *Choose one.*
-
-- **A.** 4, 2, 3, 1
-- **B.** 2, 3, 1, 4
-- **C.** 1, 2, 3, 4
-- **D.** 2, 4, 1, 3
-
-**11.** What does an access review, built into the product, do? *Choose one.*
-
-- **A.** Lists who can reach customer data, and in which role, for someone to confirm or remove
-- **B.** Checks each sign-in's password strength and asks weak ones to change at the next login
-- **C.** Records every tool call with who made it, so an auditor can replay any day's activity
-- **D.** Scans the code for routes that skip the role check and fails the build when it finds one
+- **A.** On 1 March, with the release that contains the code
+- **B.** On 15 May, at the next quarterly review of the list
+- **C.** By 2 May, when the choice has been made
+- **D.** On 1 June, when the provider gets its first text
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. B.** Treat it like code, not paperwork done once. (A) answers drift as the product changes; they must be kept current; (C) the host's controls don't cover the startup's own product; (D) claiming what isn't true is misrepresentation. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**1. C.** The door already keeps the proof for repair orders. The log adds what the door doesn't see, and both are shown side by side. (A) is useful for costs. It doesn't say which person did what. (B) sounds complete, but it keeps a second copy of the door's records, and the two can disagree. (D) adds nothing new. Sign-ins and exports would still be recorded nowhere. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**2. A, C.** An append-only audit log answers what happened. Regular access reviews and retention are controls buyers expect. (B) a policy alone isn't a control built into the product; (D) a badge isn't a control. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**2. C.** The question is whether each person still works there. The association knows, because it gives out the passes and takes them back (constraint 3). (A) is the natural choice when only the firm knows who has left. Here the managers sign without reading, so a wrong name would stay. (B) asks the people whose access is in doubt. Someone who has left can still say yes. (D) can see who is inactive, but not who has left and still signs in. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**3. D.** Every company processing customers' data is a subprocessor. (A) it shouldn't receive customers' data; (B) the accountant handles the startup's own data, not its customers'; (C) customers are the controllers, not subprocessors. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**3. A.** The board decides on Monday, and this page is all it will read (constraint 1). The three controls can be open gaps with a date, as no data comes before March (constraint 2). (B) has nothing to delete yet, since no photo is loaded before March. (C) checks accounts that don't exist for this customer until March. (D) is the control that buyers often ask for first. It can follow before 1 March, with an owner and a date. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**4. B.** An AI can't certify; a qualified person reviews before any claim. (A) a claim needs qualified review and often an audit; (C) two AIs agreeing isn't a qualified review; (D) the mapping is useful preparation; it just isn't a claim. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**4. A.** The answers state facts with evidence, and the buyer's lawyer judges them. Nothing claims that Dakraam complies with a law, so there is no claim to review first. (B) adds the one claim that a qualified person would have to review first. (C) is right before you claim compliance. Here it misses the board's meeting for a check that the buyer does itself. (D) leaves the buyer's lawyer with half of the facts before Monday. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**5. C.** It can't be edited, so it answers what happened. (A) usage isn't a record of who did what; (B) an error log isn't an audit log; (D) a backup restores data; it doesn't record actions. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**5. B.** A photo helps to plan the job, and after that nothing uses it. The firm's signed report is the proof in a dispute. (A) can keep pictures of people's homes for years after their last use. (C) follows the tenant and not the repair. A photo could go too early or stay for many years. (D) is right when the photos are the proof under the guarantee. Here pictures of people's homes would be kept for a year without a use. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**6. A.** Data kept forever is a risk with no clear need. (B) long audit retention is often expected; (C) a short tail after the contract is reasonable; (D) length isn't the issue; data kept forever is. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**6. A, C.** A gap can be accepted if it is stated plainly and has an owner and a date. (B) sounds reassuring, but the test comes six weeks after the start. It would be right if the test moved to March. (D) turns a backup into a test. The host makes the copies, and nobody has restored one for this startup. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**7. D.** The framework follows the buyers and their data. (A) the buyer's needs decide, checked with a qualified adviser; (B) clinics expect the framework for health data; (C) a competitor's buyers may differ; follow these buyers and their data. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**7. D.** Every company processing customers' data is a subprocessor. (A) it shouldn't receive customers' data; (B) the accountant handles the startup's own data, not its customers'; (C) customers are the controllers, not subprocessors. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** Kept with the code, they stay current. (A) privacy isn't the reason; (B) a person approves what is sent; (D) the host's auditors check the host; these answers change with each release. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**8. B.** An AI can't certify; a qualified person reviews before any claim. (A) a claim needs qualified review and often an audit; (C) two AIs agreeing isn't a qualified review; (D) the mapping is useful preparation; it just isn't a claim. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Honesty about status, backed by evidence of controls. (A) a planned audit isn't "in progress"; say plainly it isn't certified, then the controls and the plan; (B) a phrase designed to mislead is dishonest; (C) the buyer decides what they need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**9. A.** Data kept forever is a risk with no clear need. (B) long audit retention is often expected; (C) a short tail after the contract is reasonable; (D) length isn't the issue; data kept forever is. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** Review, plan the gaps, build controls, then describe them. (A) writing answers before review describes controls that may not exist; (C) building before review may build the wrong controls; (D) answers before the fixes describe gaps as controls. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**10. D.** The framework follows the buyers and their data. (A) the buyer's needs decide, checked with a qualified adviser; (B) clinics expect the framework for health data; (C) a competitor's buyers may differ; follow these buyers and their data. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**11. A.** An access review regularly confirms that each person's access is still needed. (B) that is a password policy; (C) that is the audit log; (D) that is an architecture check, useful but not a review of people's access. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
+**11. C.** The promise counts back from the first text: 30 days before 1 June is 2 May, and by then the provider is known. (A) is right when a release sends data at once. On 1 March nobody knows which provider it will be. (B) gives customers only 17 days. (D) makes the list true on that day, but customers get no notice at all. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -249,7 +267,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The deploy checklist keeps them current with each release
 - [ ] Tenant isolation: a company's owner sees only their own company's audit log and access review, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-33-done` and pushed

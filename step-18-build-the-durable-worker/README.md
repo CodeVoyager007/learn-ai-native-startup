@@ -153,56 +153,83 @@ I'll name the design choice in this worker I'm least sure of (for example how co
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 18` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-18.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A Pi Durable worker posts a payment to a supplier, then crashes before saving that it did. On restart it replays its turns. What prevents a second payment? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 18` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** A check before the call that asks the bank whether this supplier was paid today
-- **B.** A check of the bank balance after restart, to see whether money has left
-- **C.** A flag saved after the payment call returns, which the replay checks first
-- **D.** An idempotency key saved with `api.memo()` and sent with the outside call
+#### Case 1: Spare parts for three harbours
 
-**2.** A customer's approval for a worker's action may take five days. How should the worker wait? *Choose one.*
+> Rina's startup in Ambon builds a durable worker that orders spare parts for ferry companies. Its first customer has ferries in three harbours. Each harbour's mechanics have their own conversation with the worker.
+>
+> The worker reads the parts dealer's long lists for about an hour, finds the part and sends an approval link to Hendra, the purchasing manager. After the approval, it places the order at the dealer. Hendra takes about six hours to answer, and the worker just waits.
+>
+> **Constraints**
+>
+> 1. The dealer's order service doesn't recognize a repeated call, and makes a new order each time. It can show all orders, each with the reference that the buyer sent with it.
+> 2. The company's only mailbox for orders is read by five people. An order can cost more than a mechanic earns in a year, and only the person named in the link may approve it.
+> 3. The harbours share one budget for parts, and mechanics also spend it at the dealer's counter. Only the dealer knows what is left, and it refuses any order above that.
+> 4. If nobody answers by 4 p.m., a part for a ferry that can't sail goes to Hendra's deputy. Any other request ends, and can be sent again the next day.
 
-- **A.** Save a reminder in the case file and have a daily scheduled job check for the approval
-- **B.** Keep a request open for the five days, checking every minute whether the approval has come
-- **C.** Sleep in its durable object until a signed link brings the approval, costing nothing while it waits
-- **D.** Save the job's state to KV and restart the job from it when the approval arrives
+**1.** The worker sends an order to the dealer and crashes before it saves the answer. What should happen after the restart? *Choose one.*
 
-**3.** Two messages from the same customer arrive at the same moment in one conversation. What does one durable object per conversation guarantee? *Choose one.*
+- **A.** It reports to the mechanic that the order failed, and waits for a new request
+- **B.** It sends the order again, with the idempotency key that it saved before the call
+- **C.** It looks for its saved reference at the dealer, and orders only if it's missing
+- **D.** It asks Hendra for a new approval, and then sends the same order to the dealer
 
-- **A.** The second is dropped, so the customer must send it again after a minute
-- **B.** They are handled one at a time, so the conversation's state isn't corrupted
-- **C.** They are sent to two different objects, so each gets its own copy of the state
-- **D.** They are merged into one message, so the worker answers both at once
+**2.** How should the worker make sure that an approval really comes from Hendra? *Choose one.*
 
-**4.** Which TWO hard tests prove a Pi Durable worker in a Durable Object is ready? *Choose two.*
+- **A.** The signed link names Hendra, works once and ends after a day
+- **B.** The signed link opens a page where Hendra signs in to approve
+- **C.** The signed link shows the part, its price and the harbour
+- **D.** The signed link needs clicks from two people in the office
+
+**3.** Hendra has approved an engine pump for one harbour and a radar for another. The money left is enough for one of them, and both orders start in the same second. What should stop the second one? *Choose one.*
+
+- **A.** The dealer, which refuses an order above the money left
+- **B.** Hendra's approval, given with the price in view
+- **C.** A check in Neon, which reserves the money before each order
+- **D.** The conversation's object, which takes orders in turn
+
+**4.** A mechanic has asked for a second anchor light. The ferry sails with the one it has. At 4 p.m., Hendra hasn't answered. What should the approval tool do? *Choose one.*
+
+- **A.** Stop with an error, so that the harness runs the approval tool again
+- **B.** Send a new link to the deputy, and sleep until one of the two answers
+- **C.** Sleep on until Hendra answers, because a waiting object costs nothing
+- **D.** Return "not approved in time", so that the worker can tell the mechanic
+
+**5.** Rina compares the cost model with fifty measured jobs:
+
+```text
+Cost of 1,000 orders            model    measured
+Model calls                     $210     $230
+Object awake, minutes an order  10       60
+Object awake, cost              $1       $6
+Database                        $4       $4
+```
+
+What should Rina do first about the line that is six times the plan? *Choose one.*
+
+- **A.** Put the measured 60 minutes into the cost model
+- **B.** Ask Hendra to answer sooner, as each hour is paid for
+- **C.** Move the wait for Hendra out of the worker's object
+- **D.** Find the code that keeps the object awake while it waits
+
+#### Single questions
+
+**6.** A caterer writes "Order 20 chairs" to a worker, and one second later "No, 10 are enough". In this setup, the second message waits until the first run has ended. An order needs no approval and goes out within the first run. The rental firm accepts changes until the evening. What should the founder's test expect at the end? *Choose one.*
+
+- **A.** One order for 10, as the second message replaced the first
+- **B.** An order for 20, as the second message came too late
+- **C.** Two orders, one for 20 chairs and one for 10
+- **D.** An order for 20, which was then changed to 10
+
+**7.** Which TWO hard tests prove a Pi Durable worker in a Durable Object is ready? *Choose two.*
 
 - **A.** A crash right after a side effect, with no repeat on restart
 - **B.** A run under heavy load, with a hundred conversations at once
 - **C.** A run with a recorded model answer, checked against a saved transcript
 - **D.** A rejection and a missed deadline, each handled as the spec says
-
-**5.** An approval link for a worker's action is sent by email. Which property matters most? *Choose one.*
-
-- **A.** It opens the worker's chat, so the reviewer sees the whole conversation first
-- **B.** It is signed, proves who may approve, and expires after a set time
-- **C.** It contains the action's full details, so no sign-in is needed
-- **D.** It is unique to the action, so it can't be reused for a different one
-
-**6.** A worker records an expense from a receipt photo kept in R2. Which path should the action take? *Choose one.*
-
-- **A.** Through a tool that writes to the books table after checking the person's role itself
-- **B.** Into the case file as a pending entry, which a nightly job copies into the books
-- **C.** Through the governed door, which checks authority and keeps the evidence before writing
-- **D.** Straight into the books table from the tool; recording an expense is a simple insert
-
-**7.** A founder runs fifty jobs on the durable worker and compares the cost with the earlier cost model. The real cost per job is 60 percent higher. What should happen? *Choose one.*
-
-- **A.** Find the line that differs, update the cost model with it, and revisit price or design
-- **B.** Raise the price by 60 percent at once, so the margin is the same as planned
-- **C.** Wait for 500 jobs before trusting the measured cost over the model built from prices
-- **D.** Switch to a cheaper model: the model line is usually the largest cost
 
 **8.** Exhibit: a worker's tool call log after a crash.
 
@@ -218,12 +245,12 @@ What does the log show? *Choose one.*
 - **C.** The invoice was sent twice; the tool ran two separate times with the same key
 - **D.** The replay reused the saved key, so the outside system changed nothing
 
-**9.** Why does each customer conversation get its own durable object? *Choose one.*
+**9.** A founder's worker serves four hotels, and each hotel has several open conversations. In a test, the cook of one hotel gets an answer about wine that the same hotel's bar had asked for. The object behind it is named `company:17`. What should change? *Choose one.*
 
-- **A.** So each conversation can be billed to the right customer at the end of the month
-- **B.** So that the founder pays only for conversations that are active right now
-- **C.** So no two conversations share state, and each survives a crash on its own
-- **D.** So each conversation can use a different model chosen by the customer
+- **A.** The worker's prompt, to answer only what this person asked
+- **B.** The object's name, to `company:17:conversation:204`
+- **C.** The object's name, to `conversation:204` alone
+- **D.** The role check, so that a cook can't read about wine
 
 **10.** Put these in order for a side effect in a Pi Durable worker: (1) make the outside call; (2) record the result; (3) save the idempotency key with `api.memo()`; (4) decide the action. *Choose one.*
 
@@ -232,7 +259,7 @@ What does the log show? *Choose one.*
 - **C.** 3, 4, 1, 2
 - **D.** 4, 1, 2, 3
 
-**11.** A founder's worker and MCP connector each have their own copy of the `record_expense` tool, and a fix lands in only one of them. What does the academy's design use instead? *Choose one.*
+**11.** A founder's worker and MCP connector each have their own copy of the `record_expense` tool, and a fix lands in only one of them. What should the founder use instead? *Choose one.*
 
 - **A.** A nightly job that compares the two copies and alerts the founder when they differ
 - **B.** A shared prompt telling both faces to follow the same rules when they record expenses
@@ -244,23 +271,23 @@ What does the log show? *Choose one.*
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. D.** Saving the key before the call makes the repeat recognizable, so it changes nothing. (A) two real payments to one supplier in a day are possible, so "paid today" can't tell a repeat from a new one; the key can; (B) balances can't reliably show which payment happened; (C) the crash came before anything was saved, so the flag never exists; the key must be saved before the call. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**1. C.** The outcome is unknown, and the dealer would make a second order from a repeated call (constraint 1). The reference shows if the first one arrived. (A) says something that nobody knows. The order may well be at the dealer, and a new request would double it. (B) is the standard cure, and it works when the other system recognizes the key. This dealer doesn't. (D) asks a person again about something that they have approved, and can still order the part twice. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**2. C.** Hibernation waits for free, and the signed link proves who approved. (A) it can work, but it polls daily and adds a moving part; the object can sleep until the signed link wakes it, at no cost; (B) a request can't stay open that long, and polling costs money; (D) it rebuilds by hand what a durable object already gives, and KV can serve a stale copy for up to a minute. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**2. B.** Five people can open the mail, and a link only proves that someone holds it (constraint 2). A sign-in shows that the click is Hendra's. (A) is enough when the mail reaches only the reviewer. Here, whoever clicks first would approve in Hendra's name. (C) helps Hendra to decide, but doesn't show who clicked. (D) brings two clicks, and neither has to be Hendra's. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Learn first](#learn-first)
 
-**3. B.** A durable object handles one request at a time, so state stays consistent. (A) messages aren't dropped; they wait their turn; (C) one conversation has one object; two copies would split the state; (D) they aren't merged; they are handled in order. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**3. A.** The dealer sees every purchase, also those at the counter, and refuses what is too much (constraint 3). The worker reports the refusal to the mechanic. (B) shows that the part is wanted. Hendra saw each price while the money was still there. (C) is the right place when all the money is spent through the worker. Here Neon knows nothing about the counter, so its total is wrong. (D) stops a race inside one conversation. These orders come from two, and each has an object of its own. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
 
-**4. A, D.** It proves side effects are replay-safe. It proves the unhappy paths of approvals work. (B) load matters, but it doesn't prove replay safety or the unhappy approval paths; (C) recorded answers test the loop's logic, not crashes or rejections. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**4. D.** The ferry can sail, so the request ends now (constraint 4). A deadline is a normal result, and the worker needs it to tell the mechanic. (A) treats an expected end as a fault, and would start the same wait once more. (B) is the rule for a ferry that can't sail. This one can. (C) is cheap, but the customer's rule ends the request at 4 p.m., and an old approval could then surprise everyone. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [What you will build](#what-you-will-build)
 
-**5. B.** A signed, expiring link ties the approval to the named reviewer. (A) context helps, but the link must prove who may approve, and expire; (C) details in a link leak and don't prove who approved; (D) binding it to one action is good, but without a signature and an expiry, anyone who finds it can approve. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
+**5. A.** Reading the dealer's lists takes about an hour, and that is all the time that the object was awake. So the 10 minutes were a bad guess, and the measured number replaces it. (B) would save nothing, because the six hours don't appear in the 60 minutes. (C) changes a wait that costs nothing. The object already sleeps while Hendra decides. (D) is right when the object is awake for much longer than its work takes. With the six hours of waiting, it would show about 420 minutes. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**6. C.** The door is the only way to the customer's records, checking before acting. (A) a check inside each tool drifts, and the door also keeps the evidence before writing; (B) the case file tracks; the door acts, with its checks and evidence, when the write happens; (D) bypassing the door skips the checks and the evidence. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**6. D.** The first run ends with an order for 20. The second run then sees that order in the conversation, and changes it while the firm still allows it. (A) is right when the order still waits for an approval. Here it has already gone out. (B) is right when the firm accepts no changes. (C) happens when the two messages are handled in two objects, and neither knows about the other. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
-**7. A.** Measurements replace guesses in the model; the gap shows what to fix. (B) the gap may be fixable in design; the price needs evidence too; (C) fifty real jobs beat a paper estimate; (D) the gap may not be in the model line at all; find which line differs first. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**7. A, D.** The crash test shows that an action isn't repeated. The rejection and the missed deadline show that a wait for a person can also end badly and still end cleanly. (B) load matters, but it doesn't prove replay safety or the unhappy approval paths; (C) recorded answers test the loop's logic, not crashes or rejections. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
 **8. D.** A saved key makes a repeated call harmless. (A) a new key would make the repeat look new and send again; (B) replays may call tools again; the saved key is what makes them safe; (C) the second run did nothing, as the result shows. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
-**9. C.** One object per conversation keeps state separate and durable. (A) billing comes from usage records; separation and durability are the reasons; (B) cost is a side effect; separation and durability are the reasons; (D) model choice isn't what the object separates. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**9. B.** All conversations of this hotel share one object, and so one state. A name with the company and the conversation gives each its own. (A) asks the model to ignore what it still has in front of it. (C) separates the cook from the bar, but nothing in the name ties the conversation to its company any more. (D) is right when some records are secret for a role. Here the two conversations are mixed. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** Decide, save the key, call, record; the key must exist before the call. (A) saving the key after the call leaves a crash window with no key; (C) a key saved before deciding the action has nothing to identify; (D) the key comes last, so a crash after the call repeats it. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
@@ -285,7 +312,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] An expense told in a message with a receipt is recorded through the door with the receipt as evidence, with tests for an unreadable receipt (it asks), a duplicate (it flags) and an amount over the threshold (it waits for approval)
 - [ ] The worker uses only rules `ksor build` admitted, and each decision names the rule document and version it used
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-18-done` and pushed

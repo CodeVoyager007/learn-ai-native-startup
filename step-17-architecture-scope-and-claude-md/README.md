@@ -162,117 +162,134 @@ Act as the co-founder who wants more features. Propose three tempting additions 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 17` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-17.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder's MVP plan lists twelve features, each partly built. What does the academy recommend instead? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 17` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** All twelve features, each built to the same level, so customers see the full vision
-- **B.** One complete slice: one outcome a customer pays for, built from end to end
-- **C.** Whatever the coding agent can finish fastest, to get something live this week
-- **D.** The six features customers mentioned most, built halfway so all six are visible
+#### Case 1: Medicine that goes back
 
-**2.** Several coding sessions each made sensible local choices, and the product now has three ways of reading the same Neon table. What is this, and the defence? *Choose one.*
+> Tarek and Mona, a pharmacist, are founders in Mansoura. They build an AI Worker for small pharmacies. Pharmacies send medicine back to three distributors before its date runs out, and get credit for it. One person in each pharmacy does all of this in one long evening a month.
+>
+> The till program writes a file of the stock every night, and the worker reads it. A return is one parcel to one distributor. The distributor's website accepts or refuses the whole parcel, always within a minute. A refused parcel can be disputed, and that takes weeks.
+>
+> Each distributor has one return period for all pharmacies. Only the pharmacy in Talkha has a deal of its own: 45 days with one distributor, where everyone else has 90.
+>
+> **Constraints**
+>
+> 1. All owners said the same in the interviews. If one distributor is left out, the evening's work stays, and they won't pay.
+> 2. The four pilot owners signed a permission for their stock files. The founders may use them for returns and to improve the return rules, until 31 December. Then the files are deleted.
 
-- **A.** Normal growth; three ways of reading a table is fine as long as all the tests pass
-- **B.** A model error; switch to a bigger model, which keeps better track of earlier decisions
-- **C.** Scope creep; delete two of the three ways and stop adding features for a month
-- **D.** Agentic technical debt; write architecture decisions where every session reads them
+**1.** Which slice should the MVP cover? *Choose one.*
 
-**3.** A customer in a pilot asks for a new export format. The scope document has an evidence rule. What should decide whether it is built? *Choose one.*
+- **A.** A list of medicine to send back, for each of the three distributors
+- **B.** The month's returns and new orders, for the largest distributor
+- **C.** The month's returns to the largest distributor, up to the credit
+- **D.** The month's returns to all three distributors, up to the credit
 
-- **A.** Whether the rule's evidence is there, such as several customers asking with a reason
-- **B.** Whether the agent can build it in under an hour; cheap features cost nothing
-- **C.** Whether the export format is already on the product's roadmap for the next quarter
-- **D.** Whether the customer who asked is the biggest in the pilot: they matter most
+**2.** The worker now prepares a return for the pharmacy in Talkha. Where should it find the 45 days? *Choose one.*
 
-**4.** Which TWO describe a Universal AI Application in the academy's sense? *Choose two.*
+- **A.** In the KSoR, as a return rule that Mona has approved
+- **B.** In the memory that the worker keeps for this pharmacy
+- **C.** In that pharmacy's settings in Neon, under its company
+- **D.** In the case file of the parcel that it is working on now
 
-- **A.** A standalone AI Worker and MCP Apps inside AI apps, sharing one core
-- **B.** One codebase per AI app, so each host gets a product tuned to its own rules
-- **C.** Logic, knowledge, data and customers on accounts the founder controls
-- **D.** A chat app the startup builds to replace Claude and ChatGPT for its customers
+**3.** The spec has seven failure cases and needs one more. Which one belongs in it? *Choose one.*
 
-**5.** Where is the ownership line in a Universal AI Application? *Choose one.*
+- **A.** Two people in one pharmacy prepare the same return
+- **B.** A box is sold after the worker has read the stock
+- **C.** A distributor needs a week to accept a parcel
+- **D.** A distributor accepts only some boxes of a parcel
 
-- **A.** Between the founder and the expert, who own the code and the domain rules respectively
-- **B.** Between what host AI apps own (chat and model) and what the founder owns (the faces down)
-- **C.** Between the frontend code and the backend code, which different teams usually own and run
-- **D.** Between paying and free customers, who are given access to different parts of the product
+**4.** Tarek plans the case files. What should one case file hold? *Choose one.*
 
-**6.** A startup's worker can update a customer's invoices, in Neon today and in QuickBooks later. Which design fits the governed door (DSoR)? *Choose one.*
+- **A.** One parcel, from its first box to its credit
+- **B.** One pharmacy, with all returns of the year
+- **C.** One box, from the shelf until its credit
+- **D.** One month, with a pharmacy's three parcels
+
+**5.** In October, Mona wants to read the pilot's stock files on the production system, to find out why parcels get refused and to draft better rules. What has to happen first? *Choose one.*
+
+- **A.** The end of the pilot, when all the files are complete
+- **B.** Nothing more, if her draft rules name no pharmacy
+- **C.** A new written permission from each of the owners
+- **D.** A set of made-up files, for Mona to read instead
+
+#### Single questions
+
+**6.** In a month, a founder's coding sessions have built three ways to read the customer table. Each one passed its tests. One of them forgets to set the company, and the database refused its query yesterday. The founder starts two or three new sessions every day. What should happen first? *Choose one.*
+
+- **A.** Write a test for each of the three ways to read the table
+- **B.** Choose one way, and write it in `CLAUDE.md`
+- **C.** Give the sessions a larger model, which makes fewer mistakes
+- **D.** Repair the way that forgets the company, and keep all three
+
+**7.** A scope document says: "We add something when three pilot customers ask for it without a question from us." This week, one pilot wrote that they need an export for their tax adviser. The founder then asked two others if they would like one, and both said yes. The agent needs an hour for it. What should the founder do? *Choose one.*
+
+- **A.** Build it, as three pilot customers want it now
+- **B.** Build it, as an hour of the agent costs very little
+- **C.** Log one request, and wait for others to ask
+- **D.** Change the rule, so that small things need one request
+
+**8.** A startup checks building permits. Half of its customers will work with it inside Claude and ChatGPT, and half in the startup's own chat channel. A customer often begins in one and goes on in the other. Which TWO decisions fit this product? *Choose two.*
+
+- **A.** Both ways in call the same tools and rules, written once
+- **B.** Each AI app gets its own copy of the rules, tuned to its model
+- **C.** Each customer's cases are kept in the startup's own database
+- **D.** Each case is kept in the chat where the customer began it
+
+**9.** A startup's worker checks shipping papers, in its own web chat and inside ChatGPT. A large customer wants one promise about the ChatGPT side in the contract. Which one can the startup give? *Choose one.*
+
+- **A.** The same rule checks each paper as in the web chat
+- **B.** ChatGPT calls our tool for each question about shipping
+- **C.** The model that reads the answers stays the same all year
+- **D.** The chats of the customer's staff are deleted after 30 days
+
+**10.** A startup's worker can update a customer's invoices, in Neon today and in QuickBooks later. Which design fits the governed door (DSoR)? *Choose one.*
 
 - **A.** Actions are logged after they happen, and a person reviews the full log each week to catch mistakes
 - **B.** The model decides which actions are allowed; it understands the customer's intent best
 - **C.** Each tool calls the accounting system's API directly, with its own identity and rule checks in each tool
 - **D.** Every action goes through one port that checks identity, authority and rules, with an adapter per system
 
-**7.** Which statement correctly matches each record to its verb? *Choose one.*
-
-- **A.** KSoR acts, SSoR knows, DSoR tracks
-- **B.** KSoR knows, SSoR acts, DSoR tracks
-- **C.** KSoR knows, SSoR tracks, DSoR acts
-- **D.** KSoR tracks, SSoR acts, DSoR knows
-
-**8.** A founder's spec lists the happy path only. Which failure case should it most add for a worker that records expenses from receipts? *Choose one.*
-
-- **A.** The same receipt sent twice, which must be recorded once
-- **B.** A receipt with a long list of items, which takes the model longer to read
-- **C.** A clear receipt from a regular supplier, as a baseline for the other cases
-- **D.** A receipt for a large amount, which should be recorded like any other
-
-**9.** Before the slice touches pilot customers' data, what does the academy require? *Choose one.*
-
-- **A.** A note in the privacy notice saying the data may be used to improve the product
-- **B.** A verbal yes from the customer's staff on a call, recorded in notes
-- **C.** Approval by email from the customer's IT contact that the pilot can start
-- **D.** Written permission from the pilot customers for the data the slice will touch
-
-**10.** Exhibit: one row from the architecture decisions in a founder's `CLAUDE.md`.
+**11.** Exhibit: one row from the architecture decisions in a founder's `CLAUDE.md`.
 
 | Decision | Reason | Trade-off accepted |
 | --- | --- | --- |
-| Tools never query the database directly; all access goes through the tenant module | One place sets the company per transaction | Slightly more code per tool |
+| Money is kept as exact decimals | | |
 
-Why is this decision worth writing down? *Choose one.*
+Yesterday a coding session proposed ordinary numbers, because the code would get shorter. It was the third session to do so, and each time the founder had to remember why not. What should the founder add to this row? *Choose one.*
 
-- **A.** It is required by the database vendor, which refuses direct queries that come from tool code
-- **B.** Coding sessions read and follow it, so none quietly adds a query that skips the company check
-- **C.** It keeps the tools short, so each coding session uses less of its context window
-- **D.** It lets each tool skip its own tenant test: the module is tested once
-
-**11.** A founder's long coding session has drifted: it forgets decisions made hours earlier and contradicts them. What does the academy recommend? *Choose one.*
-
-- **A.** Paste the key decisions back into the chat every hour so they stay in the recent context
-- **B.** Keep one session running for the whole build, so its memory of the decisions is never lost
-- **C.** Switch to a model with a larger context window, so the earlier decisions still fit in it
-- **D.** Start new sessions that read the decisions from `CLAUDE.md` and the spec, kept up to date
+- **A.** The date, and the session in which it was decided
+- **B.** The cents that got lost, and the longer code
+- **C.** The word "never", in capitals and at the start
+- **D.** The files in which the product works with money
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. B.** A complete slice delivers one paid outcome fully, instead of many halfway. (A) twelve half-built features deliver no complete outcome; (C) speed of building doesn't choose what customers pay for; (D) halfway features still deliver nothing complete. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**1. D.** Owners pay for an evening without this work, and that needs all three distributors (constraint 1). The slice is complete when the credit arrives. (A) helps with all three, but the owner still does the forms and the parcels. (B) goes further with one distributor, and the evening's work for the other two stays. (C) is how a first slice usually gets small, and it is complete from end to end. But owners have said that they won't pay for it. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
-**2. D.** Recorded architecture keeps every session's choices consistent. (A) inconsistency becomes bugs and drag; it is the debt to prevent; (B) the model doesn't remember other sessions; written decisions do; (C) it is inconsistency between sessions, not extra features. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**2. C.** The KSoR is the product's own knowledge, the same for every company. A deal of one pharmacy belongs with that company's settings. (A) is the place for the 90 days, which hold for all. There, the 45 days would be a rule for pharmacies that have no such deal. (B) helps the worker to know where to look, but memory never decides. (D) tells the story of one parcel, and the next parcel needs the number too. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
 
-**3. A.** The evidence rule decides additions, so building stays tied to need. (B) when building costs nothing, everything gets built; that is scope creep; (C) a roadmap is a plan, not the evidence the rule asks for; (D) one customer's request alone doesn't meet the rule. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**3. B.** The stock file is written only at night, so by the afternoon it can show a box that is gone. The form would then promise too much. (A) is a classic failure, but in these pharmacies one person does all the returns. (C) needs a distributor that answers by hand. These websites answer within a minute. (D) can't happen here, because a parcel is accepted or refused as a whole. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
-**4. A, C.** One product, two faces, one core is the definition. Ownership of the core is what separates it from a host's feature. (B) separate codebases break the one core; (D) the hosts stay; the product meets customers inside them. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+**4. A.** A case file holds one matter, a piece of work carried to its end. Each parcel is accepted, refused or disputed on its own. (B) never comes to an end, and mixes many returns in one story. (C) splits a parcel that the distributor always judges as a whole. (D) suits work that is closed once for the whole month. Here one parcel may be credited while another is disputed for weeks. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**5. B.** The line separates the host's chat and model from the founder-owned product. (A) the founding pair splits roles; the ownership line is architectural; (C) it is about who owns what, not frontend and backend; (D) pricing tiers aren't the ownership line. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+**5. B.** The signed permission already names this purpose and the founders, and it holds until 31 December (constraint 2). Only general rules leave the files. (A) comes too late, because the files are deleted at the end of December. (C) is right when the data gets a new purpose. This purpose is in the text that the owners signed. (D) is right for tests, but made-up files can't show why real parcels were refused. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**6. D.** One governed door with swappable adapters is the only way to the customer's records. (A) the door checks before acting; a weekly review is too late; (B) authority is checked in code, never left to the model; (C) scattered checks drift, and one forgotten check is a breach. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**6. B.** Every new session reads the written decision, so there is one way to get right and no fourth one. The other two ways then move to it. (A) would find this fault, but the next session can still add a way of its own. (C) doesn't help, because a new session doesn't know what the earlier ones chose. (D) closes today's hole, and is enough when no more code is coming. Here new sessions start every day. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** The approved knowledge knows, the case file tracks, the governed door acts. (A) each verb is attached to the wrong record; (B) it swaps the case file and the governed door; (D) each verb is attached to the wrong record. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**7. C.** Only one customer has asked. The other two answered a question from the founder, and the rule was written for exactly this case. (A) is right when all three had written on their own. (B) forgets that every export has to be tested and kept working. (D) moves the rule because of the first wish that doesn't meet it. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
-**8. A.** A duplicate is a realistic failure that must be handled before the code exists. (B) length is a performance detail; a duplicate is a failure that corrupts the records; (C) a baseline is a happy-path case, not a failure; (D) a large amount recorded normally is still the happy path; a duplicate is the failure to handle. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**8. A, C.** With one set of tools and rules, a permit gets the same answer in both places. With the cases in the startup's own database, a customer can go on anywhere. (B) can make each app a little better, but the copies soon differ, and the same permit gets two answers. (D) is enough for a tool that people use in one place only. Here the second place would know nothing about the case. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Data permission is agreed in writing before the slice uses it. (A) a notice isn't the customer's written permission; (B) verbal agreement isn't written permission; (C) approval to start isn't written permission for the specific data the slice touches. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**9. A.** The rules run in the startup's own code, whichever way a paper comes in. (B) depends on the model in ChatGPT, which chooses the tools. A good tool description helps, but it is no guarantee. (C) is for the owner of the AI app to decide. (D) can be promised for the startup's own web chat. The chats in ChatGPT belong to the other side of the line. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** A written rule every session reads stops the drift that causes leaks. (A) it is the founder's design rule, not the vendor's; (C) shorter tools are a side effect; consistent tenant checks are the reason; (D) each tool's behaviour still needs the cross-tenant suite; a rule needs tests to prove it holds. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**10. D.** One governed door with swappable adapters is the only way to the customer's records. (A) the door checks before acting; a weekly review is too late; (B) authority is checked in code, never left to the model; (C) scattered checks drift, and one forgotten check is a breach. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
 
-**11. D.** Decisions live in files, so every new session starts from them instead of from a long chat. (A) pasting keeps the chat growing, and the decisions still drift; (B) a longer session is exactly what drifts and bloats; (C) a bigger window delays drift but doesn't change where decisions live. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
+**11. B.** The lost cents are the reason, and the longer code is the price that the founder accepted. A session that reads both knows that its argument was already weighed. (A) helps to find the old talk, but the next session still doesn't see why. (C) makes the rule louder. A session with an argument that sounds good would raise it again. (D) helps when somebody changes the code for money, but it gives no reason to keep the rule. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -291,7 +308,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `spec.md` has at least eight failure cases, written before any product code
 - [ ] `data-permission.md` lists the data the slice touches, with pilot customers' written permission (redacted) or the pending requests
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-17-done` and pushed

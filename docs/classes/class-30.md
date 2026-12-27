@@ -155,7 +155,7 @@ Plan about 14 to 16 hours, plus Demo Day. Short of time? See [what to cut first]
 
 **1. Finish the work.** Step 50: instructions 4 to 6, then tag `step-50-done` and push; Step 51: instructions 5 to 7, then tag `step-51-done` and push. In short: Step 50: the data room, the portfolio and next steps, the second AI's check of every claim, the talk-through and the commit, tagged; step 51: the next ninety days (your decision), the required-reading paragraph, Defence 7 recorded (up to ten minutes), the talk-through and the commit, tagged `step-51-done`.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 50](https://panaversity.github.io/learn-ai-native-startup/practice/step-50.html) and [step 51](https://panaversity.github.io/learn-ai-native-startup/practice/step-51.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 30.

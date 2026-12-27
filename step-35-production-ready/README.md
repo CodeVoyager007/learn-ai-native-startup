@@ -121,111 +121,137 @@ Run a tabletop incident with me: invent a realistic outage at 2 a.m. in a custom
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 35` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-35.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder load-tests at ten times the pilot's volume. What are they looking for? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 35` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** What breaks first, so it is fixed before customers find it
-- **B.** The most users the plan can hold, to quote in the sales deck
-- **C.** The cheapest cloud plan that can run the product
-- **D.** The exact number of customers the product will have next year
+#### Case 1: Lunch by half past nine
 
-**2.** A startup's close jobs run as Cloudflare Workflows. Which alert is best? *Choose one.*
+> Tabla, in Rabat, sells an AI worker that orders school lunches. In the pilot, twelve schools send their numbers of pupils, all between 8:30 and 8:40. A school sends one number for each of its 20 classes. A Workflow turns them into one order for the school, and sends it to one supplier. On a normal day, the last order is confirmed at 8:50. About one step in fifty fails, and nearly always succeeds on a retry a minute later.
+>
+> The supplier cooks whatever it is sent. Two orders for one school are both cooked and both billed. It also takes orders by phone, and one call for one school takes two minutes.
+>
+> School nurses keep the allergy lists in Tabla. Each change adds a row, about 30 a day, and no row is ever changed or deleted. Each nurse prints the list at 8 a.m. At 6 p.m. Tabla sends Salma a report with the number of rows in each table.
+>
+> **Constraints**
+>
+> 1. The supplier takes no order after 9:30, by phone or from Tabla.
+> 2. From 8 to 10, Idriss is alone in the office. Idriss knows the schools, but doesn't read code. Salma, the founder, can't be reached then.
 
-- **A.** "Any error was logged anywhere"
-- **B.** "Close jobs are finishing late for customers"
-- **C.** "The error rate of the Workflow steps is above 1 percent"
-- **D.** "CPU on one server is above 70 percent"
+**1.** Salma plans the load test at ten times the pilot. What should it send? *Choose one.*
 
-**3.** A startup has nightly backups but has never restored one. What does the academy require? *Choose one.*
+- **A.** 2,400 numbers over a whole morning
+- **B.** 2,400 numbers within ten minutes
+- **C.** 120 numbers within ten minutes
+- **D.** 240 numbers within ten minutes
 
-- **A.** A written promise from the database vendor that the nightly backups work
-- **B.** A second backup every night, in case the first is bad
-- **C.** A nightly check that the backup file exists and isn't empty
-- **D.** A restore drill: restore a backup to a database branch and check it
+**2.** Which alert should Idriss get? *Choose one.*
 
-**4.** Which TWO make a runbook useful? *Choose two.*
+- **A.** At 9:20, a list of schools without a confirmed order
+- **B.** At 8:45, a list of schools without a confirmed order
+- **C.** At any time, each step of the Workflow that has failed
+- **D.** At 9:00, a list of schools without a confirmed order
 
-- **A.** Only the founder's phone number, to call in any incident
-- **B.** A long history of the product's architecture
-- **C.** Steps someone other than the founder can follow in an incident
-- **D.** A drill in which it was actually used, and fixed afterwards
+**3.** One morning, four orders hang in the Workflow. What should the runbook tell Idriss to do? *Choose one.*
 
-**5.** What is a service level? *Choose one.*
+- **A.** Stop the four in Tabla, then ask the supplier which it has
+- **B.** Order the four by phone, and let Tabla finish them later
+- **C.** Start the four again, and watch them for a while
+- **D.** Follow one order's trace, and look for the cause
 
-- **A.** The number of servers the product runs on, by region
-- **B.** A measured promise about a job customers care about
-- **C.** The share of time the product's servers are switched on
-- **D.** A dashboard target the team aims for internally
+**4.** Salma restores yesterday's data, as it was at 6 p.m., to a Neon branch. Which check tells most about the restore? *Choose one.*
 
-**6.** A job crosses a Worker, a Durable Object, a Workflow and AI Gateway. How do traces and logs help in an incident? *Choose one.*
+- **A.** One school's allergy list, against that morning's print
+- **B.** The size of the branch, against that of the day before
+- **C.** The product's start on the branch, without any error
+- **D.** The number of rows in each table, against yesterday's report
+
+**5.** The load test brings these notes.
+
+```text
+load   what happened                              effect
+3x     some model calls refused, then retried     last order sent at 9:36
+5x     the staff's report page is slow            none on orders
+8x     some confirmations are not saved           6 schools ordered twice
+10x    database near its limit                    none on orders
+```
+
+Tabla adds three or four schools every month. What should Salma repair first? *Choose one.*
+
+- **A.** The report page that becomes slow
+- **B.** The model calls that are refused
+- **C.** The confirmations that are not saved
+- **D.** The database that nears its limit
+
+#### Single questions
+
+**6.** In a drill, a friend followed a startup's runbook. The friend stopped the worker within four minutes. The next line said "check that all is well", and the friend waited an hour for help. Later the friend needed the billing page, and the runbook didn't say who can give access. Which TWO changes help most? *Choose two.*
+
+- **A.** Say which page and which number show that all is well
+- **B.** Put the password of the billing page into the runbook
+- **C.** Say who gives access to the billing page, and how to reach them
+- **D.** Make "call the founder" the first line of each page
+
+**7.** A job crosses a Worker, a Durable Object, a Workflow and AI Gateway. How do traces and logs help in an incident? *Choose one.*
 
 - **A.** They replace the runbook: every step taken can be read back from the logs
 - **B.** They show every error as it happens, which prevents most incidents from starting
 - **C.** The correlation ID ties each job's logs and traces together, so one job can be followed
 - **D.** They alert the customer directly, so the customer can report the cause first
 
-**7.** Exhibit: load test at 10× pilot volume.
+**8.** A startup's status page shows the state of the product for all 60 customers. This morning, one customer's reports were wrong for an hour, because of a setting that only this customer has. The founder found it and corrected the reports. The customer hasn't written. What should the founder do? *Choose one.*
 
-| Component | Result |
+- **A.** Show an incident on the status page, for all 60 customers to see
+- **B.** Write to this customer: what was wrong, since when, and what was done
+- **C.** Say nothing for now, and explain it if the customer asks
+- **D.** Put a note on the status page that names the customer and the setting
+
+**9.** Exhibit: a worker closes the books of small shops. Its only service level is "ready by day 7".
+
+| Last three months | Closes |
 | --- | --- |
-| Connector | Fine |
-| Workflow starts | Fine |
-| Database connections | Exhausted at 6× |
-| Model gateway | Fine |
+| Ready by day 7 | 99 of 100 |
+| Sent back by the shop with a wrong total | 9 of 100 |
+| Server requests answered | 99.9 of 100 |
 
-What should the founder do first? *Choose one.*
+What should the founder change in the service levels? *Choose one.*
 
-- **A.** Fix the database connection limit, the first thing that broke
-- **B.** Nothing yet; the pilot's volume is far below the 6× point
-- **C.** Lower the load test to 5×, so everything passes
-- **D.** Upgrade every component to the largest plan
+- **A.** Raise the first level to "ready by day 5"
+- **B.** Add a level for closes that are accepted as they are
+- **C.** Add a level for the requests that the server answers
+- **D.** Add a level for the average time of one close
 
-**8.** A status page is part of production readiness. Why? *Choose one.*
-
-- **A.** It replaces noisy alerts: customers report problems on it themselves
-- **B.** It tells customers what is happening in an incident, without them asking
-- **C.** It lets customers check the founder's response times against those in the contract
-- **D.** It is required for the product to appear in AI app directories
-
-**9.** An incident drill takes the founder two hours, mostly searching for passwords and steps. What should change? *Choose one.*
-
-- **A.** Save all the passwords in the runbook itself, so they are found at once
-- **B.** Run drills less often; each one takes up so much of the founder's working day
-- **C.** Nothing: two hours is an acceptable time for a first incident drill
-- **D.** Add the missing steps and where access is kept to the runbook, then drill again
-
-**10.** Put these in order for production readiness: (1) alert on symptoms; (2) set service levels for the jobs customers care about; (3) run an incident drill with the runbook; (4) load-test at ten times volume. *Choose one.*
+**10.** A founder doesn't know yet how much load the product can take, and wants to promise customers only what it can keep. Put these in order: (1) alert on symptoms; (2) set service levels for the jobs customers care about; (3) run an incident drill with the runbook; (4) load-test at ten times volume. *Choose one.*
 
 - **A.** 4, 2, 1, 3
 - **B.** 3, 4, 2, 1
 - **C.** 1, 2, 3, 4
-- **D.** 2, 3, 1, 4
+- **D.** 1, 4, 2, 3
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A.** A load test finds the first bottleneck. (B) it finds the first bottleneck; capacity claims come after fixing it; (C) cost is a side question; (D) a load test doesn't forecast sales. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**1. B.** Twelve schools with 20 classes send 240 numbers, all in the same ten minutes. Ten times that is 2,400 numbers in the same time. (A) has the right number, but the schools don't spread their messages. It never reaches the peak. (C) counts one number for each of 120 schools. Each school sends 20, so this is only half of today's load. (D) is today's load, and today's load is known to work. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**2. B.** Symptom alerts fire on what a customer would feel. (A) alerting on every error trains people to ignore alerts; (C) retries can absorb errors with no customer harm; alert on what customers feel; (D) internal signals fire often without customer harm. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**2. D.** By 9:00 a normal day is finished, so a missing order is a real problem. Even twelve calls take 24 minutes, and that still fits before 9:30. (A) is sure to be a real problem, but ten minutes are enough for five calls only. (B) comes on many normal days, because the last order is confirmed at 8:50. Idriss would learn to ignore it. (C) is mostly noise. Nearly all of these steps succeed a minute later, and no school notices. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**3. D.** A backup you haven't restored may not work. (A) the founder proves it; (B) an untested second backup is still untested; (C) a file that exists can still fail to restore. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**3. A.** A hanging order may have reached the supplier or not. Once the four are stopped, nothing more goes out, and Idriss orders by phone only what the supplier doesn't have. (B) gets lunch to the schools. But an order that has arrived, or still goes out, is then cooked and billed twice. (C) may send an order that has already reached the supplier, and it uses up the time before 9:30. (D) is the founder's job after ten. Idriss doesn't read code, and the supplier's time limit doesn't wait. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
-**4. C, D.** A runbook works without the founder. A drill proves it works. (A) it makes the founder the bottleneck; (B) history doesn't tell anyone what to do. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**4. D.** Every change is a row of its own, so a lost change makes the number smaller. The report was made at 6 p.m., the same moment as the restored data. (A) is the better check when rows are changed in place and the print is from the same hour. This print is ten hours older, so it can't show a change that was lost during the day. (B) says little. Without a few rows, the branch has almost the same size. (C) shows that the tables can be read, and not that every change is there. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
-**5. B.** For example, closes finished by the fifth working day. (A) a resource count isn't a promise; (C) servers being on isn't a promise about a job customers care about; (D) an internal target isn't a promise to customers. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**5. B.** The supplier takes no order after 9:30 (constraint 1), so at three times the pilot some schools already get no lunch. This is the limit that Tabla will meet first. (A) annoys the staff, but no lunch depends on it at that hour. (C) costs money for meals that nobody eats, and it is next. But it starts only at eight times the pilot, and every school gets its lunch. (D) held at ten times the pilot. It is something to watch, not a fault. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**6. C.** One ID joins everything a job touched. (A) the runbook says what to do; traces say what happened; (B) logs record incidents; they don't prevent them; (D) customers don't read the startup's traces. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**6. A, C.** These are the two places where the friend got stuck. With both, someone else can go on without the founder. (B) saves time, but a password in a document can be read by everybody who opens it. (D) helps while the founder can be reached. A runbook is for the hour in which nobody can reach them. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**7. A.** Fix the first bottleneck, then test again. (B) growth reaches the limit; fix it now; (C) moving the target hides the problem; (D) most components were fine. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**7. C.** One ID joins everything a job touched. (A) the runbook says what to do; traces say what happened; (B) logs record incidents; they don't prevent them; (D) customers don't read the startup's traces. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** Clear communication is part of handling an incident. (A) it informs customers; alerts inform the founder; (C) it informs customers during incidents; contract terms are checked elsewhere; (D) it is for customers, not a directory rule. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**8. B.** Only this customer is affected, and may have used a wrong report in that hour. A direct message reaches the right person. (A) is right for a fault that many customers can feel. Here 59 of them would look for a problem that they don't have. (C) leaves the customer with a wrong report in their hands. (D) shows one customer's affairs to all the others. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Drills exist to find these gaps. (A) secrets belong in a store; the runbook says where access is kept; (B) less practice makes the real incident slower; (C) the time was lost to gaps the runbook can fix. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**9. B.** The shops get their closes on time, but nine in 100 are wrong, and no level shows it. (A) is right when shops wait too long. Here it adds pressure to a number that is already good. (C) measures the server, which is fine while totals are wrong. (D) can fall while more closes come back, because a quick close can be a wrong one. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Find the limits, set the promises, alert on them, then drill. (B) a drill before anything is set up has little to drill; (C) alerts before service levels don't know what to alert on; (D) the load test should shape the service levels. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**10. A.** Find the limits, set the promises, alert on them, then drill. (B) a drill before anything is set up has little to drill; (C) alerts before service levels don't know what to alert on; (D) it sets the alerts first, when nobody has said yet which symptoms matter. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -243,7 +269,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant suite passes, and the load test's made-up companies never saw each other's data
 - [ ] Defence 5 recorded and linked at the top of `NOTES.md`; a second AI reviewed the code without Claude's grades
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-35-done` and pushed

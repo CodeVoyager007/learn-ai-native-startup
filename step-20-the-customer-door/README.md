@@ -137,56 +137,74 @@ Challenge my role table: for each role, argue that it lets a real customer's sta
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 20` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-20.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup's API reads the company from a "company" field in each request body, then sets it with `set_config` for Neon's row-level security. Which change fixes the design? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 20` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Encrypt the company field, so a caller can't read or change it
-- **B.** Log the company field on every request, so any misuse can be found later
-- **C.** Take the company from the signed-in session or token, never from the body
-- **D.** Validate that the company field names a real company before using it in queries
+#### Case 1: Shea nuts from the villages
 
-**2.** A startup signs people in with Better Auth's organization plugin. Where should the code that works out who is calling and for which company live? *Choose one.*
+> Kpala Works, a startup in Tamale, Ghana, serves cooperatives that buy shea nuts from villages. Each cooperative is one company on the product. Village clerks write to the worker on WhatsApp: a photo of a delivery note and a few words. Each clerk's phone number is linked to that clerk. The worker handles a day's photos on the next morning at ten, when the price of the day is known.
+>
+> The product has a clerk role and three others. A viewer reads. A reviewer also approves payments. An owner can also invite people and change settings.
+>
+> In one cooperative the chair, Abiba, is an owner, but often can't be reached for weeks. The secretary, Yakubu, lets in new clerks every week and approves payments. Yakubu's phone gets a stock report each day at five in the morning. Abiba ordered it once, in the web app.
+>
+> **Constraints**
+>
+> 1. The name printed on a delivery note is only the owner of the truck, and cooperatives share trucks. A clerk's nuts always go to the clerk's own cooperative, which pays for them.
+> 2. By the cooperative's rules, a payment under 300 cedis needs nobody's approval.
+> 3. Most clerks write only once in two weeks.
+
+**1.** A linked clerk sends a photo, and the note names the neighbouring cooperative, which also uses the product. What should the worker do? *Choose one.*
+
+- **A.** Record nothing, and tell the clerk what is wrong
+- **B.** Record it for the clerk's own cooperative
+- **C.** Ask the clerk which cooperative to record it for
+- **D.** Record it for the neighbouring cooperative
+
+**2.** Which role should Yakubu get? *Choose one.*
+
+- **A.** Reviewer, while the startup invites the clerks
+- **B.** Owner, the same role that Abiba has
+- **C.** Reviewer, while Abiba invites the clerks
+- **D.** A new role that can invite, but not approve
+
+**3.** A delivery is worth 240 cedis, and its note is in order. Where does the go-ahead for the payment come from? *Choose one.*
+
+- **A.** From Yakubu, with a yes in the WhatsApp chat
+- **B.** From the clerk, with a one-time code from the app
+- **C.** From the cooperative's rules, as code reads them
+- **D.** From Yakubu, through a signed approval link
+
+**4.** A clerk's photo came in on Monday at 16:00. When the worker handles it, one number can't be read. How should the worker ask the clerk about it? *Choose one.*
+
+- **A.** With an approved template in the same chat
+- **B.** With its reply to the clerk's next photo
+- **C.** With a normal message in the same WhatsApp chat
+- **D.** With a message to Yakubu, who asks the clerk
+
+**5.** The job for the stock report starts, and nobody is signed in. Where should it take the company from? *Choose one.*
+
+- **A.** From the job that Abiba ordered in the web app
+- **B.** From the phone number that gets the report
+- **C.** From the last web session that Yakubu opened
+- **D.** From the name that stands at the top of the report
+
+#### Single questions
+
+**6.** A startup signs people in with Better Auth's organization plugin. Where should the code that works out who is calling and for which company live? *Choose one.*
 
 - **A.** In each tool, so each tool can decide how it identifies the company
 - **B.** In the Better Auth session callback, which adds the company to each token
 - **C.** In the database only, with no code checking the company before queries
 - **D.** In one tenant module, the first check on every door into the product
 
-**3.** A customer company, set up with Better Auth's organization plugin, has three roles: owner, reviewer and viewer. A viewer asks the worker to approve a close. What should happen? *Choose one.*
-
-- **A.** The worker approves, and an owner can undo it later if they disagree
-- **B.** The role check in code refuses it, whatever the model or the viewer says
-- **C.** The worker asks an owner by message to confirm, then approves for the viewer
-- **D.** The worker approves if the close total is below the viewer's usual limit
-
-**4.** Which TWO make good cross-tenant tests for a new customer door? *Choose two.*
+**7.** Which TWO make good cross-tenant tests for a new customer door? *Choose two.*
 
 - **A.** As Company A, request Company B's records by ID, and expect a refusal
 - **B.** As Company A, try to approve Company B's pending action, and expect a refusal
 - **C.** As an owner, invite a new member to Company A, and expect it to work
 - **D.** As Company A, read Company A's records, and expect them all
-
-**5.** A messaging channel links a phone number to one member after a one-time code. A message arrives from a linked number asking for another company's balance. Where does the company come from? *Choose one.*
-
-- **A.** From whichever company the model thinks the member most likely belongs to
-- **B.** From the company the member chose most recently in the web app
-- **C.** From the member the number is linked to, never from the message
-- **D.** From the company named in the message: the member typed it clearly
-
-**6.** A worker wants approvals over the messaging channel too. What does the academy's design allow? *Choose one.*
-
-- **A.** Approvals only by signed link, even when the request came by message
-- **B.** Approvals by the worker itself, when the amount is below a set limit
-- **C.** Approvals by replying "yes" to the worker's message; the number is linked
-- **D.** Approvals by replying with the one-time code sent when the number was linked
-
-**7.** A founder chooses Better Auth, a sign-in library that runs in their own Worker and keeps its tables in their own Neon database, with companies, roles and invitations. What does this buy them? *Choose one.*
-
-- **A.** Their customers get single sign-on with every identity provider without setup
-- **B.** Their customers can sign in to any other startup that uses the same library
-- **C.** They never have to think about security: the library handles all of it
-- **D.** They own the sign-in, its data and its cost, with companies and roles built in
 
 **8.** Exhibit: a request handler for the small API.
 
@@ -208,7 +226,7 @@ What does this code do right? *Choose one.*
 
 - **A.** The approval is queued until the owner decides whether to allow it
 - **B.** The approval is refused, because authority is re-checked when the action happens
-- **C.** The approval works if the amount is small, and is refused only if the amount is large
+- **C.** The approval works if the reviewer is still signed in, and is refused after they sign out
 - **D.** The approval works; the link was valid when it was sent
 
 **10.** Put these in order for a request to the customer door: (1) set the company for the Neon transaction with `set_config`; (2) verify the Better Auth session; (3) check the role for this action; (4) run the action. *Choose one.*
@@ -223,23 +241,23 @@ What does this code do right? *Choose one.*
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. C.** The company comes from the verified sign-in, so a caller can't choose another company. (A) the caller writes the body; encryption doesn't stop them choosing a value; (B) logging finds a leak after it happens; (D) a real company ID can still be someone else's. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**1. B.** The company comes from the clerk's linked number. The name on the note is only the owner of the truck, so nothing is wrong with this delivery (constraint 1). (A) is right when a note or a message asks for another company's records. This name says only whose truck it was. (C) lets the clerk choose the company by a chat message. The company comes from the link, never from a message. (D) lets a photo choose the company, so a clerk could write into another customer's stock. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**2. D.** One module means one place to get right and test. (A) scattered checks drift, and one wrong tool leaks; (B) the token can carry it, but something must still check membership and set the tenant on every request, in one place; (C) the database enforces it, but something must set it from the sign-in. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**2. B.** Yakubu does both jobs every week, inviting and approving, and only an owner can do both. Abiba can't be reached when a clerk has to be let in. As one person then holds both rights, Abiba should look at the log of both when back. (A) makes the startup decide who works for a customer. A cooperative's own people should let in its clerks. (C) gives Yakubu fewer rights, which is right when the chair is there every week. Here new clerks would wait for weeks. (D) leaves out the payments, which Yakubu approves while Abiba is away. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**3. B.** Roles are checked in code; the model's view doesn't grant rights. (A) an approval by the wrong person shouldn't happen at all; (C) the approval must be the owner's own act, through a signed link, not the viewer's; (D) viewers have no right to approve at any amount. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**3. C.** The rules ask for no approval under 300 cedis (constraint 2). The door checks the amount in code, makes the payment and keeps the evidence. (A) proves only that somebody has Yakubu's phone. A chat reply never counts as an approval, for any amount. (B) is how a number is linked to a member. A clerk has no right to approve payments. (D) is the way for amounts at or above the limit. Here it holds up a payment that the cooperative wants to go through. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [What you will build](#what-you-will-build)
 
-**4. A, B.** It tries to cross the wall and must fail. Writes and approvals must be walled off too. (C) it tests invitations, not the wall between companies; (D) reading your own data proves nothing about the wall. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**4. C.** The photo is handled on Tuesday at ten, 18 hours after it came. That is inside the 24-hour window, so the worker can still write freely. (A) is needed once the 24 hours are over. Here it adds a fixed text where a plain question is allowed. (B) may come two weeks later (constraint 3), and the delivery stays open until then. (D) moves the work to a person who never saw the note, while the clerk can still be asked directly. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**5. C.** The link decides the company and role, not what the message says. (A) the model never decides the company; (B) a web-app choice isn't the channel's link; the linked member decides company and role; (D) a message can name any company; it isn't authority. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**5. A.** Without a signed-in person, the company comes from the assignment. Abiba made it while signed in, so the company was checked at that moment. (B) is right for a message that comes in from a linked number. Here no message came, and the number is only where the report goes. (C) uses an old session for work that Yakubu didn't start. It fails when the session ends or Yakubu leaves. (D) is only text. A mistake in it would send one company's stock to another. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will learn](#what-you-will-learn)
 
-**6. A.** A signed link proves who approves; a chat message alone doesn't. (B) the worker approving itself defeats the approval; (C) a reply can come from whoever holds the phone, with no proof of intent; (D) the linking code proved the phone once; it isn't proof of intent for this action. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
+**6. D.** One module means one place to get right and test. (A) scattered checks drift, and one wrong tool leaks; (B) the token can carry it, but something must still check membership and set the tenant on every request, in one place; (C) the database enforces it, but something must set it from the sign-in. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** Owning sign-in keeps customers' identity data on the founder's accounts. (A) providers still need setting up per company; the gain is owning sign-in, its data and its cost; (B) each deployment is separate; (C) the library helps; the founder still owns the checks and their tests. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**7. A, B.** Both tests try to cross the wall between the companies, one with a read and one with an approval, and both must fail. (C) it tests invitations, not the wall between companies; (D) reading your own data proves nothing about the wall. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
 **8. C.** Company from the sign-in, role checked fresh, refuse by default. (A) it lets them act only in the session's own company; (B) the company comes from the session object, not from headers a caller could send; (D) it re-checks the database, which catches a role change. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**9. B.** Authority at run time: removal takes effect on the next action. (A) it should simply be refused, with a clear reason; (C) removal isn't graded by amount; (D) a removed person must not keep acting. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**9. B.** Authority at run time: removal takes effect on the next action. (A) it should simply be refused, with a clear reason; (C) an open session must not keep the rights of a removed person; (D) a removed person must not keep acting. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
 **10. D.** Verify who, check the role, set the company for the transaction, then act. (A) checking the role after the action is too late; (B) setting the company before verifying the sign-in uses an unverified value; (C) the role can't be checked before knowing who is calling. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
@@ -259,7 +277,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A WhatsApp (or other messaging) channel where a linked number acts only as its member, in that member's company and role, with tests for a bad signature, an unlinked number, a duplicate delivery and an approval attempted by chat reply
 - [ ] Tenant isolation: a document or request that names another company is refused, and a test proves it; a member of one company can't reach another's work through any route
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed

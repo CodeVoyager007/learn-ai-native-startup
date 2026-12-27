@@ -121,109 +121,129 @@ Look at our golden-set scores and our price per job with me. Which number would 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 6` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-06.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder improves their worker's prompt for two weeks, checking it each day against the same twenty cases, and the score climbs from 70 to 95 percent. A new customer's jobs score 72 percent. What most likely happened? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 6` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** The new customer's jobs use a different invoice layout, so the prompt needs their cases too
-- **B.** The prompt was tuned to the twenty cases; a held-out set the founder never looked at would have shown the real score
+#### Case 1: Which list is it for?
+
+> Fahad and Rashida's startup runs repairs for old apartment blocks in Karachi. Residents send messages, and since January a worker has put each one on a list: plumber, electrician, carpenter or painter. It also picks one of six fixed replies, which the residents' committee has approved word for word.
+>
+> Last year Rashida did both by hand. The 9,000 messages are kept, with the list and the fixed reply that she chose. Names and flat numbers are taken out. The messages are of every kind, in Urdu and English.
+>
+> Now the founders want a golden set of 50 cases, 10 of them held out, to compare two models by 28 May.
+>
+> **Constraints**
+>
+> 1. Rashida sees the worker's choice for each message before anyone goes out. When it is wrong, moving the message costs 20 rupees of work.
+> 2. A visit by the wrong worker costs 200 rupees.
+> 3. Rashida has no free hour before 1 June.
+> 4. Three new blocks join on 1 June. Most people there write in Sindhi.
+
+**1.** Where should the 50 cases and their right answers come from? *Choose one.*
+
+- **A.** This month's messages, on the lists after her corrections
+- **B.** Last year's messages, on the lists that Rashida chose
+- **C.** This month's messages, sorted by the stronger model
+- **D.** New messages, which Rashida now sorts for the set
+
+**2.** How should the eval check the replies to the residents? *Choose one.*
+
+- **A.** Rashida reads a sample of the replies each week
+- **B.** Code compares the reply with the right one
+- **C.** A judge marks them, tested on Rashida's own marks
+- **D.** A judge model marks each reply with a rubric
+
+**3.** The two models have run on the golden set.
+
+```text
+Model      Right list   Model cost for each message
+Stronger   98 percent   6 rupees
+Cheaper    90 percent   1 rupee
+```
+
+Which model costs less for each message, with the mistakes counted? *Choose one.*
+
+- **A.** The stronger one: 0.4 rupees, against 2 rupees
+- **B.** The stronger one: 10 rupees, against 21 rupees
+- **C.** The cheaper one: 3 rupees, against 6.4 rupees
+- **D.** The cheaper one: 1 rupee, against 6 rupees
+
+**4.** The cheaper model gets 38 of the 40 open cases right, but only 7 of the 10 held-out ones. What should Fahad do first? *Choose one.*
+
+- **A.** Give the job to a stronger model from now on
+- **B.** Study the three mistakes, and change the prompt
+- **C.** Run it on 100 more messages from last year
+- **D.** Ask Rashida if the three right answers are right
+
+**5.** In June, Rashida has time to add ten cases to the set. Which cases are needed most? *Choose one.*
+
+- **A.** Messages that are rude, or that threaten to complain
+- **B.** Messages in Sindhi, sorted with a person who reads it
+- **C.** Messages of the usual kinds, such as a dripping tap
+- **D.** Messages on two trades, such as water in a lamp
+
+#### Single questions
+
+**6.** A founder improves their worker's prompt for two weeks, checking it each day against the same twenty cases, and the score climbs from 70 to 95 percent. A new customer's jobs are of the same kinds, and score 72 percent. What most likely happened? *Choose one.*
+
+- **A.** The new customer needs a prompt of its own, because every company writes its jobs in another way
+- **B.** The prompt was tuned to the twenty cases, so the 95 percent was never its real score
 - **C.** The new customer's jobs are harder than average, so the score will settle back near 95 percent over time
 - **D.** The model provider quietly changed the model during the two weeks, which made the founder's tuned prompt work less well
 
-**2.** A worker extracts the invoice number, date and total from supplier invoices. Which checking approach is best? *Choose one.*
-
-- **A.** Check a random handful of invoices by eye each week; the fields are simple enough to spot errors at a glance
-- **B.** Ask the worker to rate its own confidence for each field, and treat any rating above 90 as correct
-- **C.** Use a model judge for all three fields: a judge can read invoices the same way that a person does
-- **D.** Check the three fields in code against known answers; use a judge only for what code can't check
-
-**3.** A worker drafts replies to customer complaints. Which TWO make its model judge trustworthy? *Choose two.*
+**7.** A worker drafts replies to customer complaints. Which TWO make its model judge trustworthy? *Choose two.*
 
 - **A.** The judge grades against a written rubric with clear criteria for a good reply
 - **B.** The judge returns only a score with no reasons, so its decisions are quick to read and easy to sort
 - **C.** A person grades a sample of replies too, and the founder checks how often the judge agrees with the person
 - **D.** The judge is the same model as the worker, so that it understands exactly what the worker was trying to say
 
-**4.** A golden set for a worker that categorizes bank transactions has twenty cases, all ordinary purchases. What is the main weakness? *Choose one.*
-
-- **A.** The cases should be written by the model rather than by the founder, so they are free of the founder's bias
-- **B.** It has no awkward or dangerous cases, such as refunds, transfers between accounts or personal spending
-- **C.** Twenty cases are too few for any useful measurement, so it should have at least five hundred cases
-- **D.** The set has expected answers for the categories but none for the worker's explanations
-
-**5.** Exhibit: results on the same 20-case golden set.
-
-| Model | Cases right | Cost per job |
-| --- | --- | --- |
-| Frontier | 19 | $0.040 |
-| Economy | 16 | $0.008 |
-
-Each wrong job costs $2.00 of a person's time to catch and fix. Which model costs less per job overall? *Choose one.*
-
-- **A.** The economy model: about $0.11 per job against about $0.14 for the frontier model
-- **B.** It can't be worked out; a golden set of twenty cases is too small to compare two models
-- **C.** The economy model: its cost per job is a fifth of the frontier model's cost
-- **D.** The frontier model: about $0.14 per job against about $0.41 for the economy model
-
-**6.** A worker's job uses four model calls. A founder wants the cost per job. Which approach is right? *Choose one.*
+**8.** A worker's job uses four model calls. A founder wants the cost per job. Which approach is right? *Choose one.*
 
 - **A.** Add up the input and output tokens of all four calls, each priced at its model's rates
 - **B.** Take the cost of the first call and multiply it by four; the calls in one job are about the same
 - **C.** Divide the month's whole model bill by the number of customers, which gives the cost of each job directly
 - **D.** Use the output tokens only: input tokens are cheap enough that they make little difference
 
-**7.** A founder's golden set scores 90 percent. The founder then changes the cases' expected answers wherever the worker's answer "seemed reasonable too". What is wrong? *Choose one.*
+**9.** A founder's golden set scores 90 percent. The founder then changes the cases' expected answers wherever the worker's answer "seemed reasonable too". What is wrong? *Choose one.*
 
 - **A.** The founder should have had a second person agree before each answer was changed
 - **B.** Nothing is wrong; a reasonable answer should count as correct, so the founder improved the set
 - **C.** Right answers are fixed before improving; changing them after seeing output makes the score meaningless
 - **D.** The set should be thrown away and rewritten by a different founder who hasn't seen the worker's answers
 
-**8.** Put these in the right order for comparing two models on a worker: (1) compare quality and cost per job together; (2) fix the golden set and its right answers; (3) run both models on the same cases; (4) record each run's tokens and cost. *Choose one.*
+**10.** A founder's worker got all 15 open cases right, and 4 of the 5 held-out ones. The founder had worked with the open cases for two weeks. An investor asks how good the worker is, and wants one sentence today. Which sentence is best? *Choose one.*
 
-- **A.** 3, 2, 4, 1
-- **B.** 2, 4, 3, 1
-- **C.** 3, 4, 2, 1
-- **D.** 2, 3, 4, 1
-
-**9.** An investor asks a founder how good their worker is. Which answer shows the most evidence? *Choose one.*
-
-- **A.** "It scored 97 percent on a public benchmark, which puts it in the top tier of AI systems available today"
-- **B.** "It is right almost all of the time, and our early users have told us that it saves them a great many hours every week"
-- **C.** "On 40 held-out cases fixed with our expert, it is right 36 times, at $0.02 a job; here are the cases it misses"
-- **D.** "It uses the most capable model on the market today, so its answers are as good as any worker can give"
-
-**10.** A worker's judge model costs more per check than the worker costs per job. How should the founder keep evaluation affordable? *Choose one.*
-
-- **A.** Check everything code can check first, and send only the remaining cases to the judge
-- **B.** Run the judge on every case, but only once a month, so the cost is spread over fewer runs
-- **C.** Judge a random 10 percent of jobs, and assume the rest score the same as the sample
-- **D.** Ask the worker to grade its own output, which costs nothing extra per job
+- **A.** "It is right in 95 percent of our 20 test cases."
+- **B.** "It is right in 80 percent of the work it gets."
+- **C.** "It is right in every case that we worked on."
+- **D.** "It got 4 of 5 new cases right, and we need more."
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Improving against the same cases every day fits the prompt to them; held-out cases keep the score honest. (A) possible, but a climb from 70 to 95 on the same twenty cases is the classic sign of tuning to them; held-out cases show it; (C) possible, but the pattern is the classic sign of tuning to the test set; (D) nothing points to a model change; the method explains the drop. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**1. B.** Rashida's own judgment is already there for last year, and she made it before the worker existed. It costs no new hour. (A) are close to real work, but Rashida saw the worker's choice first. A wrong choice that looks fine may have stayed. (C) measures how well the other model agrees with it, and not who is right. (D) is the usual way to start a golden set, but she has no free hour before the comparison (constraint 3). *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**2. D.** Exact fields can be checked exactly and cheaply in code; a judge is for qualities code can't measure. (A) spot checks by eye see what you hope to see and miss rare errors; (B) a model's confidence isn't a check against the right answer; (C) a judge adds cost and its own errors where an exact comparison works. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**2. B.** The reply is one of six fixed texts, so each case has one exact right answer. Code checks that without mistakes and almost for free. (A) sees only some of the replies, and takes time that she doesn't have. (C) is a careful way to use a judge, but this job needs none. (D) is the tool for replies that the worker writes freely. Here it adds cost, and mistakes of its own. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**3. A, C.** A rubric turns "good" into criteria the judge applies the same way each time. Checking the judge against a person's grades shows whether the judge can be trusted. (B) without reasons, nobody can check why the judge passed or failed a reply; (D) a model grading its own kind of output shares its blind spots. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**3. C.** Rashida catches each mistake before a visit, so it costs 20 rupees. Cheaper: 1 + 0.10 x 20 = 3. Stronger: 6 + 0.02 x 20 = 6.4. (A) counts the mistakes, but leaves out what the models cost. (B) counts 200 rupees for each mistake. That is the price of a wrong visit, and Rashida stops those. (D) names the right model, but leaves the mistakes out. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Why this technology for a startup: evaluation and cost per job](#why-this-technology-for-a-startup-evaluation-and-cost-per-job)
 
-**4. B.** A useful golden set covers the common, the awkward and the dangerous; ordinary cases alone hide where the worker fails. (A) model-written answers aren't the right answers; the expert's judgment is; (C) size matters, but twenty well-chosen cases beat five hundred ordinary ones; (D) the category is what customers rely on; the missing awkward and dangerous cases are the weakness. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**4. C.** Ten cases are few, so 7 of 10 may be bad luck. Thousands of messages with Rashida's answers are left, and Fahad learns the real score without using up the ten. (A) costs more for every message, before anyone knows whether the present one is really that weak. (B) is a good step for mistakes in open cases. Here the ten would no longer be held out, for a lesson from only three. (D) makes sense when the answers are in doubt. These are Rashida's own from last year, and she has no free hour (constraint 3). *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**5. D.** Frontier: $0.040 + (1/20 × $2.00) = $0.14. Economy: $0.008 + (4/20 × $2.00) = $0.408. (A) this counts one wrong economy job instead of four; 4/20 × $2.00 is $0.40; (B) twenty cases give a rough comparison; the numbers are enough to decide here; (C) this ignores the cost of the extra wrong jobs, which dominates here. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**5. B.** Most messages from the new blocks will be in Sindhi (constraint 4), and the set has none. Its score says nothing about them. (A) test the tone more than the list, and last year's messages have them too. (C) should be the biggest part of a set, but last year's messages have plenty of them. (D) are good awkward cases, but last year's messages are of every kind, so the set can already hold them. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [What you will learn](#what-you-will-learn)
 
-**6. A.** The cost per job is the sum over every call in the job, input and output, at each model's prices. (B) later calls usually carry more context, so they cost more than the first; (C) per customer is not per job, and the bill mixes in tests and failures; (D) input often dominates in loops that resend the conversation. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**6. B.** Improving against the same cases every day fits the prompt to them; held-out cases keep the score honest. (A) possible for one customer, but the jobs are of the same kinds, and a climb from 70 to 95 on the same twenty cases is the classic sign of tuning to them; held-out cases show it; (C) nothing says that the jobs are harder, and a score doesn't rise by waiting; (D) nothing points to a model change; the method explains the drop. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** A golden set measures the worker against answers decided in advance; editing answers to match the output measures nothing. (A) a second opinion doesn't fix the timing; answers changed after seeing the output still measure nothing; (B) accepting reasonable answers is done by agreeing a rubric beforehand, not by editing answers after; (D) a fresh writer helps, but the fix is answers fixed in advance and agreed with the expert. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**7. A, C.** A rubric turns "good" into criteria the judge applies the same way each time. Checking the judge against a person's grades shows whether the judge can be trusted. (B) without reasons, nobody can check why the judge passed or failed a reply; (D) a model grading its own kind of output shares its blind spots. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**8. D.** Fix the set first, run both models on it, record their tokens and cost, then compare quality and cost together. (A) running the models before the answers are fixed lets the answers drift toward the outputs; (B) tokens and cost come from runs, so they can't be recorded before the runs; (C) fixing the answers after seeing both models' output is the bias the set exists to avoid. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**8. A.** The cost per job is the sum over every call in the job, input and output, at each model's prices. (B) later calls usually carry more context, so they cost more than the first; (C) per customer is not per job, and the bill mixes in tests and failures; (D) input often dominates in loops that resend the conversation. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**9. C.** A held-out score, its cost and the known failures is evidence a stranger can check. (A) a public benchmark isn't this company's work; (B) "almost all" isn't a measure, and users' praise isn't a test; (D) model choice isn't a measure of this worker's quality on this work. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**9. C.** A golden set measures the worker against answers decided in advance; editing answers to match the output measures nothing. (A) a second opinion doesn't fix the timing; answers changed after seeing the output still measure nothing; (B) accepting reasonable answers is done by agreeing a rubric beforehand, not by editing answers after; (D) a fresh writer helps, but the fix is answers fixed in advance and agreed with the expert. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Code checks are cheap and exact; reserving the judge for what code can't check keeps evals affordable. (B) a monthly run lets a month of bad work through, and still pays the judge for cases code could check; (C) sampling helps, but it still spends the judge on cases code could check exactly; (D) a model grading its own output shares its blind spots, and the extra call still costs tokens. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**10. D.** Only the held-out cases say how the worker does on new work, and five are too few for a percentage. The sentence gives both facts. (A) adds the 15 cases that the founder tuned the worker to, so the number looks better than it is. (B) turns five cases into a promise about all of the work. (C) is true, but an investor asks about new work, and these cases were used to improve the worker. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -240,7 +260,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `NOTES.md` says which model you would choose for this job, and why
 - [ ] Defence 1 recorded and linked at the top of `NOTES.md`; a second AI reviewed the work without Claude's grades
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** any decision this step asked of you is in `venture/docs/decision-log.md`, with the options you weighed and who decided it, and the main one is yours
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-06-done` and pushed

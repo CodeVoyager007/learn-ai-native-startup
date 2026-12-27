@@ -105,44 +105,76 @@ Debrief this batch of interviews with me as a co-founder who wasn't there, from 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 12` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-12.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** After eight interviews, a founder remembers the owner who said "I'd pay for that tomorrow" and forgets the three who shrugged. What practice counters this? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 12` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Recording every interview on video and keeping the videos in the repository
-- **B.** Doing all the interviews in one week, so the founder's memory of each one is still fresh
-- **C.** Writing a debrief the same day and a synthesis with evidence for and against side by side
-- **D.** Asking a co-founder to sit in on each interview and give their own reading afterwards
+#### Case 1: Late payments at the cold stores
 
-**2.** A founder has only six real interviews after a month and a deadline next week. A friend suggests "filling in" four more from what people in that industry usually say. What does the academy say? *Choose one.*
+> Tahmina and Rafi plan an AI Worker for cold stores that keep farmers' potatoes. It calls the farmers about unpaid fees. They have three riskiest assumptions. First, at least one fee in ten comes a month late. Second, the calls to farmers take a store six hours a month. Third, farmers pay soon after a call.
+>
+> Tahmina held the first five interviews, and asked how last season's fees came in. In all five stories, more than one fee in ten was over a month late, and the calls took more than six hours a month. Nobody spoke about what the farmers did after a call. INT-02 is the owner of a store, and INT-04 is the accountant of the same store.
+>
+> Rafi then held five more. To save time, Rafi asked, "Are late payments a problem for you?" Four said, "No, all is fine," and Rafi went on to the next question. In Bogura, owners don't like to talk about money problems.
+>
+> **Constraints**
+>
+> 1. All the stores have 100 to 200 farmers and work in the same way.
+> 2. The message to each owner said, "We are not selling anything."
+> 3. The consent script says, "You can take back what you told us within seven days."
 
-- **A.** It is acceptable if the four are based on real conversations the founder overheard elsewhere
-- **B.** Never invent one: fabricated evidence fails the step outright; submit six and explain in the notes
-- **C.** It is acceptable if the invented interviews are marked as estimates in the tracker
-- **D.** It is acceptable if an AI writes the four from the six real ones, as variations on them
+**1.** After the first five interviews, Claude is asked which question the guide needs most for the next five. Which one is it? *Choose one.*
 
-**3.** Which TWO belong in a same-day debrief? *Choose two.*
+- **A.** "What happened after your last call to a farmer?"
+- **B.** "How much do you pay for help with the fees today?"
+- **C.** "How many of last month's fees came late?"
+- **D.** "How many hours did you spend on calls last month?"
+
+**2.** How should the first synthesis report the evidence for the first assumption? *Choose one.*
+
+- **A.** Four stores support it, and one of them was heard twice
+- **B.** Five stores support it, and there is nothing against it
+- **C.** Three stores support it, and two interviews don't count
+- **D.** Five interviews support it, and no more are needed for it
+
+**3.** Tahmina compares the two halves. What should they do about the first assumption? *Choose one.*
+
+- **A.** Treat Rafi's five as a segment without this problem
+- **B.** Report it as mixed, with six for it and four against it
+- **C.** Ask Rafi's five again, for the story of last season's fees
+- **D.** Leave out Rafi's five, and report Tahmina's five only
+
+**4.** At the end of INT-09, the owner put 5,000 taka on the table and asked to be the first customer. Rafi left the money there, and wrote the offer down. How should the second synthesis use it? *Choose one.*
+
+- **A.** As a sign that the four polite owners do have late payments
+- **B.** As a new point, which supports none of the three assumptions
+- **C.** As a compliment, which belongs in the notes and in no list
+- **D.** As strong evidence for the first assumption, since money was offered
+
+**5.** Five days after INT-03, the person writes, "Please don't use what I said about our fees." Tahmina takes the answer out of the notes. What should the first synthesis now say about the first assumption? *Choose one.*
+
+- **A.** Four stores support it, and one answer was withdrawn
+- **B.** Three stores support it, and one answer was withdrawn
+- **C.** Three stores support it, and four were interviewed
+- **D.** Four stores support it, and INT-03 names no person
+
+#### Single questions
+
+**6.** Which TWO belong in a same-day debrief? *Choose two.*
 
 - **A.** What confirmed the hypothesis and what challenged it, with the person's words
 - **B.** The person's name and contact details, so the founder can send a thank-you note
 - **C.** The founder's guess at which outcome the person would pay for, and roughly how much
 - **D.** What surprised the founder, including anything that changes who has the problem
 
-**4.** A synthesis after ten interviews shows seven confirmed the problem, but the three who didn't all run shops with more than five outlets. What is the most useful reading? *Choose one.*
-
-- **A.** Large shops have the problem too but hide it, so they should be asked more pointed questions
-- **B.** The hypothesis holds; seven of ten clears the bar, so the three can be noted and set aside
-- **C.** The problem may belong to a segment, small shops, and the target profile should narrow to them
-- **D.** The founder should interview ten more large shops to prove those three were wrong
-
-**5.** A founder asks their coding agent whether the imbalance in their synthesis reflects the data or the founder's hopes. What should the agent be given? *Choose one.*
+**7.** A founder asks their coding agent whether the imbalance in their synthesis reflects the data or the founder's hopes. What should the agent be given? *Choose one.*
 
 - **A.** The anonymized debriefs and the synthesis, with an instruction to check each claim
 - **B.** Only the synthesis, so the agent judges the writing without being swayed by details
 - **C.** The founder's pitch deck, so the agent understands what the founder hopes to prove
 - **D.** The interview recordings with names, so the agent can hear each person's tone and judge for itself
 
-**6.** Exhibit: one row from a synthesis.
+**8.** Exhibit: one row from a synthesis.
 
 | Claim | Evidence for | Evidence against |
 | --- | --- | --- |
@@ -155,58 +187,44 @@ What is the best next step for this claim? *Choose one.*
 - **C.** Move I-03 to a footnote; one interview is outweighed by four in support
 - **D.** Mark the claim as supported, and revisit it if more owners say the same as I-03
 
-**7.** A founder takes notes during interviews. Which note is most useful later? *Choose one.*
+**9.** A founder tests this assumption: "Small hotels lose bookings because they answer emails too late." After an interview, there is time to write down only one line before the next one starts. Which line is most useful? *Choose one.*
 
-- **A.** "Typical owner with the usual bookkeeping problems that everyone mentions in these talks"
-- **B.** "Would probably buy if the price is right, maybe around fifty dollars a month or so"
-- **C.** "She was very positive about the idea and seemed excited to try something new"
-- **D.** "Close took 3 evenings last month; missing invoice found on the 12th; paid $90 for a fix"
+- **A.** "The owner spends three hours a week on emails, mostly on Sundays"
+- **B.** "Two guests booked elsewhere last week, after waiting a day for a reply"
+- **C.** "The owner paid $900 for a booking system, and stopped using it in May"
+- **D.** "The owner says that fast replies are the most important thing in a hotel"
 
-**8.** A founder plans to hold ten interviews. People's calendars mean they will take five weeks. What should the founder do meanwhile? *Choose one.*
+**10.** An investor asks a founder for proof that ten interviews took place. The consent script said, "My raw notes stay with me. Others see only short notes, without your name or your firm." The investor offers to keep everything secret. What should the founder do? *Choose one.*
 
-- **A.** Debrief each as it happens, synthesize after five, and start the next step's reading
-- **B.** Start building the core interaction now, so it is ready on the day the interviews finish
-- **C.** Pass the Idea gate now, using the first three interviews, to keep the project on schedule
-- **D.** Replace the remaining interviews with an online survey, which can be finished in a day
-
-**9.** A grader asks to see the raw notes and consent of one interview. What does the academy expect the founder to do? *Choose one.*
-
-- **A.** Refuse unless the grader signs a confidentiality agreement covering the notes
-- **B.** Show them privately to the grader, without putting them in the repository
-- **C.** Show an AI summary of the notes instead: a summary hides personal details
-- **D.** Commit the raw notes to the repository, so the grader can read them there
-
-**10.** Put these in the right order for one interview: (1) write the same-day debrief; (2) ask for consent; (3) ask about the last time the problem happened, and probe; (4) update the anonymized tracker. *Choose one.*
-
-- **A.** 2, 3, 4, 1
-- **B.** 3, 2, 1, 4
-- **C.** 2, 3, 1, 4
-- **D.** 2, 1, 3, 4
+- **A.** Show the raw notes on a call, and send no copy of them
+- **B.** Send the raw notes, with all the names blacked out
+- **C.** Show the anonymized notes, and ask two people to confirm
+- **D.** Show only the number of interviews, and explain that all the rest is private
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. C.** Same-day debriefs and balanced syntheses stop memory from keeping only the hopeful parts. (A) recordings with faces are personal data and don't belong in the repository; (B) speed helps a little, but without written evidence the bias remains; (D) a second listener helps, but memory still fades toward hope unless the evidence for and against is written down the same day. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**1. A.** The first two assumptions have support from everyone so far. The third has none, because nobody has spoken about what farmers do after a call. (B) shows how much the problem matters to a buyer, but it doesn't test any of the three assumptions. (C) tests the first assumption once more, and leaves the third without any evidence. (D) is a good question about the past, but five people have already counted these hours. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Step 11, Testing targets](../step-11-plan-customer-discovery/#testing-targets)
 
-**2. B.** Honest evidence passes; invented evidence fails, whatever the result. (A) without consent and the target profile, they aren't interviews; (C) marked or not, invented interviews aren't evidence; (D) variations on real interviews are still invented; an AI's guess isn't a person's experience. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**2. A.** The assumption is about the fees of a store. INT-02 and INT-04 describe the same fees, so they are one store with two voices. (B) counts one store twice, and makes the support look wider than it is. (C) throws away a store with a true story. Two people from one store still make one good source. (D) is true about the number of talks, but it hides the double store, and five talks are too few to stop. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**3. A, D.** A debrief records confirmed, challenged and surprised, with evidence. Surprises are often the most valuable signal. (B) personal details stay out of the repository; (C) a guess about the future isn't evidence; what the person spends today belongs in the notes. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**3. C.** Rafi's question invited a polite no, and nobody was asked about a real fee. So the four answers don't show if fees came late or not. (A) is worth a look when the groups differ. These stores have the same size and work in the same way (constraint 1). (B) gives both lists the same weight, and that is right when both halves were asked in the same way. (D) hides four answers that don't fit, and the reader of the synthesis would never know. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will learn](#what-you-will-learn)
 
-**4. C.** Different answers from a group within the profile point to a segment. (A) pushing people toward the answer biases the evidence; read the split as a possible segment; (B) setting them aside loses the pattern; all three share a trait that may mark where the problem stops; (D) seeking evidence against the three is the bias the synthesis guards against. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**4. B.** The three assumptions are about late fees, hours of calls, and what farmers do after a call. The offer is a real act, but it says something about paying for help, which none of them covers. (A) reads one owner's wish into four other stores. Only their own fees can show that. (C) is right for kind words. This owner offered money, although the message promised that nothing would be sold (constraint 2). (D) is right when the assumption is that stores would pay for this. Here the first one is about the fees of farmers. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**5. A.** The check works only if the agent compares the synthesis with the underlying debriefs. (B) without the debriefs, the agent can't tell what was left out; (C) the hopes are what the check is meant to separate from the data; (D) personal data shouldn't go to the agent, and debriefs are enough. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**5. B.** The first five talks covered four stores, because INT-02 and INT-04 are from the same one. The person may take the answer back (constraint 3), so three stores are left, and the reader should know why. (A) takes one from five talks. But the talks covered only four stores. (C) leaves the reader to think that the fourth store spoke against the assumption. (D) still counts the answer. Leaving out the name is not the same as taking it back. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Step 11, What you will build](../step-11-plan-customer-discovery/#what-you-will-build)
 
-**6. B.** The evidence against points to a group where the problem looks different. (A) re-asking to get a different answer biases the evidence; (C) one honest counterexample can reveal a segment; (D) four supporters don't settle it, and waiting ignores what I-03 already shows: a possible segment. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**6. A, D.** A debrief records confirmed, challenged and surprised, with evidence. Surprises are often the most valuable signal. (B) personal details stay out of the repository; (C) a guess about the future isn't evidence; what the person spends today belongs in the notes. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** Specific events, times and money are evidence that can be compared across interviews. (A) "usual problems" records nothing that can be checked; (B) a guess about the future isn't evidence; (C) impressions of mood aren't evidence about the problem. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**7. A.** The check works only if the agent compares the synthesis with the underlying debriefs. (B) without the debriefs, the agent can't tell what was left out; (C) the hopes are what the check is meant to separate from the data; (D) personal data shouldn't go to the agent, and debriefs are enough. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**8. A.** Building and reading can continue while waiting, but the gate waits for the evidence. (B) building before the evidence is in is the trap the stage warns about; (C) a gate isn't passed until its evidence is in; (D) a survey of opinions doesn't replace stories about the past. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**8. B.** The evidence against points to a group where the problem looks different. (A) re-asking to get a different answer biases the evidence; (C) one honest counterexample can reveal a segment; (D) four supporters don't settle it, and waiting ignores what I-03 already shows: a possible segment. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**9. B.** Real evidence can be shown privately; personal details never go in the repository. (A) private review is how honesty is checked; a formal agreement isn't what the academy asks for; (C) a summary isn't the raw evidence the grader asked for; (D) raw notes with personal details stay out of the repository. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**9. B.** It is a real event that links late replies to lost bookings, and that is what the assumption says. (A) is a fact too, and it helps when the assumption is about the owner's time. (C) shows what the owner has tried and paid, which matters for a price. It says nothing about lost bookings. (D) is an opinion that fits the assumption, but nothing happened in it. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Consent first, then the conversation, then the debrief the same day, then the tracker. (A) updating the tracker first is harmless, but the debrief should come while memory is fresh; (B) consent must come before the conversation, not after it starts; (D) a debrief before the conversation has nothing to record. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The anonymized notes are what the people agreed to, and two of them can choose to confirm that the talks were real. (A) is right when the script said that a reviewer may see the notes. Here the founder promised that they stay with them. (B) breaks the same promise, and other details in raw notes can still show who spoke. (D) protects more than anyone asked for, and gives the investor no evidence. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -222,7 +240,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The tracker matches the interview files, and holds no personal details
 - [ ] Every interview is real: you can show a grader one interview's consent and raw notes privately if asked (invented interviews fail the step)
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-12-done` and pushed

@@ -46,7 +46,7 @@ Missed: 4 (Domain 2, 2.4, re-read Key concepts), 9 (Domain 5, 5.3, re-read Key c
 
 **Why the route and the hours?** The hours in each step are estimates, and the [semester edition](semester-edition.md) is being piloted. Your hours in class, at home and with real people, on your route, tell us which steps are too long.
 
-**Why the `Practice:` lines?** [Step 52](../step-52-know-the-exam/README.md) gathers your practice scores, and the domain and objective of each miss, from every step's notes. The [practice-questions skill](practice-questions.md) gives you both lines at the end of a step's questions. The score is never graded; the record of what you re-read is checked.
+**Why the `Practice:` lines?** [Step 52](../step-52-know-the-exam/README.md) gathers your practice scores, and the domain and objective of each miss, from every step's notes. The [step's practice page](https://panaversity.github.io/learn-ai-native-startup/practice/) and the [practice-questions skill](practice-questions.md) both give you these lines at the end of a step's questions. The score is never graded; the record of what you re-read is checked.
 
 **Who decided?** Not here: the step's main decision goes in the decision log, with **Who decided**: *Me*, *Rail*, *Default I kept* or *My AI's suggestion I accepted*. A change of mind is a new dated row, never a rewrite ([How every class works](student-guide.md#how-every-class-works)).
 

@@ -145,51 +145,93 @@ Argue against one choice in my platform-policy.md (which model may see which dat
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 29` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-29.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup runs twelve Pi Durable workers for thirty companies, all calling models through AI Gateway. What does a control plane give it? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 29` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** One model chosen automatically for every worker, so all twelve behave the same
-- **B.** A registry of workers with versioned definitions, assignments and usage charged to each
-- **C.** A chat interface customers use to talk to all twelve workers from one place
-- **D.** An hourly backup of every company's data, kept separately for each of the thirty
+#### Case 1: Sixty roofing firms
 
-**2.** A model router, sending every call through Cloudflare AI Gateway, must never send medical records to a model that may not see them. What does the router check? *Choose one.*
+> Dachwart, a startup in Erfurt, runs three AI workers for 60 roofing firms. The mail worker sorts emails from the firms' customers, with their names and addresses. The quote worker drafts a price for a roof. The plan worker sets the crew's days, and one plan runs for up to three weeks.
+>
+> A new version of the plan worker is ready. It reads the public weather service and stops work on a roof when a storm is forecast. The present version doesn't look at the wind. Forty plans are running on it. The days that are left in a plan can be planned again in minutes.
+>
+> A roofer takes the finished quote to the customer's home, and both sign it there on paper.
+>
+> **Constraints**
+>
+> 1. The contracts allow customers' names and addresses only on models that run in the EU. A model needs a score of 0.90 or more for its task.
+> 2. A firm's price list has 900 lines in no order and without headings. Any line may matter for any roof, and one missing fee can cost the firm its profit.
+> 3. The firms' planning software runs on a computer in their office. It can call other systems, but nothing from outside can reach it.
 
-- **A.** Which model is cheapest at the moment the request arrives, within the quality bar
-- **B.** Whether the primary model is up, falling back to any available model if it is not
-- **C.** Each request's data class against the models allowed to see it, fallbacks included
-- **D.** The customer's chat history, to judge from the words how sensitive the request is
+**1.** The router needs a model for sorting the storm warnings, and one for the hours when the first is down.
 
-**3.** A worker definition changes its tools. What does the platform keep? *Choose one.*
+```text
+model   runs in   score for sorting   price for 1,000 warnings
+A       EU        0.97                $4.00
+B       EU        0.93                $1.20
+C       US        0.96                $0.90
+D       EU        0.86                $0.40
+```
 
-- **A.** Nothing; the code in the repository is the only record
-- **B.** A note in the deploy log of which tools were added or removed
-- **C.** Only the newest version, so the registry stays small
-- **D.** The previous version, so assignments know which version ran
+What should the router use? *Choose one.*
 
-**4.** Where must a worker's role contract be enforced? *Choose one.*
+- **A.** B, and A when B is down
+- **B.** C, and B when C is down
+- **C.** D, and A when D is down
+- **D.** B, and C when B is down
 
-- **A.** In code, on every tool call and workflow start
-- **B.** In AI Gateway, which blocks model calls that break a role's rules
-- **C.** In the worker's instructions, which the model reads first
-- **D.** In a nightly job that reviews each worker's calls against its role
+**2.** The team releases the storm rule today. What should happen to the forty plans? *Choose one.*
 
-**5.** A founder trials an open-weight model on Workers AI against the frontier model on the same golden set. What decides which to use? *Choose one.*
+- **A.** Let them finish, and tell the firms to watch the weather
+- **B.** Let them finish on the version that they started with
+- **C.** Change the old version, so that they get the new rule too
+- **D.** Suspend them, and plan the days left on the new version
 
-- **A.** Which model scores higher on the golden set, whatever the cost
-- **B.** Cost per successful job on this work
-- **C.** Price per million tokens alone
-- **D.** Which model has the longer support window from its provider
+**3.** The team writes the quote worker's role contract. What should it allow? *Choose one.*
 
-**6.** A startup opens a public API beside its connector. Which TWO keep it consistent and safe? *Choose two.*
+- **A.** A tool that sends quotes, and an instruction to ask before
+- **B.** A tool that sends a quote, after a roofer's yes each time
+- **C.** A tool that sends small quotes alone, and asks for large ones
+- **D.** A tool that drafts a quote, and no tool that sends one
+
+**4.** The firms want each day's plan in their own planning software, without any typing. How should it get there? *Choose one.*
+
+- **A.** The software asks the API every morning, with its firm's key
+- **B.** Dachwart writes each plan into the software's database
+- **C.** Dachwart sends a signed webhook each time that a plan changes
+- **D.** The software asks the API every morning, with one key for all firms
+
+**5.** With the price list in it, each call of the quote worker goes over its token budget. What should the context planner load? *Choose one.*
+
+- **A.** The full list, on a model with a larger budget
+- **B.** A summary of the list, which is made every night
+- **C.** The lines that match this roof, in the present budget
+- **D.** The 200 lines that the firm's last quotes used most
+
+#### Single questions
+
+**6.** A clinic's policy allows two models to read patients' letters. Both are down for about an hour. A third model is up, scores just as well, and isn't on the clinic's list. Sixty letters wait to be sorted, and the clinic reads them tomorrow morning. What should the router do? *Choose one.*
+
+- **A.** Send the letters to the third model, for this hour only
+- **B.** Let a small model remove the names, and use the third model
+- **C.** Send only the short letters to the third model
+- **D.** Keep the letters in the queue, and report the delay
+
+**7.** A support worker may answer questions, and may not refund. Its role contract is checked on each tool call. On Tuesday the worker started the Workflow `close_ticket` with "refund: yes", and the Workflow paid. No tool was called. What closes this gap? *Choose one.*
+
+- **A.** The same check, also at each start of a Workflow
+- **B.** A clear sentence about refunds in the worker's instructions
+- **C.** A rule in AI Gateway, which stops calls about refunds
+- **D.** A report each night, which lists the refunds of the day
+
+**8.** A startup opens a public API beside its connector. Which TWO keep it consistent and safe? *Choose two.*
 
 - **A.** It calls the same tool layer as the connector
 - **B.** It has its own copy of the business logic, tuned for developers
 - **C.** It accepts the company ID as a parameter on each request
 - **D.** Each company has its own revocable key, stored only as a hash
 
-**7.** Exhibit: open-weight model trial on 100 held-out cases.
+**9.** Exhibit: open-weight model trial on 100 held-out cases.
 
 | Model | Right | Cost per job | Review per wrong job |
 | --- | --- | --- | --- |
@@ -203,60 +245,46 @@ Which costs less per job, including review of wrong jobs? *Choose one.*
 - **C.** The frontier model: about $0.14 per job against about $0.16 for the open-weight model
 - **D.** The open-weight model: about $0.10 per job against about $0.14 for the frontier model
 
-**8.** A public API on the startup's Worker sends events to customers' systems. How should it prove an event came from the startup? *Choose one.*
+**10.** A startup sends webhooks to customers' systems. One customer booked the same invoice twice. The log shows that the event was sent at 10:00, that no answer came for 30 seconds, and that it was sent again. Both signatures were valid. What should the startup change? *Choose one.*
 
-- **A.** Send events from a fixed IP address the customer can allow-list
-- **B.** Send events over HTTPS, so they can't be altered on the way
-- **C.** Include a fixed secret token in each event's header
-- **D.** Sign each webhook, so the receiver can verify it
+- **A.** Send each event once only, and never repeat it
+- **B.** Sign the second try with another key than the first
+- **C.** Give each event an ID that stays the same each time
+- **D.** Wait for five minutes before an event is sent again
 
-**9.** Why does the platform route models by activity? *Choose one.*
-
-- **A.** Each activity needs different capability, so it gets the cheapest model that qualifies
-- **B.** So customers can pick a different model for each message they send to a worker
-- **C.** So the founder can drop quality checks; each model suits its activity by design
-- **D.** So every activity uses the single strongest model, keeping quality the same everywhere
-
-**10.** Put these in order for adding a worker to the platform: (1) route assignments to it; (2) register its versioned definition; (3) charge its usage to each company; (4) check its role contract on every call. *Choose one.*
+**11.** Put these in order for adding a worker to the platform: (1) route assignments to it; (2) register its versioned definition; (3) charge its usage to each company; (4) check its role contract on every call. *Choose one.*
 
 - **A.** 1, 2, 4, 3
 - **B.** 2, 4, 1, 3
 - **C.** 2, 1, 3, 4
 - **D.** 3, 2, 4, 1
 
-**11.** A platform assembles context for each assignment. One worker's prompts have grown to include every rule, every past job and the whole customer file. What does the academy's design do? *Choose one.*
-
-- **A.** Plans context per assignment: the rules and records it needs, within a token budget
-- **B.** Moves to a model with a larger window, so all of the context still fits every time
-- **C.** Caches the whole prompt, so the repeated context costs less on every later call
-- **D.** Lets the worker decide each turn which records to load, with no set limit on size
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. B.** The control plane registers, routes and charges workers. (A) routing is one part; the plane's job is registry, versions, assignment and usage; (C) that is a face, not the control plane behind it; (D) backups matter but aren't what a control plane gives. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**1. B.** Public warnings hold no names or addresses, so the rule about the EU doesn't cover them (constraint 1). C is the cheapest model with 0.90 or more, and B is the next one. (A) is right for the customers' emails, which must stay on models in the EU. Here it pays more in every hour, and protects nothing. (C) starts with the cheapest model, but D scores below 0.90. (D) uses the two right models in the wrong order. B costs more than C all day. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [What you will build](#what-you-will-build)
 
-**2. C.** Routing by data class keeps data where it may go. (A) cost comes after the data rule, never before it; (B) a fallback must obey the same data rule; (D) guessing from words is not a rule; the data class decides. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**2. D.** The old version would keep crews on a roof in a storm, for up to three weeks. Planning the rest again takes minutes. (A) leaves safety to a message, although the product already has the rule. (B) is the usual rule, because a plan shouldn't change its behaviour halfway. Here the old behaviour is a danger to people. (C) breaks the record. Nobody could say later which rules a plan had followed before today. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [What you will build](#what-you-will-build)
 
-**3. D.** Versioned definitions make changes traceable and reversible. (A) the platform records which version each assignment used; (B) a log line doesn't let assignments say which version ran, or roll back; (C) without versions nobody knows what ran. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**3. D.** The roofer takes the quote to the customer, and they sign it on paper. The worker's job ends with the draft, so it needs no way to send. (A) puts the limit into words for the model. A role contract is checked in code. (B) is a good design when quotes leave through the product. Here nobody needs this door, and each extra tool can be misused. (C) saves time for small jobs in other trades. No quote is sent here, large or small. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**4. A.** Role contracts are checked in code, never left to the model. (B) the gateway sees model calls, not tool calls and workflow starts; (C) instructions ask; code enforces; (D) a nightly review finds a breach after it happened. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**4. A.** The computer in the office can call out, but nothing can reach it (constraint 3). So the software has to ask, and the key shows which firm is asking. (B) needs a way into the office computer, and there is none. It would also skip the software's own checks. (C) is faster and saves many calls, when the other system can receive it. This one can't. (D) works on the first day, but a key for all firms opens each firm's plans to every other one. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
 
-**5. B.** The cheaper model must win on cost per job done right. (A) the higher score may still cost more per job done right; (C) it ignores failures and their cost; (D) support matters, but cost per successful job decides here. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**5. A.** Any line may matter, and nothing in the list says which (constraint 2). What the decision depends on is never cut to save tokens (lesson 35.6). (B) makes the list shorter by dropping exact prices, and a quote needs those. (C) is what a planner usually does. Here no heading or mark tells it which lines match, so it would guess. (D) covers the usual roofs. The fee that is missed is most often a rare one. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Learn first](#learn-first)
 
-**6. A, D.** One tool layer means one set of rules. Keys identify the company and can be withdrawn. (B) a second copy drifts from the first; (C) the key, not a parameter, decides the company. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+**6. D.** The letters are needed tomorrow, so an hour's wait costs nothing, and the clinic's rule holds. (A) breaks the rule as soon as it is inconvenient. A fallback has to follow it too. (B) could be agreed with the clinic, but no approved model is up to do it, and one missed name is a leak. (C) sends fewer patients' data to the wrong place, but still some. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** Frontier: $0.05 + 6/100 × $1.50 = $0.14. Open-weight: $0.01 + 10/100 × $1.50 = $0.16, so the frontier model costs less per job here. (A) it ignores the review cost of the wrong jobs; (B) the totals differ by about two cents a job; (D) it gives the open-weight model the frontier model's error rate. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**7. A.** The worker went through a second door, and the contract wasn't checked there. (B) asks the model, and code has to decide. (C) sees the calls to the models. The Workflow's payment never passes through it. (D) finds the refund when the money is gone. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**8. D.** Signed webhooks prove their origin. (A) IP addresses change and can be shared; a signature proves origin; (B) HTTPS protects the trip, not who sent it; (C) a fixed token can leak and be replayed; a signature over each event proves it. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+**8. A, D.** One tool layer means one set of rules. Keys identify the company and can be withdrawn. (B) a second copy drifts from the first; (C) the key, not a parameter, decides the company. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Routing by activity matches model to job. (B) customers don't route; the platform does, by rule; (C) each route still needs its quality measured; (D) that overpays for simple activities. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**9. C.** Frontier: $0.05 + 6/100 × $1.50 = $0.14. Open-weight: $0.01 + 10/100 × $1.50 = $0.16, so the frontier model costs less per job here. (A) it ignores the review cost of the wrong jobs; (B) the totals differ by about two cents a job; (D) it gives the open-weight model the frontier model's error rate. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** Register it, guard it, route work to it, and charge what it uses. (A) routing work to an unregistered worker has no definition to run; (C) adding the role check last lets it run unguarded; (D) there is no usage to charge before it runs. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The receiver can then see that it knows this event, and book it once. (A) stops the double booking, but an event is lost whenever the other system is down. (B) proves again who sent it, and nobody doubted that. (D) makes a repeat less common. An answer that got lost still leads to a second booking. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [What you will build](#what-you-will-build)
 
-**11. A.** Context is planned per assignment and kept to a budget, so cost and accuracy stay under control. (B) a larger window raises cost and buries what matters; (C) caching lowers the price of a bloated prompt but keeps it bloated; (D) no limit means no budget. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [What you will build](#what-you-will-build)
+**11. B.** Register it, guard it, route work to it, and charge what it uses. (A) routing work to an unregistered worker has no definition to run; (C) adding the role check last lets it run unguarded; (D) there is no usage to charge before it runs. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -275,7 +303,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `model-trial.md` compares one open-weight model with the current one on the same golden set, by cost per successful job and rule-following, with your decision
 - [ ] Tenant isolation: no assignment, context, fallback, API key or webhook crosses companies, and the data-class test proves data never reaches a model its class forbids
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-29-done` and pushed
