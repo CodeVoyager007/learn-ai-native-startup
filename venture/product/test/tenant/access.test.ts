@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import worker from "../../src/index.ts";
 import { CLEAN_UP_CRON } from "../../src/expiry-run/schedule.ts";
 import { overrideCustomer } from "../../src/customer/runtime.ts";
-import { testEnv, twoCompanies } from "./world.ts";
+import { billRead, linkPhone, testEnv, tokenIn, twoCompanies, until, whatsapp } from "./world.ts";
 
 afterEach(() => {
   overrideCustomer(null);
@@ -16,7 +16,7 @@ const signIn = (actor: string | null, detail: string | null = null) => ({ at: 1,
 describe("access log", () => {
   it("shows an owner their own shop only, with names and never an ID", async () => {
     const w = await twoCompanies();
-    w.accessEntries.set(w.a, { access: [signIn(w.ownerA.userId), { ...signIn(null), action: "changed_directly", subject: "gone-id" }], records: [{ at: 2, actor: w.ownerA.userId, op: "confirm_bill", outcome: "ALLOW" }] });
+    w.accessEntries.set(w.a, { access: [signIn(w.ownerA.userId), { ...signIn(null), action: "changed_directly", subject: "gone-id" }], records: [{ at: 2, actor: w.ownerA.userId, op: "confirm_bill", outcome: "ALLOW", bill: null }] });
     w.accessEntries.set(w.b, { access: [signIn(w.ownerB.userId, "BRAVO-SECRET")], records: [] });
     const seen = await w.call("/api/v1/access-log", { cookie: w.ownerA.cookie });
     expect(seen.json).toEqual({
@@ -24,9 +24,32 @@ describe("access log", () => {
         { at: 1, action: "signed_in", detail: null, who: "owner-a", whom: null },
         { at: 1, action: "changed_directly", detail: null, who: null, whom: "someone no longer in the shop" },
       ],
-      records: [{ at: 2, who: "owner-a", op: "confirm_bill", outcome: "ALLOW" }],
+      records: [{ at: 2, who: "owner-a", op: "confirm_bill", outcome: "ALLOW", bill: null }],
     });
     for (const secret of ["BRAVO-SECRET", w.ownerB.userId, w.ownerA.userId, "gone-id"]) expect(seen.text).not.toContain(secret);
+  });
+
+  it("still names a removed person, and says which bill they approved", async () => {
+    const w = await twoCompanies();
+    const helper = await w.join(w.ownerA, "made-up-helper", "reviewer");
+    await linkPhone(w, w.ownerA, "demo-phone-a");
+    w.photos.bill = billRead();
+    await whatsapp(w, { from: "demo-phone-a", text: "bill photo", photo: "bill" });
+    // The first link must be out, or it would replace the one asked for below.
+    await until(() => w.sent.some((m) => m.text.includes("token=")));
+    const [{ proposalId }] = (await w.port.snapshot(w.a)).proposals;
+    const link = await w.call(`/api/v1/approvals/${proposalId}/link`, { cookie: helper.cookie, body: {} });
+    const decided = await w.call("/api/v1/approvals/decide", { cookie: helper.cookie, body: { token: tokenIn(link.json.url), decision: "approve" } });
+    expect(decided.json).toMatchObject({ status: "approved" });
+    expect((await w.call("/api/v1/members/remove", { cookie: w.ownerA.cookie, body: { userId: helper.userId } })).status).toBe(200);
+
+    const seen = await w.call("/api/v1/access-log", { cookie: w.ownerA.cookie });
+    expect(seen.json.records.find((r: { op: string }) => r.op === "approve_bill")).toMatchObject({
+      who: "made-up-helper (removed)", outcome: "ALLOW", bill: { invoiceNumber: "INV-20", distributor: "Demo Distributor (made-up)" },
+    });
+    expect(seen.text).not.toContain(helper.userId);
+    expect(seen.text).not.toContain(helper.email);
+    expect((await w.call("/api/v1/access-log", { cookie: w.ownerB.cookie })).text).not.toMatch(/made-up-helper|INV-20/);
   });
 
   it("refuses everyone but the owner, on every address", async () => {

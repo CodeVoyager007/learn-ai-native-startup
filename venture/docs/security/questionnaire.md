@@ -15,19 +15,19 @@
 | 9 | How are passwords kept? | **Yes**, hashed by the sign-in library, 10 characters or more | `src/tenant/auth.ts` |
 | 10 | Is there two-step sign-in? | **Gap** for customers. For our own accounts, due before 4 January 2027 | `docs/security-review.md`, finding 29 |
 | 11 | Where is the data stored? | **Part.** The database is in Singapore. We have not checked where the chat storage sits | `cloudflare.config.ts`; `docs/security/subprocessors.md` |
-| 12 | Which AI companies see it, and do they train on it? | **Google. On the free plan, it may be used to improve Google's products.** This would lose many deals | `docs/security/subprocessors.md` |
+| 12 | Which AI companies see it, and do they train on it? | **Part. Google.** We use the free plan today, with made-up bills only. There, people at Google may read what is sent, and it may be used to improve Google's products. No real bill goes in until we are on the paid plan, where Google says it doesn't use it that way but keeps logs for a limited time to check for misuse. The switch is not done | `docs/security/subprocessors.md` |
 | 13 | How long do you keep it? | **Part.** The rule is written. Photos and chats are still deleted by hand | `docs/security/retention.md` |
 | 14 | Can you delete everything on request? | **Part.** Yes, by hand, within 7 days. No script covers every store | `docs/security-review.md`, finding 10 |
 | 15 | Can we export our data? | **Gap** | Not built |
-| 16 | Do you have backups, and have you tested one? | **Gap** | Never tested |
+| 16 | Do you have backups, and have you tested one? | **Gap** | Neon's free plan can go back [6 hours](https://neon.com/docs/introduction/plans). We have never tested it. A daily copy, kept for 7 days, and a test restore are due before 4 January 2027 |
 | 17 | Has an outsider tested your security? | **Gap.** Two reviews by AI, and 15 attacks that we wrote ourselves, all passed | `docs/security-review.md` |
 | 18 | Do you check your code before release? | **Yes** | `.github/workflows/product-checks.yml`. It ran on GitHub and passed on 27 December 2026. It doesn't block a change yet |
-| 19 | What happens if there is a breach? | **Part.** We promise to tell the shop as soon as we know. There is no written plan, and Pakistan's draft bill would ask for 72 hours | `docs/pilot-terms.md` |
+| 19 | What happens if there is a breach? | **Part.** We promise to tell the shop as soon as we know. There is no written plan and no alert yet; both are due before 4 January 2027. Pakistan's draft bill would ask for 72 hours | `docs/pilot-terms.md` |
 | 20 | Do you hold SOC 2 or ISO 27001? | **No** | We make no such claim. We compared the product with Pakistan's draft data protection bill, which is not law yet: `docs/security/framework-review.md` |
 | 21 | Can the AI act without us? | **Yes, it is prevented.** It can make drafts only. A person approves on a signed page | `test/security-injection.test.ts`; `evals/redteam/` |
 | 22 | Is personal data hidden before the AI sees it? | **Gap** | Step 31 is not done |
 | 23 | Do you check your packages for known problems? | **Part.** By hand, on 27 December 2026: none found | `docs/security-review.md` |
-| 24 | Who on your side can see our data? | **The founder only** | `docs/privacy-notice.md` |
+| 24 | Who can see our bills? | **Yes, all are named.** In the app: the shop's owner and staff, and on our side the founder only. Outside it: WhatsApp carries the photo, Cloudflare stores it, Google reads it, and Neon stores what was read from it | `docs/security/subprocessors.md`; `docs/privacy-notice.md` |
 
 ## The count
 

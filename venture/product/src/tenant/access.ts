@@ -8,7 +8,8 @@ import { AS_LEDGER } from "../neon-roles.ts";
 
 export type AccessEntry = { at: number; actor: string | null; action: string; subject: string | null; detail: string | null };
 /** From the ledger's own decisions, not a second copy of them. */
-export type RecordEntry = { at: number; actor: string; op: string; outcome: string };
+export type RecordEntry = { at: number; actor: string; op: string; outcome: string; bill: BillName | null };
+export type BillName = { invoiceNumber: string | null; distributor: string | null };
 export type Holder = { userId: string; role: Role };
 export type Confirmation = { at: number; by: string };
 
@@ -43,10 +44,16 @@ export class NeonAccessStore implements AccessStore {
   async log(companyId: string, limit: number) {
     const [access, records] = await this.#run(companyId,
       ["select extract(epoch from at) * 1000 as at, actor, action, subject, detail from access_log where company_id = $1 order by ord desc limit $2", [companyId, limit]],
-      ["select at, subject as actor, op, outcome from decisions where company_id = $1 order by ord desc limit $2", [companyId, limit]]);
+      [`select d.at, d.subject as actor, d.op, d.outcome, b.bill->>'invoiceNumber' as invoice, b.bill->>'distributor' as distributor
+          from decisions d left join proposals p on p.proposal_id = d.proposal_id and p.company_id = d.company_id
+          left join lateral (select coalesce(p.record->'confirmed'->'bill', p.record->'draft') as bill) b on true
+         where d.company_id = $1 order by d.ord desc limit $2`, [companyId, limit]]);
     return {
       access: access.map((r) => ({ at: Number(r.at), actor: text(r.actor), action: String(r.action), subject: text(r.subject), detail: text(r.detail) })),
-      records: records.map((r) => ({ at: Number(r.at), actor: String(r.actor), op: String(r.op), outcome: String(r.outcome) })),
+      records: records.map((r) => ({
+        at: Number(r.at), actor: String(r.actor), op: String(r.op), outcome: String(r.outcome),
+        bill: r.invoice === null && r.distributor === null ? null : { invoiceNumber: text(r.invoice), distributor: text(r.distributor) },
+      })),
     };
   }
 

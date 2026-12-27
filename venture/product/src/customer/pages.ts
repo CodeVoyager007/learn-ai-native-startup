@@ -94,7 +94,7 @@ async function home(me){
     const history=el("div"),when=t=>new Date(t).toLocaleString();
     add(box("Who did what",button("Show",async()=>{const {access,records}=await api("/access-log");history.replaceChildren(
       el("h2",{textContent:"Signing in and access"}),list(access.map(a=>when(a.at)+": "+(a.who||"Done outside the app")+", "+a.action.replaceAll("_"," ")+(a.whom?", "+a.whom:"")+(a.detail?" ("+a.detail+")":""))),
-      el("h2",{textContent:"Bills, stock and returns"}),list(records.map(r=>when(r.at)+": "+r.who+", "+r.op.replaceAll("_"," ")+", "+(r.outcome==="DENY"?"refused":"allowed"))))}),history));
+      el("h2",{textContent:"Bills, stock and returns"}),list(records.map(r=>when(r.at)+": "+r.who+", "+r.op.replaceAll("_"," ")+", "+(r.outcome==="DENY"?"refused":"allowed")+(r.bill?", bill "+(r.bill.invoiceNumber||"without a number")+" from "+(r.bill.distributor||"an unnamed distributor"):""))))}),history));
     add(box("Shop name",form([["name","Name, as it is printed on your bills",{value:me.company,maxLength:100}]],"Save",async v=>{await api("/settings",v);start()})));
   }
   add(box("Lost a phone?",signOutOthers(),el("p",{textContent:"If WhatsApp was linked on it, unlink that number above too."})));

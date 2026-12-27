@@ -10,7 +10,7 @@ Expiry tracking for small medical stores: the owner sends a distributor bill pho
 
 The only pilot shop so far is **P-03**. A non-binding letter of intent was signed on 23 December 2026 for a free 4-week pilot from about 4 January 2027, agreeing to send distributor bill photos and feedback (`../evidence/letter-of-intent.md`). That letter covers sending the bill photos; the request below adds the written permission for how the data is stored, who sees it and how long it is kept.
 
-**No real bill goes in until the founder decides on the Google plan** (founder, 27 December 2026). On the free Gemini plan we use today, Google's terms say people at Google may read what we send, that it may be used to improve Google's products, and that confidential or personal data should not be sent (https://ai.google.dev/gemini-api/terms, read on 27 December 2026).
+**No real bill goes through Google until the paid Gemini plan is on, with no exception** (founder, 27 December 2026). A shop's written yes doesn't change this. On the free Gemini plan we use today, Google's terms say people at Google may read what we send, that it may be used to improve Google's products, and that confidential or personal data should not be sent (https://ai.google.dev/gemini-api/terms, read on 27 December 2026).
 
 As of 24 December 2026 no real bill photo has been processed: the step 16 worker runs on made-up fixture data only. Do not process the first real photo until the shop's written reply is in hand and a redacted copy is pasted in section 6.
 
@@ -115,6 +115,6 @@ A further pilot shop gets the same subsection and the same request, with its own
 
 ## 7. Open items for the founder
 
-- **Decide on the Google plan before the first real bill** (step 24, finding 11). If the plan changes, change section 5 and `privacy-notice.md` too.
+- **Switch to Google's paid plan before the first real bill** (step 24, finding 11). Then change section 5 and `privacy-notice.md`, which still describe the free plan, **before the request is sent**. Section 5 should also name WhatsApp.
 - Check section 3 against `venture/product/docs/architecture.md` (written 24 December 2026) and update this page and the request if the storage or model provider changes.
 - Send the request to P-03 before the first real bill photo, then paste the redacted reply in section 6.

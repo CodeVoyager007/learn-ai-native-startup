@@ -17,6 +17,7 @@
 | WhatsApp message IDs | 8 days | The phone's inbox, after its next message | Yes |
 | Half-finished bill checks | 30 days | By itself | Yes |
 | Logs | 7 days | Cloudflare | Yes |
+| Daily copies of the database | 7 days | By themselves | **Planned**, due before 4 January 2027. A deleted shop could stay in them for up to 7 days more, so the privacy notice must change first |
 
 The daily job is `forget_expired()` in `product/migrations/0007_access_log.sql`. It runs at 1:30 at night in Karachi and writes only counts to the log.
 

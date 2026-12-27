@@ -232,6 +232,37 @@ describe.skipIf(url === "")("neon customer door", () => {
     }
   });
 
+  it("says which bill an approval was for, and never another shop's bill", async () => {
+    const access = new NeonAccessStore(url);
+    const draft = (invoiceNumber: string) => ({ distributor: "Neon Distributor (made-up)", invoiceNumber, billDate: "2026-12-25", lines: [] });
+    const propose = async (companyId: string, proposalId: string, record: object) => {
+      await sql.query("insert into proposals (proposal_id, company_id, shop_id, record) values ($1, $2, 'main', $3::jsonb)", [proposalId, companyId, JSON.stringify(record)]);
+      return proposalId;
+    };
+    const decide = (op: string, proposalId: string | null) => adapter.appendDecision({
+      companyId: a, shopId: "main", subject: viewer.id, role: "viewer", op, outcome: "ALLOW", reasonCode: null, reason: null,
+      ruleCitations: [], proposalId, idempotencyKey: null, inputHash: null,
+    });
+    // The number was corrected at approval, so the corrected one is shown.
+    await decide("approve_bill", await propose(a, `p-fixed-${run}`, { draft: draft("READ-WRONG"), confirmed: { bill: draft("INV-RIGHT") } }));
+    await decide("reject_bill", await propose(a, `p-draft-${run}`, { draft: draft("INV-DRAFT") }));
+    await decide("approve_return", await propose(a, `p-return-${run}`, { draft: { batch: "B-1", quantity: 2 } }));
+    await decide("approve_bill", await propose(b, `p-other-${run}`, { draft: draft("BRAVO-BILL") }));
+    const { records } = await access.log(a, 4);
+    expect(records.map(({ op, bill }) => [op, bill?.invoiceNumber ?? null, bill?.distributor ?? null])).toEqual([
+      ["approve_bill", null, null],
+      ["approve_return", null, null],
+      ["reject_bill", "INV-DRAFT", "Neon Distributor (made-up)"],
+      ["approve_bill", "INV-RIGHT", "Neon Distributor (made-up)"],
+    ]);
+  });
+
+  it("still finds the name of a person who was removed", async () => {
+    const db = (await handle.auth.$context).adapter;
+    const found = await db.findMany<{ id: string; name: string }>({ model: "user", where: [{ field: "id", operator: "in", value: [viewer.id, "made-up-nobody"] }] });
+    expect(found.map(({ id, name }) => [id, name])).toEqual([[viewer.id, "neon-viewer-a"]]);
+  });
+
   it("lets nobody write, change or delete the access log", async () => {
     await expect(as("expiry_app", a, `insert into access_log (company_id, action) values ('${a}', 'signed_in')`)).rejects.toThrow(/permission denied/);
     await expect(as("expiry_app", a, `select note_access('${a}', null, 'signed_in', null, null)`)).rejects.toThrow(/permission denied/);

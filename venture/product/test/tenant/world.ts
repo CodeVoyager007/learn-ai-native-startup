@@ -10,7 +10,7 @@ import { overrideCustomer, type CustomerCore } from "../../src/customer/runtime.
 import { Door } from "../../src/dsor/door.ts";
 import { FakeAdapter } from "../../src/dsor/fake-adapter.ts";
 import type { DsorPort, FakeSeedStock } from "../../src/dsor/port.ts";
-import type { LinkedIdentity, Role } from "../../src/dsor/types.ts";
+import type { BillDraft, LinkedIdentity, Role } from "../../src/dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../../src/ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../../src/ksor/rules.ts";
 import { createSliceScriptedModels } from "../../src/slice/scripted-model.ts";
@@ -70,7 +70,16 @@ function memoryAccess(port: () => DsorPort) {
   const entries = new Map<string, Awaited<ReturnType<AccessStore["log"]>>>();
   const reviews = new Map<string, Confirmation>();
   const store: AccessStore = {
-    log: async (companyId) => entries.get(companyId) ?? { access: [], records: [] },
+    async log(companyId) {
+      const given = entries.get(companyId);
+      if (given) return given;
+      const { decisions, proposals } = await port().snapshot(companyId);
+      return { access: [], records: decisions.toReversed().map((d) => {
+        const proposal = proposals.find((p) => p.proposalId === d.proposalId);
+        const { invoiceNumber = null, distributor = null } = (proposal?.confirmed?.bill ?? proposal?.draft ?? {}) as Partial<BillDraft>;
+        return { at: d.at, actor: d.subject, op: d.op, outcome: d.outcome, bill: invoiceNumber ?? distributor ? { invoiceNumber, distributor } : null };
+      }) };
+    },
     confirmation: async (companyId, period) => reviews.get(`${companyId}:${period}`) ?? null,
     async confirm(companyId, period, by, people) {
       const flat = (list: Array<{ id: string; role: string }>) => list.map(({ id, role }) => `${id}:${role}`).sort().join();

@@ -87,9 +87,16 @@ async function conversationForLink(c: Context, token: string) {
   return waitingConversation(c.env, c.core.port, c.tenant, verified.payload.pid);
 }
 
-async function namesIn({ auth, request, tenant }: Context): Promise<(userId: string) => string> {
+/** The IDs come from this shop's own records, so a person who left is named here and nobody else's people are. */
+async function namesIn({ auth, request, tenant }: Context, userIds: ReadonlyArray<string | null>): Promise<(userId: string) => string> {
   const { members } = await auth.api.listMembers({ headers: request.headers, query: { organizationId: tenant.companyId } });
   const names = new Map(members.map(({ userId, user }) => [userId, user.name]));
+  const gone = [...new Set(userIds)].filter((id): id is string => id !== null && !names.has(id));
+  if (gone.length > 0) {
+    const { adapter } = await auth.$context;
+    const people = await adapter.findMany<{ id: string; name: string }>({ model: "user", where: [{ field: "id", operator: "in", value: gone }] });
+    for (const { id, name } of people) names.set(id, `${name} (removed)`);
+  }
   return (userId) => names.get(userId) ?? "someone no longer in the shop";
 }
 
@@ -205,12 +212,13 @@ const ROUTES: Route[] = [
   {
     method: "GET", path: /^\/access-log$/, op: "read_access_log",
     run: async (c) => {
-      const [nameOf, { access, records }] = await Promise.all([namesIn(c), c.core.access.log(c.tenant.companyId, 100)]);
+      const { access, records } = await c.core.access.log(c.tenant.companyId, 100);
+      const nameOf = await namesIn(c, [...access.flatMap(({ actor, subject }) => [actor, subject]), ...records.map(({ actor }) => actor)]);
       return json({
         access: access.map(({ at, actor, action, subject, detail }) => ({
           at, action, detail, who: actor === null ? null : nameOf(actor), whom: subject === null || subject === actor ? null : nameOf(subject),
         })),
-        records: records.map(({ at, actor, op, outcome }) => ({ at, who: nameOf(actor), op, outcome })),
+        records: records.map(({ at, actor, op, outcome, bill }) => ({ at, who: nameOf(actor), op, outcome, bill })),
       });
     },
   },
@@ -219,9 +227,10 @@ const ROUTES: Route[] = [
     run: async (c) => {
       const { core, tenant } = c;
       const period = karachiDate(core.now()).slice(0, 7);
-      const [nameOf, members, confirmed] = await Promise.all([
-        namesIn(c), core.port.listMemberships(tenant.companyId), core.access.confirmation(tenant.companyId, period),
+      const [members, confirmed] = await Promise.all([
+        core.port.listMemberships(tenant.companyId), core.access.confirmation(tenant.companyId, period),
       ]);
+      const nameOf = await namesIn(c, []);
       return json({
         period, confirmedAt: confirmed?.at ?? null,
         people: members.filter((m) => m.status === "active").map(({ subject, role }) => ({ userId: subject, name: nameOf(subject), role })),

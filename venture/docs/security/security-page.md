@@ -34,16 +34,26 @@
 - `retention.md` says how long we keep each kind of data.
 - Ask us to delete your data at any time. We do it within 7 days and confirm it in writing.
 
-## What the AI sees
+## Who sees a bill
 
-Google's Gemini reads your bill photos and helps answer your messages. On the plan we use today, people at Google may read them. We will not take a real bill until we have decided on that plan.
+- **You and the people you invite** to your shop.
+- **The founder of Expiry Tracking,** to check a reading or fix a problem.
+- **WhatsApp (Meta)** carries the photo.
+- **Cloudflare** stores it.
+- **Neon,** our database company, stores what was read from it, not the photo.
+- **Google (Gemini)** reads it and helps answer your messages.
+
+Nobody else: not your distributor, not the tax office, not another shop. If you connect Claude or ChatGPT yourself, that company sees what you ask it to read.
+
+**About Google.** We use the free plan today, with made-up bills only. On that plan people at Google may read what is sent, and Google may use it to improve its products. **We will not take a real bill until we are on the paid plan.** There, Google says it doesn't use the bill to improve its products. It still keeps logs for a limited time, to check for misuse.
 
 ## What we don't have yet
 
 - A second step at sign-in, such as a code on your phone
 - A password reset, or a check that your email is yours
 - A filter that hides personal details before the AI reads a bill
-- A tested way to bring the database back after a disaster
+- A tested way to bring the database back after a disaster. Today we can go back 6 hours at most
+- An alert that tells us when someone breaks in
 - An outside security test
 
 ## Report a problem

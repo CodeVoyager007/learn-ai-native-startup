@@ -33,7 +33,7 @@ The bill protects people, not shops (section 2). For us that means:
 | 6(4), 23 | Consent can be withdrawn, and then we stop | **Part** | `docs/pilot-terms.md`, "Ending it". We would stop by hand |
 | 7(1) | A written notice: what, why, how long, where it goes, and their rights | **Part** | `docs/privacy-notice.md`. **Gap:** it doesn't say which details a person must give and what happens if they don't |
 | 7(3) | The notice in English or Urdu, as the person chooses | **Gap** | The notice is in English only. Only the permission request is in Roman Urdu |
-| 8 | No use for another purpose without consent | **Gap** | On Google's free plan, what we send may be used to improve Google's products: `docs/security/subprocessors.md` |
+| 8 | No use for another purpose without consent | **Gap** | On Google's free plan, what we send may be used to improve Google's products. No real bill goes in until the paid plan is on: `docs/security/subprocessors.md` |
 | 9(2) | Practical protection for stored data, and care over who can reach it | **Part** | One shop can't see another: `migrations/0001_native_neon_ledger.sql` and `test/tenant/cross-tenant.test.ts`. Roles: `src/tenant/roles.ts`. Access log: `migrations/0007_access_log.sql` (not live). **Gap:** two-step sign-in on our own accounts |
 | 9(2)(d) | Safe transfer | **Met** | Only https is accepted: `src/guard.ts:37` |
 | 9(3) | Make sure the companies we use protect the data too | **Part** | Their terms are linked in `docs/security/subprocessors.md`. Nobody qualified has read them for us |
@@ -57,7 +57,7 @@ The bill protects people, not shops (section 2). For us that means:
 
 | Order | Fix | Sections | When |
 | --- | --- | --- | --- |
-| 1 | Decide on Google's plan, so bills are not used to improve its products | 8, 31 | Founder, before any real bill |
+| 1 | Switch to Google's paid plan, so bills are not used to improve its products. No exception | 8, 31 | Founder, before 4 January 2027 |
 | 2 | Get P-03's written permission. It must say clearly that the data leaves Pakistan | 6, 31 | Before the first real bill |
 | 3 | Two-step sign-in on our own accounts, and new keys | 9 | Before 4 January 2027 |
 | 4 | Put the access log and daily clean-up live | 9, 10 | The next deploy, after a yes |

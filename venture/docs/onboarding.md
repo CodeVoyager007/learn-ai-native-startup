@@ -4,7 +4,7 @@ Draft, 27 December 2026. No real shop has used it yet. Each step says who does i
 
 ## Before the shop joins
 
-1. **Google plan decided** (founder). No real bill goes in before that.
+1. **Google's paid plan is on** (founder). No real bill goes in before that, with no exception.
 2. **Every "before the pilot" item closed** in `security-review.md` (founder and developer).
 3. **WhatsApp works:** a new Meta token is set, and one made-up bill has gone from photo to approval.
 4. **Contract of success agreed** (`contract-of-success.md`), with the pilot terms and privacy notice read together.

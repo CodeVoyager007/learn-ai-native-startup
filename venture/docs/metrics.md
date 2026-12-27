@@ -34,4 +34,4 @@ The dates move with the real start date.
 - Write down each reminder the founder sends. A bill that came after a reminder is counted apart.
 - Paying less than Rs 3,000 is written as what it is: some revenue, and the target missed.
 - Test shops and made-up jobs never count.
-- No real bill goes in until the founder decides on the Google plan, so the start date depends on that.
+- No real bill goes in until Google's paid plan is on, so the start date depends on that.
