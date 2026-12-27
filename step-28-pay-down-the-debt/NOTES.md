@@ -1,7 +1,7 @@
 Done when: every fix-now item in my debt plan has a test that failed first, all tests pass, and GitHub stops a merge to main when a check fails.
 
 Route: my AI co-founder wrote the audit, the plan, the fixes and the tests. I chose what to fix first.
-Hours: ____
+Hours: about 1
 
 # Step 28 notes: Pay Down the Debt
 
@@ -57,12 +57,10 @@ Missed: none
 
 ## What I would do differently
 
-(Draft, to rewrite in my own words: I would set up the checks on GitHub in step 18, before there was so much code to check.)
+I would run the debt audit before adding new features, not after.
 
 ## Reflection
 
-(Draft, to rewrite in my own words)
-
-- What I learned: code can pass its tests and still lose half of an approval when the connection drops.
-- What was hard, and how I got past it: choosing what to leave alone. A date and a reason for each kept debt made it easier.
-- What I will learn next on my own: how to make GitHub block a merge when a check fails.
+- What I learned: Some debt is invisible until it costs money. The idle chats would have used up the free Cloudflare limit at about 70 shops.
+- What was hard, and how I got past it: Deciding what to leave for later. I kept door.ts as it is because splitting it now could break the pilot.
+- What I will learn next on my own: How to set up GitHub checks so they also run the database tests safely.
