@@ -192,26 +192,26 @@ Which model costs less for each message, with the mistakes counted? *Choose one.
 - **C.** The new customer's jobs are harder than average, so the score will settle back near 95 percent over time
 - **D.** The model provider quietly changed the model during the two weeks, which made the founder's tuned prompt work less well
 
-**7.** A worker drafts replies to customer complaints. Which TWO make its model judge trustworthy? *Choose two.*
+**7.** A judge model marks the letters that a worker writes for a hotel group in Kandy. A person marked 40 of them as well, and the two agree on 36. In the other four, the judge says "good" and the person says "cold". All four refuse a refund, and the 40 letters hold only five refusals. Which TWO steps come next? *Choose two.*
 
-- **A.** The judge grades against a written rubric with clear criteria for a good reply
-- **B.** The judge returns only a score with no reasons, so its decisions are quick to read and easy to sort
-- **C.** A person grades a sample of replies too, and the founder checks how often the judge agrees with the person
-- **D.** The judge is the same model as the worker, so that it understands exactly what the worker was trying to say
+- **A.** Trust the judge now, as it agrees in 90 percent
+- **B.** Write into the rubric what a good refusal needs
+- **C.** Change the four marks, so that both say "good"
+- **D.** Compare the two again, on more letters that refuse
 
-**8.** A worker's job uses four model calls. A founder wants the cost per job. Which approach is right? *Choose one.*
+**8.** A startup in Nairobi sorts photos for estate agents. Last month its bill for model calls was 90 dollars. Of this, 30 dollars were for the founder's own evals. Another 12 dollars were for customers' jobs that had to run a second time. The worker finished 2,000 jobs for customers. What did one finished job cost in model calls? *Choose one.*
 
-- **A.** Add up the input and output tokens of all four calls, each priced at its model's rates
-- **B.** Take the cost of the first call and multiply it by four; the calls in one job are about the same
-- **C.** Divide the month's whole model bill by the number of customers, which gives the cost of each job directly
-- **D.** Use the output tokens only: input tokens are cheap enough that they make little difference
+- **A.** 2.4 cents
+- **B.** 3.0 cents
+- **C.** 4.5 cents
+- **D.** 3.9 cents
 
-**9.** A founder's golden set scores 90 percent. The founder then changes the cases' expected answers wherever the worker's answer "seemed reasonable too". What is wrong? *Choose one.*
+**9.** A startup in Mombasa checks customs forms. In its golden set, one case expects a duty of 18 percent. The worker answers 8. The founder looks into the expert's signed notes for this case, and they say 8. Somebody typed the case wrongly. Two models have already run on the set. What should the founder do? *Choose one.*
 
-- **A.** The founder should have had a second person agree before each answer was changed
-- **B.** Nothing is wrong; a reasonable answer should count as correct, so the founder improved the set
-- **C.** Right answers are fixed before improving; changing them after seeing output makes the score meaningless
-- **D.** The set should be thrown away and rewritten by a different founder who hasn't seen the worker's answers
+- **A.** Leave the case, as answers are fixed before a run
+- **B.** Take the case out, so that nobody can doubt the set
+- **C.** Correct the case, and score both models again
+- **D.** Count the answer as right for the model that gave it
 
 **10.** A founder's worker got all 15 open cases right, and 4 of the 5 held-out ones. The founder had worked with the open cases for two weeks. An investor asks how good the worker is, and wants one sentence today. Which sentence is best? *Choose one.*
 
@@ -237,11 +237,11 @@ Which model costs less for each message, with the mistakes counted? *Choose one.
 
 **6. B.** Improving against the same cases every day fits the prompt to them; held-out cases keep the score honest. (A) possible for one customer, but the jobs are of the same kinds, and a climb from 70 to 95 on the same twenty cases is the classic sign of tuning to them; held-out cases show it; (C) nothing says that the jobs are harder, and a score doesn't rise by waiting; (D) nothing points to a model change; the method explains the drop. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**7. A, C.** A rubric turns "good" into criteria the judge applies the same way each time. Checking the judge against a person's grades shows whether the judge can be trusted. (B) without reasons, nobody can check why the judge passed or failed a reply; (D) a model grading its own kind of output shares its blind spots. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**7. B, D.** The judge fails at one kind of letter. The rubric has to say what counts there, and a new comparison shows if that has helped. (A) looks at the average only. On refusals the judge was wrong four times out of five. (C) makes the numbers agree, but the person's marks are what the judge is measured by. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**8. A.** The cost per job is the sum over every call in the job, input and output, at each model's prices. (B) later calls usually carry more context, so they cost more than the first; (C) per customer is not per job, and the bill mixes in tests and failures; (D) input often dominates in loops that resend the conversation. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**8. B.** The jobs cost 90 - 30 = 60 dollars, and 60 / 2,000 is 3 cents. A second run is part of what it takes to finish a job. (A) leaves out the second runs, but no customer would have got those jobs without them. (C) includes the evals. They are a cost of building, and no customer's job used them. (D) leaves out the second runs and keeps the evals. It should be the other way round. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
-**9. C.** A golden set measures the worker against answers decided in advance; editing answers to match the output measures nothing. (A) a second opinion doesn't fix the timing; answers changed after seeing the output still measure nothing; (B) accepting reasonable answers is done by agreeing a rubric beforehand, not by editing answers after; (D) a fresh writer helps, but the fix is answers fixed in advance and agreed with the expert. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The expert fixed the right answer before any run, and the file has a typing mistake. The correction brings back the expert's answer, and it must count for both models. (A) protects a set from changes that suit the result. Here the expert's own notes, from before the runs, say 8. (B) loses a good case, and its right answer is known. (D) helps one score only, so the two models are no longer compared on the same terms. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
 **10. D.** Only the held-out cases say how the worker does on new work, and five are too few for a percentage. The sentence gives both facts. (A) adds the 15 cases that the founder tuned the worker to, so the number looks better than it is. (B) turns five cases into a promise about all of the work. (C) is true, but an investor asks about new work, and these cases were used to improve the worker. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 

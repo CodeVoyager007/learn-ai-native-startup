@@ -187,19 +187,19 @@ Walk me through what we just deployed: where each piece runs, what it would cost
 - **C.** A fixed number of requests, after which the test stops
 - **D.** A note in the brief that the test shouldn't cost much
 
-**7.** A founder's Worker needs a database connection string. Which TWO practices keep it safe? *Choose two.*
+**7.** A new partner copies the repo of a startup in Galway and starts the Worker on a laptop. It stops with "DATABASE_URL is missing". The live Worker runs well. For work on laptops there is a test database with invented data. Which TWO steps get the partner started? *Choose two.*
 
-- **A.** Put it in the code as a default value, overridden by the host's value when it is deployed
-- **B.** Put it in the Worker's configuration file; that file is only read by the host during each deploy
-- **C.** Keep it in a local secrets file that Git ignores, and commit only an example file with a placeholder
-- **D.** Store the deployed value with the host's secret command, so it never appears in configuration files
+- **A.** Send the partner the founder's own file in the team chat
+- **B.** Make a `.dev.vars` file on the laptop, from the example file
+- **C.** Put the address of the test database into that file
+- **D.** Set the secret of the live Worker once more, with `cf`
 
-**8.** A founder's test queries the sales table as Shop A and gets only Shop A's rows. Is that enough to prove isolation? *Choose one.*
+**8.** A startup in Split keeps the bookings of six harbours in one table. A test signs in as harbour 1 and asks for the bookings of harbour 2. The list is empty, and the test passes. The test database was filled yesterday with 40 bookings, all of harbour 1. What should the founder do? *Choose one.*
 
-- **A.** No: the test must also try to read and write Shop B's rows as Shop A and confirm that both attempts fail
-- **B.** No: the test must also check that queries by shop stay fast with every shop's data loaded
-- **C.** Yes: if Shop A sees only its own rows, then the database must be filtering correctly for every shop
-- **D.** Yes, provided the test is run for every shop in the table, one by one, each seeing only its own rows
+- **A.** Add bookings of harbour 2, and run the test again
+- **B.** Accept the result, as nothing of harbour 2 came back
+- **C.** Run the same test for the other four harbours too
+- **D.** Test that harbour 1 gets all of its own 40 bookings
 
 **9.** A startup in Porto Alegre keeps the orders of 30 shops in one database. A coding agent adds a new table nearly every week, and the founder reads each diff. Last week the table `refunds` came without any rule that keeps the shops apart. The founder missed it in the diff. The table is repaired now. What protects the next new table best? *Choose one.*
 
@@ -242,9 +242,9 @@ What is wrong with this code? *Choose one.*
 
 **6. C.** A notification tells somebody, but it stops nothing. Tonight nobody reads it, so the test itself has to end. (A) is useful by day, when the founder can act on it. At night it's one more unread email. (B) helps when that person is awake and may stop the test. Here nobody like that is awake. (D) asks the agent to be careful, but nothing in the code holds it to a number. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**7. C, D.** The real value stays on the founder's machine; the committed example shows what is needed without the secret. The host's secret store keeps the deployed value out of the repository and out of config. (A) a default in the code is still a secret committed to the history; (B) configuration files are committed, so the secret would be in the history. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+**7. B, C.** On a laptop, the Worker reads its secrets from a file that Git ignores, so a copied repo never has it. The example file shows which names are needed. (A) is quick, but the chat then keeps a secret, and the partner may work on real data. (D) helps when the live Worker has no value. It runs well, and a laptop doesn't read its secrets. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 
-**8. A.** A cross-tenant test tries to cross the wall; seeing your own rows proves nothing about whether the wall holds. (B) speed matters, but it says nothing about whether one shop can reach another's rows; (C) a query can return its own rows for other reasons, such as a WHERE clause; the attempt to cross is the proof; (D) every shop seeing its own rows still never tries to reach another's. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**8. A.** The list would be empty with no wall at all, because harbour 2 has no rows. A test proves something only if it can fail. (B) is right when harbour 2 has bookings that could come back. Here there were none. (C) repeats a test that can't fail, because those harbours have no bookings either. (D) shows that the page works, but not that one harbour is kept away from another. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will learn](#what-you-will-learn)
 
 **9. B.** The test looks at every table, also the one that nobody has thought of yet, and it doesn't get tired. (A) helps the agent to remember, but nothing happens when it forgets. (C) is the control that has just failed, and new tables come nearly every week. (D) is a good second wall, but one forgotten filter opens the table again. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 

@@ -205,20 +205,21 @@ Use our review screen as a busy customer would, and tell me where you would hesi
 - **C.** The screen reads new prices from the other messages in the chat
 - **D.** The screen calls a price tool through the AI app
 
-**9.** Exhibit: a screen test log.
+**9.** A shop owner approves orders on a review screen. Of 30 owners, 22 use an AI app that shows screens, and 8 use one that shows only text. Exhibit: the last test before Monday's release.
 
-| Check | Claude | ChatGPT | Text-only app |
-| --- | --- | --- | --- |
-| Screen renders | Yes | Yes | n/a |
-| Approve checked on server | Yes | Yes | Yes |
-| Text answer complete | Yes | Yes | No |
+| Check | Screen | Text answer |
+| --- | --- | --- |
+| All 12 order lines are there | Yes | Yes |
+| The reason for each suggested number | Yes | No |
+| The owner can approve | Yes | Yes |
+| Dark theme followed | No | Does not apply |
 
-What must be fixed? *Choose one.*
+There is time for one repair. Which one? *Choose one.*
 
-- **A.** The text answer, which is incomplete where no screen is shown
-- **B.** The screen in the text-only app, which should render like the others
-- **C.** The ChatGPT screen, which should be tested in dark mode as well
-- **D.** Nothing yet; text-only apps are rare, so the fix can wait for a later release
+- **A.** The dark theme, as most of the owners see the screen
+- **B.** Approval by text, which should be removed for now
+- **C.** The way to the screen, with a link for the 8 owners
+- **D.** The reasons, which the text answer should give too
 
 **10.** A connector for parcels has screens for most of its tools. The founder now plans one for `get_parcel`. People ask it, "Has parcel 812 left?", mostly on a phone, and need only yes or no and a date. What should the tool give back? *Choose one.*
 
@@ -248,7 +249,7 @@ What must be fixed? *Choose one.*
 
 **8. B, D.** A small logo fits into the data that the tool sends. For new prices, the screen asks the AI app, which calls the tool as the signed-in person. (A) needs a direct way out of the sandbox, and a second sign-in beside the one that the person has. (C) can't work, as the sandbox doesn't show the screen the rest of the chat. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Text-only apps depend on the text answer. (B) text-only apps don't render screens; (C) theming matters, but the log's only failure is the incomplete text answer; (D) customers in that app get an incomplete answer now. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**9. D.** Eight owners could approve numbers without seeing why the worker suggests them. The text must be enough for the same decision. (A) reaches more owners, but a light screen still shows them everything. (B) is right if the text can't be repaired before Monday. There is time for one repair, and this one removes the need. (C) sends these owners out of their AI app for one missing column. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
 **10. D.** One sentence answers the whole question, and it works in every app. (A) looks like the other tools, but it is slower to load and says nothing more. (B) is useful for a long history, and here it takes people out of the chat for one word. (C) is right when somebody compares many parcels. Here they asked about one. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will learn](#what-you-will-learn)
 

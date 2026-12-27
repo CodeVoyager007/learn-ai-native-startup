@@ -164,33 +164,35 @@ Review the week-away log with me. For every stall, ask whether a worker, a rule 
 
 #### Single questions
 
-**6.** A founder hands two internal operations to AI Workers on their own platform. Which TWO must each worker have? *Choose two.*
+**6.** A startup in Tallinn will let an AI Worker remind its own customers of unpaid bills. The role contract lists the worker's tools, and says that it "passes on difficult cases quickly". In a test, a case about 4,000 euros lay for three days. Two colleagues couldn't agree whether it was difficult, and each thought that the other would answer. Which TWO lines does the contract need? *Choose two.*
 
-- **A.** A role contract saying what it may do alone
-- **B.** Access to every company's data, so it can help any customer
-- **C.** An escalation path: who it hands a case to, and how fast
-- **D.** A daily summary sent to the founder of everything it did
+- **A.** The sum above which a person has to decide
+- **B.** A copy of every passed-on case for the founder
+- **C.** The role that gets such a case, and the hours it has to answer
+- **D.** Ten old cases, with which the worker can compare a new one
 
-**7.** Exhibit: a week-away log.
+**7.** A founder in Zadar was away for five working days. This is the log.
 
-| Day | What stalled | Why | Fix |
-| --- | --- | --- | --- |
-| Tue | Two refunds above limit | Escalation went to the founder | Name a second approver |
-| Thu | Weekly brief | Ran fine | — |
+| What happened | Who got it | Answer after |
+| --- | --- | --- |
+| 3 refunds above the limit | Operations lead | 40 minutes |
+| 14 questions about a new tax | Support lead | 3 hours |
+| 1 change to a contract | Founder | 5 days |
+| Mail service was down | Technical partner | 1 hour |
 
-What does the log show? *Choose one.*
+Which fix should come first? *Choose one.*
 
-- **A.** Refund escalations still went to the founder; add a second approver
-- **B.** Send the weekly brief to a second person too, in case it fails
-- **C.** The worker's limit should rise, so that it pays such refunds alone
-- **D.** Refunds should be paused whenever the founder is away
+- **A.** Write a help page about the new tax for the worker
+- **B.** Raise the worker's limit for refunds a little
+- **C.** Set up a second mail service for such a day
+- **D.** Name a second person who may change contracts
 
-**8.** A worker running the startup's invoicing reaches a case its role contract doesn't cover. What should it do? *Choose one.*
+**8.** An AI Worker pays the wages at a startup in Suva. Today at five the payments for nine people have to leave. For one of them there is a bonus in a foreign currency, and the role contract says nothing about that. The finance lead can answer tomorrow. The bank takes only one payment a month for each person, and accepts a late one for a small fee. What should the worker do? *Choose one.*
 
-- **A.** Stop all invoicing until the founder returns
-- **B.** Make its best guess: invoicing must not stop
-- **C.** Escalate to the named person and record the case
-- **D.** Apply the rule from the most similar case in its memory
+- **A.** Hold all nine payments until the finance lead has answered
+- **B.** Pay the other eight today, and pass the ninth case on
+- **C.** Pay all nine, and use today's exchange rate for the bonus
+- **D.** Pay all nine, and add the bonus to next month's wage
 
 **9.** A founder planned five working days away. The plan named one exception: the bank accepts only the founder's signature. On Wednesday the bank called, and the founder signed one paper. Two other things stalled that week, and both now have a fix. What should the founder write about the week? *Choose one.*
 
@@ -199,12 +201,12 @@ What does the log show? *Choose one.*
 - **C.** It counts, as one short task a day never changes the result of the test
 - **D.** It doesn't count, as two things stalled while the founder was away
 
-**10.** Put these in order: (1) take the week away and log what stalls; (2) map what waits for the founder; (3) hand at least two operations to workers with contracts and escalation; (4) fix what stalled. *Choose one.*
+**10.** In a startup in Arequipa, every case that an AI Worker can't decide goes to the operations partner. The partner usually answers within an hour. But of last week's twelve cases, nine still reached the founder. In five, the partner needed to know what a contract says, and in four, a customer waited for a payment. Both are open only to the founder. What should the founder change? *Choose one.*
 
-- **A.** 1, 2, 3, 4
-- **B.** 3, 2, 1, 4
-- **C.** 2, 1, 3, 4
-- **D.** 2, 3, 1, 4
+- **A.** Decide the nine cases together with the partner once a week
+- **B.** Let the worker decide more of the twelve cases by itself
+- **C.** Let the partner see contracts and allow payments up to a sum
+- **D.** Send such cases straight to the founder, without the partner
 
 ### Answers
 
@@ -221,15 +223,15 @@ What does the log show? *Choose one.*
 
 **5. C.** The passengers have to get their money within ten days (constraint 3), and two hours of work fit into that. A payment can't be taken back, and the worker's short record doesn't justify paying large sums alone. (A) is right after a long record without errors. In the first week, nine of ten large payments would go out unseen. (B) lets larger refunds of every kind go out without a person, and the worker has already got two payments wrong. (D) is a good rule for later, as the contract is clear and code can check the port's notice. But a gate is relaxed on a clean record, and this one isn't clean yet. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Learn first](#learn-first)
 
-**6. A, C.** Limits are explicit and enforced. Workers stop safely at their limits. (B) workers get least privilege, in their own tenant; (D) a summary helps, but it isn't a limit or a way to stop safely. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**6. A, C.** A sum says when a case is passed on. A role with a time says who answers it and by when, and these are the two things that failed in the test. (B) helps a founder who wants to learn from the cases. Here it would add a third person who may or may not answer. (D) helps with cases that need judgment. But "difficult" would still mean something else to each reader. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
-**7. A.** The log finds the remaining founder dependencies. (B) the brief ran fine; the stall was the refund escalation; (C) a higher limit lets more money out without a person, and the log shows only that nobody else could approve; (D) that keeps the founder as the bottleneck. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**7. D.** The change to the contract is the only thing that waited for the founder, and it waited all week. The other cases reached a person who answered in time. (A) would save the support lead some hours, and it is a good second step. But all 14 questions were answered on the same day. (B) makes 40 minutes shorter, and it lets more money out without a person. (C) is worth it when mail is often down. Here one hour was lost, and nobody had to wait for the founder. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** Escalation at the limit, with a record. (A) one case shouldn't stop everything; (B) guessing outside its contract is the risk; (D) a similar case is still a guess outside its contract. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**8. B.** Eight payments are inside the contract and are due today. The ninth isn't, so a person decides, and the delay costs only a small fee. (A) is right when one open case could make the others wrong. Here the eight payments have nothing to do with the bonus. (C) is probably close to the right sum. But which rate counts is exactly what nobody has told the worker. (D) pays everybody today. But the ninth person waits a month for the bonus, and nobody has allowed that. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
 **9. B.** The plan said before the week who may be reached and for what, and the bank takes no other signature. The stalls are what the week is there to find. (A) is right when a founder answers a call that the plan didn't name, because this hides a stall. (C) has the right result, but a founder who does a task every day never tests the company. (D) asks for a perfect week. Stalls that are found and repaired are the use of the test. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [What you will build](#what-you-will-build)
 
-**10. D.** Map, hand off, test, fix. (A) the week away tests nothing before handing off; (B) handing off before mapping hands off the wrong work; (C) testing before handing off has little to test. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The path names the right person, but this person can't act. With the access and a limit, the nine cases end where they were meant to end. (A) saves the founder many interruptions, but the founder still decides, and a case can wait for a week. (B) is right for cases that follow a clear rule. These cases need a person, and the partner is ready. (D) is quicker for each case, but it makes the founder the path. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

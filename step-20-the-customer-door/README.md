@@ -192,49 +192,49 @@ Challenge my role table: for each role, argue that it lets a real customer's sta
 
 #### Single questions
 
-**6.** A startup signs people in with Better Auth's organization plugin. Where should the code that works out who is calling and for which company live? *Choose one.*
+**6.** An accountant works for three companies that all use the same product. They signed in to the web app and chose company B. Now they write to the worker there: "Show me the open invoices of company C." They are a member of C as well. What should the worker do? *Choose one.*
 
-- **A.** In each tool, so each tool can decide how it identifies the company
-- **B.** In the Better Auth session callback, which adds the company to each token
-- **C.** In the database only, with no code checking the company before queries
-- **D.** In one tenant module, the first check on every door into the product
+- **A.** Show C's invoices, as they are a member of C
+- **B.** Show the open invoices of all three companies
+- **C.** Ask them to choose company C in the app first
+- **D.** Show B's invoices, with a note that they are B's
 
-**7.** Which TWO make good cross-tenant tests for a new customer door? *Choose two.*
+**7.** A product for dentists adds links to PDF reports, which open for signed-in members of the practice. The tests already show that a report's own practice can open it, and that a visitor who isn't signed in can't. Which TWO tests are still missing? *Choose two.*
 
-- **A.** As Company A, request Company B's records by ID, and expect a refusal
-- **B.** As Company A, try to approve Company B's pending action, and expect a refusal
-- **C.** As an owner, invite a new member to Company A, and expect it to work
-- **D.** As Company A, read Company A's records, and expect them all
+- **A.** A member of practice A opens a link to a report of practice B
+- **B.** A visitor who isn't signed in opens a link to a report of practice B
+- **C.** A member of practice A opens a link to a report that was deleted
+- **D.** A person whom practice A removed today, and who is still signed in, opens a link to its report
 
-**8.** Exhibit: a request handler for the small API.
+**8.** Exhibit: the start of a request to a payment service. A session lasts 30 days, and it is filled at the sign-in.
 
+```text
+const session = await getSession(request);
+const company = session.companyId;
+const role = session.role;
+if (role !== "owner" && role !== "reviewer") return refuse();
 ```
-const session = await auth.getSession(request);
-const org = session.activeOrganizationId;
-const role = await db.roleOf(session.userId, org);
-if (role !== "owner" && role !== "reviewer") return forbidden();
-```
 
-What does this code do right? *Choose one.*
+Last week, an owner made a reviewer a viewer. The person still approved a payment yesterday. What should change? *Choose one.*
 
-- **A.** It refuses viewers, and lets owners and reviewers act for any company
-- **B.** It reads the company from the request headers, which the session sets
-- **C.** It takes the company from the session and re-checks the role in the database
-- **D.** It trusts the role stored in the session token, which is faster than asking the database
+- **A.** The session ends after one day, and not after 30
+- **B.** The company is read from the address of the request
+- **C.** Only an owner may approve, and no longer a reviewer
+- **D.** The role is read from the database for each request
 
-**9.** An owner removes a reviewer from their company. The reviewer still has an approval link sent yesterday. What should happen when they use it? *Choose one.*
+**9.** A signed approval link names one person, here Dina, the reviewer of a clinic. An hour after it was sent, the clinic's owner made Dina a viewer and Omar the new reviewer. Dina forwards the link to Omar. Both can sign in. The link is valid until tonight. Who can approve with it? *Choose one.*
 
-- **A.** The approval is queued until the owner decides whether to allow it
-- **B.** The approval is refused, because authority is re-checked when the action happens
-- **C.** The approval works if the reviewer is still signed in, and is refused after they sign out
-- **D.** The approval works; the link was valid when it was sent
+- **A.** Nobody, and Omar needs a new link
+- **B.** Omar, who is the clinic's reviewer now
+- **C.** Dina, for as long as the link is valid
+- **D.** The first of them who signs in to the clinic
 
-**10.** Put these in order for a request to the customer door: (1) set the company for the Neon transaction with `set_config`; (2) verify the Better Auth session; (3) check the role for this action; (4) run the action. *Choose one.*
+**10.** A startup's webhook gets chat messages. Anyone on the internet can call its address. Yesterday the platform delivered one message twice, and a new customer got two invitations. In which order should the four steps run: (1) find the member who belongs to the phone number, or send an invitation; (2) check the platform's signature; (3) check if this message was handled before; (4) give the message to the worker? *Choose one.*
 
-- **A.** 2, 1, 4, 3
-- **B.** 1, 2, 3, 4
+- **A.** 2, 3, 1, 4
+- **B.** 2, 1, 3, 4
 - **C.** 3, 2, 1, 4
-- **D.** 2, 3, 1, 4
+- **D.** 1, 2, 3, 4
 
 ### Answers
 
@@ -251,15 +251,15 @@ What does this code do right? *Choose one.*
 
 **5. A.** Without a signed-in person, the company comes from the assignment. Abiba made it while signed in, so the company was checked at that moment. (B) is right for a message that comes in from a linked number. Here no message came, and the number is only where the report goes. (C) uses an old session for work that Yakubu didn't start. It fails when the session ends or Yakubu leaves. (D) is only text. A mistake in it would send one company's stock to another. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will learn](#what-you-will-learn)
 
-**6. D.** One module means one place to get right and test. (A) scattered checks drift, and one wrong tool leaks; (B) the token can carry it, but something must still check membership and set the tenant on every request, in one place; (C) the database enforces it, but something must set it from the sign-in. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**6. C.** The company comes from the choice in the signed-in app, and never from a message. One click there makes C the company, and the membership is checked again. (A) is tempting, because this person may see C. But then a sentence in a chat decides the company, and the next one may come from a document. (B) mixes the records of three customers in one answer. (D) stays inside B, but gives an answer to a question that nobody asked. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**7. A, B.** Both tests try to cross the wall between the companies, one with a read and one with an approval, and both must fail. (C) it tests invitations, not the wall between companies; (D) reading your own data proves nothing about the wall. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**7. A, D.** Both people are signed in, and neither may see the report. Those are the two ways past the wall that no test has tried. (B) is covered, because a visitor who isn't signed in is refused, whatever the report. (C) checks a clear error message. That is useful, but nobody can see a report that no longer exists. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** Company from the sign-in, role checked fresh, refuse by default. (A) it lets them act only in the session's own company; (B) the company comes from the session object, not from headers a caller could send; (D) it re-checks the database, which catches a role change. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The session still holds the role of the day of the sign-in. The database knows the new one, so the change counts from the next request. (A) makes the time shorter, but the old role could still work for up to a day. (B) lets the caller choose the company, which opens a new hole. (C) takes a right from all the reviewers, and a former owner could still approve. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**9. B.** Authority at run time: removal takes effect on the next action. (A) it should simply be refused, with a clear reason; (C) an open session must not keep the rights of a removed person; (D) a removed person must not keep acting. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**9. A.** The link works only for the person whom it names, and that person must still have the right. Dina is named and has lost the right. Omar has the right and isn't named. (B) checks the role alone, and then any reviewer could use a link that was meant for another. (C) checks the name alone, and the owner's change would count for nothing. (D) checks neither, only that somebody belongs to the clinic. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**10. D.** Verify who, check the role, set the company for the transaction, then act. (A) checking the role after the action is too late; (B) setting the company before verifying the sign-in uses an unverified value; (C) the role can't be checked before knowing who is calling. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**10. A.** First the server knows that the call is real, then that the message is new, and only then does it act. (B) is safe for the worker, but the invitation still goes out twice. (C) saves the IDs of false messages too. A real message with the same ID would then be skipped. (D) sends invitations for calls that anyone may have made up. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

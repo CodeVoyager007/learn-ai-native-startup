@@ -180,19 +180,19 @@ What should the statement do with the 185 euros? *Choose one.*
 
 #### Single questions
 
-**6.** A customer pays $1,200 a month. Their jobs cost $300 in model calls and runtime and $420 in review time. Platform costs for running the workers come to $80 for this customer. What are Contribution I and Contribution II? *Choose one.*
+**6.** A startup in Tallinn translates manuals. In May a customer paid $1,200. The customer's jobs cost $300 in model calls and runtime, and a reviewer spent 14 hours on them, at $30 an hour. The customer's share of running the workers and the platform is $80. The founders also divide their office rent among six customers, which gives $200 for each. What is Contribution II for this customer? *Choose one.*
 
-- **A.** $400 and $480
-- **B.** $480 and $400
-- **C.** $780 and $700
-- **D.** $900 and $820
+- **A.** $480
+- **B.** $820
+- **C.** $400
+- **D.** $200
 
-**7.** A startup spent $6,000 on outreach and won 4 customers. Each contributes $500 a month. What is the payback? *Choose one.*
+**7.** A startup in Cali sells a planning tool to gyms. At a fair it spent $6,000 and won 4 gyms. Each one brings a contribution of $500 a month. Through a partner it spent $2,400 and won 4 small studios. Each one brings $100 a month. The founders have little cash, so the money spent on any channel must be back within four months. Where should next month's money go? *Choose one.*
 
-- **A.** 0.75 months
-- **B.** 1 month
-- **C.** 3 months
-- **D.** 12 months
+- **A.** To the partner, as a customer costs $600 there and not $1,500
+- **B.** To the fair, as its money is back after 3 months
+- **C.** To both, as the money for all eight is back after 3.5 months
+- **D.** To neither, as no customer pays back in the first month
 
 **8.** A startup's contribution statement shows that model costs fell by 30 percent last month. Before the founders believe it, they want to follow the figure back to records of what really happened. Which TWO records should they use? *Choose two.*
 
@@ -208,20 +208,20 @@ What should the statement do with the 185 euros? *Choose one.*
 - **C.** $6,000
 - **D.** $4,500
 
-**10.** Exhibit: monthly contribution per customer.
+**10.** Exhibit: Contribution I for the three customers of a startup in Cusco that reads laboratory forms. Each customer pays a fixed price a month. In May, customer B sent the forms of the last two years, once, for the same monthly price.
 
-| Customer | Revenue | Direct costs | Contribution I |
+| Customer | March | April | May |
 | --- | --- | --- | --- |
-| A | $900 | $300 | $600 |
-| B | $400 | $520 | −$120 |
-| C | $700 | $350 | $350 |
+| A | $610 | $600 | $605 |
+| B | $120 | $125 | -$120 |
+| C | $230 | $140 | $50 |
 
-What should the founder look at first? *Choose one.*
+What should the founders look at first? *Choose one.*
 
-- **A.** Why customer B costs more than they pay, and what should change
-- **B.** The average contribution, which is positive across all customers
-- **C.** A price rise of the same amount for every customer at once
-- **D.** Customer A; they bring in the most revenue each month
+- **A.** Customer A, who brings in the most money
+- **B.** Customer B, who lost money in May
+- **C.** All three, with the same rise in price
+- **D.** Customer C, who falls month by month
 
 ### Answers
 
@@ -238,15 +238,15 @@ What should the founder look at first? *Choose one.*
 
 **5. A.** The money was spent on improving the worker, and on no customer's report. So it belongs with the costs of running the workers, between Contribution I and II. (B) looks for a mistake that isn't there. 610 and 185 make 795. (C) is right for a cost that the reports caused. Here it would make each report look dearer than it is. (D) is true about customers, but the bill has to be paid. The statement would then not agree with it. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Why this technology for a startup: a contribution statement from usage rows](#why-this-technology-for-a-startup-a-contribution-statement-from-usage-rows)
 
-**6. B.** Contribution I = $1,200 − $300 − $420 = $480; Contribution II = $480 − $80 = $400. (A) it swaps the two measures; (C) it leaves model and runtime costs out of Contribution I; (D) it leaves review time out of Contribution I. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**6. C.** The review costs 14 x 30 = $420. So Contribution I is 1,200 - 300 - 420 = $480, and Contribution II is 480 - 80 = $400. (A) stops at Contribution I. (B) leaves out the reviewer's hours, the largest cost here. (D) also takes off the rent. That is a cost of the company, and it would be the same without this customer. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** CAC is $1,500; $1,500 / $500 = 3 months. (A) it divides $1,500 by $2,000, all four customers' contribution; (B) it divides the whole $6,000 by one customer's contribution over a year; (D) it divides the whole $6,000 by one customer's contribution in a month. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**7. B.** A gym costs 6,000 / 4 = $1,500, and 1,500 / 500 = 3 months. A studio costs 2,400 / 4 = $600, and 600 / 100 = 6 months. (A) compares only the cost of winning. The cheaper customer brings so little that the money comes back too late. (C) is a correct average, 8,400 / 2,400, but it hides that the partner alone takes six months. (D) uses a stricter limit than the founders' four months. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
 **8. A, D.** The usage rows show which jobs the figure was added up from, and the bills show from outside whether any cost is missing. (B) an estimate says what the founder expected, not what happened; (C) averages can show that a figure is unusual, but they aren't this company's costs. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
 **9. C.** Each month brings a contribution of $300, and 20 x 300 = 6,000. (A) is 20 x 500. That is revenue, and $200 of it is spent on the work each month. (B) counts only twelve months, but customers stay for 20. (D) takes the $1,500 off first. The founder wants to compare the two numbers, so this counts the cost of winning twice. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** A negative contribution needs a decision. (B) an average hides a loss-making customer; (C) a flat rise ignores why B in particular loses money; (D) revenue isn't the problem; B loses money. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**10. D.** C loses $90 each month, and in June it would be below zero. Something in its jobs or its price has changed. (A) is steady, so there is nothing to repair. (B) has the only minus, and that is usually the first place to look. Here a single delivery explains it, and it won't come again. (C) is right when costs rise for everyone. Only C's contribution keeps falling. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

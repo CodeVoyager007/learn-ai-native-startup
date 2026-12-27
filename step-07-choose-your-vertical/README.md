@@ -202,12 +202,12 @@ Which answer is wrong for this group? *Choose one.*
 
 #### Single questions
 
-**6.** A founder says their startup will be "AI for healthcare". Which rewrite turns it into a vertical in the academy's sense? *Choose one.*
+**6.** A founder in Gdynia wants to check the papers of ships' crews. The work comes back every week, and an expert is on the team. The rules come from an agreement on ships' crews that nine countries have signed. But only three shipping companies in the country have such crews, and the founder knows all three. How should the vertical change? *Choose one.*
 
-- **A.** "An AI assistant for physiotherapists that suggests treatment plans for any condition"
-- **B.** "Preparing insurance claims for every kind of healthcare provider, filed within one working day"
-- **C.** "A chatbot that answers physiotherapy clinics' patient questions, built on the best available model"
-- **D.** "Preparing insurance pre-authorization requests for independent physiotherapy clinics, within a day"
+- **A.** All the office work of these three companies
+- **B.** The same work, for all companies with staff abroad
+- **C.** The same work for the same three buyers, at three times the price
+- **D.** The same work, for shipping companies in all nine countries
 
 **7.** A startup in Bursa does the monthly payroll for small hotels. It sells the finished work, not a tool: the hotels send their hours, and want nothing more to do with it. Which TWO lines belong in its offer? *Choose two.*
 
@@ -216,13 +216,12 @@ Which answer is wrong for this group? *Choose one.*
 - **C.** "Your clerk can run our tool after one afternoon."
 - **D.** "Our payroll expert checks and signs each month's work."
 
-**8.** A founder answers the four PPP questions for a market. The vendors have complete APIs, busy marketplaces and no standard between them, but the work is one-off advice that differs every time and can't be checked against a rule.
-What does this point to? *Choose one.*
+**8.** A startup in Porto prepares room lists for language schools. Nearly all schools use one of two systems. Both have complete APIs, and marketplaces where schools look for add-ons. Each checks a new app for six weeks. The app is ready. The founders have money for a year, and schools choose their tools in four months. Which route fits? *Choose one.*
 
-- **A.** Native first; one-off advice that differs every time is best kept in the startup's own records from the start
-- **B.** Pivot first: a market without a standard needs its own platform
-- **C.** The work doesn't suit an AI Worker, so the vertical itself needs rethinking, not just the route
-- **D.** Piggyback first; three of the four questions are answered yes
+- **A.** Piggyback first, and send the app in now
+- **B.** Native first, because the check takes six weeks
+- **C.** Piggyback first, and send it when a school signs
+- **D.** Native first, and offer the app in the second year
 
 **9.** A founder's partner will read this entry in the decision log in six months.
 
@@ -243,19 +242,28 @@ Which line should be improved first? *Choose one.*
 - **C.** Why: add more reasons for the choice of clinics
 - **D.** Decided by: add the agent, as it gave advice
 
-**10.** A founder chose native first for a market where the work lives in spreadsheets and email. A year later most customers say they would like the worker to post directly into an accounting system some of them have started using. What does the PPP strategy suggest? *Choose one.*
+**10.** A startup in Curitiba went native first for dental labs, because they work with spreadsheets. One of its 40 customers now uses a new accounting system, and wants its 15 entries a month there. The startup can already write them into a file that this system reads. An adapter would take three weeks. What should the founder do now? *Choose one.*
 
-- **A.** Rebuild the product as a plugin for that accounting system, and retire the native records completely
-- **B.** Revisit the route: add an adapter for that system behind the same port, held to the same contract tests
-- **C.** Keep native first, and export entries to a file that customers import into that system
-- **D.** Wait until every customer uses that system, then switch the product to piggyback on it
+- **A.** Build the adapter behind the same port, with all of its tests
+- **B.** Move the whole product into this accounting system
+- **C.** Offer the file, and look again at the next gate
+- **D.** Ask the lab to wait until more labs use this system
 
-**11.** Before scoring their favourite vertical, a founder asks the coding agent to argue against it as a sceptical investor, and gets five objections. What should the founder do with them? *Choose one.*
+**11.** A founder in Riga gave two verticals eight scores each, from 0 to 2. For garden plans, the founder has asked for months, and no qualified person will check or sign the work.
 
-- **A.** Score the vertical first, then read the objections to see which ones the scores already answer
-- **B.** Write down what evidence would prove each objection wrong, and look for it while scoring
-- **C.** Ask the agent to rank the objections, and drop any that it rates as less than likely
-- **D.** Keep the vertical if most objections are generic, as any AI startup would face them too
+```text
+Test                      Garden plans   Tree reports
+Seven other tests         14 of 14       10 of 14
+An expert who can sign    0 of 2         1 of 2
+Sum                       14             11
+```
+
+What should the founder do? *Choose one.*
+
+- **A.** Go on with garden plans, as it has three points more
+- **B.** Go on with tree reports, as its expert test isn't a zero
+- **C.** Go on with garden plans, and let AI approve its rules
+- **D.** Look for an expert for garden plans for two more months
 
 ### Answers
 
@@ -272,17 +280,17 @@ Which line should be improved first? *Choose one.*
 
 **5. A.** Without an expert, a founder may verify the rules against primary sources, if a named, qualified person signs the work. Here each owner already has that person (constraint 1). (B) is worth doing in any case, but the search could cost the season, and an outside expert may not sign these papers. (C) leaves out the check that matters. Claude's own answer is a draft, and not a primary source. (D) is a good route when the customer has nobody who can sign. Here the law doesn't accept an outside signature. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [What you will build](#what-you-will-build)
 
-**6. D.** A vertical is one body of work for one kind of buyer, specific enough to test, price and deliver. (A) clinical judgment for any condition is broad, risky and hard to check, so it can't be tested and priced as one body of work; (B) it names the work, but every kind of provider is many buyers with different problems; (C) it names a buyer, but a chatbot is a tool, not a body of work with a result the clinic pays for. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
+**6. D.** The work passes the tests, and only the number of buyers fails. In the nine countries the rules are the same, so there are more buyers and nothing else changes. (A) gives more work for each buyer, but there are still only three, and it is no longer one body of work. (B) brings many buyers, but the agreement is about ships' crews. Papers for other staff would be a new body of work with other rules. (C) may bring the money, but a founder who can meet only three buyers can't learn if it is worth it. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [What you will build](#what-you-will-build)
 
 **7. A, D.** The hotel buys a result with a date. The startup answers for its quality, so its own expert checks and signs. (B) is the usual price for software. It asks money for access, whether the payslips are right or not. (C) suits a tool that the hotel's staff work with. These hotels don't want to do the work at all. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** AI applicability is one of the four questions; without it, no route helps. (A) the route doesn't fix work a worker can't check; (B) the issue is the work, not the platforms; (D) the missing yes is the one about the work itself. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**8. A.** The schools' work already lives in two open systems, and the check is over long before they choose. A review takes weeks, so it should start early. (B) is right when six weeks are too long. Here the schools choose only in four months. (C) would keep a school waiting for six weeks after it has said yes. (D) asks schools to keep their lists in one more place, though their systems can do the job. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [What you will build](#what-you-will-build)
 
 **9. B.** "If it doesn't work" can mean anything in six months. "No pilot by 1 March" tells both partners when to look at the choice again. (A) would be right if a third kind had been considered. A log shows what was discussed, and not more. (C) makes the entry longer, but two referrals are a real reason, and the evidence is named. (D) is wrong because the founder decided. Advice belongs under the options or the reasons. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** The route is revisited at each gate; new adapters go behind the one port and pass the same contract suite. (A) one system for some customers doesn't justify abandoning the core the others rely on; (C) an export file leaves customers doing the posting; an adapter behind the port serves them properly; (D) waiting ignores demand that is already there; an adapter serves those customers now without abandoning the rest. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**10. C.** One customer with 15 entries is well served by a file. If more labs move to the system, the next gate is the place to choose again. (A) is the right way to add a system when many customers ask. Here three weeks would serve 15 entries a month. (B) suits a market in which most buyers use it. Here 39 of 40 don't. (D) saves work now, but the lab has a wish that the startup can already meet with its file. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [What you will build](#what-you-will-build)
 
-**11. B.** The point is to meet the strongest objection while changing course is still cheap, and to turn each one into evidence to look for. (A) scoring first anchors the founder before the objections are heard; (C) the agent's sense of what is likely isn't evidence; (D) a generic objection can still be the one that sinks this vertical. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [What you will build](#what-you-will-build)
+**11. B.** A zero for the expert stops a vertical, however good the rest is. Tree reports has fewer points, but its score for the expert isn't zero. (A) is how points work between two verticals that both can start. This one has nobody to check its output. (C) forgets that AI may draft rules, but a qualified person has to sign before customers rely on them. (D) is right when the search has just begun. This one has gone on for months, and tree reports can start now. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

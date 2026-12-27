@@ -571,17 +571,17 @@ Several questions can also share one longer case. So about half of the academy's
 
 An example of a question that stands alone, from step 7's practice questions:
 
-> A founder says their startup will be "AI for healthcare". Which rewrite turns it into a vertical in the academy's sense? *Choose one.*
+> A founder in Gdynia wants to check the papers of ships' crews. The work comes back every week, and an expert is on the team. The rules come from an agreement on ships' crews that nine countries have signed. But only three shipping companies in the country have such crews, and the founder knows all three. How should the vertical change? *Choose one.*
 >
-> - **A.** "An AI assistant for physiotherapists that suggests treatment plans for any condition"
-> - **B.** "Preparing insurance claims for every kind of healthcare provider, filed within one working day"
-> - **C.** "A chatbot that answers physiotherapy clinics' patient questions, built on the best available model"
-> - **D.** "Preparing insurance pre-authorization requests for independent physiotherapy clinics, within a day"
+> - **A.** All the office work of these three companies
+> - **B.** The same work, for all companies with staff abroad
+> - **C.** The same work for the same three buyers, at three times the price
+> - **D.** The same work, for shipping companies in all nine countries
 
 <details>
 <summary>Answer</summary>
 
-**D**. A vertical is one body of work for one kind of buyer, specific enough to test, price and deliver. (A) clinical judgment for any condition is broad, risky and hard to check, so it can't be tested and priced as one body of work; (B) it names the work, but every kind of provider is many buyers with different problems; (C) it names a buyer, but a chatbot is a tool, not a body of work with a result the clinic pays for. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [Key concepts](../step-07-choose-your-vertical/#key-concepts)
+**D**. The work passes the tests, and only the number of buyers fails. In the nine countries the rules are the same, so there are more buyers and nothing else changes. (A) gives more work for each buyer, but there are still only three, and it is no longer one body of work. (B) brings many buyers, but the agreement is about ships' crews. Papers for other staff would be a new body of work with other rules. (C) may bring the money, but a founder who can meet only three buyers can't learn if it is worth it. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [What you will build](../step-07-choose-your-vertical/#what-you-will-build)
 
 </details>
 

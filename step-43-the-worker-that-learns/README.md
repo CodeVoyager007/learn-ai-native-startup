@@ -195,19 +195,19 @@ Which one should run it? *Choose one.*
 
 #### Single questions
 
-**6.** A startup's workers run on Pi Durable, with records in Neon. Where should the worker's memory of approved lessons be kept? *Choose one.*
+**6.** A startup in Quito uses its model provider's own memory. An expert has approved 300 lessons there. In March the startup will change to another provider. The export gives only the text of each lesson, without its source, its date or the approval. The startup's own records of all past assignments are in Neon. What should happen to the lessons? *Choose one.*
 
-- **A.** In each worker's Durable Object, kept for the life of that conversation
-- **B.** On the startup's own platform, with provenance, so it outlives a model change
-- **C.** Inside the model provider's own memory feature, which saves it automatically
-- **D.** In the worker's prompt, rewritten by the founder each month
+- **A.** They are copied as approved, since an expert approved them
+- **B.** They stay with the old provider, which is kept for memory
+- **C.** They become candidates, linked to their records, for the gate
+- **D.** They are left behind, and new dreams find them again
 
-**7.** Which TWO make the evaluation gate trustworthy? *Choose two.*
+**7.** A startup in Tampere plans the clearing of snow. Its gate has 40 held-out cases, and the expert marked them last month. In the same month, a colleague copied ten of them into the worker's skill as examples. The model Kaste proposes the lessons, and it also judges the plans that are written as free text. Which TWO changes does the gate need? *Choose two.*
 
-- **A.** The gate is skipped when a lesson seems obviously right
-- **B.** It tests candidates on held-out cases they never saw
-- **C.** The gate uses the cases the lesson was learned from
-- **D.** The judge is not the lesson's author
+- **A.** New cases in the place of the ten that were copied
+- **B.** A second marking of all 40 cases by the expert
+- **C.** Three votes by Kaste on each plan, not one
+- **D.** Another model as the judge of the free text
 
 **8.** A startup's worker serves two dairies. From 60 corrections at Dairy A it learned: "A delivery note without a temperature goes back to the driver." The startup's expert says that this holds at every dairy. Both contracts allow the startup to share general rules, but no records or details of a customer. What has to happen before Dairy B's worker uses the lesson? *Choose one.*
 
@@ -216,19 +216,19 @@ Which one should run it? *Choose one.*
 - **C.** The name of Dairy A is removed, and then the lesson is copied to Dairy B
 - **D.** The expert approves a general version, and it passes a test on Dairy B's cases
 
-**9.** A new procedure the worker keeps using looks like it should become an approved rule. What path should it take? *Choose one.*
+**9.** A startup in Cusco applies for permits to hike. Its approved rule says: "Reserve the date first, then ask for the passport copies." The worker has begun to ask for the copies first. It did so in 30 jobs, nobody corrected it, and the permits came two days sooner. What should happen now? *Choose one.*
 
-- **A.** Kept in memory forever: memory is where the worker's knowledge lives
-- **B.** Added to the worker's prompt as a standing instruction, to save memory
-- **C.** Proposed to the knowledge record as a draft, for the expert to approve
-- **D.** Written into the knowledge record as approved; the worker proved it works
+- **A.** It becomes a lesson in memory, as 30 jobs without a correction prove it
+- **B.** The rule is changed at once, and the expert reads it afterwards
+- **C.** The worker goes back to the rule, and the idea is dropped
+- **D.** The expert gets it as a draft, and the old rule holds until then
 
-**10.** Put these in order: (1) dreaming proposes candidates; (2) experience records are written; (3) the evaluation gate tests candidates on held-out cases; (4) a passing candidate goes on to release. *Choose one.*
+**10.** A startup in Bergen plans meals for care homes. On the held-out cases, the release in use gets 44 of 50 right. With a new candidate lesson it gets 47. The lesson repairs four cases and breaks one. In this case, the guest's file says "nut allergy", and the plan now has an almond cake on Sunday. What should happen to the candidate? *Choose one.*
 
-- **A.** 2, 3, 1, 4
-- **B.** 2, 1, 3, 4
-- **C.** 2, 1, 4, 3
-- **D.** 1, 2, 3, 4
+- **A.** Reject it, and let a later dream find a narrower one
+- **B.** Approve it, as three more cases are right than before
+- **C.** Approve it for the homes where no guest has a nut allergy
+- **D.** Approve it, and add the one case to the worker's prompt
 
 ### Answers
 
@@ -245,15 +245,15 @@ Which one should run it? *Choose one.*
 
 **5. D.** The cheapest model that qualifies should run the dream, but it must also be allowed to see the data. Nabi scores above 80 (constraint 2) and runs in South Korea (constraint 3). (A) is the cheapest one that passes the test. But it runs abroad, and the contract doesn't allow that. (B) has the best score, but it costs more than twice as much. The gate tests each lesson later, so a pass is enough here. (C) is allowed and cheap, but its score is below 80. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
-**6. B.** Memory the founder owns isn't lost when the model changes. (A) lessons must outlive one conversation, with provenance, on the founder's platform; (C) it ties lessons to one provider and leaves the founder's control; (D) it doesn't scale and loses provenance. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**6. C.** The records can show where each lesson came from, and the gate shows whether it works with the new model. After that, the lessons are kept in the startup's own tables. (A) is quick, but nobody could say later where a lesson came from or whether it is still true. (B) avoids the move, but the startup would go on renting its memory, and would pay two providers. (D) is right when the lessons are few or old. Here 300 lessons and their evidence would be thrown away. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
 
-**7. B, D.** Unseen cases keep the gate honest. An author grading its own lesson is biased. (A) obvious lessons can still be wrong; (C) it would only confirm what the lesson already fits. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**7. A, D.** The worker has seen the ten cases, so they no longer test anything. And Kaste shouldn't judge its own lessons. (B) is right when the work or the rules have changed since the marking. These marks are a month old. (C) makes the judge more steady, but the author of a lesson would still judge it. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
 
 **8. D.** Both contracts allow a general rule. It may cross only after a check that no detail of Dairy A is in it, an approval as shared, and a test at Dairy B. (A) is the rule for every lesson that nobody has approved as shared, and for contracts that don't allow it. Here they do. (B) asks the wrong dairy: the lesson comes from the work of Dairy A. (C) takes out a name, but nobody has checked the rest, and nobody has approved it. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**9. C.** Observed procedures reach the KSoR only as drafts. (A) approved rules belong in the KSoR; (B) approved rules belong in the knowledge record, through the expert, not in the prompt; (D) only the expert approves. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The jobs are good evidence, but only the expert can change an approved rule. Until that happens, the worker follows the rule that counts today. (A) would be right for a habit of one customer that no rule speaks about. A lesson in memory can't overrule an approved rule. (B) saves some days, but the expert may know why the date has to come first. (C) keeps the rule safe, but it throws away what 30 jobs have shown. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
-**10. B.** Record, dream, gate, then release. (A) there is nothing to gate before dreaming; (C) releasing before the gate skips it; (D) dreaming needs experience to read. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**10. A.** The lesson breaks a case that worked, and it is one where a mistake is dangerous. A better average doesn't make up for that. (B) is right when the new mistake does no harm that the old ones didn't do. This one can make a guest very ill. (C) is a narrower lesson, and nobody has tested it. A new guest can also change the list. (D) changes the worker after the test, so nobody has tested what the homes would get. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
 </details>
 

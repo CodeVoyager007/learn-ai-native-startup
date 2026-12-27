@@ -165,19 +165,19 @@ Hear my pitch as a sceptical investor. After I paste it, ask me the three hardes
 
 #### Single questions
 
-**6.** A founder's investor memo says "we have five customers". Two are paying, two are in free pilots and one signed a letter of intent. What should the memo say? *Choose one.*
+**6.** A founder in Faro writes a memo for an investor. In March, the startup's bank account received 15,000 euros from customers. One hotel paid 12,000 euros for the whole year ahead. The other customers paid their monthly plans, 3,000 euros in all. Which number should the memo give as the revenue of one month? *Choose one.*
 
-- **A.** "Five customers": pilots and letters of intent usually convert
-- **B.** Exactly that: two paying, two pilots and one letter of intent, each linked
-- **C.** "Five customers, two paying", which mentions the pilots without listing them
-- **D.** "Two customers", leaving out the pilots and the letter of intent to be safe
+- **A.** 4,000 euros
+- **B.** 15,000 euros
+- **C.** 3,000 euros
+- **D.** 1,250 euros
 
-**7.** Which TWO make a data room useful? *Choose two.*
+**7.** An investor reads the data room of a startup in Asuncion. The memo of 20 April says "40 customers". The contribution statement for March shows 37. Both are right, because three customers signed in April. The investor writes that the numbers don't fit. Which TWO changes spare the next reader this doubt? *Choose two.*
 
-- **A.** Samples of customers' raw data, to prove they exist
-- **B.** The team's private chats about the product, for openness
-- **C.** An organized set of the documents a serious buyer reviews
-- **D.** Every claim in the memo traceable to a document in it
+- **A.** The newer number, 40, in both papers
+- **B.** A mail to this investor that names the three new customers
+- **C.** The date beside each number of customers
+- **D.** An index of the contracts, with the month of each
 
 **8.** A founder writes the first sentence of the moat section. The startup's worker gets 54 of the expert's 60 hard cases right. Since last month, a plain model without any skills gets 52. Of the 36 customers, 28 build their own monthly report on the startup's export file. In a survey, 33 customers said that they are happy. Which sentence is the strongest one that the evidence supports? *Choose one.*
 
@@ -186,19 +186,21 @@ Hear my pitch as a sceptical investor. After I paste it, ask me the three hardes
 - **C.** "28 of our 36 customers build a monthly report on our file."
 - **D.** "No rival's worker can do the hard cases that ours can do."
 
-**9.** The company story says the startup will "pivot to independence next quarter". Its own pivot triggers are mostly far from their thresholds. What should change? *Choose one.*
+**9.** A startup in Hobart gets 65 percent of its revenue through a vendor's marketplace. Its written trigger says: "When the vendor copies our main feature, our own channel comes first." Last week the vendor did so. The founder's memo for investors still says: "To sell mainly through the marketplace is our choice today." The own channel has won three customers so far. What should the memo say now? *Choose one.*
 
-- **A.** Say where each trigger stands, and that staying in the middle is today's choice
-- **B.** Keep the claim: investors prefer an ambitious independence story
-- **C.** Lower the thresholds until the triggers are met, so the claim is true
-- **D.** Remove the pivot triggers from the data room, so investors don't compare the two
+- **A.** That the marketplace stays first, and the trigger is looked at each month
+- **B.** That the trigger is reached, and what the plan and its first results are
+- **C.** That the own channel has already taken the place of the marketplace
+- **D.** That the trigger is changed, as one copied feature is not enough
 
-**10.** Put these in order: (1) assemble the data room index from the finished memo and case study; (2) write the case study with the client's permission; (3) write the memo, every claim linked; (4) improve the memo in Gilsdorf rounds and a second AI's review. *Choose one.*
+**10.** A startup in Turin writes a case study of its first client, for its memo. The client will read the text only once, and every change after that needs a new approval. Put the steps in order: (1) a second AI checks each claim against its evidence; (2) the client approves the text in writing; (3) the memo quotes the case study; (4) the founder writes the case study from the evidence.
 
-- **A.** 1, 3, 2, 4
-- **B.** 2, 3, 4, 1
-- **C.** 3, 4, 2, 1
-- **D.** 4, 3, 2, 1
+Which order fits? *Choose one.*
+
+- **A.** 4, 2, 1, 3
+- **B.** 4, 1, 3, 2
+- **C.** 4, 1, 2, 3
+- **D.** 1, 4, 2, 3
 
 ### Answers
 
@@ -215,15 +217,15 @@ Hear my pitch as a sceptical investor. After I paste it, ask me the three hardes
 
 **5. A.** The security team has to read these two (constraint 3). The rest holds the client's prices, and the group owns half of a planning software company (constraint 2). (B) is a common way to open a data room to a serious partner. It wouldn't allow Hilal to show prices that the client's contract keeps back. (C) still shows the prices, and the contract speaks about those too. (D) is a careful first step when there is time for questions. The security team must read the documents before the only meeting. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**6. B.** Every claim links to evidence, without rounding up. (A) it overstates the evidence; (C) it still calls pilots and a letter customers; (D) it hides real evidence. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**6. A.** The hotel's payment covers twelve months, so 1,000 euros belong to each of them. With the 3,000 euros of the monthly plans, this makes 4,000 euros. (B) is what the bank shows for March. But the hotel won't pay again until next March. (C) is careful, but it leaves out a customer that has already paid for this month. (D) spreads the monthly plans over a year too. They are paid again every month. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**7. C, D.** It saves their time and shows the company is run well. Claims are backed by evidence. (A) customer data never goes in; (B) openness is good, but private chats prove no claim, and they make the documents harder to find. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**7. C, D.** With the dates, a reader sees that both numbers are right. The index then lets the reader check the three contracts from April. (A) makes the two numbers equal, but the statement would then be wrong for March. (B) answers this investor, but the next reader of the data room finds the same two numbers without a reason. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
 **8. C.** These customers would have to rebuild their own work to leave, and a rival can't copy that quickly. (A) is true, and it was a strong sentence until last month. Now a plain model does nearly as well. (B) is good news, but a happy customer can still move to a copy that costs less. (D) claims more than anybody has tested, and the plain model's 52 speaks against it. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [What you will build](#what-you-will-build)
 
-**9. A.** The story tells the truth the evidence supports; the pivot is optional. (B) claims must match the evidence; (C) moving thresholds to fit a story is moving the goalposts; (D) hiding evidence breaks the data room's purpose. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**9. B.** The founder set the rule before, and it has now come true. The memo has to say so, and has to show the small start of the own channel as it is. (A) was right until last week. Now it would hide from the investors what the startup's own rule says. (C) claims too much. Three customers can't take the place of 65 percent of the revenue. (D) moves the line after it was crossed, so no reader could trust the other triggers. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**10. B.** Case study, memo, review, then the room that backs it all. (A) the room is assembled before the case study it should hold; (C) the memo is written before its main evidence; (D) a memo can't be reviewed before it is written. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**10. C.** Weak claims have to be gone before the client reads the text, because the client reads it only once. The memo can use the text after the approval. (A) is a common order when a client is happy to read twice. Here each claim that the second AI finds would need a new approval. (B) puts the client's story before an investor when the client hasn't agreed to it yet. (D) sends the second AI to check a text that doesn't exist yet. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

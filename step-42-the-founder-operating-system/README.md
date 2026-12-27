@@ -211,19 +211,21 @@ Which one should it be? *Choose one.*
 - **C.** Questions about the scanner, to an AI Worker
 - **D.** Quotes for standard orders, to an AI Worker
 
-**9.** A worker handles routine refunds. A refund request is unusual and above its limit. What should happen? *Choose one.*
+**9.** A startup in Izmir works in sprints of two weeks. Only a bug of the highest severity may enter a sprint that has begun. On the third day, the customer that brings a fifth of the revenue asks for a new export. It needs the export in six weeks. What should the founder do? *Choose one.*
 
-- **A.** It asks the customer to decide whether the refund should be paid
-- **B.** It approves it; the amount is close to the limit and refunds keep customers happy
-- **C.** It refuses it and closes the request: it is outside the worker's rules
-- **D.** It escalates to the named person by the agreed path, and records why
+- **A.** Start it today, as this customer matters most
+- **B.** Tell the customer that new wishes have to wait
+- **C.** Let the coding agent build it now from the customer's mail
+- **D.** Write its spec now, and plan it into the next sprint
 
-**10.** Put these in order: (1) defend the Launch gate with evidence; (2) audit everything you handle; (3) set the cadence, spec template, triage rules and metrics brief; (4) sort each task into automate, delegate or founder-only. *Choose one.*
+**10.** In a startup in Leeds, the two founders decide refunds. They have often decided the same kind of case in different ways. An AI Worker should do it from now on. Put the steps in order: (1) write the refund rule; (2) let the worker decide alone; (3) read the last 60 decisions together; (4) compare the worker's proposals with the founders' own answers for two weeks.
 
-- **A.** 1, 2, 4, 3
-- **B.** 4, 2, 3, 1
-- **C.** 2, 4, 3, 1
-- **D.** 2, 3, 4, 1
+Which order fits? *Choose one.*
+
+- **A.** 1, 3, 4, 2
+- **B.** 3, 1, 4, 2
+- **C.** 3, 1, 2, 4
+- **D.** 3, 4, 1, 2
 
 ### Answers
 
@@ -246,9 +248,9 @@ Which one should it be? *Choose one.*
 
 **8. B.** This frees four hours a week now. The two numbers are equal or they aren't, so code can decide, and it hands over only the bills that differ. (A) would free the most hours, but each order still needs the founder's judgment. (C) is easy to hand over too, but it frees only two hours. (D) would free five hours. The worker has no price list to follow before May. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Escalation paths let workers stop at their limits safely. (A) the customer isn't the authority; (B) "close to the limit" isn't within it; (C) the request still needs a decision by a person. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The next sprint begins in less than two weeks and ends before the six weeks are over. The rule and the customer's date can both be kept. (A) would be worth a break of the rule if the customer needed it this week. Here it stops work that is half done, and wins nothing. (B) keeps the sprint safe, but it sends away a wish that can be met in time. (C) seems to cost the team nothing. But the build would start without a spec, and somebody has to check it during the sprint. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** Audit, sort, build the operating system, then defend the gate. (A) defending the gate before the system exists has no evidence; (B) tasks can't be sorted before the audit lists them; (D) building the system before sorting the tasks builds it for the wrong tasks. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**10. B.** The old decisions show where the founders differ, and they have to settle this before they write a rule. The worker gets the task only after its proposals have been checked against the rule. (A) is right when the founders already agree. Here the first rule would show only what one of them thinks. (C) lets the worker pay money before anybody has seen whether it follows the rule. (D) compares proposals that rest on no rule yet, so a difference would teach nothing. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

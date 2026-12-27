@@ -215,27 +215,27 @@ Play a customer who starts a long job and then goes to lunch. Walk me through wh
 - **C.** The manager's state for order 40 is sent for order 90
 - **D.** The manager's state from last week is sent once more
 
-**9.** Exhibit: a task's status responses.
+**9.** An order to a paper mill can't be taken back. Exhibit: what happened to order 55.
 
-| Time | Status |
+| Time | Event |
 | --- | --- |
-| 09:00 | working |
-| 09:12 | waiting for review |
-| 09:40 | completed, result ready |
+| 10:00 | The tool asks Mara to confirm 400 kg. The question is valid until 10:15 |
+| 10:04 | A colleague changes the order to 900 kg |
+| 10:06 | Mara confirms |
 
-What does a customer do at 09:12? *Choose one.*
+What should the server do with Mara's answer? *Choose one.*
 
-- **A.** Start the task again; it has stopped working
-- **B.** Nothing: the task finishes by itself at 09:40
-- **C.** Wait, then poll the status again until it says completed
-- **D.** Do the review, and then approve the work or correct it
+- **A.** Refuse it, and ask Mara again with the new amount
+- **B.** Send 900 kg, as this is the newest amount in the order
+- **C.** Send 400 kg, as Mara said yes to exactly this amount
+- **D.** Wait until 10:15, and send the amount in the order then
 
-**10.** Put these in order for an irreversible action with elicitation: (1) the person confirms; (2) the tool returns a request for confirmation with a sealed state; (3) the server checks the sealed state and the person's current role; (4) the action runs. *Choose one.*
+**10.** A laboratory's connector sends an event to a veterinary practice when a test result is ready. Everybody at the practice sees these events, also the trainees. About 60 cases are open at any time. Only two vets may read results. What should the event say? *Choose one.*
 
-- **A.** 2, 1, 3, 4
-- **B.** 1, 2, 3, 4
-- **C.** 2, 3, 1, 4
-- **D.** 2, 1, 4, 3
+- **A.** "Bruno, the dog of Mrs Adam: iron is low, please call"
+- **B.** "A new result is ready. Please open the laboratory's connector"
+- **C.** "Case 4471: a result is ready. Open the case to read it"
+- **D.** "Case 4471: a result is ready. It is serious, so call today"
 
 ### Answers
 
@@ -258,9 +258,9 @@ What does a customer do at 09:12? *Choose one.*
 
 **8. A, C.** The state doesn't name the person, and it doesn't name the arguments, such as the order number. Both must be in the seal. (B) fails, because the state is bound to the company. (D) fails, because the state is too old after ten minutes. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [What you will build](#what-you-will-build)
 
-**9. D.** The status shows that the task needs the person, who reads the work before they say yes. (A) waiting is a state, not a failure; (B) it reached completion after the review was given; (C) waiting doesn't move it on; the task needs the person's review. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**9. A.** Mara said yes to 400 kg, and the order now says something else. Neither amount has a yes that fits the order. (B) sends an amount that Mara has never seen. (C) would be right if nobody had changed the order. Now it ignores the colleague's correction, and the order can't be taken back. (D) only waits, and at 10:15 there is still no yes to 900 kg. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Ask, the person confirms, the server checks the seal and role, then acts. (B) the person can't confirm before being asked; (C) the server checks the confirmation after it arrives; (D) checking after acting is too late. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The vets know which case to open, and the result stays behind their sign-in. (A) saves a click, but trainees read an owner's name and a result that they may not see. (B) is enough for a practice with one open case. With 60, the vets must look for it. (D) names the case and helps a vet to hurry, but it tells everybody something about the result. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

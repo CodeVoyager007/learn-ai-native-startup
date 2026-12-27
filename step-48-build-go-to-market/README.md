@@ -170,26 +170,26 @@ Which of the two should get more money next quarter? *Choose one.*
 
 #### Single questions
 
-**6.** Which TWO belong in a go-to-market function? *Choose two.*
+**6.** A founder in Gaborone has won 18 deals alone. The first salesperson now has the list of segments, a message for each one, and a full calendar of demos. But seven of eight deals ended after the demo. Buyers asked the same three hard questions each time. And the salesperson went on for weeks with firms that would never sign. Which TWO parts does the sales playbook need? *Choose two.*
 
-- **A.** Segments, each with its problem, buyer and proof
-- **B.** A rule that the founder personally closes every deal
-- **C.** A repeatable sales playbook and a pipeline that runs on schedule
-- **D.** A discount for each new segment until ten customers have signed
+- **A.** More segments, so that weak deals can be replaced
+- **B.** The founder's answers to the usual hard questions
+- **C.** A discount that can be offered right after the demo
+- **D.** The sign that must be there before a deal moves on
 
-**7.** The coding agent drafts outreach for a new segment on a schedule. What must happen before messages reach real people? *Choose one.*
+**7.** A founder in Tromso reads and approves every message that goes to a buyer. There are now 40 a day, each written for one firm, and this takes two hours. Nearly all are good, but last week one praised a product that the firm doesn't sell. The co-founder knows the buyers just as well, and has time each morning. What should change? *Choose one.*
 
-- **A.** The agent sends them once a sample of ten has been approved
-- **B.** A person approves every message to a real person
-- **C.** The agent checks them against the brand voice guide and sends them if they pass
-- **D.** The messages are sent to a small test group of real people without review first
+- **A.** The co-founder approves half of the messages each day
+- **B.** The founder approves four of the 40 as a sample
+- **C.** The brand voice skill checks the messages and sends the good ones
+- **D.** The startup sends only ten a day, which can be read quickly
 
-**8.** A founder expands into a new segment. Which go-to-market choice also deepens the moat? *Choose one.*
+**8.** A startup in Udaipur prepares bookings for wedding halls, and can add one segment this year. Hotels are many, and a plain model does their work well by now. Old palaces are few. Each has its own rules on fire and noise, and a plain model fails 31 of 40 such cases. The startup's expert ran a palace for years. Both would bring the same money this year. A large rival will enter both segments next year. Which one should the founder add? *Choose one.*
 
-- **A.** Copying the previous segment's message word for word to save time
-- **B.** Adding a feature the new segment asked for that every rival already has
-- **C.** Offering the new segment a lower price than any rival can match
-- **D.** Building the segment's own edge cases into the suite as deals come in
+- **A.** The hotels, as more customers mean more protection
+- **B.** The hotels, as the product can serve them without a change
+- **C.** The palaces, as few others can get their cases right
+- **D.** Neither, as a rival of that size would win both of them
 
 **9.** A startup's worker compares hotels' room prices with the market. It reads the prices from one hotel system, through an adapter, and writes nothing. Thirty hotels on a second system, Belo, now ask for the product. Belo's API accepts no idempotency key, and it can't say what happened to an earlier call. What should the founder do? *Choose one.*
 
@@ -198,19 +198,21 @@ Which of the two should get more money next quarter? *Choose one.*
 - **C.** Add a full adapter for Belo, and let a person settle unknown writes
 - **D.** Build a separate product for the hotels that use Belo
 
-**10.** Put these in order: (1) build the pipeline on a schedule; (2) define segments with proof; (3) write messages per audience and the sales playbook; (4) measure against the step 41 baseline. *Choose one.*
+**10.** A startup in Cebu wants to sell to dive shops, and none has used the product yet. Every message that the startup writes begins with a result from the same segment. Put the steps in order: (1) write the message to the owners; (2) run a pilot with two shops; (3) start the weekly outreach to 100 shops; (4) ask five owners how last season went.
 
-- **A.** 3, 2, 1, 4
-- **B.** 2, 1, 4, 3
-- **C.** 2, 3, 1, 4
-- **D.** 1, 2, 3, 4
+Which order fits? *Choose one.*
 
-**11.** A founder's coding agent drafts content for three segments, and the messages read like three different companies. What fixes this? *Choose one.*
+- **A.** 4, 1, 2, 3
+- **B.** 1, 4, 2, 3
+- **C.** 4, 1, 3, 2
+- **D.** 4, 2, 1, 3
 
-- **A.** One message for every segment, so all audiences hear exactly the same words
-- **B.** A written brand voice with examples, which the agent and new people both follow
-- **C.** The founder rewriting every draft by hand before it goes out to anyone
-- **D.** A different AI tool for each segment, chosen for the tone that suits it
+**11.** Last month, a startup in Tbilisi wrote to 200 winery owners and 200 cellar staff. Each answer costs the founder a call of one hour. Of the staff, 30 answered and none signed. Of the owners, 4 answered and 3 signed. The founder can send 400 messages again next month. Who should get them? *Choose one.*
+
+- **A.** The staff, as more than seven times as many answered
+- **B.** The owners, as only their answers led to a contract
+- **C.** Half to each group, as before, for one more month
+- **D.** The staff, with a new text that asks them to sign
 
 ### Answers
 
@@ -227,17 +229,17 @@ Which of the two should get more money next quarter? *Choose one.*
 
 **5. B.** The farms read nothing in these weeks (constraint 3), but nothing keeps the herb exporters from reading. The work goes where somebody can answer. (A) fits the season well, as many flowers travel then. But no farm would read it before the season is over. (C) helps with readers who have little time. These have none. (D) keeps the pipeline steady, which is good in most months. Half of it would be wasted now. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
 
-**6. A, C.** Segments define who to sell to and why. The way of selling is written down and keeps running. (B) it makes the founder the bottleneck; (D) a discount can start a segment, but it says nothing about who buys, why, or how the next deal is won. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** The founder won 18 deals, and so has answers and knows the signs. The salesperson has neither. So the deals end at the same three questions, and weeks go to firms that will never sign. (A) is right when a segment is too small. New segments would ask the same questions. (C) helps when buyers want the product and stop at the price. These buyers stopped at three questions. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [What you will build](#what-you-will-build)
 
-**7. B.** Automation makes mistakes faster; a person approves. (A) approving a sample lets the rest go unchecked; each message to a real person is approved; (C) a style check isn't a person's approval; (D) a test group is still real people. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+**7. A.** A person has to read each message, but this person needn't be the founder. The co-founder can judge them as well, so nothing gets slower. (B) is a fair way to check texts that are all alike. These are all different, so the wrong ones would be among the 36 others. (C) checks how a text sounds. It can't know what a firm sells. (D) is right when nobody else can approve. Here it would lose 30 good messages a day. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**8. D.** Each segment's hard cases add judgment a rival lacks. (A) it weakens the go-to-market and adds nothing to the moat; (B) a feature rivals already have isn't a moat; (C) price can be matched; judgment can't. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+**8. C.** The rules of the palaces are hard, and the expert knows them. Each palace adds cases that a rival would first have to learn. (A) is what many founders hope for. But a rival with a plain model could serve the same hotels tomorrow. (B) is a good reason when speed or cost decides. What is easy for this startup is easy for a rival too. (D) is right about the hotels. In the palaces, a large rival would also have to learn the rules first, and this startup has a year and an expert. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
 **9. A.** The product only reads prices, and a failed read can simply be made again. So the missing key does no harm, and the adapter declares that it can't write. (B) would be a reason to wait if the product sent payments and nobody could check them. (C) is right for a product that changes records in Belo. This one never does, so the extra work brings nothing. (D) gives the founder two products to look after, although the job is the same in both systems. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Segments, messages, pipeline, measure. (A) messages need their segment first; (B) messages come before the pipeline runs; (D) a pipeline without segments has nothing to track. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+**10. D.** The talks show the problem, and the pilot brings the first result in this segment. Only then can the message be written and sent out. (A) is the usual order when a result from another segment is enough. This startup would have no result with which the message can begin. (B) writes to owners before the founder knows what their problem is. (C) sends 100 messages before one dive shop has shown that the product helps. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [What you will build](#what-you-will-build)
 
-**11. B.** A brand voice written down, with examples, keeps drafts consistent while messages still differ by audience. (A) audiences need different messages, in one voice; (C) that makes the founder the bottleneck again; (D) more tools make the voice less consistent. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [What you will build](#what-you-will-build)
+**11. B.** Four hours with owners brought three customers, and 30 hours with staff brought none. (A) follows the larger number of answers. That is a good guide before anybody has had the time to sign, but here the calls have been held. (C) is careful, and it is right when the two results are close. Here one more month would pay again for what is known. (D) changes the text, but the staff did read and answer it. After 30 calls, none of them signed. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

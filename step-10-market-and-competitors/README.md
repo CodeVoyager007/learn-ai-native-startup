@@ -215,35 +215,36 @@ On which complaint should the founders build their offer? *Choose one.*
 - **C.** The accountants who do it for a fee
 - **D.** The group chat with the staff
 
-**8.** A founder maps competitors for a worker that serves small accounting firms. Two incumbents hold most firms' books. What should the map record about them, beyond their features? *Choose one.*
+**8.** A startup in Lublin will do the billing for driving schools, and has to write each bill into the school's own system. It wants to start inside one system. The founder's competitor map says this about the systems that the schools use.
 
-- **A.** Their market share and growth, to judge which one the startup should attack first
-- **B.** Whether each has a stable API with writes and an app marketplace the firms actually use
-- **C.** Their support quality: unhappy customers of an incumbent are the easiest to win
-- **D.** Their prices, so the startup can position its offer below the incumbents' plans
+```text
+System     Schools   API              Marketplace
+System 1   55%       read only        yes
+System 2   28%       read and write   yes
+System 3   5%        read and write   yes
+System 4   12%       none             no
+```
 
-**9.** Exhibit: a founder's trends.
+With which system should the startup begin? *Choose one.*
 
-| Trend | Effect |
-| --- | --- |
-| New e-invoicing rule from next year | ? |
-| Owners' rising trust in AI tools | Tailwind |
-| A large bank launching free bookkeeping | ? |
+- **A.** System 1
+- **B.** System 2
+- **C.** System 3
+- **D.** System 4
 
-For a startup that closes small businesses' books, how should the two unknown trends be marked? *Choose one.*
+**9.** A startup in Tartu fills in the yearly tax form for artists. From next year, the state will fill in this form by itself for everyone who earns less than 30,000 euros. Of the artists on the founder's list, 85 percent earn less. What should change in the market section? *Choose one.*
 
-- **A.** Both should stay unmarked until the founder has interviewed owners about each one
-- **B.** The e-invoicing rule is likely a tailwind (new work); the bank's free tool is a headwind (a free alternative)
-- **C.** The e-invoicing rule is a headwind (new compliance cost); the bank's tool a tailwind (owners go online)
-- **D.** Both are headwinds: new rules and a new free competitor each make the market harder to enter
+- **A.** Nothing, until the first year shows how many use it
+- **B.** The price: a lower one, so that all the artists stay
+- **C.** The trend: a tailwind, as digital data makes forms cheaper
+- **D.** The SAM: only artists above 30,000 euros
 
-**10.** Two incumbents hold most small firms' books, and both run busy marketplaces. Their APIs are read-only: a worker can read entries but not post them. The founder's worker must post entries.
-What does the competitor map suggest for the route? *Choose one.*
+**10.** A startup in Brno writes service plans for lifts, inside the systems that its buyers use. From May, the largest vendor takes 30 percent of each sale in its marketplace, and no longer 5. Its API stays open to everyone, and its rules allow direct sales. Eight of ten buyers came through a recommendation, and pay in the marketplace only because it is easy. What should the founders do? *Choose one.*
 
-- **A.** Piggyback first anyway, reading through the API and asking customers to type the entries
-- **B.** Build its own accounting system first, then invite firms to move their books across
-- **C.** Native first for the work that needs writes, and check again if the vendors open writes
-- **D.** Piggyback first, posting entries by driving the vendors' screens with a browser
+- **A.** Stay in this system, and send these buyers an invoice directly
+- **B.** Leave this system, and work only in the other ones
+- **C.** Keep the marketplace, and raise the price for everyone
+- **D.** Build a system for lifts, and ask the buyers to move in
 
 **11.** A startup sells a worker that plans appointments for small clinics, for 80 dollars a month. In one clinic, the nurses love it. The practice manager may spend up to 100 dollars a month without asking anyone. The doctor who owns the clinic signs everything above that, and usually answers after some weeks. To whom should the founder send the offer? *Choose one.*
 
@@ -252,12 +253,12 @@ What does the competitor map suggest for the route? *Choose one.*
 - **C.** To the practice manager, who runs the place
 - **D.** To all three, so that nobody feels left out
 
-**12.** A founder aims for a $1 billion company. At a revenue multiple of 10, labelled as an assumption, it needs $100 million a year. At $2,000 per customer a year that is 50,000 customers, but the SAM holds 8,000. What does the road to scale call for? *Choose one.*
+**12.** A founder in Ghent aims for a company worth 40 million euros. With a revenue multiple of 8, marked as an assumption, it needs 5 million a year. At 5,000 euros a customer, that is 1,000 customers. The SAM has 2,500. The strongest competitor has won 12 percent of it in ten years. What should the road to scale say? *Choose one.*
 
-- **A.** Raising the price to $12,500 a year, which brings the customers it needs inside the SAM
-- **B.** Choosing a multiple of 65 instead, the figure that makes 8,000 customers enough for the target
-- **C.** An expansion path into further markets, or an honest verdict that one market can't carry it
-- **D.** Leaving the target valuation out of the plan, as valuations can't be predicted at this stage
+- **A.** This market is enough, because its SAM has 2,500 customers
+- **B.** The multiple should be 20, so that 400 customers are enough
+- **C.** This market comes first, then the next ones, each counted
+- **D.** The goal needs only a small part of all companies in Europe
 
 ### Answers
 
@@ -278,15 +279,15 @@ What does the competitor map suggest for the route? *Choose one.*
 
 **7. B, D.** A competitor is whatever the buyer uses now, and 23 of these 25 cafés use a chat or a sheet of paper. The offer has to beat those two. (A) belongs on the map, and may matter later. In the first talks no owner will compare the offer with it. (C) shows that some owners pay, and that is good to know. But it is what only 2 of 25 do. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** The map feeds the entry route: incumbents can be a platform to ride, not only rivals. (A) share helps, but the route depends on whether their platforms can carry the worker; (C) support gaps can be an opening, but the map must show whether the incumbents can be a platform; (D) price alone doesn't decide the route. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**8. B.** The work needs an API that can write, and a marketplace where schools look. System 2 has both, with the most schools among those that do. (A) has the most schools, but its API only lets a worker read, and the bills have to be written. (C) can do the work too, but it reaches one school in twenty. (D) has more schools than System 3, but without an API or a marketplace there is no way in. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**9. B.** A rule that creates work helps; a free alternative from a trusted brand hurts. (A) trends are judged from public facts now, then rechecked in interviews; (C) the rule creates work the startup can do; a free tool from a trusted bank competes for the same owners; (D) the new rule creates demand the startup can serve. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The state will do the same work for nothing, for 85 percent of the buyers. The part that the startup can still serve is the small group above 30,000 euros. (A) waits for a number that is nearly known. The rule, its date and the share of 85 percent are clear today. (B) helps against a dearer rival. Here the rival is free, and no price is lower than that. (C) may be true for the cost of a form, but 85 percent of the buyers won't need one. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** API maturity includes writes; read-only APIs can't do the job. (A) customers retyping the worker's output defeats the product; (B) that is the pivot, a later option on evidence; native first for the work that needs writes is the entry route; (D) screen-driving is fragile and usually breaks the vendors' terms. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**10. A.** The vendor made the marketplace dearer, not the access. Most buyers don't come from there, so the startup can sell to them directly and still work inside the system. (B) is right when the vendor closes its API. Here the API stays open, so the work can go on as before. (C) fits a startup that finds most buyers there. Here eight of ten would pay more for nothing. (D) is the pivot. It costs far more than the fee, which most buyers can avoid with an invoice. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
 **11. C.** The budget holder is the person who can say yes to this price. At 80 dollars, that is the practice manager. (A) is right above 100 dollars. Here it adds weeks to a decision that is already in the manager's hands. (B) can speak for the product, but can't buy it. (D) puts a sum that one person may spend in front of a doctor who needs weeks to answer. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**12. C.** When one market can't carry the target, the road to scale adds an expansion path, or says honestly that it can't. (A) nothing shows that customers would pay six times today's price; (B) picking the multiple to fit the answer defeats labelling it an assumption; (D) the step asks for the calculation with its assumptions labelled, not for leaving it out. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
+**12. C.** 1,000 of 2,500 is 40 percent, and nobody has come near that. One market can't carry the goal, so the plan has to name and count the next ones. (A) would be fair for a goal of 100 or 200 customers. Here it needs 40 percent, and the strongest company has 12. (B) chooses the assumption that gives the wished answer. Nothing in the market has changed. (D) takes a share of a big number, and doesn't count a single buyer. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

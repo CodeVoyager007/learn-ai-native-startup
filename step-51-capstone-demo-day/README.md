@@ -187,19 +187,19 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 - **C.** Works on its own, as no quote can be approved without an AI app
 - **D.** One core, as the job is done in two different ways
 
-**7.** Which TWO belong in the evidence trail at Demo Day? *Choose two.*
+**7.** A founder in Krakow has one page for the evidence trail on Demo Day. The startup plans visits to a hospital's patients. The notes hold many events from the last year. Which TWO belong on the page? *Choose two.*
 
-- **A.** The first problem statement and what was learned since
-- **B.** The features built since the start, in order of their release
-- **C.** What the company could be worth in a year, with the sums
-- **D.** What was changed because of evidence, and why
+- **A.** Nine of twelve nurses didn't want an app, so the product moved to text messages
+- **B.** The first test run without an error came after three weeks of repairs
+- **C.** A newspaper wrote about the startup, and 200 people joined a list
+- **D.** The pilot in May missed its target, and the founder left that segment
 
-**8.** A founder's next-ninety-days plan lists twenty projects. What would make it stronger? *Choose one.*
+**8.** A founder in Trondheim has three priorities for the next ninety days, and each takes 15 of the founder's hours a week. The founder has 30. Twelve contracts end in week 6, and only the founder can renew them. The only reviewer leaves in week 8, and a new one must be found. A new plugin should open a second market. What should the founder change in the plan? *Choose one.*
 
-- **A.** The full list of twenty, ordered by which is quickest to finish
-- **B.** A few priorities tied to the evidence, each with a measure
-- **C.** The coding agent's list of what it could build next, ranked by effort
-- **D.** A single project, with the other nineteen dropped for good
+- **A.** Give each priority ten hours a week, and start all three
+- **B.** Look for the reviewer when the contracts are renewed
+- **C.** Work 45 hours a week until the renewals are done
+- **D.** Start the plugin when the contracts are renewed
 
 **9.** It is the evening before Demo Day. All tests of a startup's Universal AI Application passed ten days ago. Since then, the team has changed one thing: customers can now approve a job through a link in an email. The worker, its rules and its tools in the AI apps are the same. There is time to run one test again. Which one should it be? *Choose one.*
 
@@ -208,12 +208,20 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 - **C.** The edge cases, with the worker switched to its second model
 - **D.** The core job, done from start to end in both of the AI apps
 
-**10.** Put these in order for Demo Day: (1) the live demo of a real customer's job; (2) the three questions answered with evidence; (3) the next ninety days; (4) the evidence trail and the numbers. *Choose one.*
+**10.** A startup in Bristol helps small theatres with their licences. The founder writes the line about traction for Demo Day.
 
-- **A.** 4, 3, 2, 1
-- **B.** 1, 3, 2, 4
-- **C.** 3, 4, 1, 2
-- **D.** 2, 1, 4, 3
+| Month | Paying customers | Revenue |
+| --- | --- | --- |
+| September | 8 | $4,000 |
+| October | 11 | $4,400 |
+| November | 9 | $4,500 |
+
+Which line should it be? *Choose one.*
+
+- **A.** "Our revenue has grown every month since September, and it is now $4,500."
+- **B.** "Nine customers pay us now, two fewer than in October, and revenue is $4,500."
+- **C.** "We have had 28 paying customers in three months, and revenue still grows."
+- **D.** "Up to eleven customers have paid us in one month, and revenue is $4,500."
 
 ### Answers
 
@@ -232,13 +240,13 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 
 **6. C.** The worker prepares the quotes alone, but each one stops until somebody opens an AI app. An approval by a signed link, by email or on the site would close the gap. (A) would fail if customers couldn't do the job in both AI apps, but they can. (B) would fail if the rules, data or customers were kept on another company's account. Here they are the founder's. (D) would fail if the two faces had their own rules or data, but they use the same tools and database. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [What you will build](#what-you-will-build)
 
-**7. A, D.** The trail runs from the first belief to today. Changes show learning. (B) a list of releases shows what was built, but not what was learned or why anything changed; (C) a value in the future is a forecast, and the trail shows what has already happened. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**7. A, D.** Both show what the founder believed, what the evidence said and what was changed. The missed target belongs there as much as a success would. (B) cost much work, and it says something about the code. But no belief about customers or the market changed. (C) looks like a success, but nobody did anything different because of it, and a place on a list costs nothing. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** Focused plans backed by evidence are credible. (A) ease isn't priority; a few priorities tied to evidence, each with a measure; (C) the founder decides priorities; (D) one may be too few; the point is a few priorities tied to evidence, with measures. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The renewals and the reviewer have dates that the founder can't move. The plugin has none, so it can wait six weeks. (A) looks fair, but two of the three have a fixed date, and both would get too little time. (B) leaves two weeks to find and train a person. After week 8, nobody would check the work. (C) is what many founders would do. But it breaks the limit of 30 hours for a plugin that has no date. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [What you will build](#what-you-will-build)
 
 **9. A.** The email link is a new door, and no test has seen it. A leak there would show one customer's job to another. (B) is right after a change to the worker, its rules or its model, but none of them changed. (C) shows whether the startup depends on one model provider, and a new link doesn't change that. (D) is the part that the audience will see, but nothing in it is different from ten days ago. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [What you will build](#what-you-will-build)
 
-**10. D.** The three questions open Demo Day, then the demo, the evidence and the plan. (A) the questions frame everything after them; (B) the plan before the evidence asks for trust first; (C) ending with the framing loses it. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**10. B.** It gives today's number and says that there are two fewer than in October. A judge who finds this alone would doubt the other numbers too. (A) is true in every word, and it is what many founders would write. But the audience wouldn't learn that the number of customers has fallen. (C) adds the three months together, so a customer who paid in all three is counted three times. (D) shows the best month as if it were today. There are two fewer now. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
 </details>
 

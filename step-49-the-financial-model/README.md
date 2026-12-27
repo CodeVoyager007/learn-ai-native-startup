@@ -212,48 +212,48 @@ Which offer should the founders take further? *Choose one.*
 
 #### Single questions
 
-**7.** Which TWO should decide between bootstrapping and raising money? *Choose two.*
+**7.** A startup in Kigali earns $2,000 a month after all its costs. From July, 300 tanneries must hand in a new report. They will choose a supplier in July, and will sign for three years. To serve them, the startup has to train reviewers before July, for $60,000. It is January. Which TWO facts speak most for raising money? *Choose two.*
 
-- **A.** Whether a well-known investor has shown interest in the company
-- **B.** Whether raising would make the company look more credible to customers
-- **C.** Whether the company's own contribution can fund the growth it needs
-- **D.** What the founder gives up by raising, such as control and a target
+- **A.** A well-known investor has asked for a second meeting
+- **B.** Its own profit can't pay for the training in time
+- **C.** The tanneries choose once, and then stay for three years
+- **D.** Its largest rival has raised money this winter
 
-**8.** Exhibit: a twelve-month model.
+**8.** A startup in Valparaiso has $30,000 on 1 March. Its costs are $20,000 a month. Customers pay each bill two months after the startup has sent it.
 
-| Month | Revenue | Costs | Cash at end |
-| --- | --- | --- | --- |
-| 1 | $4,000 | $14,000 | $90,000 |
-| 6 | $9,000 | $15,000 | $45,000 |
-| 12 | $16,000 | $16,000 | $20,000 |
+| Month | Bills sent |
+| --- | --- |
+| January | $10,000 |
+| February | $10,000 |
+| March and later | $25,000 a month |
 
-What does the model show? *Choose one.*
+What is the lowest cash at the end of any month from March to June? *Choose one.*
 
-- **A.** Cash runs out between months 6 and 12, before break-even
-- **B.** The company must raise money before month 12 to survive
-- **C.** Break-even around month 6, when revenue first passes $9,000
-- **D.** Break-even around month 12, with about $20,000 of cash left
+- **A.** $10,000, at the end of April
+- **B.** $20,000, at the end of March
+- **C.** $35,000, at the end of March
+- **D.** Minus $10,000, at the end of April
 
-**9.** A founder's financial model shows marketplace fees rising to 30 percent of revenue next year. How should the model inform the PPP strategy? *Choose one.*
+**9.** A startup in Malmo sells to dentists through a vendor's marketplace, for $200 a month. From January, the fee rises from 15 to 30 percent. A sales channel of its own would cost $3,000 a month, and the same customers would then pay no fee. Today the startup has 30 customers. From how many customers does its own channel pay, after January? *Choose one.*
 
-- **A.** Raise prices for marketplace customers only, so the fees are passed on
-- **B.** Leave fees out of the model: they are the marketplace's cost, not the startup's
-- **C.** Model a direct channel's cost against the fees, and set where the pivot pays
-- **D.** Pivot immediately; any marketplace fee above 20 percent of revenue is too high
+- **A.** From 15 customers
+- **B.** From 100 customers
+- **C.** From 50 customers
+- **D.** From 30 customers
 
-**10.** The founder assembles a First Reference Worker. What must the founder include with it? *Choose one.*
+**10.** A startup in Plovdiv has put together its reference worker. It handles loans of paintings between museums, has passed all its crash tests, and shows its monthly cost. It has worked only with made-up loans. A museum has seen it, and wants to use it for 20 real loans from next Monday. What should the founder offer? *Choose one.*
 
-- **A.** Its limits, stated honestly beside what it does
-- **B.** A demo recorded on its best day, edited to show only successes
-- **C.** A guarantee of the results customers will see with it
-- **D.** Benchmark scores against the leading general-purpose model
+- **A.** The 20 loans, as the crash tests have all passed
+- **B.** One real loan on Monday, and the others later
+- **C.** Twenty more made-up loans, chosen by the museum
+- **D.** A pilot, after a security review for real data
 
-**11.** A founder's financial model assumes customers stay three years on average. Which evidence should that assumption rest on? *Choose one.*
+**11.** A startup in Trieste is 15 months old and has won 30 customers, all on yearly contracts. For ten of them, the first year has ended, and nine have renewed. Of all 30, 26 have built their own reports on the product. The number will be marked as an assumption. How long should a customer stay in the expected case of the financial model? *Choose one.*
 
-- **A.** The industry's average customer life, taken from a report about software firms
-- **B.** Retention so far, and the switching costs found in the integration audit
-- **C.** The pipeline's size: more deals mean customers stay longer
-- **D.** The length of the longest contract signed so far
+- **A.** Ten years, as only one in ten leaves each year
+- **B.** Three years, as the renewals are good but few
+- **C.** One year, as this is what the contracts promise
+- **D.** Seven years, as at a large and older rival
 
 **12.** A founder owns 100 percent of a company. In a first round, the company issues new shares, and the investors own 20 percent of it afterwards. In a second round, new investors get new shares and own 25 percent afterwards. The founder sells no shares. What share does the founder own after both rounds? *Choose one.*
 
@@ -279,15 +279,15 @@ What does the model show? *Choose one.*
 
 **6. B.** Until the licence comes, nothing may be earned from claims (constraint 1). The six firms have worked with the product since last year and ask for courses. (A) grows well as customers stay, but it would still be money for claims. (C) looks like a way around the licence. Constraint 1 forbids it in any form. (D) usually pays soonest, as services do. Here it has to wait for the licence. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [The three earning routes](#the-three-earning-routes)
 
-**7. C, D.** The numbers show whether outside money is needed. Raising has costs beyond money. (A) interest isn't a reason; the company's numbers and the trade-offs decide; (B) customers buy results; funding doesn't decide that. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**7. B, C.** Until July the startup earns about $12,000, and it needs $60,000. And it can't grow slowly into this market, because the tanneries won't choose again for three years. (A) makes a round easier. But it doesn't show that the money would buy something that the startup needs. (D) may be a reason to look at the market again. What the rival does with the money isn't known. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**8. D.** Revenue meets costs at month 12. (A) cash is $20,000 at month 12; it doesn't run out; (B) the model ends month 12 at break-even with $20,000 left; no raise is needed on these numbers; (C) costs are $15,000 at month 6; break-even comes at month 12. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**8. A.** March ends with 30,000 + 10,000 - 20,000 = $20,000, and April with 20,000 + 10,000 - 20,000 = $10,000. From May, $25,000 comes in each month, so the cash grows again. (B) is right for March, but April brings only the $10,000 from February, and costs $20,000 again. (C) counts March's own bill as paid in March, and not January's. The bill of March is paid in May. (D) takes away the costs of two months, but forgets the bills of January and February. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**9. C.** Pivot triggers are measures with thresholds, and the model supplies the numbers. (A) it hides the dependence instead of measuring it; (B) fees come out of the startup's revenue and belong in the model; (D) there are no universal thresholds. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The fee is 30 percent of $200, which is $60 for each customer. $3,000 / $60 = 50, so this is a trigger that the founder can write down and watch. (A) divides $3,000 by the whole price of $200. Only the fee is saved. (B) counts only the rise of 15 percent. The own channel saves the whole fee of 30 percent. (D) takes today's number, as if any large rise were a reason to leave. At 30 customers, the fee is $1,800 and the channel costs $3,000. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** A reference worker is shown with what it can't do. (B) it is shown as it is, limits included; (C) it can't promise results; it is shown with its limits; (D) benchmarks aren't what customers rely on; its limits must be stated. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**10. D.** The reference worker proves that its parts work together on made-up data. Before real data goes in, it needs a security review, and the museum should hear this limit now. (A) takes the tests for more than they are. They show that the parts work together, and not that real loans are safe with it. (B) is a small step, which is often wise. But the first real loan already brings real names and values into a worker that nobody has reviewed for them. (C) is right when the museum doubts that the worker can do the job. This one is ready, and made-up loans can't show whether its real data is safe. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Learn first](#learn-first)
 
-**11. B.** The moat is what makes long customer lives believable. (A) another industry's average says nothing about this startup's moat; (C) the pipeline says nothing about how long customers stay; (D) one contract isn't how long customers stay on average. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+**11. B.** The renewals and the customers' own reports show that most stay for more than a year. But nobody has been there for three years yet, so a much higher number would only be a hope. (A) is the right sum for many years of data. Here it rests on ten renewals in the first year, so one more loss would halve it. (C) is safe, but nine of ten customers have already stayed longer. It fits the slow case better. (D) rests on another firm's customers, who may stay for other reasons. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [What you will build](#what-you-will-build)
 
 **12. B.** Each round dilutes what is left: 100 × 0.8 × 0.75 = 60 percent. (A) subtracting both percentages ignores that the second round dilutes the first investors too; (C) it applies the 20 percent round twice; (D) it counts only the second round. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 

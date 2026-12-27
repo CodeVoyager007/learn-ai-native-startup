@@ -182,41 +182,42 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 - **C.** The date of the first test, and who will run it
 - **D.** That the host's daily backups have been tested for this
 
-**7.** A founder's subprocessor list names the cloud host and the database. What is missing? *Choose one.*
+**7.** A startup in Tbilisi plans routes for couriers. Its list of subprocessors names the host, the database and the model provider. The founder goes through the other services that the startup uses. Which one belongs on the list too? *Choose one.*
 
-- **A.** The coding agent the founder uses to write code
-- **B.** The startup's accountant, who sees the startup's own invoices
-- **C.** The customers' own staff, who enter the data into the product
-- **D.** The model providers, which process customers' data too
+- **A.** The coding agent, which works in the repo with made-up routes
+- **B.** The newsletter service, which has the addresses of people who read the founder's news
+- **C.** The error service, which gets each failed request with the recipient's address
+- **D.** The map data, which the founder downloads to the startup's own server
 
-**8.** The coding agent maps the product to a framework's controls and says the product is "compliant". What should the founder do? *Choose one.*
+**8.** A buyer's framework says: "Access ends within 24 hours after a person leaves." A coding agent marks this control as met, and points to the startup's written policy, which says the same. The founder looks at the sign-in records. The last two people who left lost their access after three days and after nine days. How should the control be marked? *Choose one.*
 
-- **A.** Publish "compliant" on the website: the agent's mapping covered every control
-- **B.** Use the mapping to prepare, but have a qualified person review it before claiming anything
-- **C.** Ask a second AI to check the mapping, and claim compliance if both of them agree
-- **D.** Discard the mapping and start again by hand; AI output can't be used for compliance
+- **A.** As met, since the policy asks for the same 24 hours
+- **B.** As a gap, with an owner and a date for the repair
+- **C.** As a gap, until the policy is changed to ten days
+- **D.** As met, with a note on the two late cases
 
-**9.** Exhibit: a retention policy draft.
+**9.** Exhibit: the draft of a retention policy at a parcel startup in Gdansk.
 
-| Data | Kept for |
-| --- | --- |
-| Customer books | As long as the contract lasts, then 90 days |
-| AI gateway logs with prompts | Forever |
-| Audit log | 7 years |
+| Data | Kept for | Used for |
+| --- | --- | --- |
+| Signed delivery slips | 90 days | Claims: a customer has 60 days, and the insurer may ask for the slip up to 60 days later |
+| Model requests in the logs | 30 days | Faults, which customers report within four weeks |
+| Sign-in records | 13 months | The buyers' review, once a year |
+| Draft messages | 7 days | Sending, on the same day or a few days later |
 
-What should the founder question first? *Choose one.*
+Which line doesn't fit its purpose? *Choose one.*
 
-- **A.** Keeping prompt logs forever, which holds customer data with no limit
-- **B.** Keeping the audit log for seven years, which is far longer than buyers need
-- **C.** Deleting customer books 90 days after the contract ends
-- **D.** Its length: a one-page policy is easier for buyers to accept
+- **A.** The sign-in records
+- **B.** The model requests
+- **C.** The draft messages
+- **D.** The delivery slips
 
-**10.** A founder's target buyers are clinics. Which framework should the review use? *Choose one.*
+**10.** A startup in Galway sells staff planning to small hotels. It has talked to 15 buyers. Twelve hotels asked where the data of their staff is stored and who can see it. One bank asked for a SOC 2 report, and then chose another product. There is time for one framework review this quarter. Which one should it be? *Choose one.*
 
-- **A.** The one the coding agent picks after reading the product's code and docs
-- **B.** The best-known general framework; every buyer recognises its name
-- **C.** The one the largest competitor lists on its security page
-- **D.** The one those buyers expect for health data, checked with a qualified adviser
+- **A.** The data-protection law that the hotels must follow
+- **B.** The SOC 2 controls, as large buyers ask for them
+- **C.** The one that the largest competitor names on its website
+- **D.** None, until a hotel asks for a certificate
 
 **11.** A startup's contracts promise 30 days' notice before a new company receives customers' data. The release of 1 March contains code for a second model provider, but a setting keeps it off. The founder chooses between two providers at the end of April. The chosen one gets its first text on 1 June. When should the subprocessor list and the notice name it? *Choose one.*
 
@@ -242,13 +243,13 @@ What should the founder question first? *Choose one.*
 
 **6. A, C.** A gap can be accepted if it is stated plainly and has an owner and a date. (B) sounds reassuring, but the test comes six weeks after the start. It would be right if the test moved to March. (D) turns a backup into a test. The host makes the copies, and nobody has restored one for this startup. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**7. D.** Every company processing customers' data is a subprocessor. (A) it shouldn't receive customers' data; (B) the accountant handles the startup's own data, not its customers'; (C) customers are the controllers, not subprocessors. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**7. C.** A failed request holds a customer's data, so this company processes it for the customers. (A) would belong there if the agent worked with customers' real routes. (B) holds personal data too, but these are the startup's own readers, and not data that a customer has given it to process. (D) comes in and sends nothing out. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** An AI can't certify; a qualified person reviews before any claim. (A) a claim needs qualified review and often an audit; (C) two AIs agreeing isn't a qualified review; (D) the mapping is useful preparation; it just isn't a claim. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**8. B.** The records show what really happens, and it isn't what the control asks for. (A) proves that the rule is written down, not that it is kept. (C) would fit the policy to the delay. The buyer's control still asks for 24 hours. (D) is open about the delay, and it would do for one exception among many. Here both of the last two cases were late. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Data kept forever is a risk with no clear need. (B) long audit retention is often expected; (C) a short tail after the contract is reasonable; (D) length isn't the issue; data kept forever is. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The insurer can ask for the slip up to 60 + 60 = 120 days after the delivery, and it is gone after 90. (A) looks long, but a yearly review has to look back over the whole year. (B) hold customers' data, so they are the usual first suspect. Here the 30 days fit the time in which faults are reported. (C) are gone after a week, and some of them are needed for a few days. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**10. D.** The framework follows the buyers and their data. (A) the buyer's needs decide, checked with a qualified adviser; (B) clinics expect the framework for health data; (C) a competitor's buyers may differ; follow these buyers and their data. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**10. A.** The review follows the buyers. The hotels' questions are about personal data, and the law sets the rules for it. A qualified adviser checks the result. (B) is right when the target buyers are banks and other large companies. Here it was one of 15, and it has gone. (C) follows the competitor's buyers, and nothing here says that they are small hotels too. (D) waits for a word that hotels don't use. They have asked twelve times already. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
 **11. C.** The promise counts back from the first text: 30 days before 1 June is 2 May, and by then the provider is known. (A) is right when a release sends data at once. On 1 March nobody knows which provider it will be. (B) gives customers only 17 days. (D) makes the list true on that day, but customers get no notice at all. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 

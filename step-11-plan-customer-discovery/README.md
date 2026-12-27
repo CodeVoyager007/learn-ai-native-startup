@@ -168,19 +168,19 @@ Rehearse an interview with me. You play a busy person from my target profile who
 - **C.** "So does billing cost you a lot of evenings?"
 - **D.** "What happened in the office last Thursday?"
 
-**7.** Which TWO belong in a founder's consent script before an interview? *Choose two.*
+**7.** A founder will interview the night nurses of a care home. The home's director has agreed to it, and told the nurses to come. The founder takes notes by hand and records nothing. Short quotes will later stand in a public repo. Which TWO sentences does the consent script need here? *Choose two.*
 
-- **A.** Asking permission to take notes or record, before the conversation starts
-- **B.** A short pitch of the product, so the person knows why the founder is asking questions
-- **C.** A note that the founder may quote them by name in a later pitch deck
-- **D.** Saying how the notes will be anonymized and stored, and that the person can stop at any time
+- **A.** "You can say no, although your director has agreed."
+- **B.** "I will record our talk only if you say yes to it."
+- **C.** "A short quote may be published, without your name or the home's."
+- **D.** "Your director will get a summary, so that things can improve."
 
-**8.** A founder sets up an interview tracker in the company repository. Which row is acceptable? *Choose one.*
+**8.** A founder interviews people on an island that has only two ports, a large one and a small one. The tracker is in a public repo. INT-04 was with the harbour master of the small port. The founder wants to compare port staff with boat owners. Which row fits? *Choose one.*
 
-- **A.** "Owner of the bakery on 5th Street next to the station | 12 Mar | debrief done"
-- **B.** "Maria Lopez, Sunrise Bakery | maria@sunrise.example | 12 Mar | debrief done"
-- **C.** "I-07 | bakery owner, 2 outlets | 12 Mar | consented to notes | debrief done"
-- **D.** "B-07 | Sunrise Bakery, owner, 2 outlets | 12 Mar | consented | debrief done"
+- **A.** INT-04, harbour master, small port, 12 March
+- **B.** INT-04, port staff, 12 March
+- **C.** INT-04, role in the private list, 12 March
+- **D.** INT-04, head of a port, 12 March
 
 **9.** A founder sent a message to 40 clinic managers. It says in five lines who the founder is, why they chose this manager, and that they ask for 20 minutes about one task. After two weeks and two follow-ups, nobody has answered. A nurse in one of the clinics finds all three messages in the spam folder. What should the founder change first? *Choose one.*
 
@@ -189,12 +189,12 @@ Rehearse an interview with me. You play a busy person from my target profile who
 - **C.** The request, with 10 minutes and not 20
 - **D.** The number, with 200 managers and not 40
 
-**10.** Put these in the right order for planning customer discovery: (1) audit the guide for bias with the agent; (2) write the target profile; (3) write the interview guide by hand; (4) draft outreach and set up the anonymized tracker. *Choose one.*
+**10.** It is 5 p.m. A founder has a target profile and a first interview guide. In three days, nearly all the buyers meet at a yearly fair, and they fix their meetings there until 6 p.m. today. An audit of the guide takes the evening. There is time for one rehearsal. In which order should the founder work: (1) audit the guide with the agent; (2) rehearse an interview with the agent; (3) ask buyers for a meeting; (4) hold the interviews? *Choose one.*
 
-- **A.** 2, 1, 3, 4
-- **B.** 4, 2, 3, 1
-- **C.** 2, 3, 1, 4
-- **D.** 3, 2, 1, 4
+- **A.** 1, 2, 3, 4
+- **B.** 3, 2, 1, 4
+- **C.** 1, 3, 2, 4
+- **D.** 3, 1, 2, 4
 
 ### Answers
 
@@ -213,13 +213,13 @@ Rehearse an interview with me. You play a busy person from my target profile who
 
 **6. D.** The manager has already named one evening. A question about it gets the story, and nobody has to take back the word "fine". (A) is the best probe when there is no such clue yet. Here the easy answer is "never". (B) pitches an idea, and asks for a guess about the future. (C) puts the answer into the manager's mouth. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**7. A, D.** Consent is asked before the conversation, for notes or recording. People should know what happens to what they say and that they can withdraw. (B) pitching before discovery biases the interview; (C) quoting someone by name needs separate, specific consent, and a consent script asks rather than tells. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**7. A, C.** A director can't agree for the nurses, and people who were sent may not feel free. They also have to know where their words may appear. (B) belongs in a script when there is a recording. Here nothing is recorded. (D) may be meant well, but a nurse who hears it will be careful, and the interview doesn't need it. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**8. C.** An anonymized ID with a role and no identifying details keeps personal data out of the repository. (A) a precise location identifies the person as surely as a name; (B) a real name, company and email don't belong in the repository; (D) an ID doesn't help when the business name identifies the person. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**8. B.** It keeps the group that the founder wants to compare, and nobody can tell which person it was. (A) is a good row in a country with hundreds of ports. On this island, only one person fits it. (C) protects the person, but the tracker can no longer show port staff beside boat owners. (D) leaves out the size of the port, but the island has only two people in this role. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
 **9. B.** Nobody has read the message, so the silence says nothing about its words. Another channel reaches the same people. (A) is right for a long message that people open and leave. (C) helps when managers answer that they have no time. (D) helps when a few of the 40 had answered. Here it sends more messages to the same folder. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** Know who first, write the guide yourself, have it audited, then reach out with a tracker ready. (A) there is nothing to audit before the guide is written; (B) outreach before the guide is ready books interviews with nothing to ask; (D) a guide written before the profile doesn't know whom it is for. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**10. D.** Only the meetings can't wait until tomorrow. Then the guide is repaired, and the one rehearsal uses the repaired questions. (A) is the calm order when buyers can be reached at any time. Here all the meetings would be gone. (B) uses the only rehearsal on questions that will still change. (C) starts the audit first, and 6 p.m. passes before it ends. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

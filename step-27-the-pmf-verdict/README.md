@@ -197,48 +197,48 @@ What does the effort test say? *Choose one.*
 - **C.** The founder pushes less, as the hours serve more customers
 - **D.** The founder pushes harder, as each customer takes longer
 
-**7.** Which TWO count as product-market fit signals? *Choose two.*
+**7.** A startup plans the working hours of hair salons. For the verdict, the founder collects signals of fit from the last two months. Which TWO are the strongest? *Choose two.*
 
-- **A.** Sign-ups that doubled after a newsletter mentioned the product
-- **B.** An expert's written review calling the product the best in its field
-- **C.** A named group of customers who return each week without reminders
-- **D.** Customers who pay the full price after the pilot ends
+- **A.** Nine salons open the plan each Monday, after the founder's message
+- **B.** All five paying salons stayed when the price went from $10 to $25
+- **C.** A chain with 40 salons wrote that it wants to start next year
+- **D.** Three salons added their second shop, at the full price
 
-**8.** Exhibit: pilot results against targets.
+**8.** A founder wrote before the pilot: "Launch needs the targets for retention and payment. We only watch referral, as our customers are competitors in one town." Exhibit: the result.
 
 | Measure | Target | Result |
 | --- | --- | --- |
-| Day 30 retention | 60% | 72% (13 of 18) |
-| Paying after pilot | 2 companies | 1 company |
-| Referral | 1 | 2 |
+| Day 30 retention | 60% | 71% (17 of 24) |
+| Paying after the pilot | 8 | 11 |
+| Referral | 2 | 0 |
 
-What is the most defensible verdict? *Choose one.*
+What should the verdict say? *Choose one.*
 
-- **A.** Adjust and run more cycles: retention and referral are strong, payment fell short
-- **B.** Launch: two of the three targets were beaten clearly and by a wide margin
-- **C.** Return to the Idea stage; the pilot was too small to show anything at all
-- **D.** Pivot: one of the three targets was missed, which shows the fit is weak
+- **A.** Adjust, and run more cycles until referral reaches its target
+- **B.** Launch, and leave out referral, as it didn't decide
+- **C.** Launch, and report that referral missed its target
+- **D.** Pivot, as customers who don't refer aren't convinced
 
-**9.** A Sean Ellis survey of six users shows four "very disappointed". The founder writes "67 percent very disappointed: product-market fit confirmed." What is wrong? *Choose one.*
+**9.** A founder sent the Sean Ellis survey to 40 users of a tool for translators. Ten answered, and eight of them would be "very disappointed" without it. How should the verdict report this? *Choose one.*
 
-- **A.** 67 percent is below the 70 percent mark the survey requires
-- **B.** The survey should only be sent to users who pay
-- **C.** Nothing; the survey is the standard test of fit
-- **D.** It hides a sample of six and treats one signal as proof
+- **A.** 80 percent, which is twice the usual signal of 40 percent
+- **B.** 20 percent, as 32 of the 40 users didn't choose this answer
+- **C.** 8 of 10 answers, with 40 users asked, beside use and payment
+- **D.** Without a number, as ten answers are too few to be named
 
-**10.** A founder's pilot customers pay but say they would switch to a cheaper rival tomorrow. What should the verdict note? *Choose one.*
+**10.** A pilot's target for Day 30 retention is 60 percent. After three cycles of small repairs, it went from 30 to 33 and then to 35 percent. The money lasts for four more cycles. In all three cycles, most of the users who left gave the same reason: they need the tool only once a year. What fits the evidence best? *Choose one.*
 
-- **A.** That loyalty can be fixed after launch with a discount for annual plans
-- **B.** That payment proves fit, and talk of switching is normal negotiating
-- **C.** Payment is a signal, but weak loyalty is a risk to test before launch
-- **D.** That the price must be cut below the rival's at once
+- **A.** Test the tool with another group of users
+- **B.** Go on with small repairs, as the number still grows
+- **C.** Launch now, while there is money to find more users
+- **D.** Set the target to 45 percent, which four cycles can reach
 
-**11.** Put these in order for the verdict: (1) decide launch, adjust, pivot or go back; (2) compare the numbers with the step 25 targets; (3) hear the strongest case against the traction; (4) run the diagnostic questions if targets were missed. *Choose one.*
+**11.** A founder decides to launch a tool for riding schools. All targets were met. The strongest argument against it: all nine pilot customers knew the founder from an earlier job. The verdict must say what would reverse the decision. Which sentence fits best? *Choose one.*
 
-- **A.** 2, 1, 4, 3
-- **B.** 2, 3, 4, 1
-- **C.** 1, 2, 3, 4
-- **D.** 3, 1, 2, 4
+- **A.** "Fewer than eight of the nine pilot schools pay in June"
+- **B.** "Fewer than four of the next ten new schools pay by June"
+- **C.** "The website has fewer than 200 visitors a week in June"
+- **D.** "Three of the next ten new schools ask for a lower price"
 
 ### Answers
 
@@ -257,15 +257,15 @@ What is the most defensible verdict? *Choose one.*
 
 **6. D.** The hours for each customer went from 20 / 5 = 4 to 40 / 8 = 5 and 60 / 10 = 6. Retention holds because the founder does more by hand. (A) would be right with fewer hours each month. (B) shows growth, but each new customer needs more help than the last. (C) would be true if the hours had grown more slowly than the customers. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
-**7. C, D.** Returning without being pushed is a signal. Paying at full price is a strong signal. (A) attention and sign-ups aren't use or payment; (B) praise, however expert, isn't customers using and paying. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**7. B, D.** In both cases salons spent more of their own money. (A) is real use, but it comes after a push. The founder should see what happens on a Monday without the message. (C) names the largest customer, but a wish for next year costs the chain nothing today. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
-**8. A.** A mixed result supports more cycles aimed at the weak measure. (B) payment is the measure that makes it a business; (C) the sample is small, but the evidence points to adjusting; (D) one miss with strong retention doesn't justify a pivot. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**8. C.** Both targets that decide were reached. The founder had said in advance why referral would be weak, and the verdict still shows the miss. (A) is right when a measure that decides has missed. This one was only watched. (B) comes to the same decision, but the reader never learns that a target was missed. (D) reads too much into one number. Eleven customers pay, and competitors seldom help each other. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Report the sample size and weigh it with retention and payment. (A) the common signal is 40 percent; (B) paying users are one group; the problem is the claim; (C) it is one signal, not proof. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The reader sees how many answered, and how many didn't. People who like a tool answer more often, so the eight may not stand for all 40. (A) is a right sum, but it hides ten answers and thirty silent users. (B) counts silence as a no, and nobody knows what these users think. (D) throws away a real signal. A small number can be reported as small. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** Signals and risks are weighed together. (A) a discount may help, but the risk must be tested before launch, not assumed fixed; (B) it may be negotiating, but weak loyalty is a risk to test, not explain away; (D) a price cut is one option, not the verdict. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**10. A.** At 2 or 3 points a cycle, four more cycles lead to about 45 percent, and repairs don't change how often these users need the tool. Another group may need it more often. (B) is right when the next cycles can plausibly reach 60. (C) brings more users of the kind that leaves. (D) changes the target after the result, and the money is gone at the same point. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [What you will learn](#what-you-will-learn)
 
-**11. B.** Compare with the targets, hear the case against, find out why a number missed, then decide. (A) deciding before the diagnosis skips what it would show; (C) deciding first makes the rest a formality; (D) deciding before comparing with targets ignores them. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**11. B.** The doubt is whether strangers pay, and this sentence tests it with a number and a date. (A) also has a number and a date, but it asks the nine people who know the founder once more. (C) measures attention, and nobody doubted that. (D) asks strangers, but it tests the price. A school that asks for a discount may still pay. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

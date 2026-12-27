@@ -160,32 +160,36 @@ Debrief this batch of interviews with me as a co-founder who wasn't there, from 
 
 #### Single questions
 
-**6.** Which TWO belong in a same-day debrief? *Choose two.*
+**6.** A founder tests this assumption: "Laundry owners count the hotels' towels themselves, and it costs them three hours a week." After an interview, the founder writes the debrief. Which TWO lines belong under "challenged"? *Choose two.*
 
-- **A.** What confirmed the hypothesis and what challenged it, with the person's words
-- **B.** The person's name and contact details, so the founder can send a thank-you note
-- **C.** The founder's guess at which outcome the person would pay for, and roughly how much
-- **D.** What surprised the founder, including anything that changes who has the problem
+- **A.** The owner lost 300 towels last year, worth about $900
+- **B.** Most of the towels are counted by the hotels' night porters
+- **C.** The owner thinks that hotels would never pay for this
+- **D.** The laundry's own count takes ten minutes a week, with a scanner
 
-**7.** A founder asks their coding agent whether the imbalance in their synthesis reflects the data or the founder's hopes. What should the agent be given? *Choose one.*
+**7.** A founder's synthesis has 14 points for the idea and 2 against it. The agent compared it with the anonymized notes and found no mistake. But the founder remembers that two shoemakers said they had solved the problem years ago. The notes don't mention it. The raw notes, with names, are in a private folder. What should the founder do? *Choose one.*
 
-- **A.** The anonymized debriefs and the synthesis, with an instruction to check each claim
-- **B.** Only the synthesis, so the agent judges the writing without being swayed by details
-- **C.** The founder's pitch deck, so the agent understands what the founder hopes to prove
-- **D.** The interview recordings with names, so the agent can hear each person's tone and judge for itself
+- **A.** Read the raw notes again, and add what was left out
+- **B.** Keep the synthesis, as every point is in the notes
+- **C.** Give the agent the raw notes, for a second check
+- **D.** Call the two shoemakers, and ask them once more
 
-**8.** Exhibit: one row from a synthesis.
+**8.** Exhibit: five interviews on the claim "Small places to stay spend hours a week on lists for the laundry".
 
-| Claim | Evidence for | Evidence against |
-| --- | --- | --- |
-| Owners spend 6+ hours a month on books | I-02, I-04, I-05, I-09 | I-03 (bookkeeper does it, owner spends 1 hour) |
+| Interview | Place | Bed linen | Hours a week |
+| --- | --- | --- | --- |
+| INT-01 | hotel | own | 8 |
+| INT-02 | hotel | rented | 1 |
+| INT-03 | hostel | own | 6 |
+| INT-04 | hotel | own | 7 |
+| INT-05 | hostel | rented | 1 |
 
-What is the best next step for this claim? *Choose one.*
+What should the next five interviews find out? *Choose one.*
 
-- **A.** Ask I-03 again, to see whether they will change their answer on a second call
-- **B.** Keep both columns, and check whether owners with a bookkeeper are a separate segment
-- **C.** Move I-03 to a footnote; one interview is outweighed by four in support
-- **D.** Mark the claim as supported, and revisit it if more owners say the same as I-03
+- **A.** If hostels have the problem less often than hotels do
+- **B.** If more places come to about five hours on average
+- **C.** If places that rent their linen ever have the problem
+- **D.** If INT-02 and INT-05 give the same number again
 
 **9.** A founder tests this assumption: "Small hotels lose bookings because they answer emails too late." After an interview, there is time to write down only one line before the next one starts. Which line is most useful? *Choose one.*
 
@@ -216,11 +220,11 @@ What is the best next step for this claim? *Choose one.*
 
 **5. B.** The first five talks covered four stores, because INT-02 and INT-04 are from the same one. The person may take the answer back (constraint 3), so three stores are left, and the reader should know why. (A) takes one from five talks. But the talks covered only four stores. (C) leaves the reader to think that the fourth store spoke against the assumption. (D) still counts the answer. Leaving out the name is not the same as taking it back. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Step 11, What you will build](../step-11-plan-customer-discovery/#what-you-will-build)
 
-**6. A, D.** A debrief records confirmed, challenged and surprised, with evidence. Surprises are often the most valuable signal. (B) personal details stay out of the repository; (C) a guess about the future isn't evidence; what the person spends today belongs in the notes. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** Both lines are facts, and they show that this owner spends hardly any time on counting. (A) is a real loss, and worth a line. But it speaks for a problem with towels, and says nothing against the assumption. (C) is a guess about other people. It belongs in the notes as an opinion. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**7. A.** The check works only if the agent compares the synthesis with the underlying debriefs. (B) without the debriefs, the agent can't tell what was left out; (C) the hopes are what the check is meant to separate from the data; (D) personal data shouldn't go to the agent, and debriefs are enough. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**7. A.** The fault is a step earlier: the founder's own notes left something out. Only the founder may open the raw notes, so the founder has to compare. (B) is right when the notes are complete. These aren't. (C) would find the gap too, but raw notes with names never go to the AI. (D) is needed when nothing was written down. Here the words are in the folder. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**8. B.** The evidence against points to a group where the problem looks different. (A) re-asking to get a different answer biases the evidence; (C) one honest counterexample can reveal a segment; (D) four supporters don't settle it, and waiting ignores what I-03 already shows: a possible segment. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**8. C.** The two low numbers have one thing in common, the rented linen. So this may be a segment without the problem. (A) looks at the wrong column, because there is a high and a low number in both kinds of place. (B) mixes two groups into a number that is true for neither. (D) helps when a number looks like a mistake. These two explain each other. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
 **9. B.** It is a real event that links late replies to lost bookings, and that is what the assumption says. (A) is a fact too, and it helps when the assumption is about the owner's time. (C) shows what the owner has tried and paid, which matters for a price. It says nothing about lost bookings. (D) is an opinion that fits the assumption, but nothing happened in it. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 

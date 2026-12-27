@@ -224,12 +224,12 @@ What should the router use? *Choose one.*
 - **C.** A rule in AI Gateway, which stops calls about refunds
 - **D.** A report each night, which lists the refunds of the day
 
-**8.** A startup opens a public API beside its connector. Which TWO keep it consistent and safe? *Choose two.*
+**8.** A fish auction's API key was posted by mistake in a public forum. The key can read prices and enter bids. The auction's own nightly job uses it, but this job only reads prices. The startup stores keys only as hashes. Which TWO steps should come first? *Choose two.*
 
-- **A.** It calls the same tool layer as the connector
-- **B.** It has its own copy of the business logic, tuned for developers
-- **C.** It accepts the company ID as a parameter on each request
-- **D.** Each company has its own revocable key, stored only as a hash
+- **A.** Withdraw the key now, although tonight's job will fail
+- **B.** Set a low limit for the key, until the job has been changed
+- **C.** Let the auction's owner make a new key, which can only read
+- **D.** Look up the key in the table, and send it to the owner again
 
 **9.** Exhibit: open-weight model trial on 100 held-out cases.
 
@@ -252,12 +252,12 @@ Which costs less per job, including review of wrong jobs? *Choose one.*
 - **C.** Give each event an ID that stays the same each time
 - **D.** Wait for five minutes before an event is sent again
 
-**11.** Put these in order for adding a worker to the platform: (1) route assignments to it; (2) register its versioned definition; (3) charge its usage to each company; (4) check its role contract on every call. *Choose one.*
+**11.** A startup runs a worker that checks tax forms for small firms. Work comes from January to April only. In summer, a few forms still arrive by mistake, and each one costs money. On this platform, a retired worker can't come back. What should the founder do in May? *Choose one.*
 
-- **A.** 1, 2, 4, 3
-- **B.** 2, 4, 1, 3
-- **C.** 2, 1, 3, 4
-- **D.** 3, 2, 4, 1
+- **A.** Let it run, as the few forms cost less than the change
+- **B.** Suspend it now, and resume it in the next January
+- **C.** Retire it now, and register a new worker in January
+- **D.** Give it a budget of a few dollars a month until January
 
 ### Answers
 
@@ -278,13 +278,13 @@ Which costs less per job, including review of wrong jobs? *Choose one.*
 
 **7. A.** The worker went through a second door, and the contract wasn't checked there. (B) asks the model, and code has to decide. (C) sees the calls to the models. The Workflow's payment never passes through it. (D) finds the refund when the money is gone. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**8. A, D.** One tool layer means one set of rules. Keys identify the company and can be withdrawn. (B) a second copy drifts from the first; (C) the key, not a parameter, decides the company. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+**8. A, C.** Anybody can enter bids with the old key, so it can't stay valid. The new key gives the job what it needs, and no more. (B) keeps the job running and slows a thief down, but one false bid is enough. (D) can't be done, as the table has only a hash. It would also bring back the key that everybody has seen. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [What you will build](#what-you-will-build)
 
 **9. C.** Frontier: $0.05 + 6/100 × $1.50 = $0.14. Open-weight: $0.01 + 10/100 × $1.50 = $0.16, so the frontier model costs less per job here. (A) it ignores the review cost of the wrong jobs; (B) the totals differ by about two cents a job; (D) it gives the open-weight model the frontier model's error rate. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
 **10. C.** The receiver can then see that it knows this event, and book it once. (A) stops the double booking, but an event is lost whenever the other system is down. (B) proves again who sent it, and nobody doubted that. (D) makes a repeat less common. An answer that got lost still leads to a second booking. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [What you will build](#what-you-will-build)
 
-**11. B.** Register it, guard it, route work to it, and charge what it uses. (A) routing work to an unregistered worker has no definition to run; (C) adding the role check last lets it run unguarded; (D) there is no usage to charge before it runs. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**11. B.** A suspended worker takes no new forms, and it comes back with the same definition and history. (A) is right for a worker that may be needed on any day. Here each form is a mistake. (C) is right when the work has ended for good. This work returns each winter. (D) keeps the cost small, but it still pays for work that nobody wants. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

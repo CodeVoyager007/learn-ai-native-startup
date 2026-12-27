@@ -184,34 +184,33 @@ Whose notes should the tool read? *Choose one.*
 
 #### Single questions
 
-**6.** A worker repeatedly calls a model through AI Gateway to compute the same date arithmetic. What should the founder consider? *Choose one.*
+**6.** In Cork, a startup's worker reads mails about repairs in rented homes, and chooses the right craftsman. It reads 900 mails a month, and people hardly ever correct it. Tenants describe each problem in their own words. The dream proposes a typed tool with a list of words. In a test, the tool chose wrongly for 160 of the 900 mails, and gave no warning. The founder wants to pay less for the model. What should the founder do? *Choose one.*
 
-- **A.** A bigger model through AI Gateway, which will get the dates right more often
-- **B.** A typed tool: code with typed input and output that calls no model
-- **C.** A cache of earlier answers, so repeated dates aren't recomputed
-- **D.** A longer prompt explaining date arithmetic in detail
+- **A.** Build the tool, as the work comes often and is rarely corrected
+- **B.** Build the tool, and give the model only what it can't sort
+- **C.** Keep the model, and try a cheaper one on the golden set
+- **D.** Keep the model, and ask the dream for a longer list
 
-**7.** A typed tool was proposed by dreaming and built by the coding agent. Who approves it? *Choose one.*
+**7.** A startup in Santos adds up road tolls for trucks with a new typed tool. On Monday the tool passed the gate, and the founder approved it. On Tuesday the coding agent repaired a mistake in the rounding, and all the tests pass. The release is planned for today. What should the founder do? *Choose one.*
 
-- **A.** The founder, as owner of the platform
-- **B.** The coding agent: it built the tool
-- **C.** The customer whose jobs it will run on
-- **D.** The evaluation gate; it tested the tool's output
+- **A.** Release the new version, as it is better than the approved one
+- **B.** Send the new version through the gate, and then approve it
+- **C.** Release Monday's version, as this is the one that was approved
+- **D.** Release the new version for one truck in ten, and approve it later
 
-**8.** Exhibit: before and after a quarter of learning.
+**8.** A startup in Riga reads photos of water meters. It does 2,000 jobs a month, and a reviewer costs $0.30 a minute. Learning cost $900 in the last quarter.
 
-| Measure | Before | After |
+| For each job | Before | After |
 | --- | --- | --- |
-| Verified autonomy rate | 61% | 74% |
-| Cost per assignment | $0.42 | $0.31 |
-| Learning spend | — | $900 |
+| Review time | 3 minutes | 2 minutes |
+| Model cost | $0.20 | $0.25 |
 
-What does the founder report? *Choose one.*
+After how many months has the learning paid for itself? *Choose one.*
 
-- **A.** Nothing yet: one quarter is too short to report on
-- **B.** Autonomy improved, so the $900 learning cost no longer matters very much
-- **C.** Autonomy and cost per assignment improved, at a learning cost of $900
-- **D.** Learning cost $900 in the quarter, so the program failed
+- **A.** 1.5 months
+- **B.** 1.3 months
+- **C.** 9 months
+- **D.** 1.8 months
 
 **9.** A startup's release 8 sent 40 of its 600 customers a wrong delivery date on Monday. The same evening, the founder rolled back to release 7, which works correctly. The trucks for the 40 wrong dates leave on Thursday. What should the founder do on Tuesday morning? *Choose one.*
 
@@ -220,12 +219,12 @@ What does the founder report? *Choose one.*
 - **C.** Send the repaired lesson to the gate as release 9
 - **D.** Let release 7 send every customer a new message
 
-**10.** Put these in order: (1) canary on a share of assignments; (2) freeze an immutable release; (3) full rollout, or rollback; (4) pass the evaluation gate. *Choose one.*
+**10.** A startup in Lagos prepares papers for exporters of cocoa. Its learning budget is $60 a month, and $25 are spent. The last three dreams proposed seven lessons about a new export tax, and the gate rejected all of them. The expert learned how the tax works in a meeting at the tax office, and has told nobody yet. What should the founder do? *Choose one.*
 
-- **A.** 1, 4, 2, 3
-- **B.** 2, 4, 1, 3
-- **C.** 4, 1, 2, 3
-- **D.** 4, 2, 1, 3
+- **A.** Stop the dreams, and ask the expert to write the rule
+- **B.** Go on with the dreams, as $35 of the budget is left
+- **C.** Let a stronger model run the next dream on the same records
+- **D.** Let the next dream read the records of a whole year
 
 ### Answers
 
@@ -242,15 +241,15 @@ What does the founder report? *Choose one.*
 
 **5. D.** The budget for June is spent (constraint 2), so a lesson that only saves money waits. The lesson about "T" repairs wrong quantities that the customer pays for, and that may go over the budget. (A) looks fair to both, but then the budget is no limit at all. Fewer steps can wait. (B) starts with the lesson that saves money, and leaves the wrong quantities as they are. (C) is what the stop rule asks for with ordinary lessons. But the wrong quantities would be paid for more weeks. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
-**6. B.** Repeated reasoning becomes cheaper, exact code. (A) a bigger model costs more for each date and can still be wrong, where code is exact; (C) a cache helps when the same dates come back, but each new pair of dates would still go to the model; (D) a longer prompt may lower the number of errors, but the model still guesses, and each call costs more. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**6. C.** To understand free text is judgment, and a list of words can't do it. A cheaper model that passes the golden set lowers the cost without the 160 mistakes. (A) is right for work that is done the same way each time. Here every mail is different, and the test shows it. (B) is right when a tool knows its own limits. This one sorted 160 mails wrongly without a warning, so the model would never see them. (D) may lower the number of mistakes a little, but tenants will always find new words. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
-**7. A.** A person approves code that changes the product. (B) building isn't approving; (C) the founder owns the platform's tools; (D) a gate tests; a person approves code that changes the product. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**7. B.** The gate and the approval count for one exact version. After a change it is another tool, so both have to be done again. (A) may be true, but nobody except the agent has looked at it. The approval was for Monday's code. (C) keeps to the approval, but the founder now knows that this version rounds wrongly. (D) limits the harm, but a canary comes after the approval, and it doesn't take its place. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
-**8. C.** The report shows the gain and what it cost. (A) a quarter's numbers are reportable; (B) cost is reported alongside autonomy; (D) a cost isn't a failure by itself. The report must also say how many assignments there were: at $0.11 saved on each, it takes about 8,200 to earn back $900. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**8. D.** Each job saves $0.30 of review and costs $0.05 more for the model, so $0.25 is left. That is $500 a month, and $900 / $500 = 1.8 months. (A) leaves out that the model now costs $0.05 more for each job. (B) adds the higher model cost to the saving. It has to be taken away. (C) divides by the higher model cost alone, 2,000 x $0.05 = $100, which is no saving. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
 **9. B.** A rollback changes what the worker does from now on. It doesn't take back the 40 messages, so somebody must correct them before Thursday. (A) is right when a bad release has changed nothing outside, but these customers have a wrong date in their hands. (C) is the right way to a better release. It can wait, and it doesn't repair one date. (D) would reach the 40, but also 560 customers whose dates were right all the time. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
-**10. D.** Gate, release, canary, then roll out or back. (A) the canary comes after the gate; (B) a release frozen before the gate may hold a failing lesson; (C) a canary of something not yet a release can't be rolled back to cleanly. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**10. A.** The missing knowledge is in the expert's head, and no record contains it. More thinking about the same records can't find it. (B) is right while the dreams still bring lessons that pass. A budget is a limit, and not an amount to use up. (C) helps when the answer is in the records and the model misses it. Here the answer isn't there. (D) brings more records, but none of them explains the new tax either. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
 </details>
 

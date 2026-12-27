@@ -171,12 +171,12 @@ Go through the debt plan with me as the co-founder who must explain it to a new 
 
 #### Single questions
 
-**6.** Which TWO stop new debt while old debt is paid down? *Choose two.*
+**6.** An audit of an app for ferry tickets finds four facts that live only in the founder's head. Which TWO belong in the instructions file that each coding session reads? *Choose two.*
 
-- **A.** A goal to cut the number of open debt items by half each month
-- **B.** Checks that block a change from merging when it breaks a rule
-- **C.** Decisions written into the standing instructions every session reads
-- **D.** A weekly audit by the agent, which lists new problems for the plan
+- **A.** "Prices are whole cents, as the bank's file has no decimals"
+- **B.** "The export was slow on 3 May, and a restart helped"
+- **C.** "The import of old tickets waits until the summer"
+- **D.** "Only the tenant module may open the database"
 
 **7.** Exhibit: three findings in the audit of an app for clinics.
 
@@ -207,12 +207,12 @@ Which should be fixed now? *Choose one.*
 - **C.** The import and the admin page, in six days
 - **D.** The payment job alone, with two days in reserve
 
-**10.** Put these in order: (1) do the first sprint with tests; (2) triage findings; (3) audit the whole product; (4) sequence the fixes across sprints. *Choose one.*
+**10.** The column `terms` in a table gets the new name `payment_terms`. The app stays online, and customers add rows all day. The team has four steps: (1) the app reads the new column; (2) the app stops using the old column, and it is removed; (3) the app writes each new row to both columns; (4) old rows are copied to the new column. Which order loses nothing? *Choose one.*
 
-- **A.** 3, 4, 2, 1
-- **B.** 3, 2, 4, 1
-- **C.** 1, 3, 2, 4
-- **D.** 2, 3, 4, 1
+- **A.** 4, 3, 1, 2
+- **B.** 4, 1, 3, 2
+- **C.** 3, 1, 4, 2
+- **D.** 3, 4, 1, 2
 
 ### Answers
 
@@ -229,7 +229,7 @@ Which should be fixed now? *Choose one.*
 
 **5. A.** The founder and the expert chose grams in October (constraint 2). The code follows the decision, and the file is out of date. (B) leaves a wrong rule for each new session to follow, and correcting one line takes a minute. (C) is right when a session changed the code and nobody had decided it. Here it would bring back a unit that the broker no longer takes. (D) leaves two units in the product, and sooner or later a tool picks the wrong one. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**6. B, C.** Blocking checks keep new problems out. Written decisions stop drift between sessions. (A) a target on the old list doesn't stop new debt arriving; (D) an audit finds debt after it lands; blocking checks keep it out. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**6. A, D.** Both are decisions that the next session could break without knowing it, and both stay true. (B) belongs in a log of incidents. As a rule, it would teach sessions to restart and not to look for the cause. (C) belongs in the plan for the sprints. After the summer it is out of date, and the file would then mislead each session. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
 **7. C.** This fault can happen with today's customers, and it hurts a patient and the clinic. (A) is the first thing to fix when the table holds customer data. This one doesn't. (B) is slow today and a real problem later, so it can be fixed beside other work. (D) mixes three changes, so a failed test doesn't show which one broke something. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
@@ -237,7 +237,7 @@ Which should be fixed now? *Choose one.*
 
 **9. A.** The new customer will use both, and 2 + 3 = 5 days fit the sprint exactly. (B) takes the biggest item first, but only the founder sees this page, and another browser helps. (C) runs over the sprint and leaves the double charge in place. (D) fixes the worst fault, but the customer's first import could lose rows while two days are free. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
-**10. B.** Audit, triage, sequence, then fix with tests. (A) sequencing before triage ignores risk; (C) fixing before auditing fixes the wrong things; (D) triage needs the audit's findings first. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**10. D.** First both columns get each new row, then the old rows follow. Now the new column is complete, so the app can read it, and the old one can go. (A) works when nobody writes during the change. Here rows that arrive between the copy and step 3 are missing. (B) has the same gap, and the app already reads the new column. (C) reads the new column before the old rows are in it. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
 </details>
 

@@ -221,12 +221,12 @@ Which find shows a fault? *Choose one.*
 
 #### Single questions
 
-**6.** A clinic-scheduling startup wants to check patient messages for personal data before they reach its model provider. Its first plan sends each message to a hosted detection API run by another company. What is the main weakness of that plan? *Choose one.*
+**6.** A startup in Lima writes notes for dentists from recorded calls. One company turns the calls into text. Next, a model that may not see names sorts the notes. The speech-to-text company also offers a service that masks names, and its contract covers names in both services. In a test, this service found as many names as a filter in the startup's own Container. The first dentist starts on Monday, and the startup's own filter needs three more weeks. What should the founder use? *Choose one.*
 
-- **A.** Hosted detectors are tuned on general text and will miss the clinic's own kinds of names
-- **B.** Each check adds a network round trip, which slows every message the clinic sends
-- **C.** Checking the text makes another copy at another company, which is one more subprocessor
-- **D.** Per-call detection fees will cost more than the model call the check protects
+- **A.** The startup's own filter, so that no other company masks the text
+- **B.** A masking service of a third company, with a slightly better score
+- **C.** The masking service of the speech-to-text company
+- **D.** No mask, as this company has seen the names already
 
 **7.** A startup's product has five data flows. In two of them, a privacy filter that the startup runs itself checks the text before a model reads it. It has been tested on 120 made-up texts, and it missed some names. The other three flows go to models whose terms allow personal data. Which TWO statements can the founder honestly put on the security page? *Choose two.*
 
@@ -249,12 +249,12 @@ Which find shows a fault? *Choose one.*
 - **C.** With the payee's ID in the company's table
 - **D.** With a note that the payee is private
 
-**10.** Put these in order for adding a privacy filter to a product: (1) choose each flow's action and operating point; (2) list every flow and what it needs; (3) measure the filter on synthetic text in your field's shapes; (4) prove it with canary tests. *Choose one.*
+**10.** A startup in Hobart answers messages for vets, and masks names in them. Now owners can also send voice notes, which often hold street names. Nobody has tested the filter on such text. The founder has written a target: if the filter finds at least 99 of 100 street names, the notes are masked. If not, they go to a dearer model that may see them. Put these in order: (1) open voice notes to all vets; (2) plant made-up addresses, and search the logs for them; (3) choose what the flow does with a note; (4) measure the filter on made-up voice notes. *Choose one.*
 
-- **A.** 3, 2, 1, 4
-- **B.** 2, 3, 1, 4
-- **C.** 2, 1, 4, 3
-- **D.** 1, 2, 3, 4
+- **A.** 4, 3, 2, 1
+- **B.** 3, 4, 2, 1
+- **C.** 4, 2, 3, 1
+- **D.** 3, 2, 1, 4
 
 ### Answers
 
@@ -271,7 +271,7 @@ Which find shows a fault? *Choose one.*
 
 **5. A.** Code should have replaced the name before the proposal went out, and Model A's terms allow no personal data (constraint 1). (B) looks the most serious, but the contract needs the ID number, and Model B's terms allow it. (C) is where the name belongs. A contract without the names is of no use to the agency. (D) is a helper's phone number at a model that may see it. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**6. C.** Sending text out to be checked creates the very copy the check was meant to prevent, at one more company. (A) any detector, hosted or not, must be measured on the startup's own text; that is a measuring task, not the plan's flaw; (B) a round trip adds little delay, and a fast check would still make the copy; (D) cost can be measured and budgeted, and a free check would still make the copy. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
+**6. C.** This company has the same text already, and its contract covers names in both services. So nobody new sees it, and the test was good. (A) is right when a masking service would be one more company with the text. Here it brings a delay and no gain. (B) finds a few more names, but it gives every call to a new company. (D) forgets the model that sorts the notes, which may not see any names. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
 
 **7. A, D.** Both say what is done and what was measured. (B) claims more than is true: three flows aren't filtered, and the filter missed names in the test. (C) doesn't follow from who runs the filter. Logs need their own controls, and a test that searches them. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
 
@@ -279,7 +279,7 @@ Which find shows a fault? *Choose one.*
 
 **9. C.** The accountant can follow the ID to the payee, and the personal details stay in the one table where they can be erased. (A) means nothing after three days. (B) is easy to read, but it puts personal data for seven years where nobody can erase it. (D) protects the payee, but the accountant can't check whom the payment went to. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**10. B.** List the flows, measure the filter, choose actions from the measurements, then prove them. (A) you can't measure what matters before you know the flows; (C) the canaries prove actions, so the measurement must come before the actions; (D) actions chosen before the flows are listed miss flows. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Outline](#outline)
+**10. A.** The choice depends on the measurement, the search proves the choice, and only then do real owners use it. (B) is right when the rules of the model already decide the action. Here the test result decides it. (C) tests a flow before anybody has said what it should do with an address. (D) opens the flow first, and real addresses are then part of the test. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Outline](#outline)
 
 </details>
 

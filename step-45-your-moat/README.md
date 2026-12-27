@@ -249,12 +249,12 @@ After a cut-off, what share of the revenue goes on without any change? *Choose o
 
 #### Single questions
 
-**8.** Which TWO are switching costs a product earns by serving customers well? *Choose two.*
+**8.** A startup in Hanoi plans the work of dental labs. A copy of the product will be on sale in January. The founder now asks what each customer would have to redo if it moved to the copy. Which TWO facts show a high cost of leaving? *Choose two.*
 
-- **A.** A private file format that customers can't export elsewhere
-- **B.** Customers' own workflows built around the startup's product
-- **C.** Years of corrections that tuned the worker to the customer's ways
-- **D.** A contract clause that charges customers a fee for leaving
+- **A.** A lab opens the product every day, and types the plan into its own system
+- **B.** A lab starts each order when the startup's event reaches its own system
+- **C.** A lab has trained 12 people on the review screens, and has 3,000 corrections stored
+- **D.** A lab gives the product the best marks in every survey
 
 **9.** A startup sells through a vendor's marketplace. Its written rule says: "We leave when two things are true. Our own channel wins customers for less than the marketplace does. And less than half of our revenue comes from this vendor." Today a customer costs $380 on its own channel and $400 in the marketplace. The vendor brings 70 percent of the revenue. A rival left last week. What should the founder do? *Choose one.*
 
@@ -284,12 +284,12 @@ After a cut-off, what share of the revenue goes on without any change? *Choose o
 - **C.** The dream's model, so that a stronger one looks for the pattern
 - **D.** The dream's sources, so that it reads other customers' reviews too
 
-**13.** A founder's product is a better meeting summary built on one provider's API. Which question from this step exposes its biggest risk? *Choose one.*
+**13.** A startup in Accra writes summaries of meetings between schools and parents. A teacher then approves each summary, and it goes into the school's official records. Of its 40 schools, 36 use this last part every week. Next month, a model maker will offer meeting summaries for free in its own app. Where should the founder put the next three months? *Choose one.*
 
-- **A.** Is our price below what the cheapest rival charges each month?
-- **B.** What would customers need us for if a model maker shipped it?
-- **C.** Would ten customers say in an interview that they would pay for it?
-- **D.** Can the founders build new features faster than any rival?
+- **A.** Into summaries that are better than the model maker's
+- **B.** Into a lower price, so that schools have no reason to leave
+- **C.** Into the way from the approval to the school's records
+- **D.** Into summaries in five more languages of the region
 
 **14.** A startup's main model gets 57 of its 60 edge cases right, and a second model gets 38. The main provider will raise its price by half next month. Today the model costs the startup $2 of each $40 that a customer pays, so it will cost $3. What should the founder do now? *Choose one.*
 
@@ -317,7 +317,7 @@ After a cut-off, what share of the revenue goes on without any change? *Choose o
 
 **7. D.** The app shop and the API can close together (constraint 3). Only the 14 firms that pay directly and have their bills in Tausi's own records are untouched, and 14 of 40 is 35 percent. (A) counts all 22 firms that pay directly. Eight of them have bills that the worker can no longer reach. (B) takes away only the 12 firms that lose both. Losing one of the two is enough to stop the work or the payment. (C) counts all 20 firms in Tausi's own records. Six of them pay through the app shop, so their payments stop. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [What you will build](#what-you-will-build)
 
-**8. B, C.** Leaving means rebuilding them. Leaving loses that tuning. (A) locking in data is a trap the academy rejects; (D) a penalty breeds resentment, not loyalty. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+**8. B, C.** The lab in (B) would have to build the start of every order again. In the lab in (C), 12 people would learn new screens, and a copy wouldn't know the corrections. (A) shows that the product is used a lot. But a plan from the copy could be typed in just as well. (D) is good news, but it costs a happy lab nothing to try the copy. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
 **9. D.** One of the two conditions is true, and the other is far away. More sales through its own channel lower the vendor's share, and they already cost less. (A) would be right if the cost were the only condition, but leaving now puts 70 percent of the revenue at risk. (B) follows a rival whose numbers nobody here knows. (C) changes the limit after seeing the number, and then the rule no longer warns of anything. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [What you will build](#what-you-will-build)
 
@@ -327,7 +327,7 @@ After a cut-off, what share of the revenue goes on without any change? *Choose o
 
 **12. A.** The dream can only learn from what is recorded, and the log doesn't say what was wrong with the 40 drafts. (B) helps when evidence comes in fast, but more runs would read the same empty records. (C) helps when the evidence is there and the model misses it. (D) would bring more examples, but a dream may read only one company's records. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
-**13. B.** That is the feature test, and the risk it names is feature risk: a model maker shipping your product as a feature of its own app. (A) price doesn't help against a free feature; (C) demand today says nothing about a free version tomorrow; (D) speed alone is easy to match. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+**13. C.** The summary will soon be free, but the free app doesn't get a teacher's approval into the school's records. Nearly all the schools use this part, so it is what they would still need. (A) is where the startup is weakest. The model maker will improve its free summaries faster than a small team can. (B) can't beat a price of zero, and it leaves less money for what the schools need. (D) would open new schools for a while. But a new language is easy for a model maker to add. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
 **14. D.** The rise costs one dollar in 40, but the second model fails 22 of the 60 cases. So the startup can pay, but it couldn't leave this provider if it had to, and that is the gap to close. (A) is right when the second model passes the suite. (B) limits the harm to fewer customers, but they would get wrong results too. (C) is right when a cost takes much of the price. Here it would upset customers over one dollar. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [What you will build](#what-you-will-build)
 

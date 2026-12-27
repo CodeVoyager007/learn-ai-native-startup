@@ -178,19 +178,20 @@ Ask me which part of our expert's method is our real advantage, and whether ship
 
 #### Single questions
 
-**6.** Exhibit: a skill list response.
+**6.** Exhibit: what a startup's server marks for caches. A public result may be given to any caller.
 
-| Skill | Scope | Cache |
+| Result | Depends on | Cache |
 | --- | --- | --- |
-| firm-close-method | shared | public |
-| acme-expense-rules | Acme only | public |
+| List of the skills that a caller can use | The caller's company | Public |
+| Shared skill, close-the-month | Nothing | Private |
+| Acme's skill, expense rules | The caller's company | Private |
 
-What must be fixed? *Choose one.*
+What must be repaired before the release? *Choose one.*
 
-- **A.** Acme's skill must be cached privately
-- **B.** Nothing: the scope column protects Acme
-- **C.** The shared skill must be cached privately
-- **D.** Acme's skill must become shared
+- **A.** The list of skills, which must be private
+- **B.** The shared skill, which must be public
+- **C.** Acme's skill, which must not be cached at all
+- **D.** All is in order, since Acme's skill is private
 
 **7.** A startup serves the skill "taxi-and-travel-rules" to one customer. The customer's owner has approved it, and the AI app lists it. When staff ask "can I claim this ride?", the app answers from general knowledge and never loads the skill. Its description says "Travel rules, version 3". What should the startup change first? *Choose one.*
 
@@ -199,12 +200,12 @@ What must be fixed? *Choose one.*
 - **C.** The tool descriptions, so that each one holds the travel rules
 - **D.** The scope, so that all customers get the skill
 
-**8.** Skills over MCP is still rolling out in some AI apps. What should the founder do? *Choose one.*
+**8.** A startup in Cork takes bookings for vets through AI apps. Its skill tells the app to ask for the animal's weight before it books. Of 30 vets, 28 use an app that can't load skills yet, and their bookings often come without a weight. The founder can't say when this app will support skills. What should the founder do now? *Choose one.*
 
-- **A.** Wait until every AI app supports it before building any skills at all
-- **B.** Note the status in the client matrix and keep a fallback where it is missing
-- **C.** Use each app's own private API for skills until the open extension arrives there
-- **D.** Put each skill's text in the tool descriptions for every app instead
+- **A.** Wait with the rule until this app can load skills
+- **B.** Put the full text of the skill into each tool's description
+- **C.** Make the weight a required field, described as "ask the owner"
+- **D.** Build the skill once more with this app's private API
 
 **9.** A startup serves 14 skills, all made from its expert's approved rules. The expert corrects rule 9 in the knowledge record, and the correction is approved. Nobody can say which of the 14 skills contain rule 9, so all of them must be read again. What should each skill carry from now on? *Choose one.*
 
@@ -235,11 +236,11 @@ What must be fixed? *Choose one.*
 
 **5. A, C.** Both are Nawras's own way of working, they don't change often, and every cook has to know them. (B) is useful to cooks, but it is the same for all groups. It belongs in the shared skill, where one copy serves everyone. (D) would help to check a delivery, and they are Nawras's own. But a cook can read a loaded skill, and may not see such prices (constraint 4). *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**6. A.** A per-company result cached publicly can reach another company. (B) the cache can bypass the scope; (C) a shared skill can be cached publicly; (D) it is Acme's own rules. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**6. A.** The list is different for each company. A public copy can show another company which skills Acme has. (B) would save some time, but a private copy of a shared skill does no harm. (C) goes further than needed. A private copy is given only to the caller for whom it was made. (D) looks at the skill's text and forgets that the list tells something too. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
 **7. B.** The app loads a skill only when a task seems to need it, and it decides that from the description. This one names no kind of question. (A) helps when a skill is loaded and then not followed. This one is never loaded. (C) puts the rules into every request, needed or not. (D) gives one customer's rules to others, and the app still wouldn't know when to use them. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Why this technology for a startup: Skills over MCP](#why-this-technology-for-a-startup-skills-over-mcp)
 
-**8. B.** Support varies; record and plan for it. (A) waiting forfeits the apps that support it now; (C) private APIs break portability; (D) descriptions aren't skills, and they bloat every call. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**8. C.** The tool is there in every app. It makes no booking without a weight, and the description tells the app to ask and not to guess. The skill stays for the apps that can load it. (A) leaves 28 vets with incomplete bookings for an unknown time. (B) reaches the app, but the whole text is then sent with every request, for one missing field. (D) helps in this app only, and it must be built again when the app changes. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
 **9. D.** Then a search for the corrected document finds the skills that need a new version. (A) shows how old a skill is, but not whether rule 9 is in it. (B) tells whom to ask, and it is the same name on all 14. (C) makes every skill long, and each correction would then change all of them. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 

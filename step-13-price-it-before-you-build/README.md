@@ -173,19 +173,19 @@ Which label has to change? *Choose one.*
 
 #### Single questions
 
-**6.** Which TWO lines belong in a cost model for one job of an AI Worker that reviews contracts? *Choose two.*
+**6.** A startup's worker answers calls for garages. The garage pays for each booked repair, and one call in four ends with a booking. Each call costs $0.40 for the model and the phone line. A person checks only the bookings, for 2 minutes each. The startup pays $50 a month for its calendar program, however many garages and bookings it has. Which TWO does it subtract from the price of a booking to get Contribution I? *Choose two.*
 
-- **A.** The cost of the office the startup plans to rent once it raises money
-- **B.** Model tokens per job, by kind of work, at the model's prices
-- **C.** The founder's salary for the year, divided equally across all expected jobs
-- **D.** The minutes a person spends reviewing each contract, at their hourly cost
+- **A.** $0.40, for the call in which it was made
+- **B.** The 2 minutes that a person needs to check it
+- **C.** A share of the $50 for the calendar program
+- **D.** $1.60, for the four calls that it takes
 
-**7.** A worker costs $0.40 in model calls and $0.10 in runtime per job, plus 6 minutes of review at $30 an hour. The price per accepted job is $8. What is Contribution I per job? *Choose one.*
+**7.** A worker writes inspection reports for lifts, at $12 each. Model calls cost $1 a report. Review takes 10 minutes, and the reviewer gets $30 for each hour of review. A customer with 100 reports a month asks for 25 percent off. How many reports a month must this customer then send, to leave the same Contribution I as today? *Choose one.*
 
-- **A.** $2.00
-- **B.** $4.50
-- **C.** $5.00
-- **D.** $7.50
+- **A.** 125
+- **B.** 133
+- **C.** 150
+- **D.** 200
 
 **8.** Exhibit: a founder's first contribution on paper for one customer, per month.
 
@@ -209,19 +209,19 @@ The founder can run one test this month. Which one could change the contribution
 - **C.** $9 for each declaration that is accepted
 - **D.** $25 for each hour in which the worker runs
 
-**10.** A founder's cost model has no tests. Which test is most valuable to write first? *Choose one.*
+**10.** A founder's cost model has one test, a job of 10 pages, with its own review time of 6 minutes, that was worked out by hand. It passes. Today the founder changed the review time for all customers from 6 to 9 minutes. The total went up, but the cost of the model calls went up too. Which new test would catch this fault? *Choose one.*
 
-- **A.** The model's token prices are the same as those on the provider's page
-- **B.** A random set of inputs never makes the model throw an error
-- **C.** One job with known inputs gives a known cost and contribution, worked out by hand
-- **D.** The model's output is formatted with two decimal places in every field
+- **A.** A change of the review time moves the review line only
+- **B.** A price below the cost gives a negative contribution
+- **C.** The total of a job is the sum of all its lines
+- **D.** A second job of 40 pages, also at 6 minutes, gives the right sum
 
-**11.** A founder's paper contribution is negative at the price customers pay today. What is the honest conclusion at this stage? *Choose one.*
+**11.** A worker prepares leases. Small landlords pay a clerk $12 for each lease. A housing company has its own staff do its 80 leases a month, and those people will stay in any case. But about two leases a month are late, and each late one costs the company $200. The worker would end these delays. What should the first price for the housing company start from? *Choose one.*
 
-- **A.** Find what must change (review time, model, price or buyer) and test it before building
-- **B.** Build anyway: costs fall as the product grows and the margin will appear with volume
-- **C.** Cut the review line in half on paper; the worker will improve before launch
-- **D.** Raise the price to whatever makes the contribution positive, whatever buyers pay today
+- **A.** The $12 that a clerk gets, as the work is the same
+- **B.** The staff's pay, divided by the number of leases
+- **C.** The $400 a month that the company loses on delays
+- **D.** The founder's cost for a lease, with a fair margin
 
 ### Answers
 
@@ -238,17 +238,17 @@ The founder can run one test this month. Which one could change the contribution
 
 **5. C.** Sherif's signature shows that the papers are right, and that is all Hoda delivers. The office turns cars down only for their condition (constraint 4). (A) is the stronger promise when bad papers can cause a refusal. Here Hoda would lose one payment in ten for something that she can't change. (B) charges for a plan. The customer pays for files that may never be needed. (D) charges for work that nobody has checked. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**6. B, D.** Model calls are one direct cost of a job. Review time is often the biggest line in an AI Worker's cost. (A) future fixed costs don't belong in a job's direct cost; (C) fixed costs belong in the company's model, not the cost of one job. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** Three calls bring no money, so the one booking has to carry them too: 4 × $0.40 = $1.60. The check happens once for each booking. (A) would be right if every call ended with a booking. (C) is a cost of the company. It stays $50 with one booking more or less. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**7. B.** Review is 0.1 hour × $30 = $3.00; cost is $0.40 + $0.10 + $3.00 = $3.50; $8.00 − $3.50 = $4.50. (A) this counts the 6 minutes at $1 a minute, and leaves out the model and runtime; (C) this leaves out the model and runtime costs; (D) this leaves out the review time entirely. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**7. D.** Review costs $5, so a report leaves $12 - $1 - $5 = $6 today, and 100 of them leave $600. At $9 a report leaves $3, and $600 / $3 = 200. (A) adds 25 percent to the number, as if costs didn't matter. (B) brings back the revenue of $1,200, but not the contribution. (C) sees that half of the $6 is gone, and adds only half more reports. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
 
 **8. A.** Review costs $6 for each result, so half the time saves $3. No other test touches a number of that size. (B) looks at a line of $1 for each result, so it can save 50 cents. (C) brings more revenue, but each result carries the same costs as before. (D) is right when mistakes of the model cause most of the review, and nothing here says so. By itself it adds $1 to each result. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
 **9. C.** It is the unit in which importers already compare prices, and each one leaves $5. (A) is easy to plan, and it is right when the volume is steady. Here 300 declarations cost $1,200 against $400. (B) fits software that people use all day. Here two employees may file 5 or 300. (D) follows the founder's effort, but importers can't compare it with what they pay today, and most of the cost is review. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** A hand-worked example catches formula mistakes in the core calculation. (A) prices need a date and a regular look, but the sum can still be wrong with the right prices; (B) a model that never crashes can still compute the wrong number; (D) formatting doesn't catch wrong numbers. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**10. A.** One changed assumption should change only what it touches, and here it touched a second line. (B) is a good test for a price that is too low, but it passes with this fault. (C) passes too, because the wrong line is part of a correct sum. (D) finds a fault that comes with larger jobs. That job has its own 6 minutes, like the first test. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
-**11. A.** A negative margin found early is cheap to act on. (B) hope isn't a plan; the assumption must be tested; (C) cutting a real cost on paper hides the problem; the improvement must be tested; (D) a price above what buyers spend needs evidence that they would pay it. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**11. C.** The company's only spending that would stop is the $400, or $5 a lease. (A) is right for the small landlords, who would no longer pay the clerk. The housing company pays no clerk. (B) would count if the company needed fewer people. They stay, so nothing is saved. (D) shows the lowest price that the founder can accept, but not what this buyer gains. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

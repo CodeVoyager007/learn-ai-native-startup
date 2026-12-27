@@ -169,26 +169,26 @@ Run a mock procurement call with me: be the buyer's security lead, then their la
 
 #### Single questions
 
-**6.** Which TWO make a service level agreement credible to a large buyer? *Choose two.*
+**6.** A startup in Gdansk prepares loading reports for a port, ready by 6 a.m. In eight months, seven reports were late. Each time, the port's own data had arrived after 5 a.m., and a report needs one hour. The port now wants a service level agreement. Which TWO points should it contain? *Choose two.*
 
-- **A.** Targets copied from the largest competitor's contract
-- **B.** Targets backed by the startup's measured service levels from production
-- **C.** A promise of 100 percent uptime, to show confidence in the product
-- **D.** A stated remedy, such as a credit, if a target is missed
+- **A.** The level that a rival of the startup promised last year
+- **B.** The time by which the port's data has to be there
+- **C.** A promise of 100 percent, as the startup was never late itself
+- **D.** What the port gets back when the level is missed
 
-**7.** A support playbook sets response times. Which is most important to get right? *Choose one.*
+**7.** A startup in Oaxaca has two people for support, from 9 a.m. to 5 p.m. A buyer runs night markets. It signs only if a person answers within four hours when the product is down, also at night. It pays $2,000 a month. A partner firm in another time zone offers a trained person for the nights, at $300 a month. What should the support playbook promise this buyer? *Choose one.*
 
-- **A.** The fastest possible times for every request, so the startup looks responsive
-- **B.** The same time for every kind of request, so the playbook is simple to read and follow
-- **C.** Times it can actually meet with the people and workers it has, by severity
-- **D.** Times set by the customer, whatever the startup can deliver
+- **A.** Four hours, as soon as the partner firm has signed
+- **B.** Four hours from today, as nights with problems are rare
+- **C.** The next morning, which two people can always keep
+- **D.** Four hours, with the AI Worker as the one who answers
 
-**8.** An enterprise buyer asks for a list of every company that will process their data. What should the founder send? *Choose one.*
+**8.** A startup in Kampala turns doctors' voice notes into letters for clinics. Its contracts list every company that handles the data. They say that customers hear of a new one 30 days before it starts, and may object. The founder has found a new speech service. It costs half as much, and it has passed the startup's own security check. What should the founder do? *Choose one.*
 
-- **A.** A statement that the startup processes all data itself, with no others
-- **B.** The cloud host and database only: model calls store no data
-- **C.** A link to the security page, which says data is handled carefully
-- **D.** The subprocessor list, including the model providers, kept current
+- **A.** Change now, and send out the new list on the same day
+- **B.** Change now, but take the patients' names out of the notes first
+- **C.** Change when every clinic has signed a new contract
+- **D.** Tell all the clinics now, and change after 30 days
 
 **9.** Thirty-one of a startup's 40 customers copy its totals by hand into the accounting system Vela each month. A large buyer would sign for any one of its four wishes, and each takes a month to build. The founder wants the one that makes the product hardest to leave. Which wish should come first? *Choose one.*
 
@@ -197,12 +197,23 @@ Run a mock procurement call with me: be the buyer's security lead, then their la
 - **C.** An export of the monthly totals into Vela
 - **D.** A second language for the buyer's branch abroad
 
-**10.** Put these in order: (1) build the gaps that matter most; (2) find what three target accounts would ask for; (3) write the gap analysis; (4) set up the sandbox tenant and demo environment. *Choose one.*
+**10.** A founder in Cluj has asked three target accounts what they need before they can sign. The team can do one thing at a time.
 
-- **A.** 3, 2, 1, 4
-- **B.** 2, 3, 1, 4
-- **C.** 1, 2, 3, 4
-- **D.** 4, 1, 2, 3
+| Gap | Who asks for it | Without it, they | Weeks to build |
+| --- | --- | --- | --- |
+| Single sign-on | Arda | can't sign | 4 |
+| A status page | All three | would be sorry | 2 |
+| Proof of deletion | Brenn | can't sign | 3 |
+| An outside audit | Corvo | can't sign | 26 |
+
+Arda decides in 5 weeks, Brenn in 12 and Corvo in 40.
+
+What should the team start with? *Choose one.*
+
+- **A.** The status page
+- **B.** Single sign-on
+- **C.** The proof of deletion
+- **D.** The outside audit
 
 ### Answers
 
@@ -219,15 +230,15 @@ Run a mock procurement call with me: be the buyer's security lead, then their la
 
 **5. A.** The offer has to state support times when it closes on 30 November. The other pieces are needed later, when the service starts. (B) builds trust with customers, but nothing in the tender depends on it. (C) helps Levante's team from the first day of the service. The offer doesn't ask for it. (D) is often what a large buyer checks first. Levante's staff need it on 1 March, so there is time after the offer. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**6. B, D.** A promise backed by measurement is one you can keep. A contract SLA says what happens when it is missed. (A) copied targets may be impossible to meet; (C) no service can promise that, and buyers know it. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** Without a time for the port's data, the startup would pay for delays that the port causes. And an agreement has to say what follows when the startup itself misses the level. (A) shows what the port may expect. But a promise has to rest on what this startup has measured. (C) sounds strong. But eight good months don't rule out a bad night of its own, and one would break the promise. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** A promise the company can't keep loses trust. (A) impossible promises are broken promises; (B) a password reset and an outage need different times; (D) targets must be agreed and achievable. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**7. A.** With the partner firm, a person is awake at night, so the promise can be kept. The contract pays far more than this costs. (B) is a promise that nobody can keep in the first bad night. How rare it is doesn't help on that night. (C) is the careful answer when there is no one else. Here it loses the buyer, although help costs $300. (D) is right for simple questions about the product. The buyer asked for a person. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**8. D.** Buyers need to know everyone who touches their data. (A) false if model providers or hosts process it; (B) model providers process the data in each call; they are subprocessors; (C) a general statement isn't the list the buyer asked for. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The contracts promise a notice of 30 days, and the clinics need this time to object. The new service may be good, but the promise doesn't depend on that. If a clinic objects, its data stays with the old service until this is settled. (A) is honest, but the clinics would learn of it too late to object. (B) lowers the risk, but the new company would still handle the clinics' data without the notice. (C) does more than the contracts ask for. One clinic that forgets to sign would stop the change for all. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
 
 **9. C.** The export helps this buyer, and 31 present customers would build their monthly work on it too. Leaving would then cost all of them something. (A) would tie this one buyer closely to the product, but nobody else reads that format. (B) helps to win over the buyer's staff, but a rival can copy it in days. (D) opens a new market when many customers need the language. Here one branch does. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** Ask, analyse, build, then let the sandbox sell. (A) the analysis needs the buyers' requirements first; (C) building before finding out builds the wrong things; (D) the sandbox and builds come before knowing what buyers need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**10. B.** Arda can't sign without it, and decides in five weeks. The work takes four, so it has to start now. All the others can still be ready in time. (A) is what all three ask for, and it is quick. But no account needs it to sign, and two weeks would make the sign-on too late for Arda. (C) stops a signature as well, but Brenn decides in 12 weeks. There is time for it after the sign-on. (D) takes longest, which is often a reason to start early. Corvo decides in 40 weeks, so 14 weeks are left before it has to begin. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

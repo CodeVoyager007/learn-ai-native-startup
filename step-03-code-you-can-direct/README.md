@@ -187,27 +187,29 @@ What should happen next? *Choose one.*
 
 #### Single questions
 
-**6.** A founder reviews code the agent wrote to match bank lines with recorded transactions. All tests pass. Which TWO review checks still matter most? *Choose two.*
+**6.** A startup in Cork writes bills for boat repairs. The agent's code passes all the tests, and the founder reads it against the spec. The spec says that every repair is on the bill, also one without a price, and that a returned deposit is taken off the total. Four things are found. Which TWO have to be solved before the code is accepted? *Choose two.*
 
-- **A.** Check that each function has a type signature, so the type checker covers every value it handles
-- **B.** Run the tests a second time to make sure they really pass and weren't just lucky on the first run
-- **C.** Compare the code with the spec's awkward cases, such as a refund or a payment in two parts, and check each is tested
-- **D.** Look for behaviour the spec never asked for, such as silently dropping lines that don't parse
+- **A.** One function has 60 lines, and the founder can explain each
+- **B.** A repair without a price isn't on the bill
+- **C.** Two of the tests check nearly the same kind of bill
+- **D.** No test has a returned deposit in it
 
-**7.** Exhibit: test output.
+**7.** A startup in Leuven plans museum tours. The agent moved one file to another folder, and now the test run ends like this.
 
+```text
+FAIL  price.test.ts
+  Error: Cannot find module './rates'
+
+  Test files  1 failed
+  Tests       no tests ran (12 in the file)
 ```
-FAIL  match.test.ts > two lines, same amount, same day
-  Expected: [{ line: 7, tx: "T-104" }, { line: 8, tx: "T-105" }]
-  Received: [{ line: 7, tx: "T-104" }, { line: 8, tx: "T-104" }]
-```
 
-What went wrong? *Choose one.*
+What should happen first? *Choose one.*
 
-- **A.** The code matched line 8 before line 7, so the results came back in the wrong order
-- **B.** The test is wrong: with equal amounts and dates, either transaction is an acceptable match
-- **C.** The code matched the lines in the wrong order, so line 7 should have matched T-105
-- **D.** The code matched both bank lines to the same transaction instead of a different one each
+- **A.** Check the twelve price rules against the spec, one by one
+- **B.** Go back to the last commit, and give the whole task again
+- **C.** Have the twelve tests written again for the new folder
+- **D.** Have the path corrected, and run the tests again
 
 **8.** A startup in Recife shows prices in euros. `getRate` asks a web service, and gives 0.17 when it is tried alone. One test fails every time.
 
@@ -235,12 +237,12 @@ What should the founder ask the agent to do? *Choose one.*
 - **C.** Let the agent correct the code, and test it afterwards
 - **D.** Let the agent write all the tests again from the spec
 
-**10.** A founder's review checklist for code the agent wrote has grown to 60 items, and reviews now take hours. Which change keeps reviews effective? *Choose one.*
+**10.** A founder in Bergen shows a prototype to one customer tomorrow, on the founder's own laptop and with invented data. It is thrown away after that. All tests pass, but the founder can't explain one function that sorts the list. The agent's explanation didn't help. Tonight is the only time to rehearse the talk. What should the founder do? *Choose one.*
 
-- **A.** Hire a part-time reviewer to work through the 60 items, so the founder reviews nothing at all
-- **B.** Ask the agent to review its own code against the 60 items, and read only the items it marks as failed
-- **C.** Review only every third change in full, and skim the others, so that the average review time comes down
-- **D.** Automate the checks code can do (formatting, types, tests, banned imports) and keep review for judgment
+- **A.** Cancel the meeting until every line can be explained
+- **B.** Have it written again tonight, and leave out the rehearsal
+- **C.** Use it tomorrow, and note that it ends there
+- **D.** Show it only if a second AI can explain the function
 
 ### Answers
 
@@ -257,15 +259,15 @@ What should the founder ask the agent to do? *Choose one.*
 
 **5. C.** The biggest list has 300 stays, once a month (constraint 3), so the slow way still ends at once. The note tells later readers where the limit is. (A) turns a size that no host has into work for this week. (B) adds a rule that the spec doesn't ask for, against a list that doesn't come. (D) is right for code that will meet long lists. Here it risks new faults in code that works, for a size nobody has. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will build](#what-you-will-build)
 
-**6. C, D.** Passing tests only cover the cases someone wrote; the review checks that every case in the spec has a test. Code can pass tests while doing unrequested things; a reviewer looks for anything the spec didn't ask for. (A) types catch some mistakes but say nothing about whether the spec's awkward cases were handled; (B) rerunning the same tests checks the same cases again; a flaky test is worth fixing, but it isn't what the review is for. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** The spec wants every repair on the bill, and the yard would lose money without knowing it. A case without a test may be wrong, although everything is green. (A) could be nicer to read, but the founder understands it, and it does what the spec says. (C) costs a moment in each run, but no bill is wrong because of it. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will build](#what-you-will-build)
 
-**7. D.** Line 8 was expected to match T-105 but received T-104, so one transaction was used twice. (A) the order is the same in both lists; the second match is the wrong transaction; (B) each bank line is a separate payment and needs its own transaction; using one twice leaves the other unmatched; (C) line 7 matched T-104 as expected; line 8 is the problem. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**7. D.** The tests never started, because a file isn't where the code looks for it. The output says nothing about the prices, neither good nor bad. (A) is right when a test shows a wrong price. Here no rule has been tested yet. (B) is a way out when nobody finds the cause. This message names it. (C) makes sense when the rules have changed. Here the tests are fine, and one path is wrong. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will learn](#what-you-will-learn)
 
 **8. C.** An `async` function gives back a promise, and not yet the rate. Without `await`, the code multiplies 100 by a promise, and that is not a number. (A) helps when a slow answer breaks a time limit. This test failed because of a wrong value, not because of time. (B) hides the fault, and customers would see a price of 0. (D) is good for a service that is sometimes down. Here `getRate` works, and the test fails every time. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
 **9. A.** The spec is already clear: 20 kg is not more than 20 kg. What is missing is a test that shows the fault, so that the agent can't miss it and it can't come back. (B) is the first step when the spec leaves the case open. This one doesn't. (C) may repair the price, but nobody has seen a test fail for the right reason. (D) replaces 40 good tests to add one, and the agent would then set its own right answers. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
-**10. D.** Automate what can be checked mechanically, and spend human review time on what needs judgment, such as fit to the spec. (A) it moves the hours rather than removing the mechanical ones, and the founder stops seeing the code; (B) the author grading itself tends to pass its own work; (C) skipped reviews are where unreviewed mistakes get in. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The review protects the product and its customers. Here nothing is kept and no real data is used, so the note is enough. (A) is the right strictness for code that goes into the product. This code ends tomorrow, and it touches no real data. (B) is the next step if the code stays. This code ends tomorrow, and the talk would suffer for it. (D) is good help for code that stays. Here an explanation would change nothing for the customer or the data. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

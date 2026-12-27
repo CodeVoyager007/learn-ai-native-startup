@@ -211,12 +211,12 @@ What should the founders do? *Choose one.*
 
 #### Single questions
 
-**6.** Which TWO keep generative UI safe? *Choose two.*
+**6.** A startup in Oaxaca shows orders to florists. Buyers write a note with each order. In a test, one note held a piece of page code, and the screen ran it. In another test, the model asked for a part called "web page", which nobody had built, and the tool tried to show it. Which TWO changes close these two holes? *Choose two.*
 
-- **A.** The model names data from a fixed list; the server fetches it for the right company
-- **B.** Only parts the founder built and tested can be used
-- **C.** The model checks the customer's role before it shows any data on screen
-- **D.** Each screen is generated fresh as HTML and checked by a second model
+- **A.** Each part shows a note as plain text, whatever is in it
+- **B.** The model reads each note first, and takes out any code
+- **C.** A second model looks at each screen before it is shown
+- **D.** The tool refuses every part that isn't on its list
 
 **7.** A startup's dashboard shows spending by branch. A branch manager may see only their own branch, and the owner may see all. The server returns every branch of the company, and the screen hides the rows that a manager may not see. What should the founder change? *Choose one.*
 
@@ -232,19 +232,19 @@ What should the founders do? *Choose one.*
 - **C.** Lower the target until the model has got used to it
 - **D.** Take the new part out again
 
-**9.** A customer asks for a screen showing "every close for my three shops". The customer manages two shops in one company and one in another, each a Better Auth organization. What should the dashboard show? *Choose one.*
+**9.** A bookkeeper looks after three cafes in Ghent. Two belong to one company, and the third to another. The bookkeeper has a role in both companies, and is signed in to the first one. In the AI app they ask: "Compare my three cafes." What should the dashboard show? *Choose one.*
 
-- **A.** All three shops: the customer has a role in both companies
-- **B.** Only the shops in the company the customer is signed in to for this call
-- **C.** All three shops, after asking the customer to confirm in a form
-- **D.** The two shops in the larger company; that company holds most of the data
+- **A.** All three cafes, since the bookkeeper has a role in both companies
+- **B.** The two cafes of this company, and nothing about the third
+- **C.** No cafe, until the bookkeeper has asked again for one company
+- **D.** The two cafes, and a line that the third isn't included
 
-**10.** Put these in order to add generative UI: (1) the model fills a dashboard tool from approved parts; (2) build and test the approved parts; (3) define the fixed list of data queries; (4) run the intent eval. *Choose one.*
+**10.** The owner of a museum shop in Delft asks: "What hasn't sold this year?" The answer is 1,900 items of 12 types. The owner always decides for a whole type, for example to sell all old calendars at half price. The approved parts are a board, a list and a trend. An AI app shows only a small amount of data well. What should the dashboard show? *Choose one.*
 
-- **A.** 3, 1, 2, 4
-- **B.** 4, 2, 3, 1
-- **C.** 2, 3, 1, 4
-- **D.** 1, 2, 3, 4
+- **A.** A list with all 1,900 items, to scroll through
+- **B.** A board with the types, and a list for the type that is opened
+- **C.** A list with the first 50 items by name, and a button for the next 50
+- **D.** A list with the 20 items that cost the shop the most
 
 **11.** A generated dashboard lists 30 overdue invoices. The customer wants to approve reminders from it. The product already has a review screen, which shows the text of one reminder. It records who approved it, and the server checks this person's right. Some clients need a softer text. What should the founder build? *Choose one.*
 
@@ -268,15 +268,15 @@ What should the founders do? *Choose one.*
 
 **5. C.** The part and the data for it exist, and they answer where the carpets went. One manager's wish doesn't pay for two weeks of work (constraints 1 and 2). (A) is true, but it leaves a question open that the connector can answer. (B) is an open screen that nobody has tested, and it may put carpets in the wrong place. (D) is right when many customers ask for something that no part can show. So far it is one of 14. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**6. A, B.** The model can't widen access. Approved parts are the only building blocks. (C) the server checks the role, not the model; (D) generated code isn't tested, and a second model's check isn't a test. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**6. A, D.** Both rules are in the code, so they hold for each note and for each layout. (B) sounds careful, but a model can miss a piece of code, or follow what is written in it. (C) comes late and can be wrong too. It is useful for judging the layout, not for keeping code out. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
 **7. D.** What is hidden on the screen has still been sent, and the AI app can read it. The server knows from the sign-in who is asking. (A) makes the model the guard, and it has already received the rows. (B) hides them in one more place, but they still leave the server. (C) changes what the screen can show, while the server goes on sending all branches. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
 **8. D.** The fifth part answers no new question, and it makes the choice harder. Without it the model picked well. (A) is right when both parts serve the customer equally and both are needed. Here nobody needs the second one. (B) gives the model one more similar choice. (C) moves the target after the result, and the model doesn't learn from being used. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**9. B.** One company per call; the dashboard never crosses companies. (A) one call serves one company only; (C) a confirmation can't cross companies; (D) the signed-in company decides, not the size. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**9. D.** Each call works for the company of the sign-in, and the line keeps the bookkeeper from reading two cafes as three. (A) is what they want, and they may see each cafe. But one screen would then mix the data of two companies. (B) keeps the wall, but it lets an incomplete answer look complete. (C) is safe too, but it holds back an answer that the server can give now. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Parts first, then the data list, then the dashboard, then measure the choices. (A) the model can't use parts that don't exist yet; (B) an eval needs something to evaluate; (D) the dashboard needs parts and data to choose from. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**10. B.** The board fits the owner's decision, and the small list shows the items when they are needed. (A) is complete, but it is far too much for a chat screen. (C) keeps the screen small, and it is right when the owner decides item by item. Here the first 50 names say nothing about the types. (D) helps when a few dear items need a decision of their own. This owner decides on a whole type, and most of its items are missing. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
 **11. A.** The person sees the text before it goes out, and every approval takes the one path that is already checked. (B) saves a click, but nobody sees the text, and some clients need another one. (C) lets the model decide for 30 real people. (D) shows the text too, but there are then two screens with the same checks to repair and test. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
 

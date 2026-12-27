@@ -186,12 +186,12 @@ Be the investor at my Idea gate. Ask me the hardest question for each of the fou
 - **C.** Start as a service, and do the claims by hand
 - **D.** Park the idea, as claims are too small a problem
 
-**7.** Which TWO show that the founder's solution fits the problem they found rather than the one they assumed? *Choose two.*
+**7.** A founder first planned a route planner for plumbers. After the interviews, the concept became a check of parts before each trip. At the Idea gate, the founder collects evidence for gate 2, that the solution fits the problem that was found. Which TWO pieces belong there? *Choose two.*
 
-- **A.** The solution is exactly what the founder planned before the first interview
-- **B.** The solution covers every problem the interviews raised, not only the main one
-- **C.** The concept changed after interviews and the prototype, and the log says why
-- **D.** The core interaction addresses the step people described as taking longest
+- **A.** Two plumbers have signed to pay for a pilot of the first version
+- **B.** Nine of ten had driven twice for lack of a part, and the check would prevent that
+- **C.** Three asked if the product could write invoices too
+- **D.** Four of five used the check on a made-up job, and packed the part
 
 **8.** A founder's interviews show a costly problem, and two pilots are agreed. In the cost model, a job at the first price leaves $3. Review was timed at 12 minutes on average in 20 trial jobs, and each minute costs $1. How should the gate document treat gate 4, a price that could leave a margin? *Choose one.*
 
@@ -238,7 +238,7 @@ Be the investor at my Idea gate. Ask me the hardest question for each of the fou
 
 **6. B.** The evidence points to another problem, and so far it is only a hint. A pivot goes back to step 9 with it. (A) is tempting with eight voices, but nobody was asked how ordering works, what it costs or what was tried. (C) is a strong start when people want the work done now. Here nobody minds the claims. (D) is right when the interviews show no better problem. These did. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [The four honest exits](#the-four-honest-exits)
 
-**7. C, D.** Fit shows in a concept that moved to match the evidence. A solution aimed at the pain people actually reported fits the problem found. (A) no change at all suggests the evidence wasn't allowed to shape it; (B) covering everything spreads the build thin; fit shows in aiming at the pain people reported most. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [Key concepts](#key-concepts)
+**7. B, D.** The first links the concept to the problem that was found, and the second shows the check at work. (A) is strong evidence, but for gate 3, enough signal to build. (C) shows another wish. It says nothing about the check of parts. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [The four gates](#the-four-gates)
 
 **8. D.** The gate asks for a positive contribution on paper, and there is one, from a measured time. The $3 are gone when review takes 3 minutes more, so the document names that number. (A) is right when the average job loses money. Here a slow job is covered by quicker ones. (B) hides how thin the margin is. (C) asks for proof that only the next stage can bring. *Domain 2, Idea Validation and Customer Discovery (2.5 Gate Decisions from Evidence).* Re-read: [The four gates](#the-four-gates)
 

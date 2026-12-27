@@ -8,7 +8,7 @@ The last exam-preparation step. You plan exam day, then sit two unseen, full-len
 
 **Time:** about 10 to 12 hours, including two 3-hour sittings on different days, with revision between them.
 
-> 🧭 **This step deploys nothing.** Your work goes in this step's `work/` folder. The mocks live in [`mock-a/`](mock-a/questions.md) and [`mock-b/`](mock-b/questions.md); never edit them. Both are Version 2 (27 December 2026), with about half of the questions on shared cases, so don't compare a score with one from the first version. If you sat the first version, about a third of the questions are the same, so sit Version 2 at least a week later, and use only its score for the gate.
+> 🧭 **This step deploys nothing.** Your work goes in this step's `work/` folder. The mocks live in [`mock-a/`](mock-a/questions.md) and [`mock-b/`](mock-b/questions.md); never edit them. Both are Version 2 (27 December 2026), with about half of the questions on shared cases, so don't compare a score with one from the first version. If you sat the first version, use only your Version 2 score for the gate.
 
 > ⚠️ **About the mocks.** Mock A and Mock B were written for this academy by Claude, and other AI readers answered every question without seeing the keys, but a human expert has not yet reviewed them. They are not the real exam or a copy of it. If you think a key is wrong, check the section it names, and [create an issue](https://github.com/panaversity/learn-ai-native-startup/issues) with the mock, the question number and the section, never the question's text.
 

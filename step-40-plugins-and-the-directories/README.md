@@ -199,12 +199,12 @@ Which two should they be? *Choose two.*
 
 #### Single questions
 
-**6.** A founder lists the connector in one accounting vendor's marketplace and in the Claude and ChatGPT directories. Under the PPP strategy, why also keep direct installation by URL? *Choose one.*
+**6.** A startup in Pune sells a tax tool to accountants. Nine of ten customers come from one vendor's marketplace. Its contract says that the startup may not sell directly to a customer from the marketplace for twelve months. The founder worries about this dependence. What should they do first? *Choose one.*
 
-- **A.** Because direct installs convert better than marketplace listings in most markets
-- **B.** Because a URL install lets the startup skip the directory's review of each update
-- **C.** Because marketplaces forbid startups from listing in more than one place
-- **D.** Piggybacking is a dependency; a direct channel keeps it in business if a listing changes
+- **A.** Ask marketplace customers to sign now for a direct contract in a year
+- **B.** Raise the price in the marketplace, so that new customers come directly
+- **C.** Wait for twelve months, and then start with direct sales
+- **D.** Sell directly to accountants who don't use this marketplace
 
 **7.** A startup sells an ordering service to small pharmacies. In interviews with 45 of them, two used an AI app at work, and the others do everything on WhatsApp. The plugin is built and tested. The founder has one free week, and planned to prepare the submissions to both directories. What should the founder do? *Choose one.*
 
@@ -213,21 +213,21 @@ Which two should they be? *Choose two.*
 - **C.** Leave the submissions for now, and write down the reason
 - **D.** Ask the 43 pharmacies to install an AI app first
 
-**8.** Exhibit: a founder's setup walk-through with a customer.
+**8.** Exhibit: how the last three customers of a startup in Tartu set up its connector.
 
-| Stage | Result |
-| --- | --- |
-| Install | Done |
-| Administrator approval | Done |
-| First job | Done |
-| Update to new version | Customer saw an error, then it worked |
+| Stage | Time | Help from the founder |
+| --- | --- | --- |
+| Add the connector | 4 minutes | None |
+| Approval by the administrator | 3 to 8 days | Three questions by mail: what it reads, where that is stored, who sees it |
+| First job | 20 minutes | None |
+| Update | 2 minutes | None |
 
-What should the founder do? *Choose one.*
+What should the founder change first? *Choose one.*
 
-- **A.** Find and fix the update error, then walk through an update again
-- **B.** Release updates less often so customers meet the error less
-- **C.** Ask customers to reinstall the connector from scratch instead of updating it
-- **D.** Nothing: the update worked in the end after a retry
+- **A.** The setup guide gets a page for administrators
+- **B.** The first job gets a short film as a guide
+- **C.** The connector is added with one click
+- **D.** The administrator gets a reminder after two days
 
 **9.** A startup sells through one vendor's marketplace and also directly. In January the founder wrote: "If the marketplace takes more than 30 percent, we move our effort to direct sales." In June the vendor raises its share from 15 to 25 percent. Each customer there still brings a good contribution. What should the founder do? *Choose one.*
 
@@ -236,19 +236,19 @@ What should the founder do? *Choose one.*
 - **C.** Lower the limit to 20 percent, so that it fits what has happened
 - **D.** Leave the marketplace in June, and invite its customers to sign up directly
 
-**10.** A directory's rules ask for a privacy statement. The founder's statement doesn't mention model providers. What should change? *Choose one.*
+**10.** A directory asks which companies get customers' data from a connector. The startup's server sends the text of each question to model provider A. It uses provider B only in its evals, with made-up companies. The AI app has a model of its own, which the customer uses under their own contract with the app's maker. Which providers should the startup's privacy statement name? *Choose one.*
 
-- **A.** Nothing; model providers are part of the AI app, not the startup
-- **B.** Remove model use from the connector until approved
-- **C.** Link to each model provider's own privacy policy instead
-- **D.** Name the model providers as processors of customer data
+- **A.** Provider A and provider B
+- **B.** Provider A
+- **C.** Provider A and the maker of the AI app
+- **D.** No name, but a link to each provider's policy
 
-**11.** A founder builds a plugin for Claude apps. What should it bundle, and what should stay on the server? *Choose one.*
+**11.** A startup in Leeds has a plugin at 60 debt advice offices. Each office installs a new version when its administrator has time, often a month later. On 1 June the law changes how a late fee is worked out, and from that day every office must use the new way. Where should the rule for the fee be? *Choose one.*
 
-- **A.** The skills, a few commands and the connector; the rules and data stay on the server
-- **B.** Everything, including the expert's rules and a copy of customers' data for offline use
-- **C.** Only the connector's address; skills and commands go in a separate download per user
-- **D.** The skills and the worker's full code, so the plugin runs even when the server is down
+- **A.** In the plugin's skill, in a new version that comes out in May
+- **B.** In the text of the plugin's command, where everyone can read it
+- **C.** On the server, in the tool that the plugin's command calls
+- **D.** In the plugin and on the server, so that each one checks the other
 
 ### Answers
 
@@ -265,17 +265,17 @@ What should the founder do? *Choose one.*
 
 **5. C.** The administrator adds and updates every tool for the nine offices, by a checklist that Quillay doesn't know. The trial must find what fails there. (A) is the friendliest choice. But the organizers installed a plugin in another app, and nobody had to approve it. (B) would show how the work feels, but a clerk can neither add the connector nor allow an update. (D) is a good trial when no customer is ready. It can't show what is on the association's checklist. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
-**6. D.** The academy keeps a direct channel from day one. (A) the numbers differ by venture; the reason is independence; (B) this can be true for some updates, but it doesn't keep the business alive when a listing disappears; (C) they don't; the reason is dependency. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**6. D.** The contract covers only customers from the marketplace. Others can be won directly today, and the startup depends less on one vendor. (A) still sells directly to these customers within the twelve months. (B) weakens the only channel that works, before another one is tested. (C) keeps the contract, but it makes the startup depend on one vendor for a year longer than needed. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
 **7. C.** A directory helps when buyers look for tools in their AI app. These buyers aren't there, so the week is better spent on WhatsApp. (A) is right for a product whose customers work in Claude or ChatGPT. (B) costs less, but it reaches the same two pharmacies at best. (D) asks customers to change how they work, only to fit the startup's plan. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
-**8. A.** The walk-through exists to find gaps. (B) the error remains for every update; (C) a reinstall hides the error and loses settings; (D) customers would meet the same error. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**8. A.** All three administrators waited for the same answers. On a page in the guide, they have them on the first day. (B) shortens a stage that every customer finishes without help. (C) saves minutes, while the approval takes days. (D) helps when an administrator has forgotten the request. These three were waiting for the founder's answers. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
 **9. B.** The limit was set with a cool head, and 25 percent is below it. The change still belongs in the numbers, and direct sales go on as before. (A) is right above 30 percent. Acting now follows the shock and not the plan. (C) changes the limit after the event, only to reach an answer. (D) puts customers at risk who still pay their way. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**10. D.** The statement must match the subprocessor list. (A) the startup's connector sends data to its own model providers; (B) it can stay, described honestly; (C) their policies don't say what the startup sends them; the statement must name them as processors. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**10. B.** Only provider A gets customers' data from the startup. (A) sounds more open, but B never sees a customer's data, so the statement would be wrong. It is right on the day when B gets a real question. (C) names a company that gets the data from the customer, and not from the startup. (D) tells what each provider does in general, but not which of them gets this data. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**11. A.** A plugin packages how to use the product; its value, the rules and the data, stays behind the server's checks. (B) copies of rules and data leave the founder's control and the tenant wall; (C) a plugin is how skills and commands ship together; (D) shipping the worker's code gives away the product and its checks. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
+**11. C.** The server changes once, on 1 June, and all 60 offices have the new rule on that day. (A) is right for steps that change rarely and may arrive late. Here some offices would use the old fee for weeks. (B) has the same delay, because the command is a part of the plugin. (D) gives two answers in every office that hasn't updated yet. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

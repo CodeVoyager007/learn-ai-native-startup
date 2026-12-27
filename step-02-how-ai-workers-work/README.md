@@ -190,20 +190,21 @@ Ask me five questions, one at a time, to check that I understand the agent loop,
 
 #### Single questions
 
-**6.** Exhibit: a trace from one run of a support worker.
+**6.** Customers of a worker in Lyon wait about 50 seconds for a travel plan. The founder looks at a trace of one run.
 
-| Call | Input tokens | Output tokens | Tool requested |
-| --- | --- | --- | --- |
-| 1 | 2,000 | 100 | lookup_order |
-| 2 | 2,600 | 120 | lookup_order |
-| 3 | 3,200 | 150 | none |
+```text
+Call  Model time  Then runs        Tool time
+1     3 s         weather          2 s
+2     4 s         train_prices     31 s
+3     9 s         (final answer)   -
+```
 
-What does the trace show? *Choose one.*
+Which part should be changed first? *Choose one.*
 
-- **A.** Each call resends the conversation so far, so input tokens grow every turn, and the same tool ran twice
-- **B.** The worker should be moved to a bigger model: three calls show that it can't do the job in one call
-- **C.** The run failed; the last call requested no tool and therefore produced no answer for the customer
-- **D.** The model's output is the main cost of the run, so shorter answers would make the most difference to the cost
+- **A.** The model of the worker
+- **B.** The cap on the turns
+- **C.** The tool `train_prices`
+- **D.** The length of the answer
 
 **7.** A worker in Faisalabad works out prices for cloth orders. A typical run has six calls. Five of them each look up one cloth, and the last one answers in 40 words. Each look-up brings back a cloth's whole record of 3,000 tokens, but the worker uses only the price and the width. Input tokens make up 95 percent of the cost. Which TWO changes lower the cost of a run most? *Choose two.*
 
@@ -212,12 +213,12 @@ What does the trace show? *Choose one.*
 - **C.** Stop every run after three calls
 - **D.** Return only the price and the width
 
-**8.** A worker answers questions about shipping times. A model call costs $3 per million input tokens and $15 per million output tokens. A typical job uses 20,000 input tokens and 1,000 output tokens. What does one job cost in model calls? *Choose one.*
+**8.** A startup in Leeds has a worker that answers questions on school buses. The trace of a typical job shows three calls, with 4,000, 5,000 and 6,000 input tokens. Each call has 300 output tokens. The model costs $2 for a million input tokens and $10 for a million output tokens. What does one job cost? *Choose one.*
 
-- **A.** $0.060
-- **B.** $0.075
-- **C.** $0.090
-- **D.** $0.315
+- **A.** 1.5 cents
+- **B.** 3.3 cents
+- **C.** 3.9 cents
+- **D.** 4.5 cents
 
 **9.** A worker in Sialkot compares freight offers. Its loop ends as soon as the model writes any text. Yesterday the model wrote "I have the first offer, now I look up the second", and asked for the tool in the same response. The customer got this sentence as the answer. What should the founder have changed? *Choose one.*
 
@@ -233,12 +234,12 @@ What does the trace show? *Choose one.*
 - **C.** Move to the new model, and watch what customers say
 - **D.** Use the new model for short questions only
 
-**11.** A founder's worker has one tool, `lookup`, described as "Looks things up." The model often skips it and guesses a category instead. What should change first? *Choose one.*
+**11.** A worker in Zadar answers questions about ferries. Its tool takes a port and a date, and returns a list of trips. Travellers often write a port's old name. The tool doesn't know it and returns an empty list, so the model tells them that no ferry goes. What should be changed first? *Choose one.*
 
-- **A.** Add a line to the system prompt telling the model to use its tools before it answers
-- **B.** Name and describe the tool for what it does and when to use it, with a typed input schema
-- **C.** Switch to a larger model that is better at judging when a tool would help with a question
-- **D.** Raise the turn cap, so the model gets more chances to decide to call the tool on its own
+- **A.** The tool: say that the port is unknown, and list the ports
+- **B.** The prompt: ask the model to be careful with old port names
+- **C.** The loop: allow more turns, so that the model tries again
+- **D.** The loop: stop the run and show an error for an empty list
 
 ### Answers
 
@@ -255,17 +256,17 @@ What does the trace show? *Choose one.*
 
 **5. A.** One worker is the only place where the catalogue may be used (constraint 2). A function in its code is enough, with nothing more to run. (B) adds model calls to a job that one lookup does, and each question may cost only 5 cents. (C) is the way to reach many AI apps with one tool. The contract forbids exactly that. (D) works for 12 oils. It can't hold 90,000 parts that change daily. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Why this technology for a startup: an agent loop](#why-this-technology-for-a-startup-an-agent-loop)
 
-**6. A.** The input grows because each call includes everything before it; two lookup_order calls suggest a repeated lookup worth checking. (B) several calls are how a loop works; the trace doesn't show the model is too weak; (C) a call with no tool request is normally the model giving its final answer; (D) output here is a few hundred tokens against thousands of input tokens, so input dominates. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**6. C.** `train_prices` alone takes 31 of the 49 seconds. No change to the model or the text can win back that much. (A) would save a part of 16 seconds. The two tools take 33. (B) stops runs that go on for too long. This one ends after three calls, with a good answer. (D) touches only the last call, which takes 9 of the 49 seconds. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
 **7. B, D.** Every call sends the whole conversation again. One look-up for all the cloths means fewer calls, and short results make each call smaller. (A) saves only output tokens, and they are a very small part of this cost. (C) would cut the cost too, but a run with five cloths would end without an answer. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** 20,000 × $3 / 1,000,000 = $0.06, plus 1,000 × $15 / 1,000,000 = $0.015, so $0.075 a job. (A) this counts only the input tokens and leaves out the output; (C) this prices the input tokens at $3 and adds output as if it were 2,000 tokens; (D) this prices all 21,000 tokens at the $15 output rate. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
+**8. C.** All three calls count: 15,000 input tokens cost 3 cents, and 900 output tokens cost 0.9 cents. (A) counts the last call only. The first two were paid for as well. (B) takes the first call three times, but the input grows with each call. (D) takes the last call three times, though the first two were smaller. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [Key concepts](#key-concepts)
 
 **9. D.** The stop reason says why the model's turn ended. Here it asked for a tool, so the job wasn't done, whatever the text said. (A) helps when long jobs reach the cap. This run ended after one turn. (B) may make the fault rarer, but the loop would still end at the next sentence of this kind. (C) can save calls, but the first text beside a tool request would end the run as before. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
 **10. B.** The whole bill is 1,000 x 2 cents, or 20 dollars a month. The new model saves at most 15 of them, and four days with the first large customer are worth more. (A) is right when the bill is large. Here it costs four days to save 15 dollars a month. (C) risks good answers for a small sum, and customers would find the mistakes first. (D) sounds careful, but nobody has checked the new model on short questions either. *Domain 1, The AI-Native Founder's Toolkit (1.3 Measuring and Costing an AI Worker).* Re-read: [What you will learn](#what-you-will-learn)
 
-**11. B.** The model chooses a tool from its name, description and schema, so those must say what it is for. (A) a general instruction still doesn't tell the model what this tool does or when it fits; (C) a bigger model can't know what "Looks things up" means either; (D) more turns don't help a model that doesn't know the tool fits the question. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [What you will build](#what-you-will-build)
+**11. A.** The model can only work with what the tool sends back. A clear result tells it what went wrong, and it can ask again with a name from the list. (B) may help with names that the model knows. An empty list would still look like "no ferry". (C) helps when a job needs more steps. Here the model has no reason to try again. (D) would also stop on days when really no ferry goes, and the traveller gets no help. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [What you will learn](#what-you-will-learn)
 
 </details>
 

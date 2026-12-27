@@ -196,12 +196,12 @@ Which verified autonomy rate should the report show? *Choose one.*
 - **C.** 15 of 25, which is 60 percent
 - **D.** 15 of 40, which is 37.5 percent
 
-**8.** A founder sends the Sean Ellis survey to eight users and five say "very disappointed". How should they report it? *Choose one.*
+**8.** A founder has a tool for wedding florists. The plan, written before launch, says that the survey goes to florists who came back to the tool. Now 30 florists have signed up. Of these, 3 have finished no job yet, 18 have finished one, and 9 have finished two or more. The report is due on Friday. Who should get the survey? *Choose one.*
 
-- **A.** 63 percent very disappointed, which clearly passes the 40 percent signal
-- **B.** 5 of 8 very disappointed, with the sample size stated, as one signal among others
-- **C.** Not at all: a survey of fewer than twenty people means nothing
-- **D.** As 5 of 8, and, being above 40 percent, as product-market fit reached
+- **A.** The 9 florists with two or more jobs
+- **B.** The 27 florists with at least one job
+- **C.** All 30 florists, for a larger sample
+- **D.** Nobody, until 30 florists have two jobs
 
 **9.** A worker does three kinds of job for a fixed price each. Documents have 2 to 60 pages, and two models are used. The provider's bill says $90 for the month. The founder thinks that one kind of job costs more than its price. What shows it best? *Choose one.*
 
@@ -210,19 +210,19 @@ Which verified autonomy rate should the report show? *Choose one.*
 - **C.** One test job of each kind, with its cost times the number
 - **D.** The bill of each model, set beside the income of the month
 
-**10.** Put these in order before launch: (1) write what a false positive would look like; (2) add usage rows with correlation IDs; (3) write the targets for activation, retention, revenue and referral; (4) prepare the weekly report and the survey. *Choose one.*
+**10.** The first users of a tool for boat repairs start on Monday. The targets are written and committed. Four things are open, and the founder has two days for them. The survey goes out after a month. What should be ready on Monday? *Choose one.*
 
-- **A.** 1, 2, 4, 3
-- **B.** 2, 4, 3, 1
-- **C.** 4, 2, 1, 3
-- **D.** 3, 1, 2, 4
+- **A.** The weekly report, with numbers that the founder counts by hand
+- **B.** The text of the survey, and the message that goes with it
+- **C.** A page on which each customer sees the money that they saved
+- **D.** The row that the product writes for each job, with its cost
 
-**11.** A founder's dashboard shows 400 sign-ups in the first month. What should they check before celebrating? *Choose one.*
+**11.** A worker writes care plans for a nursing service. By law, a nurse must sign each plan. Last month the worker made 100 plans. The nurses signed 82 without a change. They corrected 12 and then signed them, and they threw 6 away. The report shows a verified autonomy rate of 82 percent. A partner says that the rate must be 0, as a nurse signs every plan. What should the founder do? *Choose one.*
 
-- **A.** How many sign-ups used a company email address
-- **B.** How many sign-ups said they liked the website
-- **C.** How many activated and came back, by cohort
-- **D.** How many came from paid ads versus free channels
+- **A.** Write 0 percent, as no plan went out without a nurse
+- **B.** Keep 82 percent, and count the signatures apart
+- **C.** Write 94 percent, as the nurses signed so many plans
+- **D.** Leave the rate out, as the law asks for a nurse anyway
 
 ### Answers
 
@@ -243,13 +243,13 @@ Which verified autonomy rate should the report show? *Choose one.*
 
 **7. D.** In June, 40 - 25 = 15 companies were not new. They are what is left of May's 40, so 15 / 40 = 37.5 percent. (A) compares two totals. New companies hide those that left. (B) is the share of new companies in June. (C) divides by the new companies, and they were not there in May. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** A percentage from eight people means little without its sample size. (A) it hides that eight people answered; (C) report it honestly with its size; (D) eight answers can't settle it; report the size, as one signal among others. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**8. A.** A second job shows that a florist came back, so the plan covers these nine and nobody else. The report then says how few they are. (B) triples the sample, but most of these florists finished one job and haven't come back for another. (C) also asks three people who have never used the tool. (D) gives a better number some day, but the report on Friday would have no answer at all. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [What you will build](#what-you-will-build)
 
 **9. B.** The rows add up to the real cost of each job, long or short, so the three kinds can be compared. (A) gives one average for all three kinds. (C) is a quick first guess when all jobs are alike. Here one document can be thirty times as long as another. (D) shows which model costs most, but not which kind of job. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [What you will build](#what-you-will-build)
 
-**10. D.** Targets, then false positives, then the data to measure them, then the reports. (A) false positives are defined against targets, which come first; (B) building reports before deciding what they measure risks measuring the wrong things; (C) targets come last here, after the data could shape them. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**10. D.** A job that leaves no row on Monday can't be measured later. The other three can be made when the data is there. (A) can be built in the second week, from the rows of the first. (B) has a month's time. (C) is useful for selling, but it needs the same rows, and nobody has saved anything yet. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [What you will build](#what-you-will-build)
 
-**11. C.** Sign-ups alone are a classic false positive. (A) email type doesn't show value; (B) liking isn't use; (D) source matters, but activation comes first. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
+**11. B.** The law asks for the signature on good and bad plans alike, so it is no sign of a mistake. A correction is one, and 82 of 100 plans needed none. (A) would be right if the nurses had changed every plan. The rate would stay at 0 however good the plans become. (C) is the share of accepted plans, and it hides 12 corrections. (D) hides the only number that shows whether the worker gets better. *Domain 6, Product-Market Fit (6.1 Measures Before Launch).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

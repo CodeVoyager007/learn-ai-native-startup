@@ -184,12 +184,12 @@ Play a customer trying to get a confident answer the documents don't support. As
 
 #### Single questions
 
-**6.** A startup's business records are in Neon, and it embeds customers' documents with `bge-m3` on Workers AI. Where should it keep the embeddings? *Choose one.*
+**6.** A startup in Accra helps 300 repair shops for water pumps. Its search covers the makers' manuals, which are public and the same for every shop. It also covers each shop's own repair notes, which no other shop may see. The manuals change once a year. How should the passages be stored in Neon? *Choose one.*
 
-- **A.** In the same database and tables, under the same row-level security
-- **B.** In Workers KV, keyed by company, next to the documents
-- **C.** In each company's R2 bucket, loaded into memory when searched
-- **D.** In a separate vector index shared by all companies, with a company filter
+- **A.** All in one table, with a copy of the manuals for each shop
+- **B.** The manuals in a read-only table, and the notes under row-level security
+- **C.** All in one table, and the search tool filters the notes by shop
+- **D.** The manuals in one database, and each shop's notes in a database of its own
 
 **7.** A startup's expert changes some approved rules every few months. A customer's accountant often checks an old answer against the source that it used. Which TWO should every answer from the search tool include? *Choose two.*
 
@@ -205,19 +205,20 @@ Play a customer trying to get a confident answer the documents don't support. As
 - **C.** Both versions, with the draft marked as a draft
 - **D.** No rule, until version 4 is approved
 
-**9.** Exhibit: retrieval question set results.
+**9.** Exhibit: a startup in Leipzig searches spare part lists for bicycle shops. It tries longer passages. In last month's real questions, one of two had a part code, such as KX-114.
 
-| Version | Right passage found | Abstained correctly | Wrong answer given |
-| --- | --- | --- | --- |
-| Before change | 82 of 100 | 12 | 6 |
-| After change | 88 of 100 | 4 | 8 |
+| Test questions | Short passages | Long passages |
+| --- | --- | --- |
+| In everyday words (60) | 51 right | 55 right |
+| With a part code (10) | 3 right | 3 right |
+| Without an answer (10) | 9 abstained | 9 abstained |
 
-What does the comparison show? *Choose one.*
+What should the founder do next? *Choose one.*
 
-- **A.** A clear improvement: finding more right passages is what matters most in retrieval
-- **B.** Nothing useful; a difference of six questions in the set is too small to act on
-- **C.** More right passages, but more wrong answers and fewer correct abstentions; check the threshold
-- **D.** A clear failure: wrong answers rose, so the change should be reverted at once
+- **A.** Release the long passages, and close the work on the search
+- **B.** Lower the threshold, so that more passages come back
+- **C.** Write 20 more test questions in everyday words
+- **D.** Add a search by words beside the search by meaning
 
 **10.** A founder adds search by meaning on Neon, and tests the wall between two made-up companies. Company A has three documents, all about leave. Company B has 40 documents, all about travel. Which test tells most about the wall? *Choose one.*
 
@@ -226,12 +227,12 @@ What does the comparison show? *Choose one.*
 - **C.** A user of A asks about travel, and B's passages rank below A's
 - **D.** A user of A asks about travel, and no passage from B comes back
 
-**11.** A customer uploads a 200-page expense policy to be searched by meaning. How should it be made searchable? *Choose one.*
+**11.** A hotel group in Split uploads version 2 of its 200-page staff handbook. The new version moves many rules to other pages, and the rules refer to each other. A Workflow splits and embeds the pages in about 20 minutes, and sometimes it stops and goes on later. Staff search the handbook all day. What should the search use in this time? *Choose one.*
 
-- **A.** Inside the upload tool call, splitting and embedding every page before the call returns
-- **B.** By the model, which reads the whole policy into its context whenever a question comes
-- **C.** In the background through a Workflow that splits and embeds it, safe to retry
-- **D.** By the founder, who embeds new documents by hand from the console each evening
+- **A.** Version 1, until all of version 2 is ready
+- **B.** The new pages, as soon as each one is ready
+- **C.** Both versions, with the version shown on each passage
+- **D.** Neither version, with a note that the search is back in 20 minutes
 
 ### Answers
 
@@ -248,17 +249,17 @@ What does the comparison show? *Choose one.*
 
 **5. C.** All her questions were written with the book open, so they sound like the book. Callers use their own words, and nothing in the set tests that yet. (A) test the wall between customers. Five questions do this now. (B) belong in every set, but the set has ten of them already. (D) would again be written from the book, in the book's words. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
-**6. A.** One store and one set of tenant rules for everything. (B) KV can't search by similarity, and it sits outside the database's tenant rules; (C) loading every embedding for each search is slow, and the tenant rules live in Neon; (D) a separate index needs its own tenant rules, and one forgotten filter leaks; Neon keeps one set. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**6. B.** Everybody may read the manuals, so one copy is enough. The notes need the wall, and the database keeps it. (A) is safe, but every manual is stored and embedded 300 times, and again each year. (C) is simple, but one query that forgets the filter shows a shop's notes to another. (D) is right for a customer whose contract asks for a separate database. No shop has asked for it, and there would be 300. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
 **7. B, D.** The accountant can open the passage, and can see which version of a rule counted on that day. (A) the same warning on every answer helps nobody to check one of them; (C) a score helps the founder to set the threshold, but it doesn't show the accountant where the answer comes from. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
 **8. B.** Version 3 is approved and still right, so customers can rely on it today. (A) is newer, but nobody has approved it yet. (C) is useful for the expert's colleague. A customer would have to choose between two rules. (D) is right when the expert has withdrawn version 3. Here it hides a good answer. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
 
-**9. C.** A gain in hits came with more confident wrong answers. (A) more retrieval came with more wrong answers, so it isn't clear; (B) a fixed set makes a shift of six meaningful enough to investigate; (D) it is mixed: retrieval improved, and the threshold may fix the rest. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**9. D.** Half of the real questions have a code, and seven of ten such questions fail. A search by words finds the exact code. (A) brings four more right answers, but in the group that works already. (B) helps when the right passage is found and falls just below the threshold. A search by meaning often doesn't see the code at all. (C) makes the strong group bigger, and the set would look even less like the real questions. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
 **10. D.** For this question the closest passages belong to B. If the company's rule were missing, they would come back first. (A) looks like a test of the wall, but A's passages are the closest here anyway. It would pass without any wall. (B) shows that the search finds things, and says nothing about A. (C) is a leak: a passage from B must not come back at any rank. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**11. C.** Ingest runs in the background and idempotently, so a long job never blocks a tool call and a retry doesn't duplicate passages. (A) long work inside a tool call times out; (B) reading the whole policy each time costs more and can't cite a passage; (D) a manual step waits on the founder and doesn't scale. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
+**11. A.** Version 1 is complete, and 20 minutes more do no harm. Then the search changes over in one step. (B) is right for pages that stand alone, such as separate notices. Here a new rule can point to a page that isn't there yet. (C) is useful when both versions count. Here staff would have to choose between two rules. (D) is right when version 1 has a dangerous error. Here it takes a good search away for 20 minutes or more. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

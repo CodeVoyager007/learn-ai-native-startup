@@ -201,12 +201,12 @@ Play a customer disputing an invoice: 'Your worker's result was wrong, so we won
 - **C.** A question whether to pay, and then a tool that takes the card number
 - **D.** The report first, and a payment link under the finished work
 
-**8.** Which TWO make metered billing reliable? *Choose two.*
+**8.** A startup in Kigali charges for each translation that a customer's editor accepts. The invoice for May says 212. The customer's finance team writes: "We don't believe that we accepted so many. Please show us." Which TWO records answer this? *Choose two.*
 
-- **A.** Usage reported from the usage rows each job writes
-- **B.** A monthly invoice built from the payment processor's own usage estimate
-- **C.** An estimate of each customer's usage, billed in advance
-- **D.** A way to issue credits against disputed results
+- **A.** The number of model calls that the customer's jobs used in May
+- **B.** The usage rows for May, one for each accepted translation
+- **C.** The approvals, with the name of the editor and the time
+- **D.** The total for May on the payment processor's page
 
 **9.** A pilot's contract of success names 90 percent of reports on time, and then a price of $600 a month. The pilot reached 93 percent. The team wants to keep the product. A new finance director signs the contracts now, and asks for "one more free month, to have a look". What should the founder offer? *Choose one.*
 
@@ -215,20 +215,21 @@ Play a customer disputing an invoice: 'Your worker's result was wrong, so we won
 - **C.** The order form at $600, and a talk about the pilot's results
 - **D.** A new pilot, with a goal that the director chooses
 
-**10.** Exhibit: a plan design.
+**10.** Exhibit: the plans of a startup that checks export papers.
 
-| Plan | Price | Limit |
+| Plan | Price a month | Accepted results included |
 | --- | --- | --- |
-| Starter | $49/month | 20 accepted results |
-| Growth | $199/month | 100 accepted results |
-| Over the limit | $3 per result | — |
+| Starter | $49 | 20, and $3 for each one more |
+| Growth | $199 | 100 |
 
-A Starter customer has 26 accepted results this month. What do they pay? *Choose one.*
+Most customers have about the same number each month. The founder wants to tell a Starter customer when Growth would cost less.
 
-- **A.** $49
-- **B.** $67
-- **C.** $78
-- **D.** $199
+From how many results a month is that? *Choose one.*
+
+- **A.** From 21 results
+- **B.** From 51 results
+- **C.** From 71 results
+- **D.** From 101 results
 
 ### Answers
 
@@ -249,11 +250,11 @@ A Starter customer has 26 accepted results this month. What do they pay? *Choose
 
 **7. B.** The person leaves the chat and pays on the startup's own page, so no card details pass through the chat or the model. The report starts after the server sees the plan. (A) looks simple for the user, but the standard API doesn't make a chat screen the place for card details. (C) asks politely, and then the card number goes through the model. (D) does paid work for a company without a plan. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**8. A, D.** Billing from the product's own usage rows ties charges to delivered work. Credits handle disputes without breaking the meter. (B) the processor doesn't know what work was delivered; the usage rows do; (C) an estimate isn't metering. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**8. B, C.** The rows show which 212 translations are on the bill, and the approvals show who accepted each one. (A) explains the startup's costs. One translation can need many calls, or a call can end in a rejected text. (D) shows the number that the startup itself has reported, so it repeats the claim and doesn't prove it. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
 **9. C.** The goal was met, so the agreed price is due. The director is new and needs to see the results, and that takes a talk, not a month. (A) tests again what has been proved, and it teaches the customer that work is free. (B) lowers a price that nobody has called too high. (D) is right when the director needs something that the pilot didn't test. Nothing here says so. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** $49 plus 6 results over the limit at $3 each, $18. (A) it ignores the 6 results over the limit; (C) it charges all 26 results at $3 each; (D) it moves the customer to Growth without their choice. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
+**10. C.** With 70 results, Starter costs 49 + 50 x 3 = $199, the same as Growth. The next one makes it $202. (A) is the first result with an extra price, and Starter then costs only $52. (B) finds the 50 extra results, but it forgets the 20 that are included. (D) is the limit of Growth. A customer who waits until then pays far too much for a long time. *Domain 7, Unit Economics, Pricing and Growth (7.1 Pricing per Result and Getting Paid).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

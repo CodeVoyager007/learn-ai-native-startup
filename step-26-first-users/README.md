@@ -169,12 +169,12 @@ Run our weekly pilot review as my co-founder, from the anonymized feedback and t
 
 #### Single questions
 
-**6.** Which TWO belong in a pilot's contract of success? *Choose two.*
+**6.** A startup plans the vans of a hotel laundry. The draft contract of success says: "From 1 to 31 May, the worker plans all vans, so that hotels get their towels on time. If the laundry is happy in June, it goes on for $300 a month." Which TWO changes help most? *Choose two.*
 
-- **A.** A list of every feature the pilot will include, with a date for each
-- **B.** The result, the date and how it will be measured
-- **C.** The number of support hours the founder will give each week
-- **D.** Who signs off, and the price after the pilot if it succeeds
+- **A.** Add a list of the features that will be ready in May
+- **B.** Offer a lower price for the first three months
+- **C.** Write how many late deliveries a week are still a success
+- **D.** Write who at the laundry decides, and on which day
 
 **7.** At four o'clock, a pilot customer finds a wrong total in a report that must go out at six. The founder has a fix by half past four. The checks on staging take twenty minutes, and a deploy takes five. What should the founder do? *Choose one.*
 
@@ -233,7 +233,7 @@ What does cycle 2 still need? *Choose one.*
 
 **5. D.** Until the end of May, Renate has no work at the second firm, and so no reason to see its records. In June the first firm ends the membership, and the second one starts it. (A) is right for a person who works for both firms in the same weeks. Here Renate could read the second firm's records two months too early. (B) opens both firms at once, and more than a member of one firm may see. That role belongs to neither firm. (C) copies two customers' records into one place, where nothing keeps them apart. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Step 20, What you will build](../step-20-the-customer-door/#what-you-will-build)
 
-**6. B, D.** A contract of success names what success is and how it is measured. Sign-off and the post-pilot price turn success into a sale. (A) features aren't success; the result, its measure and the price after are; (C) support is a service term; the contract of success is result, measure, sign-off and price. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
+**6. C, D.** "Happy" can mean anything in June, and nobody is named who says yes. With a number, a person and a day, the pilot ends in a decision. (A) promises work and not a result. The laundry wants towels on time. (B) can help when the price is the problem. Nobody has questioned the $300 yet. *Domain 6, Product-Market Fit (6.2 Pilots and the Product-Market Fit Verdict).* Re-read: [Key concepts](#key-concepts)
 
 **7. C.** The checks and the deploy take 25 minutes, so the fix is live at about five, an hour before the report. (A) saves twenty minutes that nobody needs, and risks a second fault for every customer. (B) repairs one number without a record, and the next report is wrong again. (D) is right for a fault that can wait. This report goes out today. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 

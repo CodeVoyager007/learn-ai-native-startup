@@ -4,7 +4,7 @@
 
 > 📝 **About this mock.** It covers **Part I of PCSF-F**: Domains 1 to 8 of the [exam guide](../../docs/pcsf-f-exam-guide.md), in its domain counts, and all 34 of their objectives, with half its questions on Domain 4, Building Universal AI Applications. About half of the questions are on twelve cases, three to five on each, and the others stand alone. A case holds for the questions under it, down to the next heading, and it often decides between two options that are both good practice: look for the fact or the constraint that settles it. It shares no question with Mock B or with any step's practice questions, so your scores on the two mocks can be compared. The full 125-question mocks, with Domain 9, are in [Part II](https://github.com/panaversity/learn-ambient-ai-workers). Claude wrote the questions for this academy; they are not taken from the exam, and a human expert has not yet checked the answer key.
 
-> **Version 2, 27 December 2026.** 67 questions are new, 52 of them on twelve cases, and 38 stayed from the first version, a few with small edits. If you sat the first version, don't compare the two scores.
+> **Version 2, 27 December 2026.** Nearly all of the questions are new, and 52 of the 105 are on twelve cases. If you sat the first version, don't compare the two scores.
 
 #### Case 1: Cool trucks in Doha
 
@@ -66,12 +66,20 @@
 - **C.** Read all quotes for abroad, and a few of the others
 - **D.** Read all quotes again, until a month has no mistake
 
-**7.** A founder wants the connector in front of four audiences in two weeks, before a trade show: users of Claude's connector directory, Claude Code users, ChatGPT users and enterprise customers who install by URL. The directory's review usually takes three to six weeks. What plan fits? *Choose one.*
+**7.** A startup in Tbilisi answers wine importers' questions from customs rules. On a set of 40 questions, the search tool fails too often. The tool gives the model three passages. All right passages in the table are above the threshold.
 
-- **A.** Submit to the directory only, since its listing reaches every Claude product once it is approved
-- **B.** Ship the plugin, the ChatGPT app and the URL, and skip the directory, since its timing is out of reach
-- **C.** Wait for the directory's approval, then build the plugin and the app from the approved listing
-- **D.** Submit to the directory now, and prepare the plugin, the app and the URL in parallel as separate routes
+| Place of the right passage | Questions |
+| --- | --- |
+| 1 to 3 | 28 |
+| 4 to 8 | 9 |
+| Not found | 3 |
+
+What should change first? *Choose one.*
+
+- **A.** A lower threshold for a passage to count
+- **B.** A different embedding model for all rules
+- **C.** Eight passages for the model in place of three
+- **D.** Shorter passages, about half as long as today
 
 **8.** A startup's worker checks customs papers. A rival with ten times the money has launched a copy. It has the same screens, and it solves all 60 hard cases that the startup published on its website. But in real use, reviewers correct three times as many of its papers. The startup's worker has learned from 9,000 corrections by its customers. What should the founder build on to keep customers? *Choose one.*
 
@@ -80,19 +88,19 @@
 - **C.** A lower price than the rival's, for as long as it takes
 - **D.** The flow of corrections, from each job into the next release
 
-**9.** Exhibit: a call to the connector's `tasks/get`.
+**9.** An importer in Porto has started a task that adds a new product list to its stock. Then a clerk writes: "Stop, that was the wrong file."
 
 ```
-caller:  company Org-7, user U-3, valid token
-task:    envelope company Org-4, user U-9, status running
+task import-88    running, 4,800 of 8,000 products added
+since the start   12 customer orders for products from this import
 ```
 
-The task handle is correct; someone at Org-4 pasted it into a shared support thread. What should the server return? *Choose one.*
+What should the connector do? *Choose one.*
 
-- **A.** Not found: the envelope names Org-4, so to a caller from Org-7 the task doesn't exist
-- **B.** The status only; a running status reveals none of Org-4's records
-- **C.** A refusal that names Org-4 as the owner, so the caller knows whose task it is and can ask them
-- **D.** The full result; the handle is a long random value that only Org-4 could have shared
+- **A.** Let the task end, and import the right file over it afterwards
+- **B.** Stop, report 4,800 products, and offer to remove those without orders
+- **C.** Stop, and remove all 4,800 products before the clerk's next message
+- **D.** Go on, and ask the clerk in a form if the file is really wrong
 
 #### Case 2: Loan files before Thursday
 
@@ -138,21 +146,19 @@ The task handle is correct; someone at Org-4 pasted it into a shared support thr
 
 #### Single questions
 
-**14.** A founder sizes a market bottom-up. There are 12,000 independent pharmacies in the region. The founder expects 25 percent to have the problem badly enough to buy, at $150 a month.
-What is the yearly market they can serve? *Choose one.*
+**14.** A startup in Vilnius plans a worker that writes shift reports for cleaning firms, for 90 euros a month. There are 2,400 cleaning firms. 60 percent have more than ten staff, and only these write shift reports. Of these larger firms, half use the one staff system that the product can read. Which yearly market can the product serve as it is today? *Choose one.*
 
-- **A.** $1.35 million
-- **B.** $5.4 million
-- **C.** $21.6 million
-- **D.** $450,000
+- **A.** 2,592,000 euros
+- **B.** 1,555,200 euros
+- **C.** 64,800 euros
+- **D.** 777,600 euros
 
-**15.** A startup's passages are embedded with `bge-m3` on Workers AI, in a 1,024-dimension pgvector column on Neon. The founder wants to try a different embedding model, with 768 dimensions, for new documents only.
-What should the founder do? *Choose one.*
+**15.** A startup in Kisumu helps farm shops with questions about seeds. Its expert writes 80 rules in English, changes some each month, and reads no Swahili. The shops ask in Swahili. In a test, the search found the right rule for 38 of 40 Swahili questions, and for 39 of 40 in English. A seed adviser who speaks both languages read the Swahili answers of the test, and found no mistake. She can't read every new rule. The shops now ask for Swahili rules. What should the startup do? *Choose one.*
 
-- **A.** Re-embed every passage with one model, then rerun the retrieval question set before switching
-- **B.** Store the new 768-dimension vectors in the same column, padded with zeros up to 1,024 dimensions
-- **C.** Switch for new documents only, since old passages were already searched successfully before
-- **D.** Keep both models and average the two similarity scores for every search from now on
+- **A.** Let a model translate the rules, and search the translations
+- **B.** Translate each question into English before the search
+- **C.** Keep the English rules, and answer in Swahili with the rule named
+- **D.** Add a second index, with a model made for Swahili only
 
 **16.** A hospital's form asks a startup two things: which of 32 controls are in place, and whether an outside auditor has checked them. The startup has evidence for 30 controls. The last two will be built next month. The audit is booked for May. What should the founder write? *Choose one.*
 
@@ -161,13 +167,19 @@ What should the founder do? *Choose one.*
 - **C.** None in place, until the auditor has confirmed them in May
 - **D.** 30 in place and checked, because a second AI has reviewed them
 
-**17.** Two models can run a worker's document checks. Model P costs $0.09 per attempt and succeeds 50 percent of the time; a failed attempt is retried until it succeeds. Model Q costs $0.15 per attempt and succeeds 96 percent of the time, with the same retry rule.
-What is model Q's expected cost per successful job, to the nearest cent? *Choose one.*
+**17.** A worker in Rotterdam reads delivery papers. The small model costs 2 cents for each paper, and the large one 20 cents. The large one is right on all papers in the test. Code sees when the small model has failed, and then the large one does the paper again.
 
-- **A.** $0.15
-- **B.** $0.16
-- **C.** $0.18
-- **D.** $0.30
+| Papers | Small model is right |
+| --- | --- |
+| Typed | 70% |
+| Handwritten | 5% |
+
+Which routing costs least, with all papers right in the end? *Choose one.*
+
+- **A.** The large model for all papers, because it is always right
+- **B.** The small model first for typed papers, the large one for handwritten
+- **C.** The small model first for all papers, then the large one if it fails
+- **D.** The large model first for typed papers, the small one for handwritten
 
 #### Case 3: Eighteen shops, one name
 
@@ -212,13 +224,12 @@ What is model Q's expected cost per successful job, to the nearest cent? *Choose
 
 #### Single questions
 
-**22.** A worker's job uses 40,000 input tokens and 5,000 output tokens. The model costs $3 per million input tokens and $15 per million output tokens. The worker runs 2,000 jobs a month.
-What is the monthly model bill? *Choose one.*
+**22.** A worker in Lyon compares insurance offers. A job has five model calls. Each call sends the whole conversation again. The first call has 4,000 input tokens, and each later call has 2,000 more than the one before. Every call writes 500 output tokens. The model costs $2 per million input tokens and $10 per million output tokens. What does one job cost? *Choose one.*
 
-- **A.** $270
-- **B.** $390
-- **C.** $1,230
-- **D.** $1,350
+- **A.** About 5 cents
+- **B.** About 6.5 cents
+- **C.** About 10.5 cents
+- **D.** About 42.5 cents
 
 **23.** A startup's database is backed up every night. Last month, the founder restored a backup to a separate database. All rows were right, and it took five hours. A new customer's contract allows the loss of one day of data, and asks for the service back within two hours. What is missing for this contract? *Choose one.*
 
@@ -227,12 +238,12 @@ What is the monthly model bill? *Choose one.*
 - **C.** A backup every hour in place of one every night
 - **D.** A second provider that keeps a copy of each backup
 
-**24.** A startup piggybacks on one accounting marketplace. The marketplace brings 70 percent of new customers and takes a 25 percent fee, and its partner manager has hinted at a rival feature. An investor asks for the pivot plan. Which plan line fits the PPP strategy? *Choose one.*
+**24.** It is December. A startup in Maribor wants to file waste papers for building firms. Nine software vendors serve this market. From 1 March, a law makes all nine accept the same digital form. The largest vendor, with 30 percent of the firms, has an API of its own today, and will close it in June. The first pilots start in April. What should the startup build? *Choose one.*
 
-- **A.** Leave the marketplace now, before the rival feature ships, and win every customer directly from then on
-- **B.** Stay until the rival feature actually ships, then decide, since leaving early wastes the best channel
-- **C.** Leave when direct sign-ups pass 40 percent of new customers or the fee rises, checked every month
-- **D.** Get a written promise from the partner manager not to compete, and plan a pivot only if it's refused
+- **A.** A connection to the common form that the law asks for
+- **B.** An adapter to the largest vendor's API, which works today
+- **C.** Its own waste records first, with no connection to a vendor
+- **D.** Adapters to the three largest vendors, one after the other
 
 **25.** A payroll startup's worker prepared a wage slip on 28 June. The case file says that it used version 3 of the overtime rule. On 1 July, the expert approved version 4, for work from that day on. On 5 July, an employer asks why the June slip shows the old rate. What should the worker's answer be based on? *Choose one.*
 
@@ -284,13 +295,12 @@ What is the monthly model bill? *Choose one.*
 
 #### Single questions
 
-**30.** A founder lists everything they handled in two weeks. "Writing the weekly investor update from the metrics" appears every week and takes three hours.
-Where should it go? *Choose one.*
+**30.** Every Monday, a scheduled brief sends the founder of a parcel startup in Malmö the numbers of the week. Three times in two months, a number was wrong. Each time, one source had sent no data, and the brief used the old number again. The founder noticed it days later. What should change? *Choose one.*
 
-- **A.** Delegate it to the newest team member, who has the most spare time this month
-- **B.** Keep it founder-only; investors expect the update to be written by the founder in full
-- **C.** Automate the numbers with a scheduled brief; the founder adds a short note and sends it
-- **D.** Move it to monthly, which cuts the time it takes to a third without changing how it is made
+- **A.** The founder checks each number by hand before Monday's meeting
+- **B.** A second model reads the brief and marks numbers that look odd
+- **C.** The brief comes once a month, when all sources are complete
+- **D.** The brief dates each number, and names a silent source
 
 **31.** An AI Worker compares delivery notes with orders. A normal job takes at most 12 turns and costs 40 cents. Last night, one note was too blurred to read. The worker tried for 300 turns, and the job cost 45 dollars. It handles all readable notes correctly. Which TWO limits belong in the agent loop? *Choose two.*
 
@@ -299,27 +309,26 @@ Where should it go? *Choose one.*
 - **C.** A stop at about 2 dollars for each job
 - **D.** A stop for all jobs, once the day's budget is spent
 
-**32.** A startup's worker prepares freight invoices. Customers now pay a clerk about $9 per invoice. The startup's cost model shows about $1.60 per invoice in model, hosting and review costs.
-How should the founder set the price? *Choose one.*
+**32.** A startup in Colón prepares ship papers for $9 each. A paper costs it $5.50, and $4 of this is the check by the startup's own reviewer. A port agent offers 2,000 papers a month, but only at $6. The agent has trained reviewers with free hours, and its papers go out under its own name. What should the founder answer? *Choose one.*
 
-- **A.** At $12 per invoice, since an AI worker is faster and more accurate than a clerk
-- **B.** Per seat per month, since business software is usually sold by the number of seats in use
-- **C.** Per accepted invoice, between the cost floor and the $9 clerk price
-- **D.** At $1.60 per invoice, so the startup wins every deal on price against the clerks
+- **A.** Yes to $6, because 2,000 papers a month are worth a low margin
+- **B.** Yes to $6, if the agent's own reviewers check the papers
+- **C.** No, because one low price will spread to the other customers
+- **D.** Yes to $6 for three months, and $9 from the fourth month
 
-**33.** Each customer company has a chart of about 600 accounts. It changes about once a month. The model needs it in some conversations, usually to find one or two accounts, and never needs another company's chart. How should the connector offer it? *Choose one.*
+**33.** A paint factory in Izmir uses a connector for its orders. There are 9,000 colour codes. When a code isn't in the list, the order tool returns only "Error 400". The model then sends the same code up to four times. Mixed paint can't be sent back. What should the tool do with an unknown code? *Choose one.*
 
-- **A.** A tool `get_chart` that the model calls whenever it needs it, returning all 600 accounts at once
-- **B.** A prompt the person picks at the start of each chat, which pastes the whole chart into the chat
-- **C.** The chart in the connector's instructions, so it is always in context for every conversation
-- **D.** A resource for the signed-in company's chart, plus a search tool for finding a single account
+- **A.** Return the three nearest codes, and let the customer choose
+- **B.** Take the nearest code, and name it in the answer to the customer
+- **C.** List all codes in its description, so that the model knows them
+- **D.** Say that the code is unknown, and ask the model to check it
 
-**34.** A founder has 30 minutes with an insurance claims clerk at a clinic. They already know the clinic gets claims rejected. They want to learn whether the problem costs money today and who would decide to buy. Which plan for the half hour gives the most reliable evidence? *Choose one.*
+**34.** A founder wants to learn how a hospital kitchen in Leeds handles special meals. The kitchen's head wrote today's procedure. She offers one hour with all eight cooks at the same table, and wants to join. The founder has no other hour in that week. What should they ask for? *Choose one.*
 
-- **A.** Demo the prototype for 20 minutes, then ask what they would change and what they would pay for it
-- **B.** Walk through the last rejected claim, what it cost and who signed off, then ask to meet that person
-- **C.** Run a short survey of ten statements about claim pain, so the answers compare across interviews
-- **D.** Ask them to describe their ideal claims tool, then have them rank each feature by importance
+- **A.** The hour as offered, because eight cooks are more than one
+- **B.** A form for all eight cooks, which they fill in without names
+- **C.** An hour with the head alone, because she knows the procedure
+- **D.** Four cooks for 15 minutes each, alone and without the head
 
 #### Case 5: Lift repairs in Moravia
 
@@ -384,12 +393,12 @@ The bar for this activity is 90 right answers, and above it the router looks for
 
 #### Single questions
 
-**40.** A startup runs one Durable Object per customer company, shared by all of that company's 40 staff and all their conversations. At month end, response times rise from about 1 second to 9 seconds. What should the founder change? *Choose one.*
+**40.** A durable worker in Gdansk orders parts for ship repairs. The supplier's system is often down for some hours, so the worker saves its step and tries again every hour, for up to three days. Today the system answers: "This part is no longer made." An engineer must approve each new type of part. The ship leaves in four days. What should the worker do? *Choose one.*
 
-- **A.** One object per conversation, named from the verified company and conversation, with shared state apart
-- **B.** Keep one object per company, but give it more memory, since month-end jobs hold a lot more state at once
-- **C.** Move all conversation state to Workers KV, since KV serves reads from many places at once
-- **D.** Put a Queue in front of each company's object, so month-end requests wait in line instead
+- **A.** Go on for three days, because the system is often down for hours
+- **B.** Order the nearest part that the supplier still has, and report it
+- **C.** Ask the engineer now for another part, and remind them tomorrow
+- **D.** End the conversation, and note in the log that the part is missing
 
 **41.** A startup's worker writes care plans for dental patients. A dentists' association sends it 80 percent of its customers, and has just signed for three more years. The worker runs on one model. Its maker will end this model in four months, and the next one costs three times as much. Then each plan would lose money. What should the founder work on first? *Choose one.*
 
@@ -405,21 +414,21 @@ The bar for this activity is 90 right answers, and above it the router looks for
 - **C.** To all jobs of this bakery at once
 - **D.** To no jobs, until a second bakery counts trays
 
-**43.** Exhibit: a tax-filing startup's beta data for four candidate activation events.
+**43.** A startup in Ghent plans delivery tours. Half of its customers are drivers who work alone. The founder wants an activation event that shows in the first two weeks who needs help.
 
-| Event | Reached by | Of those, still paying at month 3 |
-| --- | --- | --- |
-| First filing accepted and submitted | 40% | 85% |
-| Accounting system connected | 80% | 35% |
-| Onboarding checklist completed | 70% | 38% |
-| Product opened three times in week 1 | 60% | 41% |
+| Event | Usual day | Reached by | Of those, still paying after six months |
+| --- | --- | --- | --- |
+| Vehicle added | 1 | 85% | 38% |
+| First planned tour driven | 4 | 62% | 74% |
+| Colleague invited | 9 | 20% | 80% |
+| Third bill paid | 75 | 40% | 96% |
 
-Which should be the activation event? *Choose one.*
+Which event should it be? *Choose one.*
 
-- **A.** The first accepted filing: fewer reach it, but it marks value received and predicts who stays
-- **B.** The connected accounting system: most customers reach it, which gives the largest base to work from
-- **C.** The completed checklist: it sits between setup and use, so it balances reach and value
-- **D.** Three visits in week one: early, frequent use is the usual first sign of a habit forming
+- **A.** Vehicle added
+- **B.** First planned tour driven
+- **C.** Colleague invited
+- **D.** Third bill paid
 
 **44.** A durable worker asks a landlord to approve a repair for 300 dollars. The signed link in the mail is valid for three days, and the worker sleeps. On day four, the plumber raises the price to 420. On day five, the landlord opens the old link and presses Approve. What should the worker do? *Choose one.*
 
@@ -497,27 +506,26 @@ What should she do? *Choose one.*
 - **C.** In a copy of the roles in Workers KV, renewed every ten minutes
 - **D.** In the record of the first call in this chat
 
-**51.** A startup spent $9,000 on outreach and sales time last quarter and won 6 customers. Each customer brings $500 a month of contribution.
-How many months does it take to pay back one customer's acquisition cost? *Choose one.*
+**51.** A startup in Tallinn has 30 customers. Each one brings $300 a month of contribution. Each month it wins three new customers and loses one customer in ten. So the number stays at 30. The team can do one project now. All four cost the same and work from the first day. Which one brings the highest monthly contribution twelve months later? *Choose one.*
 
-- **A.** 1.5 months
-- **B.** 3 months
-- **C.** 6 months
-- **D.** 18 months
+- **A.** Winning four customers a month in place of three
+- **B.** Raising the price by $30 a month, with no customer lost
+- **C.** Losing one customer in 20 each month in place of one in ten
+- **D.** Cutting the model and review cost by $15 for each customer
 
-**52.** A customer uploads 3,000 receipts. A Queue consumer processes them, and 12 files are corrupt: each fails on every attempt. The customer must know by morning which receipts failed, and no receipt may be processed twice. What should the consumer do? *Choose one.*
+**52.** A startup in Tampere shows fuel prices for 400 petrol stations. Every price change goes through a Queue and must show within a minute. Last week, a station changed its price at 10:00 and again at 10:05. The log shows that the consumer handled the second change first. So the old price stayed on the page. What should change? *Choose one.*
 
-- **A.** After three retries, dead-letter each, record it on the job and list it for the customer
-- **B.** Raise the retry limit to 50, so that any temporary failures among the 12 get more chances
-- **C.** Catch the error and acknowledge the message, logging the file name for a rerun later
-- **D.** Stop the batch at the first failure, and rerun it from the start once the bad file is replaced
+- **A.** Each message carries its own time, and older ones are ignored
+- **B.** The consumer waits ten minutes, and then takes the newest change
+- **C.** The consumer handles one message at a time, for all stations together
+- **D.** Each message gets a key, and a key that was seen before is ignored
 
-**53.** A founder has notes from twelve interviews and wants Claude Code to draft the discovery synthesis from them. Ten interviewees agreed that their anonymized notes could be analysed with AI tools; two agreed only to being recorded. The repo is private. What should the founder do? *Choose one.*
+**53.** A clinic in Tunis writes to a startup's support about a wrong total. It adds a picture of the bill, with a patient's name and treatment. The founder finds out that every bill with two discounts goes wrong. The coding agent will repair it tomorrow. What should happen with the picture? *Choose one.*
 
-- **A.** Use the anonymized notes of the ten who agreed, keep raw notes out of Git, and leave the two out
-- **B.** Use all twelve, since agreeing to be recorded covers any later analysis of what they said
-- **C.** Use all twelve once names are removed, since anonymized notes no longer count as personal data
-- **D.** Ask the two again by email, and use all twelve in the meantime so the synthesis isn't delayed
+- **A.** Keep it in the private bug list, and delete it after the repair
+- **B.** Cut the name out, and keep the rest as a test in the repo
+- **C.** Build a made-up bill with two discounts, and delete the picture
+- **D.** Give it to the coding agent in a session that isn't saved
 
 #### Case 7: Before the coffee harvest
 
@@ -565,68 +573,69 @@ How many months does it take to pay back one customer's acquisition cost? *Choos
 
 #### Single questions
 
-**58.** A customer leaves and asks for their data to be deleted. Some of it was used to compute anonymous totals in last year's reports.
-What does an honest deletion include? *Choose one.*
+**58.** A startup in Bergen serves 50 fishing firms, each as a company of its own. One firm's owner reports a wrong total that shows only with this firm's own numbers. The owner asks the support person to look at it today. The owner also wants to see later what support has read. The product shows each owner a log of what every member of the company has opened. How should the support person get in? *Choose one.*
 
-- **A.** Deleting everything, including recomputing last year's reports without their data
-- **B.** Telling the customer their data is deleted, and deleting it later when the team has time
-- **C.** Deleting it from every store, keeping a lineage record, and stating plainly what can't be undone
-- **D.** Deleting their rows in the main database, then confirming in writing that all their data is gone
+- **A.** The owner invites them as a viewer, and removes them after the case
+- **B.** They open the database console, and read this firm's rows
+- **C.** They become a member of all 50 firms, ready for the next case
+- **D.** They copy this firm's rows to staging, and look for the mistake there
 
-**59.** Exhibit: test output after the agent's change.
-
-```
-FAIL  invoice.test.ts > applies late fee after 30 days
-  expected 105.00, received 100.00
-PASS  invoice.test.ts > no late fee before 30 days
-PASS  invoice.test.ts > late fee is 5 percent of the total
-```
-
-What does this output tell the founder? *Choose one.*
-
-- **A.** All three tests are unreliable; one failure means the whole file should be rewritten
-- **B.** The fee percentage is wrong: 100.00 was received where 105.00 was expected
-- **C.** The amount is right, but no fee is added after 30 days; check the date condition first
-- **D.** The test is out of date and should now expect 100.00, matching the newer code
-
-**60.** Exhibit: the last entry of a worker's trace.
+**59.** A library in Utrecht rounds fines down to full 10 cents, and the spec says so. The founder asked the coding agent to make the list of fines load faster. The list is now fast, and all tests pass. The diff also has these lines:
 
 ```
-turn 14  stop_reason=max_tokens  output_tokens=4096
-output: {"entries": [{"account": "6100", "amount": "212.40"}, {"account": "62
+  fines.ts
+-   return Math.floor(cents / 10) * 10
++   return Math.round(cents / 10) * 10
+  fines.test.ts
+-   expect(fine(247)).toBe(240)
++   expect(fine(247)).toBe(250)
 ```
-
-The job then failed to parse the output. What happened, and what is the fix? *Choose one.*
-
-- **A.** The JSON schema is wrong; loosen it so a partial answer still parses
-- **B.** The reply hit its output limit mid-answer; raise the limit or ask for less per turn
-- **C.** The model chose to stop early; add "finish your answer" to the worker's instructions
-- **D.** The dollar cap was reached; raise the job's budget and run it again
-
-**61.** Exhibit: a founder's notes from a prototype session with a clinic receptionist.
-
-> Gave her a printed mock-up of the booking screen and asked her to rebook a cancelled patient. She went to the phone list first, not the screen. Found the "rebook" button after about two minutes. Said afterwards: "This is great, I'd use it every day."
-
-What is the strongest evidence in these notes? *Choose one.*
-
-- **A.** She was willing to take part, which shows clinics want a better booking system
-- **B.** She said she would use it every day, which shows strong demand for the product
-- **C.** She finished the task, which shows the screen design is ready to build as it is
-- **D.** She reached for the phone list first and needed two minutes to find "rebook"
-
-**62.** A startup's connector serves one set of tool descriptions to every AI app. Eight of its ten customers work in Claude, and two in ChatGPT. The founder has changed one description. The release gate asks for 90 percent in each app.
-
-| Right tool chosen | Before | After |
-| --- | --- | --- |
-| Claude | 91% | 97% |
-| ChatGPT | 92% | 71% |
 
 What should the founder do? *Choose one.*
 
-- **A.** Release it, because most of the customers gain from it
-- **B.** Hold it back, and change the text until both apps pass
-- **C.** Release it, and repair the result in ChatGPT next week
-- **D.** Release it, and lower the bar for ChatGPT to 70 percent
+- **A.** Accept the diff, because the list is fast and all tests pass
+- **B.** Refuse the whole diff, and let a new session do it all again
+- **C.** Take the faster list, and set these four lines back
+- **D.** Accept the diff, and change the spec to the usual way of rounding
+
+**60.** A worker in Zurich answers a customer on the phone line of a timber shop. The customer waits, and the limit is 8 seconds. No price depends on another one. Prices change every few minutes.
+
+```
+turn 1  model 1.0 s   asks price(oak)     tool 4.0 s
+turn 2  model 1.0 s   asks price(beech)   tool 4.0 s
+turn 3  model 1.0 s   asks price(ash)     tool 4.0 s
+turn 4  model 1.0 s   writes the answer
+```
+
+Which change brings the answer under 8 seconds? *Choose one.*
+
+- **A.** A model that needs half the time for each turn
+- **B.** One turn that asks for all three prices at once
+- **C.** A store that keeps each price for one day
+- **D.** A shorter answer, with only the lowest price
+
+**61.** A founder in Cork tests this hypothesis: "Letting agents lose working time or money when tenants bring keys back late."
+
+| Interview | What the agent said |
+| --- | --- |
+| 1 | "It's the worst problem in our trade. Everybody has it." |
+| 2 | "Last week a new lock cost 180 euros. The tenant paid it, as always." |
+| 3 | "On Tuesday I drove 50 minutes for a key. On Thursday again." |
+| 4 | "I'd pay 50 euros a month if this stopped." |
+
+Which one supports the hypothesis best? *Choose one.*
+
+- **A.** Interview 1
+- **B.** Interview 2
+- **C.** Interview 3
+- **D.** Interview 4
+
+**62.** A startup in Strasbourg has a connector for boat rental firms. Its release gate runs 100 requests once, and asks for a score of 90. A release that only corrects a spelling mistake on a screen gets 88 and is stopped. The founder then runs the live version five times, with no change. It scores 87, 93, 91, 94 and 90. One run costs 50 cents. How should the gate work from now on? *Choose one.*
+
+- **A.** The bar goes down to 87, the lowest score of the live version
+- **B.** Each release gets five runs, and their average must reach 90
+- **C.** A release that fails runs again, and passes with its first 90
+- **D.** The requests that failed in one of the runs leave the set
 
 #### Case 8: Returned goods in Sharjah
 
@@ -690,46 +699,45 @@ Which marketing plan fits their goal for 30 June? *Choose one.*
 
 #### Single questions
 
-**68.** Exhibit: a founder's draft plan for a pilot with a 40-person firm, starting Monday.
+**68.** A startup's worker writes letters for an insurance firm in Basel. A pilot starts on Monday. The firm has three other offices, which write 40 such letters a week together.
 
-| Item | Draft |
+| Item | Plan |
 | --- | --- |
-| Users | Six bookkeepers, named |
-| Length | Six weeks |
-| Price | Free |
-| Success | "The users like it" |
+| Users | One office, two people |
+| Volume | 3 letters a week |
+| Length | Four weeks |
+| Success | At most 5 of 100 letters need a correction |
+| Sponsor | Head of claims, named |
 
-The founder has time to change one thing before Monday. Which change matters most? *Choose one.*
+What should the founder change first? *Choose one.*
 
-- **A.** Charge a small fee, so the firm has a reason to engage and the founder learns about the price
-- **B.** Add four more users, so the result reflects more of the firm than six people can show
-- **C.** Extend it to twelve weeks, so the quarter-end close falls inside the pilot's period
-- **D.** Replace "the users like it" with a written contract of success agreed with a named sponsor
+- **A.** Bring in the other three offices from the first week
+- **B.** Ask for a fee, so that the firm takes the pilot seriously
+- **C.** Set a harder target, at most 2 corrections in 100 letters
+- **D.** Add a survey, which asks the two people how happy they are
 
-**69.** A tenant module on Neon sets the company with `set_config('app.company_id', $1, false)` once when a pooled connection opens, and row-level security policies read that setting.
-What is the risk, and the fix? *Choose one.*
+**69.** A startup in Graz makes a product for school kitchens. It shows which children have an allergy. The head cook of a school wants her six colleagues to get in without much work. Cooks, teachers and all pupils have mail addresses that end in the school's name. How should the colleagues join the school's company? *Choose one.*
 
-- **A.** Nothing; row-level security checks the signed-in user on every query by itself
-- **B.** The setting is too slow to read on every query; cache the company in Workers KV instead
-- **C.** The value can be any text; move the company ID into each tool's input schema so Zod checks it first
-- **D.** A reused connection can run as the previous company; set it inside each transaction, with `true`
+- **A.** Everybody with such an address joins as a viewer
+- **B.** The head cook invites the six addresses, each with a role
+- **C.** The head cook shares one join link in the cooks' chat group
+- **D.** Everybody signs in with the school's account, and joins at once
 
-**70.** Exhibit: one quarter's results for a single channel, a cold email campaign to clinic managers.
+**70.** A founder in Zagreb sells route planning to delivery firms, and all her sales hours are used. Of the 40 calls, 22 were with firms that have fewer than ten vans. None of these firms began a trial.
 
-| Stage | Count |
-| --- | --- |
-| Emails sent | 1,200 |
-| Replies | 96 |
-| Calls held | 40 |
-| Pilots started | 4 |
-| Paying customers | 1 |
+| Last month | Number | Founder's hours |
+| --- | --- | --- |
+| Emails | 400 | 8 |
+| Calls | 40 | 40 |
+| Trials | 10 | 60 |
+| New customers | 6 | |
 
-Which reading of the funnel is correct? *Choose one.*
+What should she change first? *Choose one.*
 
-- **A.** Replies turn into calls at 60 percent, and calls into pilots at 10 percent
-- **B.** Emails turn into paying customers at about 1 percent overall
-- **C.** Emails turn into replies at 80 percent, and those replies turn into calls at 42 percent
-- **D.** Calls turn into pilots at 10 percent, and pilots into paying customers at 25 percent
+- **A.** Send twice as many emails, to get to 80 calls
+- **B.** Leave out the calls, and offer the trial by email
+- **C.** Shorten each trial from six hours to three
+- **D.** Ask for the number of vans before each call
 
 **71.** An appraiser's worker recorded on Monday that a machine is worth 8,000 euros, as its owner had said. On Tuesday, it sent a buyer an offer based on this number. On Wednesday, the appraiser confirms a value of 6,500. How should the case file change? *Choose one.*
 
@@ -784,51 +792,49 @@ Which reading of the funnel is correct? *Choose one.*
 
 #### Single questions
 
-**76.** A worker reads customers' uploaded contracts and drafts a summary. It must send each summary to the customer's own finance contact, and today it can call a tool that emails any address. What does least privilege say? *Choose one.*
+**76.** A startup's worker in Lisbon reads long PDF files every night, and there are five hours for it. The coding agent wants to replace the present package by a new one. The new one is three weeks old, has one author, and runs a script of its own when it is installed. It needs 20 minutes a night, and the present one needs an hour. What should the founder do? *Choose one.*
 
-- **A.** Replace the open email tool with one that sends only to the company's verified contacts, after approval
-- **B.** Keep the email tool, and have the worker refuse any instruction it finds inside an uploaded document or file
-- **C.** Keep the email tool, but scan each outgoing message for contract text before it is sent
-- **D.** Remove email entirely, and have the customer copy each summary out of the chat themselves
+- **A.** Install the new one, and pin its exact version
+- **B.** Let a second AI read the new code, and install it if nothing is found
+- **C.** Copy the new package's code into the repo, and use it from there
+- **D.** Keep the present package, and look at the new one again later
 
-**77.** A founder is two weeks from a pilot. All three pilot customers use Claude today. To save time, the founder plans to keep each customer's case files in one AI app's own project storage, since they are always at hand there. What should they do? *Choose one.*
+**77.** A startup in Seville answers gardeners' questions. In the free trial, 900 people ask in the web chat on its own site, and the startup pays for every model call. This costs more than all paying customers bring in. A survey shows that nearly all of the 900 already use Claude or ChatGPT. The product also has a connector, which few people know. What should the founder do with the trial? *Choose one.*
 
-- **A.** Use the app's storage for the pilot and plan a move to Neon once the pilot ends
-- **B.** Keep case files in the startup's own core on Neon, reached by both faces through the connector
-- **C.** Use the app's storage and export a nightly copy to Neon that the founder owns
-- **D.** Use the app's storage, but encrypt each file with the startup's key so the platform can't read it
+- **A.** Offer it in Claude and ChatGPT, through the connector
+- **B.** Keep it on the site, with at most three questions a day
+- **C.** Keep it on the site, with a model that costs half as much
+- **D.** End it, and show a video of the product in its place
 
-**78.** Exhibit: a founder's targets for the first month after launch, set before launch.
+**78.** A startup in Graz makes timetables for driving schools. Its first pilot starts on Monday, and the school then stops making timetables by hand. Today is Tuesday.
 
-| Measure | Target |
-| --- | --- |
-| Sign-ups | 1,000 |
-| Activation (first accepted filing) | 25 percent of sign-ups |
-| Survey score | 40 or more |
-
-Which change most reduces the risk of a false positive at the one-month review? *Choose one.*
-
-- **A.** Raise the sign-up target to 2,000, since a harder target is less likely to be hit by chance
-- **B.** Drop the survey score, since a survey can't be trusted before the product has a track record
-- **C.** Add a retention target for activated customers, and judge the launch on it and on activation
-- **D.** Set the targets after launch instead, once the founder knows which numbers are realistic
-
-**79.** Exhibit: a confirmation request's sealed state, as the server decoded it when the confirming call arrived.
-
-| Field | Value at start | Value on confirm |
+| Measure | Target | Value today |
 | --- | --- | --- |
-| Company | Org-14 | Org-14 |
-| Person | U-201 | U-377 |
-| Tool | refund.issue | refund.issue |
-| Amount | 640.00 | 640.00 |
-| Expires | 14:05 | arrived 14:03 |
+| Hours for one timetable | half of today's | not known |
+| Timetables used without a change | 80% | none made yet |
 
-What should the server do? *Choose one.*
+What should the founder do first? *Choose one.*
 
-- **A.** Issue the refund, but log a warning that the person changed partway through the confirmation flow
-- **B.** Issue the refund, because the company, tool, amount and expiry all match
-- **C.** Ask U-377 to confirm again in a new form, and issue the refund if they agree
-- **D.** Refuse, because the confirmation was started by one person and is being completed by another
+- **A.** Ask the staff after the pilot how long it took them before
+- **B.** Take the hours that a trade magazine names for such schools
+- **C.** Replace the target by one for how happy the staff are
+- **D.** Time the timetables that the school makes by hand this week
+
+**79.** An assistant at a music school in Leipzig asks for reminders to all parents who haven't paid. The tool asks for a yes with this text: "Send the reminders now?" The server knows these facts:
+
+```
+parents on the list             240
+paid since the list was made    3
+text of the reminder            approved by the head on Monday
+cost of sending                 1.20 euros
+```
+
+Which line does the question need most? *Choose one.*
+
+- **A.** "The text is the one that the head approved on Monday."
+- **B.** "Sending costs 1.20 euros for all of the mails together."
+- **C.** "It goes to 237 people. Three others have paid since, and are left out."
+- **D.** "Please read your list again before you say yes."
 
 #### Case 10: Bills for parents in Kampala
 
@@ -889,47 +895,47 @@ What is the startup's Contribution I for this school and term? *Choose one.*
 
 #### Single questions
 
-**85.** A founder builds a financial model to decide whether to raise money. Put these in the order the academy expects.
-1. Decide between bootstrapping and raising
-2. Enter measured revenue, costs and channel numbers
-3. Find break-even and runway from the model
-4. Run a slower-growth case beside the base case
+**85.** It is 1 March. A startup in Lima has cash until the end of July. Investors need about four months from the first mail to the money, and ask for the documents on the first day. A large customer renews on 15 April. On 10 May, the founder hears if a grant comes.
 
-Which order is right? *Choose one.*
+1. Write to the investors
+2. Tell the investors about the renewal
+3. Prepare the documents, which takes two weeks
+4. Decide how much money to take from investors
 
-- **A.** 2, 4, 1, 3
-- **B.** 2, 3, 4, 1
-- **C.** 1, 2, 3, 4
-- **D.** 3, 2, 4, 1
+Which order fits? *Choose one.*
 
-**86.** A founder's `venture/product/CLAUDE.md` pins `@earendil-works/pi-durable` to 1.8.x. Codex proposes moving to the next major version, because a blog post shows a neater API for approvals.
-What should the founder do? *Choose one.*
+- **A.** 3, 2, 1, 4
+- **B.** 3, 1, 2, 4
+- **C.** 1, 3, 2, 4
+- **D.** 4, 3, 1, 2
 
-- **A.** Remove the pin, so security fixes and new versions arrive without anyone scheduling the work
-- **B.** Keep the pin until a branch with the new version passes the crash tests and golden set
-- **C.** Keep 1.8.x, but let Codex write the approvals with the blog post's newer API
-- **D.** Upgrade now, as the new major version brings the approvals API the team would adopt anyway
+**86.** A startup in Tromsø finds trainers for ski clubs. Clubs ask who was trained by whom, up to three steps back. There are 2,000 trainers, all in Neon. The coding agent suggests a graph database, which is made for such questions. A test query in Neon takes 40 milliseconds. The product's `CLAUDE.md` asks for a measured need before a new service is added. What should the founder do? *Choose one.*
 
-**87.** An AI security scan of a startup's connector reports no findings, five days before its first pilot. The threat model lists three main risks: an instruction planted in an uploaded document, a request that reads another company's data, and a payment sent twice. The founder has two days for security. How should they use them? *Choose one.*
+- **A.** Add the graph database now, while it is easy to move 2,000 trainers
+- **B.** Copy the trainers to Workers KV, with one entry for each person
+- **C.** Answer the question in Neon, and write down when to look again
+- **D.** Let the model read the list of trainers and find the chain
 
-- **A.** Run two more AI scanners, and treat agreement among all three as the review's result
-- **B.** Book a penetration test for after the pilot, and launch on the scan since nothing was found
-- **C.** Fix every warning the scan shows at its lowest setting, as they are the only issues on record so far
-- **D.** Test the three threats directly: a planted instruction, a cross-company call and a repeated payment
+**87.** On Friday evening, the log of a startup in Antwerp shows something new. One customer's API key has been used 300 times from another country in an hour. It read only this customer's own orders. The customer uses the key for an export on Monday mornings, and nobody there answers before Monday. What should the founder do now? *Choose one.*
 
-**88.** A connector's `list_transactions` tool returns all 5,000 transactions of the month in one result. People ask both "what did we spend in March?" and "find the duplicate payment to supplier X", and answers get worse after the tool runs. What should change? *Choose one.*
+- **A.** Block this key, tell the customer, and help with a new one
+- **B.** Limit this key to ten calls an hour, and wait for the customer
+- **C.** Leave the key, because it reads only the customer's own data
+- **D.** Replace the keys of all customers, and write to all of them
 
-- **A.** Return the rows as a CSV string instead of JSON, which takes about a third of the tokens
-- **B.** Add filters and totals computed in code, and return a small page with a summary and a next page
-- **C.** Keep the tool, and add a second tool that summarizes the month, so the model can pick one
-- **D.** Show the rows in an MCP App screen instead, so they go to the person and never reach the model at all
+**88.** A connector for a parcel firm in Brno has the tools `search_orders` and `find_shipments`. Both read the same table. One takes an order number, and the other a parcel number. In a test, the model chose the wrong one in 6 of 20 requests, and made no other mistake. The team has already written better descriptions twice, and the result was the same. What should change? *Choose one.*
 
-**89.** A founding pair has three weeks and ten interviews with dental practice managers to test one problem hypothesis. Which hypothesis can those interviews prove wrong, on evidence of behaviour rather than opinion? *Choose one.*
+- **A.** One tool that takes either number, in place of the two
+- **B.** A third tool, which tells the model which one to call
+- **C.** A larger model, which reads the descriptions with more care
+- **D.** A prompt in the menu for each of the two kinds of number
 
-- **A.** Practices with 2 to 5 chairs lose revenue to unbilled procedures, and most owners would pay to fix it
-- **B.** Within two years, practices that automate their billing will grow faster than practices that don't
-- **C.** Managers at 2 to 5 chair practices spend 3+ hours a week on claims, and 6 of 10 can show a recent rejection
-- **D.** Managers at 2 to 5 chair practices dislike their billing software, and at least 6 of 10 will say they want an alternative
+**89.** A founder in Poznan tests this hypothesis: "Small garages lose at least five hours a week with orders for parts." After ten interviews, three garages can show more than five hours. All three repair cars at the customer's home. The other seven work in their own garage, and lose less than one hour. What should the founder do next? *Choose one.*
+
+- **A.** Lower the number to one hour, so that more garages fit
+- **B.** Hold ten more interviews with small garages of any kind
+- **C.** Write a new hypothesis for mobile garages, and test it on new ones
+- **D.** Go on with it, because three real cases are enough to start
 
 #### Case 11: Flowers in three languages
 
@@ -983,28 +989,26 @@ What should the founder do? *Choose one.*
 - **C.** Make the fork private today and rotate the password tonight after hours, when no pilot is active
 - **D.** Delete the line in a new commit and turn on secret scanning, so any further leak is caught at once in review
 
-**95.** A founder wants three things from Claude Code: run the tests and the type check after every edit, never run `cf deploy`, and follow the team's procedure for writing database migrations when one is needed. Which setup gives each job the right tool? *Choose one.*
+**95.** A founder in Kaunas has two jobs for coding agents, one for Claude Code and one for Codex. Each takes about 40 minutes. Both change the same 30 lines, which work out the price. One adds a discount, and the other a new tax. Both are due on Friday, and today is Tuesday. How should the founder give out the jobs? *Choose one.*
 
-- **A.** A hook runs the checks; a permission rule blocks deploy; a skill holds the migration procedure
-- **B.** A skill runs the checks; a hook asks before deploy; `CLAUDE.md` holds the migration procedure
-- **C.** `CLAUDE.md` asks for the checks; a permission rule blocks deploy; a hook holds the procedure
-- **D.** A permission rule runs the checks; `CLAUDE.md` forbids deploy; a skill holds the procedure
+- **A.** Both at once, each on its own branch, and join the results
+- **B.** Both at once in the same folder, so that each sees the other's work
+- **C.** Both in one prompt to one agent, so that it plans them together
+- **D.** One after the other, with a check and a commit in between
 
-**96.** A founder's Ledger Desk needs three jobs done on Cloudflare: (1) a month-end close with ordered steps that waits up to five days for the accountant's sign-off; (2) reading 3,000 receipts, each on its own, after a bulk upload; (3) starting every company's close at 02:00 on the first of the month.
-Which mapping fits the reference stack? *Choose one.*
+**96.** A startup in Almeria tells greenhouse farmers about storms, best within ten minutes. The weather service sends a webhook for each warning, and about one in 50 never arrives. The startup may also ask the service itself, at most 50 times a day. A warning that comes an hour late is still useful. How should the product get the warnings? *Choose one.*
 
-- **A.** (1) a Cron Trigger, (2) a Queue, (3) a Workflow
-- **B.** (1) a Queue, (2) a Workflow, (3) a Cron Trigger
-- **C.** (1) a Workflow, (2) a Queue, (3) a Cron Trigger
-- **D.** (1) a Workflow, (2) a Cron Trigger, (3) a Queue
+- **A.** A Cron Trigger that asks the service every ten minutes
+- **B.** The webhook, and a Cron Trigger that asks once an hour
+- **C.** The webhook alone, with a Queue behind it for retries
+- **D.** A Workflow that asks, sleeps for ten minutes, and asks again
 
-**97.** A worker earns $120 per accepted job. Model calls and runtime cost $8 a job, and a reviewer's check costs $22 a job. The worker's share of platform and support costs is $30 a job.
-In the academy, Contribution I takes off the direct costs (model, runtime and review), and Contribution II also takes off the worker and platform costs. What is Contribution II per job? *Choose one.*
+**97.** A startup in Cebu checks shipping claims. Each job brings $12 after model and runtime costs. One reviewer with a fixed wage can check 200 jobs a month, and is paid already. The startup has 170 jobs a month. A second reviewer would cost $900 a month. A new customer offers up to 60 jobs a month for the next half year. What should the founder do? *Choose one.*
 
-- **A.** $38
-- **B.** $60
-- **C.** $82
-- **D.** $90
+- **A.** Take all 60 jobs, because each of them brings $12
+- **B.** Take 30 jobs a month, up to what one reviewer can check
+- **C.** Take all 60 jobs, and ask for $1 more for each of them
+- **D.** Take none of them until there is work for two reviewers
 
 #### Case 12: Late trucks at the harbour
 
@@ -1056,13 +1060,20 @@ In the academy, Contribution I takes off the direct costs (model, runtime and re
 - **C.** A Pay button that calls a tool on the startup's server
 - **D.** A second screen, with a chart of the unpaid bills by month
 
-**103.** A founder with ten years in freight forwarding is choosing a first market. They list "logistics" as the vertical.
-What should they do first to make the choice testable? *Choose one.*
+**103.** A founder in Hamburg knows the freight trade well, and wants to choose the first work for an AI Worker. In the first three months, she must show with a golden set that its results are right.
 
-- **A.** Narrow it to "logistics in Asia"; a region makes the market specific enough
-- **B.** Wait to choose until the first prototype shows which part of logistics customers like most
-- **C.** Name one body of work in it, such as customs documents for small importers, and screen that
-- **D.** Keep "logistics"; a broad market leaves more customers to win and room to find a niche later
+| Work | Price for one job | When it is known if a job was right |
+| --- | --- | --- |
+| Customs forms | $15 | The office answers within an hour |
+| Advice on yearly routes | $900 | After about a year |
+| Claims for lost goods | $200 | After a court decides, often in a year or two |
+
+Which work fits best? *Choose one.*
+
+- **A.** Advice on yearly routes, because one job pays the most
+- **B.** Customs forms, because each result can soon be checked
+- **C.** Claims for lost goods, because a court's word is the best proof
+- **D.** All three, because a full service is easier to sell
 
 **104.** A new release of a worker ran as a canary for a month. By chance, it got far more handwritten forms than the current release.
 

@@ -179,12 +179,12 @@ Which change to the concept should they make? *Choose one.*
 - **C.** The whole desk, after asking each patient at the desk
 - **D.** Only the prototype's screen and the hands, without sound
 
-**8.** Which TWO are signs a founder has gone too far with the prototype? *Choose two.*
+**8.** A founder plans a bank helper for older people who live alone. In interviews, six of eight had given up their bank's app at the sign-in. The helper shows one bill, and does nothing until the person has decided. Tomorrow there are five sessions. Which TWO parts belong in the prototype? *Choose two.*
 
-- **A.** It was built in an afternoon with the coding agent
-- **B.** It shows one interaction with made-up data
-- **C.** It has sign-in and a database
-- **D.** It has a second screen nobody asked to see
+- **A.** A sign-in, with a made-up account for the session
+- **B.** A database, so that a bill is still there the next day
+- **C.** A list of last month's bills, to make the page look real
+- **D.** One made-up bill that waits for a yes or a no
 
 **9.** A founder's prototype for bakeries took two afternoons. The code is built around a form with made-up orders. In the five sessions, nobody finished the form, and four bakers spoke their orders to the founder. The MVP starts on Monday. What should happen to the code? *Choose one.*
 
@@ -193,12 +193,12 @@ Which change to the concept should they make? *Choose one.*
 - **C.** The founder leaves it, and builds the MVP from the changed concept
 - **D.** The founder ships it now, and rewrites it when bakeries begin to pay
 
-**10.** Put these in order: (1) change the solution concept; (2) build one core interaction with made-up data; (3) show it to five people and record what each did; (4) name the core interaction your solution depends on. *Choose one.*
+**10.** A founder has five sessions with beekeepers. In the first two, both stopped at the first button, because its label has the wrong word. So nobody has reached the one interaction that the founder wants to test. In which order should the founder go on: (1) correct the label; (2) hold the other three sessions; (3) change the solution concept; (4) write down what the first two did? *Choose one.*
 
-- **A.** 4, 2, 3, 1
-- **B.** 4, 2, 1, 3
-- **C.** 2, 4, 3, 1
-- **D.** 4, 3, 2, 1
+- **A.** 4, 2, 1, 3
+- **B.** 1, 2, 4, 3
+- **C.** 4, 1, 2, 3
+- **D.** 4, 1, 3, 2
 
 ### Answers
 
@@ -219,11 +219,11 @@ Which change to the concept should they make? *Choose one.*
 
 **7. D.** This shows every second of hesitation. The prototype holds made-up data, so no patient can be seen or heard. (A) is fine in an empty room. Here the receptionist can't agree for the patients. (B) is the safest choice when no exact times are needed. This founder needs seconds. (C) asks people who came for a treatment, and one no would end the recording. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**8. C, D.** Sign-in and a database are product work; the prop needs neither. Extra screens spend time not spent learning whether the core interaction works. (A) fast is fine; the risk is building beyond the core interaction; (B) that is exactly what a prop should be. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**8. A, D.** These two parts are the core interaction. A sign-in is usually too much for a prototype, but here most people have failed at one before. (B) is needed when a customer comes back. Each of these sessions ends after one visit. (C) makes the page fuller, but the founder learns nothing from it about the sign-in or the yes. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
 **9. C.** The sessions showed that the form is the wrong interaction, and the code is built around it. What the founder keeps is the lesson, not the code. (A) can be right for a part that worked and that the MVP needs. Here the tests would protect a form that nobody finished. (B) makes the wrong interaction look real. (D) gives bakers what they have already failed to use, and the quick code becomes a debt. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**10. A.** Name the interaction, build only that, watch five people use it, then change the concept from what they did. (B) changing the concept before the sessions ignores the evidence they would give; (C) building before naming the core interaction risks building the wrong thing; (D) people can't use a prototype that hasn't been built yet. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The notes come first, while the founder remembers. The label is a small fault that hides the test, so it goes before the next session. The concept changes when people have used the interaction. (A) keeps all five sessions alike, which is good when people reach the interaction. Here three more would stop at the button. (B) leaves the notes until the first sessions are forgotten. (D) changes the concept before anyone has tried it. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

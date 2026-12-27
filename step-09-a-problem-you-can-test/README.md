@@ -167,48 +167,49 @@ What should Ximena do now? *Choose one.*
 
 #### Single questions
 
-**6.** A founder says their only competitor is a large software company. Interviews show most owners use a spreadsheet and a part-time bookkeeper. What does the founder's statement miss? *Choose one.*
+**6.** A founder in Quito asks ten small hotels about lost towels. Eight know the problem well. It costs each of them about 15 dollars a month, and they do nothing about it. The founder's service can't be offered for less than 40 dollars a month. What should the founder do? *Choose one.*
 
-- **A.** That the software company will soon copy the founder, so the founder should move faster than it can
-- **B.** That the software company sells mainly to large firms, so it isn't a competitor for small owners
-- **C.** That bookkeepers are customers, not competitors, so the founder should sell to them instead of owners
-- **D.** The current alternative, the spreadsheet and bookkeeper, is the real competitor though it isn't software
+- **A.** Go on, because eight of ten hotels know the problem
+- **B.** Show the hotels what the towels cost them in a year
+- **C.** Ask ten more hotels, as ten answers are not many
+- **D.** Look for a bigger problem than this one
 
-**7.** Which TWO actions sharpen a problem hypothesis in rounds before interviews? *Choose two.*
+**7.** A founder in Kochi has written: "Spice exporters with up to 20 staff lose a lot of time on customs papers." The interviews start in a week. Which TWO changes make this sentence easier to prove wrong? *Choose two.*
 
-- **A.** Replace vague words like "struggle" with numbers a person could report, such as hours or money per month
-- **B.** Add more benefits of the solution, so the hypothesis shows why customers will want the product
-- **C.** Widen the target group, so that more people fit the hypothesis and the market looks larger
-- **D.** Ask the coding agent to argue against the problem, and write down the strongest objection and what would settle it
+- **A.** Say which of the papers an AI could write
+- **B.** Say how many hours a month the papers take
+- **C.** Say how they get the papers done today
+- **D.** Say how fast the export of spices is growing
 
-**8.** Exhibit: a founder's hypothesis table.
+**8.** A founder in Aarhus wants to plan shifts for bakeries. This is the plan for ten interviews.
 
-| Assumption | Must be true | If false |
-| --- | --- | --- |
-| Owners spend 6+ hours a month | 6 of 10 report it | Change buyer |
-| Owners pay for help today | 4 of 10 pay | ? |
-| Owners trust AI with their books | — | — |
+```text
+Owners ...                 True if                 If false
+plan 3+ hours a week       6 of 10 say so          change the buyer
+pay for help today         4 of 10 show a bill     change the problem
+want changes by phone      some of them say so     leave out the phone
+```
 
-What should the founder add? *Choose one.*
+Which part has to change before the first interview? *Choose one.*
 
-- **A.** A fourth assumption about the product's main features, so that the table covers the solution as well as the problem
-- **B.** The missing action for the second assumption, and both missing parts for the third, before the interviews
-- **C.** Nothing: the first assumption is the only one that interviews can actually test
-- **D.** A column for the agent's estimate of how likely each assumption is to be true
+- **A.** The limit in the third row
+- **B.** The limit in the first row
+- **C.** The proof in the second row
+- **D.** The action in the third row
 
-**9.** Put these in the order a founder should use: (1) write the riskiest assumptions with thresholds; (2) hold interviews; (3) write the problem hypothesis; (4) sharpen it until a stranger could test it. *Choose one.*
+**9.** A founder in Windhoek had three talks with farmers at a fair, and now wants to test the idea properly. Claude's objections usually change whom a statement names. Put the next steps in the best order: (1) set the limits for the riskiest assumptions; (2) interview ten farmers; (3) write a first problem statement from the three talks; (4) let Claude argue against the statement, and sharpen it. *Choose one.*
 
-- **A.** 3, 1, 2, 4
-- **B.** 1, 3, 4, 2
-- **C.** 2, 3, 4, 1
-- **D.** 3, 4, 1, 2
+- **A.** 3, 1, 4, 2
+- **B.** 3, 4, 1, 2
+- **C.** 1, 3, 4, 2
+- **D.** 3, 4, 2, 1
 
-**10.** A founder's hypothesis says shop owners "lose money" to late bookkeeping. Which revision is most testable? *Choose one.*
+**10.** A startup in Utrecht wants to call back patients for animal doctors. Its plan works only if at least half of the practices miss five or more calls a week. Every practice has a phone system that lists missed calls. The founder can visit ten practices. Which limit should the founder write down before the visits? *Choose one.*
 
-- **A.** "Owners lose an average of $2,000 a year, most of it because their bookkeeping runs weeks behind"
-- **B.** "Owners spot cash shortfalls about three weeks late, and paid an overdraft fee in the past six months"
-- **C.** "Owners would save money if they had an AI bookkeeper keeping their books up to date every day"
-- **D.** "Owners agree that bookkeeping is one of the most frustrating parts of running a small business"
+- **A.** 5 of 10 owners say that they miss too many calls
+- **B.** The ten lists show five missed calls on average
+- **C.** 5 of 10 lists show five or more missed calls
+- **D.** 2 of 10 lists show ten or more missed calls
 
 ### Answers
 
@@ -225,15 +226,15 @@ What should the founder add? *Choose one.*
 
 **5. C.** Six owners left a parcel without a claim, and the limit was five (constraint 2). So the problem stands. The fee is now the weakest point, and it needs a test and a limit of its own. (A) mixes the problem with the price. No limit for the fee was written before the interviews, and another fee may work. (B) counts a friendly opinion, and passes over the eight who wouldn't pay this fee. (D) makes sense when the owners don't fit the statement. These ten fit, and the limit was written for ten. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**6. D.** What people do today, including doing nothing, is the competitor the founder must beat. (A) speed doesn't change who the buyer actually uses today; (B) who it sells to matters, but the competitor that counts is what owners use today: the spreadsheet and the bookkeeper; (C) bookkeepers may be either; the point is to count what buyers use now. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**6. D.** What people do today is the real competitor, and here it is doing nothing, for 15 dollars. A service for 40 dollars can't beat that. (A) takes knowing for needing. The hotels know it, and have decided to live with it. (B) helps when buyers don't see a large loss. Here even a full year costs less than five months of the service. (C) is right when the answers don't agree. These do, and the numbers leave no room. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**7. A, D.** Numbers a person can report make the hypothesis testable. Hearing the strongest objection early shows what the interviews must test. (B) benefits describe the solution, not the problem being tested; (C) a wider group makes the hypothesis harder to test and the answers more mixed. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**7. B, C.** "A lot of time" fits every answer, but a number can turn out wrong. What they do today can be checked with each exporter, and it shows what the founder has to beat. (A) describes the solution. The interviews test if the problem is there. (D) belongs in the market section. It can be true while no exporter has this problem. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**8. B.** Each assumption needs its threshold and its action decided in advance. (A) the table is about the problem's riskiest beliefs, not features; (C) payment and trust can both be tested in interviews; (D) an estimate doesn't replace a threshold and a planned action. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**8. A.** "Some" is true with one bakery and with nine, so this row can never come out false. The other two can. (B) is a choice that the founder can defend. What counts is that it is a number, written before the talks. (C) asks for more than words, and a bill is better proof than an opinion. (D) is clear: the founder knows what to leave out. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Write the hypothesis, sharpen it, name its riskiest assumptions with thresholds, then interview. (A) sharpening after the interviews means the interviews tested a vague hypothesis; (B) assumptions come from the hypothesis, so they can't be written first; (C) interviewing before writing the hypothesis gives no way to judge the answers. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**9. B.** The statement has to be stable before it gets limits, and the limits have to be there before the first interview. (A) sets limits for a group that will probably change in the next step, so they have to be written twice. (C) sets limits before there is a statement, so nobody knows which assumptions carry it. (D) writes the limits when the answers are known, and then any result can look good. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**10. B.** It names events an owner can confirm or deny from their own recent past. (A) it has a number, but owners can't confirm an average or its cause from their own past; events they lived through can; (C) a prediction about the founder's solution, not the owner's past; (D) agreement is opinion; it says nothing about loss. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The limit says exactly what the plan needs, half of the practices with five calls, and it is read from a list and not from memory. (A) is useful when there is no list. Here an opinion would replace a number that can be read. (B) can be reached by one very large practice, while nine others miss almost none. (D) finds a few bad cases, but the plan needs half of all practices. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

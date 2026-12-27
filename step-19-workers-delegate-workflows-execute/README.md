@@ -205,56 +205,56 @@ What should the coordinator do with the request for school C? *Choose one.*
 
 #### Single questions
 
-**7.** A change to an order in Neon and the event "order changed", bound for a Cloudflare Queue, must both happen or neither. What pattern ensures this? *Choose one.*
+**7.** A bakery chain's orders are in Neon. When somebody changes an order, a line must be added to a history table in the same database. An order without its line, or a line without its change, is not allowed. How should the founder build it? *Choose one.*
 
-- **A.** Send the event from a database trigger that fires after the change commits
-- **B.** Send the event first, then make the change, so subscribers know in advance
-- **C.** An outbox: the event is recorded in the same transaction as the change
-- **D.** Make the change, then send the event in a separate call a moment later
+- **A.** An outbox, and a consumer that writes the history
+- **B.** One transaction that writes the change and the line
+- **C.** A Workflow, with a step for each of the two writes
+- **D.** The change first, and then the line in a second call
 
-**8.** Events can arrive more than once. Which TWO make the consumer safe? *Choose two.*
+**8.** Scales at a recycling yard send an event for each load. A consumer adds the kilos to a total in Neon. Some events arrive twice, and some arrive an hour late, after newer ones. Which TWO rules keep the total right? *Choose two.*
 
-- **A.** Give each event a timestamp, and skip events older than the last one handled
-- **B.** Record each event's ID when handled, and skip IDs already seen
-- **C.** Make each handler's writes idempotent, so a repeat changes nothing
-- **D.** Acknowledge each event before handling it, so the queue never redelivers it
+- **A.** Skip an event that is older than the last one
+- **B.** Save the event's ID after the total, in a second call
+- **C.** Add a late event like any other, if its ID is new
+- **D.** Save the event's ID and the new total in one transaction
 
-**9.** A case file records each step of a matter. A step's result later turns out wrong. How should the correction be recorded? *Choose one.*
+**9.** On 5 May, a worker recorded in a case file that a roof has been leaking since 3 May. The tenant had said so. On 9 May, a surveyor finds that the leak began on 20 April. Each record has two times: when it was true, and when it was recorded. What should the worker write? *Choose one.*
 
-- **A.** By editing the wrong entry in place, so the case file shows only correct information
-- **B.** As a new entry that supersedes the wrong one and points back to it
-- **C.** By deleting the wrong entry, so nobody is misled by it in the future
-- **D.** By adding a comment in the worker's memory, so it knows to ignore the entry
+- **A.** A new record: true from 20 April, recorded on 9 May
+- **B.** A new record: true from 9 May, recorded on 9 May
+- **C.** A new record: true from 20 April, recorded on 5 May
+- **D.** The old record, with 3 May changed to 20 April
 
-**10.** Exhibit: a workflow's run history.
+**10.** Exhibit: a Workflow that pays a landlord's repair bills.
 
 | Step | Status | Attempts |
 | --- | --- | --- |
-| import_bank_feed | done | 1 |
-| match_transactions | done | 3 |
-| wait_for_review | waiting | — |
-| close_period | not started | — |
+| read_bills | done | 1 |
+| match_repairs | done | 3 |
+| pay_bills | running | 2 (attempt 1: no answer from the bank) |
+| send_report | not started | 0 |
 
-What does it show? *Choose one.*
+What should the founder check first? *Choose one.*
 
-- **A.** The process failed; matching took three attempts instead of one
-- **B.** The process must restart from the beginning: a process that waits this long is stuck
-- **C.** The process retried matching twice, then reached the review, where it waits without running
-- **D.** Closing the period started early; the review step has no attempts yet
+- **A.** If the match is right, as it needed three attempts
+- **B.** If the bills must be read again before they are paid
+- **C.** If both attempts to pay send the bank the same key
+- **D.** If the time limit for the bank's answer is too short
 
-**11.** Put these in order for a decision recorded in the case file before an action: (1) the action runs through the governed door; (2) the decision is recorded with the knowledge versions relied on; (3) the evidence is referenced by ID; (4) the worker decides what to do. *Choose one.*
+**11.** A worker handles claims for a tool rental firm. A claim over $500 needs the owner's yes. The owner's link shows the recorded decision, with the rule that it used. The governed door gives an evidence ID when an action has ended. In which order do the steps run: (1) the owner says yes; (2) the worker records its decision; (3) the door pays the claim; (4) the case file gets the evidence ID? *Choose one.*
 
-- **A.** 4, 2, 1, 3
-- **B.** 4, 1, 2, 3
-- **C.** 1, 4, 2, 3
-- **D.** 2, 4, 1, 3
+- **A.** 1, 2, 3, 4
+- **B.** 2, 3, 1, 4
+- **C.** 2, 1, 4, 3
+- **D.** 2, 1, 3, 4
 
-**12.** A Cron Trigger fires at 2 a.m. to start every customer company's nightly bank import. How should the work be started? *Choose one.*
+**12.** A ticket shop saves the one-time codes that customers use to sign in. Once a night, a Cron Trigger should delete all codes that are no longer valid. That is one short query for the whole table, and it does no harm if it runs twice. If a night is missed, the next one deletes more. How should the founder build it? *Choose one.*
 
-- **A.** Loop over every company inside the Cron handler and import all of them before it returns
-- **B.** Start one Workflow per company, carrying that company, with an ID per company per night
-- **C.** Let the first company's import run, then have it start the next company's when it ends
-- **D.** Import every company's lines in one Neon transaction, so the night fully works or not at all
+- **A.** The handler starts one Workflow for each company
+- **B.** The handler runs the query itself, and ends
+- **C.** The handler puts a message for each code on a queue
+- **D.** The handler asks a coordinator object for a lock first
 
 ### Answers
 
@@ -273,17 +273,17 @@ What does it show? *Choose one.*
 
 **6. A.** The owner stopped the worker because this report is wrong (constraint 2). The board signed the exact report that it was sent (constraint 1), so its signature doesn't cover a corrected one. (B) treats the start of the run as a right to act later. The switch halts every new step, and only a step that is already running may finish. (C) saves a month, and is right when the stop has nothing to do with the report. Here it would send an invoice for trips that were counted wrongly. (D) acts first and reports later, while the worker is stopped. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
 
-**7. C.** Both are written together, so neither happens without the other. (A) a trigger can't reach a Queue, and a send after the commit can still be lost; the outbox records both together; (B) a failed change leaves an event for something that never happened; (D) a crash between the two loses the event. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**7. B.** Both rows are in one database, so one transaction writes both or neither. (A) is the answer when an event has to leave the database, for a queue or another service. Here nothing leaves it. (C) finishes both in the end, but between the steps there is a change without its line. (D) leaves the same gap, and after a crash the line never comes. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
-**8. B, C.** With the saved IDs, the consumer recognizes a repeat. With idempotent writes, a repeat that slips through changes nothing. (A) events can arrive out of order, so a timestamp skips real events; IDs identify repeats; (D) acknowledging first loses the event if the handler then fails. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**8. C, D.** A late load is still a load, and the ID shows if it was counted. With the ID and the total in one transaction, no crash can separate them. (A) is right for a value that only the newest event decides, such as a temperature. Here it loses kilos. (B) is nearly right. But after a crash between the two calls, the event comes again and is added twice. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
-**9. B.** Append-only: corrections supersede, so the history shows how the case got here. (A) editing in place loses how the case reached its state; (C) deleting hides what happened and why; (D) memory isn't the record, and the case file stays wrong. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**9. A.** The leak began on 20 April, and the company has known it since 9 May. The new record replaces the old one, which stays readable. (B) mixes up the day of the finding with the start of the leak. (C) makes it look as if the company had known the truth four days earlier. (D) hides what the company believed until 9 May, and records are never edited. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** Saved steps, retries and a durable wait are what a workflow gives. (A) retries are normal; the step finished; (B) waiting for review is the design, not a fault; (D) close_period hasn't started. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**10. C.** No answer doesn't mean no payment. The bank may have paid in attempt 1, and only the same key stops a second payment. (A) isn't urgent. A retry is normal, and the step ended well. (B) isn't needed, because the result of a finished step is saved. (D) may be true, and it can wait. A longer limit doesn't help with the payment that is already on its way. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will learn](#what-you-will-learn)
 
-**11. A.** Decide, record the decision before acting, act through the door, then reference its evidence. (B) recording the decision after the action loses the reason if the action fails; (C) acting before deciding is backwards; (D) a decision can't be recorded before it is made. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**11. D.** The owner can only say yes to a decision that is already recorded, and the evidence exists only after the payment. (A) asks for a yes before the owner can see what was decided, and by which rule. (B) is the order for a claim under $500 that somebody looks at later. This one needs the yes first. (C) writes down an ID that the door hasn't given yet. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**12. B.** The schedule only starts the work; each company's import is its own durable run, carrying its tenant, and its ID stops a second start. (A) one long handler can't resume, and a failure stops everyone after it; (C) a chain stops at the first failure; (D) one transaction across companies mixes tenants and fails for all of them together. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
+**12. B.** The whole job is one second of work that can be repeated safely, so there is nothing to save, retry or lock. (A) is right for long work that each company needs done by itself, such as a nightly import. (C) spreads many separate pieces of work. One query does this at once. (D) protects work that must not run twice. This may. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will learn](#what-you-will-learn)
 
 </details>
 

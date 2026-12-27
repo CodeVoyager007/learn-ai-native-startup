@@ -190,22 +190,20 @@ What should the experiment change? *Choose one.*
 
 #### Single questions
 
-**6.** Exhibit: a funnel.
+**6.** A startup in Porto writes allergen lists for hotels. It has tried two channels, and both cost 3,000 euros. A hotel needs about ten weeks from the first call to a signature. The fair took place in week 1, and the newsletter began in week 8. It is now week 13.
 
-| Stage | Count |
-| --- | --- |
-| First contact | 400 |
-| Reply | 60 |
-| Call | 20 |
-| Pilot | 6 |
-| Paying | 3 |
+| | Fair | Newsletter |
+| --- | --- | --- |
+| Calls | 40 | 40 |
+| Signed | 6 | 2 |
+| Still open | 0 | 25 |
 
-Where is the biggest drop? *Choose one.*
+What should the founder do? *Choose one.*
 
-- **A.** From first contact to reply: 85 percent don't reply
-- **B.** From pilot to paying: half don't pay
-- **C.** From call to pilot: 70 percent of callers don't start a pilot
-- **D.** From reply to call: two thirds don't book
+- **A.** Put the money into the fair, at 500 euros a customer
+- **B.** Count the open deals too, at 111 euros a customer
+- **C.** Compare the two channels when the open deals have ended
+- **D.** Change the newsletter, as only 2 of its 40 calls signed
 
 **7.** A startup has built an adapter to an accounting system's public API, and planned to sell through that vendor's marketplace. The vendor now closes the marketplace to new sellers for a year. The API stays open to every customer who signs in. All of the startup's 200 target firms use this system and belong to one trade association. What should the founder do first? *Choose one.*
 
@@ -214,26 +212,28 @@ Where is the biggest drop? *Choose one.*
 - **C.** Rebuild the product so that it no longer needs the accounting system
 - **D.** Keep the adapter, and test the trade association as the channel
 
-**8.** A startup sells through a vendor's marketplace and also runs outreach of its own. After two months, marketplace CAC is $300 and direct CAC is $900. What does this tell the founder? *Choose one.*
+**8.** A startup in Utrecht sells a worker to plant nurseries for 100 euros a month. Serving one customer costs 20 euros a month. In a vendor's marketplace, the startup also pays a fee of 30 euros a month, and winning a customer costs 300 euros. On its own site there is no fee, but winning a customer costs 700 euros. Customers stay 20 months in both cases. Which channel leaves more for each customer, over the whole time? *Choose one.*
 
-- **A.** The marketplace is cheaper for now; track the gap as a pivot measure
-- **B.** Pivot now; a startup should never depend on a marketplace for its customers
-- **C.** Marketplace customers are worth more: the vendor vouches for them
-- **D.** The direct channel is failing, so its budget should move to the marketplace
+- **A.** Its own site, by 600 euros
+- **B.** The marketplace, by 370 euros
+- **C.** The marketplace, by 400 euros
+- **D.** Its own site, by 200 euros
 
-**9.** After three experiments, a channel's CAC is twice the customer's LTV. What should the founder do? *Choose one.*
+**9.** A startup in Nairobi writes daily reports for laundries. After three experiments in one channel, winning a customer costs $800. Of this, $500 is the founder's visit to each laundry. A customer is worth $400 over its whole time. In the last experiment, half of the laundries got a video call instead of a visit, at almost no cost. As many of them signed. What should the founder do next? *Choose one.*
 
-- **A.** Change the channel, message or buyer; at this CAC each customer loses money
-- **B.** Double the price, and plan with as many new customers as before
-- **C.** Spend more on the channel: the cost per customer falls as a channel grows
-- **D.** Keep going; early customers are always expensive to win
+- **A.** Leave the channel, as its CAC is twice the LTV
+- **B.** Go on with calls only, and measure the CAC again
+- **C.** Spend more on visits, so that each one costs less
+- **D.** Raise the price until a customer is worth $800
 
-**10.** Put these in order for a channel experiment: (1) run it; (2) write the hypothesis and success measure; (3) compute CAC and the funnel; (4) decide to keep, change or drop the channel. *Choose one.*
+**10.** A founder in Hue wants to test radio spots for fish farms. The station sells only blocks of four weeks, paid in advance. Any target that the founder sets today would be a guess, but two feed dealers have used the station. Put the steps in order: (1) book and pay for the four weeks; (2) write down how many calls would be a success; (3) ask the two dealers how many calls they got; (4) count the calls, and decide.
 
-- **A.** 1, 2, 3, 4
-- **B.** 2, 1, 3, 4
-- **C.** 1, 3, 2, 4
-- **D.** 2, 3, 1, 4
+Which order fits? *Choose one.*
+
+- **A.** 3, 2, 1, 4
+- **B.** 2, 3, 1, 4
+- **C.** 3, 1, 2, 4
+- **D.** 1, 3, 2, 4
 
 ### Answers
 
@@ -250,15 +250,15 @@ Where is the biggest drop? *Choose one.*
 
 **5. D.** Seo-yeon can hold only eight calls a week (constraint 4), and 21 shops asked for one. More interest would not bring one customer more until each hour serves more shops. (A) could win two more shops at most, while 13 never get a call. (B) brings more requests as well, and 13 shops a week already get no call. (C) works on the biggest drop in the table, which is often the best place to start. Here it would only make the waiting list longer. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
 
-**6. A.** 340 of 400 drop before replying. (B) half is a large share of a small number; (C) a big share, but fewer people than at the first stage; (D) large, but smaller than the first drop. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+**6. C.** A deal takes ten weeks, and the newsletter has run for five. Its 25 open deals can still change the result. (A) compares a finished channel with one that is halfway. With equal time, this would be the right sum. (B) counts 25 hotels that haven't signed. Some of them will say no. (D) repairs a text that may be working well. Most of its calls had no time to end yet. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
 
 **7. D.** Only the way to the buyers has closed. The adapter still works, and all 200 firms can be reached through the association. (A) is right when no other way to the buyers exists, but here a year would be lost. (B) helps when a vendor closes its API. The target firms don't use the second system. (C) lowers the dependence on one vendor, but the firms keep their books there, and the API is still open. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**8. A.** CAC by channel shows when, if ever, the direct channel pays. (B) the numbers say piggybacking pays today; (C) CAC says what winning a customer costs, not what they are worth; (D) a direct channel is kept for independence, and its CAC can fall. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The marketplace leaves 50 x 20 - 300 = 700 euros, and the own site leaves 80 x 20 - 700 = 900 euros. The difference is 200 euros. (A) leaves out what it costs to win each customer. (B) compares the two after one month only. The fee comes back every month. (C) compares only the cost of winning a customer, and forgets the fee. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** CAC above LTV means growth loses money. (B) a higher price can help, but nothing shows yet that as many buyers would pay twice as much; (C) more spend at a loss loses more; (D) a CAC twice LTV isn't a start-up cost to wait out. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+**9. B.** Without the visits, a customer costs about $300, which is less than the $400 that a customer is worth. One more measured round shows whether this holds. (A) is the usual answer to these two numbers. Here most of the cost has a cause that the founder can take away. (C) would need cheaper visits, but each laundry still takes the founder's time. (D) asks buyers for twice as much, and nothing shows yet that they would pay it. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** Hypothesis, run, measure, decide. (A) a hypothesis written after the run fits the result; (C) the measure is decided after seeing it; (D) there is nothing to compute before it runs. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
+**10. A.** The dealers' numbers make the target a sensible one, and the target must stand before the money is spent. The decision then has something to compare with. (B) puts a number on paper before the founder knows what is usual. Such a guess would be changed as soon as the dealers answer. (C) pays before the founder knows which result would be worth the money. (D) pays first, and learns only then whether the station brings calls at all. *Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

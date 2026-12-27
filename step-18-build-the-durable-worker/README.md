@@ -224,26 +224,26 @@ What should Rina do first about the line that is six times the plan? *Choose one
 - **C.** Two orders, one for 20 chairs and one for 10
 - **D.** An order for 20, which was then changed to 10
 
-**7.** Which TWO hard tests prove a Pi Durable worker in a Durable Object is ready? *Choose two.*
+**7.** A worker books vans for people who move house. The rental firm refuses a van that is already taken, and a test covers that. The worker reads a list of free vans, waits until 6 p.m. for the manager's answer by a signed link, and then books one van. Each customer has a conversation of their own. A test already shows that a crash after the booking books no second van. Which TWO tests are still missing? *Choose two.*
 
-- **A.** A crash right after a side effect, with no repeat on restart
-- **B.** A run under heavy load, with a hundred conversations at once
-- **C.** A run with a recorded model answer, checked against a saved transcript
-- **D.** A rejection and a missed deadline, each handled as the spec says
+- **A.** The process stops while it reads the list of vans
+- **B.** The manager says no, and no van is booked
+- **C.** Two customers write in the same second
+- **D.** Nobody answers by 6 p.m., and the request ends
 
-**8.** Exhibit: a worker's tool call log after a crash.
+**8.** Exhibit: a worker's log after a crash. The mail service ignores a call with a key that it has seen before.
 
-| Turn | Tool | Idempotency key | Result |
+| Turn | Tool | Key | Result |
 | --- | --- | --- | --- |
-| 4 | send_invoice | inv-883-v1 | sent |
-| 4 (replay) | send_invoice | inv-883-v1 | already sent, nothing done |
+| 4 | send_invoice | 7f3a | sent |
+| 4, after the restart | send_invoice | c91e | sent |
 
-What does the log show? *Choose one.*
+The customer got the invoice twice. What should the founder change? *Choose one.*
 
-- **A.** The key should change on every replay, so that each call is treated as a new one
-- **B.** The replay was a bug: a durable worker should skip tools it already called
-- **C.** The invoice was sent twice; the tool ran two separate times with the same key
-- **D.** The replay reused the saved key, so the outside system changed nothing
+- **A.** Save the key before the call, and use it after a restart
+- **B.** Save the result sooner, right after the call has ended
+- **C.** Skip in a replay every tool that was already called
+- **D.** Ask the mail service to keep its keys for longer
 
 **9.** A founder's worker serves four hotels, and each hotel has several open conversations. In a test, the cook of one hotel gets an answer about wine that the same hotel's bar had asked for. The object behind it is named `company:17`. What should change? *Choose one.*
 
@@ -252,12 +252,12 @@ What does the log show? *Choose one.*
 - **C.** The object's name, to `conversation:204` alone
 - **D.** The role check, so that a cook can't read about wine
 
-**10.** Put these in order for a side effect in a Pi Durable worker: (1) make the outside call; (2) record the result; (3) save the idempotency key with `api.memo()`; (4) decide the action. *Choose one.*
+**10.** A worker waits for approvals by signed links. In a trial, one manager clicked so fast that the worker found no approval waiting. Another clicked twice, and the worker got two answers. In which order should the four steps run: (1) send the link to the manager; (2) save the approval as waiting; (3) give the answer to the worker; (4) save the answer and mark the link as used, in one transaction? *Choose one.*
 
-- **A.** 4, 1, 3, 2
-- **B.** 4, 3, 1, 2
-- **C.** 3, 4, 1, 2
-- **D.** 4, 1, 2, 3
+- **A.** 1, 2, 4, 3
+- **B.** 2, 1, 4, 3
+- **C.** 2, 1, 3, 4
+- **D.** 1, 2, 3, 4
 
 **11.** A founder's worker and MCP connector each have their own copy of the `record_expense` tool, and a fix lands in only one of them. What should the founder use instead? *Choose one.*
 
@@ -283,13 +283,13 @@ What does the log show? *Choose one.*
 
 **6. D.** The first run ends with an order for 20. The second run then sees that order in the conversation, and changes it while the firm still allows it. (A) is right when the order still waits for an approval. Here it has already gone out. (B) is right when the firm accepts no changes. (C) happens when the two messages are handled in two objects, and neither knows about the other. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
-**7. A, D.** The crash test shows that an action isn't repeated. The rejection and the missed deadline show that a wait for a person can also end badly and still end cleanly. (B) load matters, but it doesn't prove replay safety or the unhappy approval paths; (C) recorded answers test the loop's logic, not crashes or rejections. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**7. B, D.** A wait for a person can end in three ways, and so far only the yes is covered. (A) does no harm, because the list is simply read again. (C) is a hard test when both messages belong to one conversation. Two customers have two objects, and the firm decides who gets a van. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [What you will build](#what-you-will-build)
 
-**8. D.** A saved key makes a repeated call harmless. (A) a new key would make the repeat look new and send again; (B) replays may call tools again; the saved key is what makes them safe; (C) the second run did nothing, as the result shows. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**8. A.** The two calls have two keys, so the service took the second one for a new invoice. A saved key would be the same after the restart. (B) makes the gap smaller, but a crash can still fall into it. (C) loses an invoice when the crash came before the mail service had it. (D) is right when the service has forgotten a key. Here the key was new. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
 **9. B.** All conversations of this hotel share one object, and so one state. A name with the company and the conversation gives each its own. (A) asks the model to ignore what it still has in front of it. (C) separates the cook from the bar, but nothing in the name ties the conversation to its company any more. (D) is right when some records are secret for a role. Here the two conversations are mixed. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** Decide, save the key, call, record; the key must exist before the call. (A) saving the key after the call leaves a crash window with no key; (C) a key saved before deciding the action has nothing to identify; (D) the key comes last, so a crash after the call repeats it. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**10. B.** The approval is saved before anyone can click, and the link is used up before the answer goes on. So a fast click and a double click are both safe, and after a crash the saved answer is still there. (A) stops the second answer, but a fast click still finds nothing. (C) saves the approval in time, but two clicks can both reach the worker before the link is marked. (D) has both faults of the trial. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [What you will build](#what-you-will-build)
 
 **11. C.** Step 18 defines the tools once in a registry, and step 21 exposes the same layer over MCP, so one fix reaches both faces. (A) an alert finds drift only after it has happened; (B) a prompt doesn't make two code paths behave the same; (D) a rule people must remember still lets the copies drift. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [What you will build](#what-you-will-build)
 

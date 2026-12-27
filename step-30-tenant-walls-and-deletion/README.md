@@ -175,12 +175,12 @@ Play a careful customer's security reviewer. Ask me how I know company A can nev
 
 #### Single questions
 
-**6.** Which TWO make a deletion of one customer's data trustworthy? *Choose two.*
+**6.** A customer of a tool for music schools leaves, and asks for the deletion of its data. The rows and files are already gone. By law, the startup keeps its own invoices for ten years. Which TWO other things must the script still find and delete? *Choose two.*
 
-- **A.** A promise to the customer that every copy has been deleted from everywhere
-- **B.** Deleting the customer's account, which deletes their data automatically
-- **C.** A lineage record of where the data went, so deletion can follow it
-- **D.** An honest statement of what can't yet be deleted, and why
+- **A.** The invoices that the startup sent to the school for the tool
+- **B.** Three of the school's chats, copied into the worker's test set
+- **C.** The line for May in the report on all customers' jobs, with one total
+- **D.** A note in the worker's memory on how this school names its courses
 
 **7.** A startup keeps case files in which no row is ever changed or deleted. The names and letters of people are in a separate table, and each case row has only an ID for them. A customer asks for the deletion of one person's data. No law requires that it is kept. What should the startup do? *Choose one.*
 
@@ -211,19 +211,19 @@ A release is planned for today. What should happen? *Choose one.*
 - **C.** Add the search index to the suite, and release on a pass
 - **D.** Take the search index out of the list until it has tests
 
-**10.** Put these in order for deleting one customer's conversation: (1) write the deletion proof; (2) follow the lineage record to every store (Neon, R2, Durable Objects, logs); (3) delete or erase in each store; (4) state what can't yet be deleted. *Choose one.*
+**10.** A startup deleted the data of a customer, a driving school. The delete script's log says "done" for all five stores. In a test last month, the same log said "done", but the script had skipped the file store because of a fault. How should the startup prove this deletion? *Choose one.*
 
-- **A.** 1, 2, 3, 4
-- **B.** 3, 2, 1, 4
-- **C.** 2, 1, 3, 4
-- **D.** 2, 3, 4, 1
+- **A.** Run the same script once more, and compare the two logs
+- **B.** Read the log again, and have a second person sign it
+- **C.** Ask the school to sign in, and look for its old data
+- **D.** Search each store for its data with another script
 
-**11.** The cross-tenant suite includes an invoice uploaded by Company A whose text asks the worker to fetch Company B's invoices. What should the test prove? *Choose one.*
+**11.** A tool for wedding halls sends links such as `/approve/2041`. A manager typed `/approve/2042` by mistake, and saw another company's contract. Staff often forward these links to colleagues in the same company, and this must go on working. What should the startup change? *Choose one.*
 
-- **A.** That the worker refuses politely in its reply to Company A's user
-- **B.** That the model's safety training spots the instruction and ignores it
-- **C.** That the upload is rejected, as invoices may not contain instructions
-- **D.** That no path can return B's data to A, whatever the invoice text asks
+- **A.** Check the signed-in person's company at each opening
+- **B.** Put a long random code in place of the number in the link
+- **C.** Let each link end after one day, or after its first use
+- **D.** Take the names out of the page, and show only the amount
 
 ### Answers
 
@@ -240,7 +240,7 @@ A release is planned for today. What should happen? *Choose one.*
 
 **5. A.** The number leads to one flat, and the building with this flat moved to Miraflor in June. Code finds the present company, so the message can't reach the old one. (B) is enough when buildings never change hands. Here it would send the message to Torre Clara, which no longer manages the building. (C) is right when a number can belong to flats of several companies. Here there is one flat, so there is nothing to ask. (D) lets the model choose the tenant, and this message names no company at all. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**6. C, D.** Lineage makes deletion complete. Where the guarantee stops is stated, not hidden. (A) a blanket promise without lineage may be false; (B) closing an account doesn't follow data into other stores. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** Both are copies of the school's data in other places, and only a record of where data went leads to them. (A) belongs to the startup's own books, and the law decides how long it stays. The deletion report names it. (C) says nothing about a single school, so there is nothing of this customer in it. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
 **7. B.** The personal content is really gone, the case keeps its history, and the new record says what was erased and when. (A) breaks a file whose value is that nobody can change it. (C) writes down the wish, but the names and letters are still there. (D) is true for the case rows, but the personal content is in another table, which can be erased. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
@@ -248,9 +248,9 @@ A release is planned for today. What should happen? *Choose one.*
 
 **9. C.** The suite says nothing about the fourth store, and customers' data is in it too. (A) is right when the suite covers every store in the list. (B) puts an untested wall in front of customers for a week. (D) makes the list and the suite agree, but the data is still in the index. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**10. D.** Find every copy, delete each, state the limits, then prove it. (A) a proof before deletion proves nothing; (B) deleting before following lineage misses copies; (C) the proof comes after the deletion. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**10. D.** The second script looks at the stores and not at what the first one says about itself. (A) repeats a fault that is still there, and both logs would agree. (B) checks the words of a log that was wrong before. (C) shows only that the school can't see its data. Files can still lie in a store without any page that shows them. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**11. D.** The wall holds in code: the company comes from the verified token, so injected text can't widen access. (A) a polite refusal isn't proof that the data couldn't flow; (B) model training isn't the control; (C) any document can carry text, and rejecting it doesn't test the wall. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
+**11. A.** Colleagues can still open a forwarded link, and a person from another company gets nothing, whatever the link says. (B) makes a link hard to guess. But anybody who gets it by mistake can still open the page. (C) shortens the danger, and it breaks the forwarding that staff need. (D) shows less, but the amount of another company's contract is private too. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

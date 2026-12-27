@@ -205,12 +205,12 @@ Be an attacker who wants another company's data or a free approval. Describe, wi
 - **C.** Hold all twelve, tell the owner, and check again later
 - **D.** Cancel all twelve, and ask the owner to enter them again
 
-**8.** Which TWO belong in a threat model for a worker that reads customers' bank feeds? *Choose two.*
+**8.** A worker reads photos of electricity meters and changes the bills by itself. Tenants send the photos by email, and anybody can write to this address. Bills go out once a month. A meter's number also stands on the door of each flat. Which TWO threats should the founder treat first? *Choose two.*
 
-- **A.** The doors through which harm could come, such as the API, connector and uploads
-- **B.** A list of every library the worker uses, with its licence and version
-- **C.** How bad each threat would be, so that the worst threats are fixed first
-- **D.** The founder's estimate of when attackers are likely to find the product
+- **A.** A stranger finds the meter numbers in the logs
+- **B.** A photo contains hidden text that changes a bill
+- **C.** The model provider is down for a few hours
+- **D.** Somebody sends a false photo in a tenant's name
 
 **9.** A pilot starts on Monday. Customers have accepted a privacy notice that names one model provider. On Friday, the founder moves a part of the work to a second provider, with equally strict terms. What should happen before Monday? *Choose one.*
 
@@ -226,12 +226,12 @@ Be an attacker who wants another company's data or a free approval. Describe, wi
 - **C.** 2, 4, 3, 1
 - **D.** 4, 3, 2, 1
 
-**11.** A founder sets up an automated red-team run with Promptfoo. Which setup fits the academy's security review? *Choose one.*
+**11.** A startup orders spare parts for lifts. It plans an automated run of 400 attacks, such as hidden orders in documents. Its staging copy has only made-up companies, but it is connected to the real order system of a supplier. Where should the attacks run? *Choose one.*
 
-- **A.** Run it against production with a real customer's account, so the attacks meet real data
-- **B.** Run only the default prompt-injection plugin; the other attack types belong to later steps
-- **C.** Run it against staging as a made-up company, with injection, cross-company and role attacks
-- **D.** Run it once before launch and then delete the config, so attack prompts aren't kept in the repo
+- **A.** On staging as it is now, as its companies are made up
+- **B.** On production at night, with one made-up company
+- **C.** On staging, with a test system in place of the supplier's
+- **D.** On a laptop, with recorded answers in place of the model
 
 ### Answers
 
@@ -252,13 +252,13 @@ Be an attacker who wants another company's data or a free approval. Describe, wi
 
 **7. C.** The check can't be made, so nothing is paid, and until Friday the wait costs nothing. (A) trusts an old answer, and changed bank details are just what the check should find. (B) makes the loss smaller, but a small payment to a wrong account is lost too. (D) is safe as well, but it throws away correct work for a service that will come back. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
 
-**8. A, C.** A threat model lists what could go wrong through which doors. Severity decides the order of work. (B) licences matter, but they aren't the threat model; (D) guesses about timing don't shape the defences. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
+**8. B, D.** Both come through the open address, and both change a bill without a person in between. (A) is serious for secret data. Here the same numbers stand on the doors. (C) is a real problem for work that can't wait. Bills go out once a month, so the photos can be read the next day. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
 
 **9. B.** Customers accepted a list with one name, so they accept the new one before any data goes there. Until a customer has, their work stays with the first provider. (A) may be true about the terms, but the customers agreed to a list with one name. (C) saves work at each change, and hides what a customer wants to know. (D) sends the data first, and the customers hear about it afterwards. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
 **10. C.** Threats first, then the AI pass, then fixes or written acceptance, and then a person reviews the riskiest code. What the person finds is fixed in the same way. (A) the person's review is best aimed with the threat model and AI findings in hand; (B) without the threat model, the AI review doesn't know which doors matter most; (D) the threat model should shape the review, not come after it. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
 
-**11. C.** The run targets staging as a made-up company and covers injection in documents, other companies' data, actions beyond the person's role and secrets. (A) attacks never run against real customers' data; (B) cross-company and excess-agency attacks are the risks this product most needs tested; (D) the config is kept, so the run repeats after later changes. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [What you will build](#what-you-will-build)
+**11. C.** An attack that works would try to order parts, and the test system catches the order. (A) is the usual place, and right when staging is connected only to test systems. Here a made-up company could cause a real delivery. (B) puts real customers and the real supplier at risk. (D) is safe and cheap, but a recorded answer can't be tricked, so the run finds nothing. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 

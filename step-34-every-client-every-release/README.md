@@ -232,26 +232,26 @@ What should the founders do? *Choose one.*
 - **C.** Hold everything until the new texts score well in ChatGPT too
 - **D.** Release the repair alone, and work on the new texts
 
-**9.** How does the startup's eval set call the connector deployed on Cloudflare? *Choose one.*
+**9.** Customers of a florist's connector in Bogota got a wrong total when an order had three or more kinds of flowers. In each case the AI app picked the right tool, `price_order`, with the right input. The error was in the function that adds up the lines. It is repaired now. What stops this fault from coming back? *Choose one.*
 
-- **A.** Through a model API's MCP connector, as an AI app would
-- **B.** By sending requests to the connector's /mcp URL with a scripted HTTP client
-- **C.** By asking a person to click through each AI app every day
-- **D.** By calling the tool functions directly in a unit test
+- **A.** Three new requests in the eval set that runs through a model
+- **B.** A test by hand in each AI app before each release
+- **C.** A test in code that gives the function three kinds of flowers
+- **D.** A higher target score for the eval set
 
-**10.** An extension a screen depends on isn't supported in one AI app. What does the startup do? *Choose one.*
+**10.** Boat owners use a harbour's connector in Porto to choose a free berth on a screen with a plan. One AI app doesn't show screens. There, the text answer lists all 300 free berths, one on each line. Eight customers use this app, and most of them give up. What should the startup change? *Choose one.*
 
-- **A.** Mark that app as unsupported for the whole product, and stop testing it there
-- **B.** Remove the screen from every app, so that all customers get the same experience
-- **C.** Use that app's own private API to build the same screen just for that app
-- **D.** Provide a fallback, such as the text answer, and note it in the client matrix
+- **A.** The text answer: it gives the 300 berths in pages of 30
+- **B.** The text answer: it asks for length and date, and names three
+- **C.** The text answer: it adds price and size to each line
+- **D.** The screen for this app: it is built with the app's private API
 
-**11.** After an AI app updates its model, the eval for "show this month's unpaid invoices" fails: the model now calls `list_invoices` without its status filter. The startup changed nothing. What is the likeliest fix? *Choose one.*
+**11.** Every Monday, a startup's eval set runs against the live product with a made-up company. Last Monday 38 of 40 requests passed, and today 33. There was no release in between. In the five new misses, the model picked the right tool with the right input. All five start paid work, and the server refused it. Requests that only read still pass. What should the founder repair first? *Choose one.*
 
-- **A.** Rewrite the eval's expected answer to accept the unfiltered call
-- **B.** Sharpen the tool's description and schema so the filter's purpose is clear
-- **C.** Add a new tool for unpaid invoices only, and leave the failing eval in place
-- **D.** Accept the change and close the eval; clients' models are outside the founder's control
+- **A.** The descriptions of the five tools
+- **B.** The expected results of the five requests
+- **C.** The last release, which goes back one version
+- **D.** The account of the made-up company
 
 ### Answers
 
@@ -274,11 +274,11 @@ What should the founders do? *Choose one.*
 
 **8. D.** The repair passes the gate, and customers get right totals today. The new texts caused the drop. (A) swaps one fault for another: in ChatGPT, 13 more requests in 100 would go wrong. (B) moves the limit after the result, so the gate protects nobody. (C) is right when the parts can't be separated. Here customers would go on getting wrong totals with no need. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** It tests the real connector with a real model. (B) a script picks the tools itself, skipping the model's choice the eval measures; (C) manual checks don't scale or run in CI; (D) that skips the model's choice. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The model did nothing wrong, so the test goes where the fault was. It runs in seconds at every change, and it checks the exact total. (A) is right when the model picks a wrong tool. Here it would cost model calls to test an addition. (B) can miss it, because a person has to think of three kinds each time. (D) makes the gate stricter about the choice of tools, and that was right. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**10. D.** The matrix records support; fallbacks keep the product working. (A) one missing extension doesn't justify dropping the app; (B) a fallback serves the one app without hurting the others; (C) private APIs break portability. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+**10. B.** A fallback must let the customer finish the job, and nobody can choose from 300 lines. (A) makes each answer short, but the owner still reads ten pages. (C) helps to compare a few berths, but there are still 300 lines, and longer ones. (D) brings the plan back, but it is a second screen to look after, and only one app can use it. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
 
-**11. B.** When the model's choice changes, the tool's description is the first suspect: fix it and rerun the evals. (A) changing the expected answer hides the regression; (C) a near-duplicate tool adds confusion and leaves the gate failing; (D) a failing eval needs a decision with reasons, and here the fix is in the founder's hands. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
+**11. D.** The server lets this company read, and refuses its paid work. That points to what the account may do, for example a plan that has ended, and not to the tools. (A) is the usual first step after a drop, because an AI app may have changed its model. Here the right tools were picked. (B) would make a refusal the result that the test expects. (C) helps when a release caused the drop. There was none this week. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

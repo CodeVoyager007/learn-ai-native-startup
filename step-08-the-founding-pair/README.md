@@ -185,12 +185,12 @@ Act as a neutral third co-founder for my partner and me. Ask each of us what we 
 
 #### Single questions
 
-**6.** Which TWO belong in an expert rule captured for the worker? *Choose two.*
+**6.** A startup in Oaxaca writes storage plans for cheese makers. One document in its knowledge record says: "Fresh cheese leaves the cold room for two hours at most." It names the owner by role, and the expert has approved it. The founders want the document to be complete before the worker uses it. Which TWO additions does the document need? *Choose two.*
 
-- **A.** A note on which competitor uses a similar rule, so the startup can show its rules are standard
-- **B.** An example of the rule applied to a real case, showing what the worker should do
-- **C.** The source the rule rests on, such as a regulation, a policy or the expert's documented practice
-- **D.** The model's confidence that the rule is correct, written as a percentage next to the rule
+- **A.** A real case, and what the expert decided in it
+- **B.** The expert's full name, so that customers can ask
+- **C.** A table of the times that other advisers give
+- **D.** The source of the rule, such as a law
 
 **7.** In a founding pair in Accra, the expert checks and signs every tax letter before it reaches a customer. One check takes 15 minutes. The startup sells 40 letters a week, and the expert gave 10 hours. From Monday the expert can give only 3 hours. A second expert may join in a month. What should the pair do until then? *Choose one.*
 
@@ -206,26 +206,27 @@ Act as a neutral third co-founder for my partner and me. Ask each of us what we 
 - **C.** In both, with the vendor's settings as the version that counts
 - **D.** In each pharmacy's account, so that every owner can change them
 
-**9.** Exhibit: two entries in a startup's knowledge record.
+**9.** A startup in Quebec City answers builders' questions on noise. A new law came into force this morning. The worker reads only approved documents. The expert will read the draft on Thursday.
 
-| Document | Version | Status |
-| --- | --- | --- |
-| expense-rules | 3 | approved by expert, admitted |
-| expense-rules | 4 | draft |
+```text
+Document         Version   Evening limit   Status
+site-noise       3         65 decibels     approved
+site-noise       4         55 decibels     draft
+```
 
-A worker's answer cites "expense-rules, version 4". What does this show? *Choose one.*
+What should happen until Thursday? *Choose one.*
 
-- **A.** The worker is up to date: it cites the newest version of the rules in the knowledge record
-- **B.** The expert must approve version 4 immediately, so that the worker's answer becomes correct after the fact
-- **C.** The record is working; the worker cited a version, so the answer can be traced
-- **D.** A draft reached the worker, which the record's design should prevent; the citation should be to version 3
+- **A.** Go on with version 3, as the expert has approved it
+- **B.** Pass questions on evening noise to a person
+- **C.** Let the worker use version 4, as it has the new law
+- **D.** Let the worker quote both, and the builder choose
 
-**10.** A builder joins an expert who has run a bookkeeping practice for fifteen years. How should the builder capture the expert's judgment most efficiently? *Choose one.*
+**10.** A builder in Vigo writes rules with an expert on insurance for fishing boats. The expert has one afternoon. There are 200 files from last year. In 180 of them the expert followed the printed handbook, which the builder has. In 20 the expert decided against it. Which files should they go through together? *Choose one.*
 
-- **A.** Walk through real past cases with the expert, asking what they decided and why, and write rules from them
-- **B.** Record the expert's working day on video, and have the agent extract the rules from the recording
-- **C.** Have the agent draft rules from the field's textbooks, and the expert tick the acceptable ones
-- **D.** Ask the expert to write down every rule they know in one long document before any building starts
+- **A.** Twenty files, drawn by chance from all 200
+- **B.** The 20 newest files, which the expert remembers best
+- **C.** The 20 files in which the expert left the handbook
+- **D.** Two typical files for each month of the year
 
 ### Answers
 
@@ -242,15 +243,15 @@ A worker's answer cites "expense-rules, version 4". What does this show? *Choose
 
 **5. C.** The number of panels depends on the city, so the example needs it. Hundreds of bakeries in Kano fit this description, so it points to nobody. (A) hides the most, but without the city nobody can see why the number of panels is right. (B) adds details that may point to one bakery, and they don't help to explain the rule. (D) is safe to publish, but the rule should show a decision that the expert really made. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [What you will build](#what-you-will-build)
 
-**6. B, C.** Examples show how the expert applies the rule, which a bare statement can't. A source lets anyone check where the rule comes from and when it changes. (A) competitors' rules aren't this expert's judgment or its source; (D) model confidence isn't evidence that the expert's rule is right. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+**6. A, D.** A rule needs its source, so that anyone can check the two hours. A real example shows how the expert uses the rule when things are not normal. (B) puts a real person's details into the record. The role is enough. (C) shows what others do, but not what this expert decides, or why. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
 
 **7. C.** Customers rely on every letter, and the review contract asks for a signature on each. Three hours are enough for 12 checks of 15 minutes, so 12 is what the startup can sell. (A) would do for work that nobody relies on. Here 28 letters would go out unsigned. (B) gives the check to a person who can't judge the work. (D) may find mistakes early, but it can't sign for the 28 other letters. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
 
 **8. A.** The rules are what the pair brings into any system. In its own record they stay approved, and they come along when the second system is added. (B) saves work while there is only one system. Next year the rules would be locked in with one vendor. (C) lets the vendor's copy win over what the pharmacist approved. (D) is right for a pharmacy's own preferences, but not for the expert's rules, which need the pharmacist's approval. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Only admitted versions reach the worker; citing a draft means the wall between draft and approved failed. (A) newest isn't approved; version 4 hasn't been admitted; (B) approving after the fact rewards the leak; the fix is in the pipeline; (C) a traceable citation shows the leak, it doesn't excuse it; a draft reached the worker. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**9. B.** Version 3 is approved but out of date, and version 4 is new but not approved. Until Thursday the worker has nothing safe to say on this point. (A) is right as long as the law hasn't changed. Since this morning, version 3 gives builders a wrong limit. (C) gives builders a text that the expert hasn't read. The draft may have the law wrong. (D) passes the doubt on to the person who pays for a clear answer. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Real cases bring out the rules the expert actually applies, with examples attached. (B) without the expert explaining decisions, the agent guesses at the reasons; (C) ticking plausible rules at a glance isn't the expert's own judgment; (D) experts struggle to list tacit rules from memory; cases draw them out. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The builder can read the handbook alone. The expert's own judgment is in the 20 other files, and only the expert can say why. (A) is a good way to measure a worker. Here about 18 of them would only repeat the handbook. (B) helps the memory, but most of them would follow the handbook too. (D) shows a normal year, but the normal cases are already in print. *Domain 2, Idea Validation and Customer Discovery (2.2 The Founding Pair and the Expert's Judgment).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 

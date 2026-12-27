@@ -212,26 +212,26 @@ What should be changed? *Choose one.*
 - **C.** Install the skill as it is, since no file's content is sent
 - **D.** Install the skill, and give the files other names later
 
-**8.** A founder needs the agent to do three things. Which TWO are better served by something other than a skill? *Choose two.*
+**8.** A startup in Cusco has an agent that helps mountain guides. The guides have four wishes. Which TWO need something other than a skill? *Choose two.*
 
-- **A.** Block every commit that contains a secret, whatever the agent intends
-- **B.** Read the customer's live order data from the company's database during a session
-- **C.** Follow the expert's method for classifying expenses whenever an expense needs a category
-- **D.** Draft a customer-ready summary in the house style whenever the founder asks for one
+- **A.** No message goes out before a guide has said yes
+- **B.** The packing list follows the oldest guide's method
+- **C.** The agent knows how many beds are free tonight
+- **D.** Complaints are answered in the five steps the guides use
 
-**9.** A founder interviews an accountant to write a skill that decides whether a purchase is a business or personal expense. Which content makes the skill most useful? *Choose one.*
+**9.** A founder in Fez writes a skill with an expert on leather bags. Rule 2 says: "A tear of less than 3 cm is repaired." In the expert's fourth example, a bag with a tear of 2 cm was not repaired. The expert is sure about both. What should the founder do? *Choose one.*
 
-- **A.** A list of the 500 most common purchases, each with the category the accountant chose for it
-- **B.** A general summary of accounting principles from a textbook, so that the skill covers every possible case
-- **C.** The accountant's rules, each with a real example and source, and when the accountant would ask first
-- **D.** The accountant's verdicts on last year's 200 hardest purchases, for the agent to copy
+- **A.** Keep the rule, and list this bag as an exception
+- **B.** Ask the expert what was different about this bag
+- **C.** Set the limit to 2 cm, so that rule and example agree
+- **D.** Keep both, and let the agent decide in such cases
 
-**10.** A founder writes a skill from interviewing their expert. Put these in the best order: (1) fix the description where the agent misused the skill; (2) test the skill on real inputs and watch when the agent uses it; (3) have the expert check the rules and examples; (4) write the skill's rules, examples and description. *Choose one.*
+**10.** A founder in Tbilisi writes a skill for wine labels. The expert can come only once, for one hour, and wants to judge the skill's answers to real requests. The founder already has the expert's rules in notes from phone calls. Put the steps in the best order: (1) the expert checks rules and answers; (2) the founder runs the skill on real requests; (3) the founder writes it from the notes; (4) the description is corrected where the skill didn't open. *Choose one.*
 
-- **A.** 4, 1, 2, 3
-- **B.** 3, 4, 1, 2
-- **C.** 4, 3, 2, 1
-- **D.** 2, 4, 3, 1
+- **A.** 3, 1, 2, 4
+- **B.** 3, 2, 1, 4
+- **C.** 3, 4, 2, 1
+- **D.** 3, 2, 4, 1
 
 **11.** A skill reminds clients of unpaid invoices, in a firm tone. It opened for three real requests, and did them well. In a fourth test, the founder asked for a note of thanks to a client who had paid early. The skill opened again, and the note sounded like a warning. What should be changed? *Choose one.*
 
@@ -259,11 +259,11 @@ What should be changed? *Choose one.*
 
 **7. B.** The founder has read the instructions and may change them, so the useful part can stay and the script can go. (A) leaves the script in place. An instruction asks the agent, but it doesn't stop a script. (C) would be less serious if the names said nothing. Here the names are customer data. (D) sends the names to the author until the work is done. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**8. A, B.** A check that must always run belongs in a hook or an automated check, not in a skill the agent may or may not load. Live data is reached through a connector or tool, such as an MCP server, not written into a skill. (C) capturing an expert's method is a classic use of a skill; (D) a repeatable procedure with a house style is exactly what a skill is for. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**8. A, C.** A rule that must hold every time has to be enforced by code, because a skill only asks the agent. Free beds change every hour, so they come from a tool or a connector. (B) is an expert's method for work that comes back. A skill holds exactly that. (D) is a fixed way of working that the agent needs only for complaints, so a skill fits. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [What you will learn](#what-you-will-learn)
 
-**9. C.** An expert skill is the professional's method on paper: rules, examples, sources and the limits of each rule. (A) a lookup list breaks on the first purchase not on it; rules with examples generalize; (B) general principles aren't this expert's method, and the skill would decide differently from the accountant; (D) past verdicts without the reasons behind them don't tell the agent how to decide a new case. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**9. B.** If both are right, a condition is missing, such as the place of the tear. Only the expert can name it, and it belongs in the rule. (A) is honest about this one bag, but it doesn't say what made it different. The worker can't know the next one. (C) invents a rule that the expert never gave, from a single bag. (D) works when the agent knows what the expert looks at. Here the text gives it no reason to go by. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Draft the skill, have the expert check its rules, test it on real inputs, then fix where the agent misused it. (A) the description can't be fixed for misuse that testing hasn't found yet; (B) the expert can't check rules that haven't been written yet; (D) a skill can't be tested on real inputs before it exists. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
+**10. D.** The expert comes once, so everything that the founder can repair alone happens before. No customer uses the skill until the expert has checked it. (A) is the usual order when the expert is there every day. Here the only hour would be over before there is an answer to judge. (B) shows the expert some requests for which the skill never opened, so part of the hour is lost. (C) corrects the description before any request has shown where it fails. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
 **11. A.** The skill opened for work that it wasn't written for, and the description decides when it opens. (B) would repair this one note, but the skill would go on opening for other letters to clients. (C) changes every text, also the reminders that have to be firm. (D) removes the only test that showed the fault. *Domain 4, Building Universal AI Applications (4.2 How AI Workers, Skills and MCP Work).* Re-read: [Key concepts](#key-concepts)
 

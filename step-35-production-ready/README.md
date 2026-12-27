@@ -192,12 +192,12 @@ Tabla adds three or four schools every month. What should Salma repair first? *C
 - **C.** Say who gives access to the billing page, and how to reach them
 - **D.** Make "call the founder" the first line of each page
 
-**7.** A job crosses a Worker, a Durable Object, a Workflow and AI Gateway. How do traces and logs help in an incident? *Choose one.*
+**7.** A startup in Izmir makes labels for wine exports. Yesterday one label was wrong. The Worker's log has the job's ID, the Workflow's log has an ID of its own, and AI Gateway shows only the time of each call. In that minute, 20 jobs ran, and six of them were for the same customer. What change lets the founder follow one job next time? *Choose one.*
 
-- **A.** They replace the runbook: every step taken can be read back from the logs
-- **B.** They show every error as it happens, which prevents most incidents from starting
-- **C.** The correlation ID ties each job's logs and traces together, so one job can be followed
-- **D.** They alert the customer directly, so the customer can report the cause first
+- **A.** All parts write the job's ID with every line
+- **B.** All parts write the time to the millisecond
+- **C.** All parts write the customer's name with every line
+- **D.** All parts keep their logs for a year
 
 **8.** A startup's status page shows the state of the product for all 60 customers. This morning, one customer's reports were wrong for an hour, because of a setting that only this customer has. The founder found it and corrected the reports. The customer hasn't written. What should the founder do? *Choose one.*
 
@@ -245,7 +245,7 @@ What should the founder change in the service levels? *Choose one.*
 
 **6. A, C.** These are the two places where the friend got stuck. With both, someone else can go on without the founder. (B) saves time, but a password in a document can be read by everybody who opens it. (D) helps while the founder can be reached. A runbook is for the hour in which nobody can reach them. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** One ID joins everything a job touched. (A) the runbook says what to do; traces say what happened; (B) logs record incidents; they don't prevent them; (D) customers don't read the startup's traces. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**7. A.** One ID in every part joins the lines of one job. (B) helps when only one job runs at a time. With 20 in a minute, the lines still mix. (C) leaves six jobs of the same customer, and it puts customer details into the logs. (D) helps with a fault that is found late. This one was found after a day, and the lines were there. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
 **8. B.** Only this customer is affected, and may have used a wrong report in that hour. A direct message reaches the right person. (A) is right for a fault that many customers can feel. Here 59 of them would look for a problem that they don't have. (C) leaves the customer with a wrong report in their hands. (D) shows one customer's affairs to all the others. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 

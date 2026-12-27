@@ -206,19 +206,19 @@ Which part has to change before the agent writes? *Choose one.*
 - **C.** Paste the newest rules into each Codex session
 - **D.** Move the rules into the README, for people and tools
 
-**8.** A founder asks their coding agent to grade a one-page investor update out of ten, improve it and grade it again. After three rounds the grade reached 9.5, but the founder's advisor finds a made-up revenue figure in the final version. Which two habits would have prevented this? *Choose two.*
+**8.** A founder in Medellin wants the agent to give 300 product photos better file names while the founder is out. The folder is too large for Git, so Git ignores it, and there is no other copy. Which TWO steps protect the photos best? *Choose two.*
 
-- **A.** Ask the agent to be stricter when it grades, so that it gives lower scores and improves the draft more each round
-- **B.** Give the agent last year's investor update at the start, so it has a good example to work from
-- **C.** Ask for the evidence behind each grade, and check every figure against its source before accepting the round
-- **D.** Have a second AI from another company compare the final draft with the company's records, without the earlier grades
+- **A.** Copy the folder to a second place first
+- **B.** Read the diff in GitHub Desktop afterwards
+- **C.** Let it rename ten, and look at them before leaving
+- **D.** Have it ask before it makes a commit
 
-**9.** A founding pair shares one fork. Both partners have their coding agents edit the main branch directly, and twice this week one partner's change overwrote the other's. What is the better way to work? *Choose one.*
+**9.** Two partners in Tallinn share a fork. Its owner reads and merges every pull request. Tonight at 8 a fund wants a one-page text by email. The partner has it on a branch, and both agreed on every word yesterday. The owner is on a plane until tomorrow. What should the partner do? *Choose one.*
 
-- **A.** Each partner works on a branch and opens a pull request inside the fork, and the fork's owner reviews and merges
-- **B.** Both agents are told in the instructions file to check the latest version of each file before saving any change
-- **C.** Each partner keeps a separate fork and emails the other the files that changed at the end of every working day
-- **D.** Only one partner is allowed to use a coding agent, and the other partner writes all of their changes by hand
+- **A.** Merge it now, and tell the owner tomorrow
+- **B.** Let the second AI review the page, then merge it
+- **C.** Ask the fund for one more day, then merge
+- **D.** Send the page, and leave the merge
 
 **10.** Three weeks ago, a founder's agent wrote the key of a map service into `config.ts`, and it was committed and pushed. The repo is private, but two former helpers still have a full copy on their computers. The founder finds the key today. What should happen first? *Choose one.*
 
@@ -227,12 +227,12 @@ Which part has to change before the agent writes? *Choose one.*
 - **C.** Add the file to `.gitignore`, so that Git skips it
 - **D.** Remove the two helpers from the list of collaborators
 
-**11.** A founder used to commit after each session. Put these end-of-session actions in the best order: (1) commit with a descriptive message; (2) run the tests and the step's checks; (3) read the diff of every changed file; (4) improve the work in a graded round. *Choose one.*
+**11.** A pair in Dakar has finished a price calculator. Their second AI can read only what is on GitHub. A run of the tests takes a minute. Put the last steps in the best order: (1) the second AI reviews the work; (2) the tests run; (3) a founder reads the diff, commits to a branch and pushes it; (4) the branch is merged. *Choose one.*
 
-- **A.** 2, 1, 3, 4
-- **B.** 1, 3, 2, 4
-- **C.** 4, 2, 3, 1
-- **D.** 3, 1, 4, 2
+- **A.** 1, 2, 3, 4
+- **B.** 2, 3, 1, 4
+- **C.** 2, 3, 4, 1
+- **D.** 3, 2, 1, 4
 
 ### Answers
 
@@ -253,13 +253,13 @@ Which part has to change before the agent writes? *Choose one.*
 
 **7. B.** One file then holds the rules, and both tools read it. No copy can be a week behind. (A) works while rules rarely change. Here one forgotten day brings the same fault back. (C) is useful for a rule that holds for one session only. These rules hold for all of them. (D) is a good place for what people should know, but neither tool takes the README as its standing instructions. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**8. C, D.** A grade is only as good as its evidence; checking figures against sources is the founder's job in every round. A reviewer that didn't write the draft, and has the records beside it, is likely to find a figure that isn't in them. (A) strictness changes the number, not whether anyone checked the figures against the records; (B) an example helps with the style, but last year's page can't show that this year's figure is right. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+**8. A, C.** With no history and no copy, a wrong name or a lost file can't be brought back. A copy makes the work safe, and ten photos show a wrong rule while it is still small. (B) is right for files that Git follows. Git ignores this folder, so a diff shows nothing. (D) keeps bad changes out of the history. These photos never get into a commit, and the harm would already be done. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Branches keep each partner's work apart, and a reviewed pull request inside their own fork is where changes meet. (B) an instruction can't stop two people editing the same branch at once; branches and reviews do; (C) separate forks with emailed files lose history and review, and conflicts come back worse; (D) the problem is two people on one branch, not the agent; the rule just slows one partner down. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The email needs the agreed text, and the branch has it. The pull request can wait until the owner is back. (A) is needed only when the merge itself is urgent. The fund wants the text, and not a change on the main branch. (B) adds a useful reader, but the owner's merge is the pair's rule, and nothing tonight depends on it. (C) is honest, but it risks the date for a step that the fund never sees. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
 **10. A.** The key is in copies that the founder can't reach. Only a cancelled key is harmless there. The new one goes into a file that Git ignores. (B) has to happen too, but the old commits still show the key, also in the helpers' copies. (C) stops a file that was never committed. This one is already in the history. (D) is good housekeeping, but the helpers keep the copies that they have. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 
-**11. C.** Improve the work first, then prove it with the tests, then read exactly what will be committed, and commit last, so the commit holds checked work. (A) reading the diff after committing is too late to keep an unwanted change out; (B) a commit made first holds untested, unreviewed work, and every later step happens after the fact; (D) committing before improving and testing records work that may still fail its checks. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+**11. B.** The second AI sees the work only after the push. A branch makes this safe, because nothing is merged before the review. (A) is the usual order when the second AI works in the same folder. Here it would find nothing new on GitHub. (C) brings the review when the work is already merged, so a fault is found too late. (D) commits and pushes work before the tests, though they need only a minute. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
 </details>
 

@@ -244,12 +244,12 @@ Act as the co-founder who wants more features. Propose three tempting additions 
 - **C.** The model that reads the answers stays the same all year
 - **D.** The chats of the customer's staff are deleted after 30 days
 
-**10.** A startup's worker can update a customer's invoices, in Neon today and in QuickBooks later. Which design fits the governed door (DSoR)? *Choose one.*
+**10.** A worker for small hotels changes bookings only through its governed door (DSoR). Now it gets a new tool that shows a day's guest list. All the guests are in Neon today. From June, half of the customers will keep theirs in a hotel program. How should the tool read the list? *Choose one.*
 
-- **A.** Actions are logged after they happen, and a person reviews the full log each week to catch mistakes
-- **B.** The model decides which actions are allowed; it understands the customer's intent best
-- **C.** Each tool calls the accounting system's API directly, with its own identity and rule checks in each tool
-- **D.** Every action goes through one port that checks identity, authority and rules, with an adapter per system
+- **A.** Straight from Neon, as reading changes nothing
+- **B.** From the case file, which names each guest
+- **C.** Through the door's port, like the bookings
+- **D.** From a copy that a job makes in Neon each night
 
 **11.** Exhibit: one row from the architecture decisions in a founder's `CLAUDE.md`.
 
@@ -287,7 +287,7 @@ Yesterday a coding session proposed ordinary numbers, because the code would get
 
 **9. A.** The rules run in the startup's own code, whichever way a paper comes in. (B) depends on the model in ChatGPT, which chooses the tools. A good tool description helps, but it is no guarantee. (C) is for the owner of the AI app to decide. (D) can be promised for the startup's own web chat. The chats in ChatGPT belong to the other side of the line. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
 
-**10. D.** One governed door with swappable adapters is the only way to the customer's records. (A) the door checks before acting; a weekly review is too late; (B) authority is checked in code, never left to the model; (C) scattered checks drift, and one forgotten check is a breach. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The port stays the same, and an adapter for each customer finds the guests. The door also checks who may see them. (A) is short and quick, and works until June. Then half of the hotels would see an empty list. (B) tells the story of one matter, and not who sleeps in the hotel today. (D) shows yesterday's list, and guests come and go all day. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
 
 **11. B.** The lost cents are the reason, and the longer code is the price that the founder accepted. A session that reads both knows that its argument was already weighed. (A) helps to find the old talk, but the next session still doesn't see why. (C) makes the rule louder. A session with an argument that sounds good would raise it again. (D) helps when somebody changes the code for money, but it gives no reason to keep the rule. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
