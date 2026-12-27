@@ -88,6 +88,13 @@ async function home(me){
     const {members}=await api("/members"),roles=["viewer","reviewer","owner"],link=el("p");
     add(box("People",list(members.map(m=>[m.name+" ("+m.email+"), "+m.role+" ",...(m.email===me.email?[]:[...roles.filter(r=>r!==m.role).map(role=>button("Make "+role,async()=>{await api("/members/role",{userId:m.userId,role});start()})),button("Remove",async()=>{if(confirm("Remove "+m.name+"?")){await api("/members/remove",{userId:m.userId});start()}})])])),
       form([["email","Invite by email",{type:"email"}],["role","Role",null,roles]],"Make invitation link",async v=>{link.textContent="Send them this link: "+(await api("/invitations",v)).url}),link));
+    const review=await api("/access-review"),done="Access checked for "+review.period+".",checked=el("p",{textContent:done});
+    add(box("Who has access, this month's check",...(review.confirmedAt?[checked]:[list(review.people.map(p=>p.name+", "+p.role)),el("p",{textContent:"Are these the right people, with the right roles? If not, change them under People first."}),
+      button("Yes, this is right",async()=>{await api("/access-review/confirm",{people:review.people.map(({userId,role})=>({userId,role}))});start()})])));
+    const history=el("div"),when=t=>new Date(t).toLocaleString();
+    add(box("Who did what",button("Show",async()=>{const {access,records}=await api("/access-log");history.replaceChildren(
+      el("h2",{textContent:"Signing in and access"}),list(access.map(a=>when(a.at)+": "+(a.who||"Done outside the app")+", "+a.action.replaceAll("_"," ")+(a.whom?", "+a.whom:"")+(a.detail?" ("+a.detail+")":""))),
+      el("h2",{textContent:"Bills, stock and returns"}),list(records.map(r=>when(r.at)+": "+r.who+", "+r.op.replaceAll("_"," ")+", "+(r.outcome==="DENY"?"refused":"allowed"))))}),history));
     add(box("Shop name",form([["name","Name, as it is printed on your bills",{value:me.company,maxLength:100}]],"Save",async v=>{await api("/settings",v);start()})));
   }
   add(box("Lost a phone?",signOutOthers(),el("p",{textContent:"If WhatsApp was linked on it, unlink that number above too."})));

@@ -11,7 +11,7 @@ import { startExpiryRun } from "../expiry-run/starter.ts";
 import { cloudflareWorkflowPort } from "../expiry-run/workflow-id.ts";
 import { problemOf } from "../log.ts";
 import { reviewDraftOf } from "../review/draft.ts";
-import type { Auth } from "../tenant/auth.ts";
+import type { Auth, AuthHandle } from "../tenant/auth.ts";
 import { ROLES, type Operation } from "../tenant/roles.ts";
 import { resolveCaller, type Person } from "../tenant/tenant.ts";
 import { hashLinkCode, LINK_CODE_TTL_MS, newLinkCode } from "../whatsapp/numbers.ts";
@@ -85,6 +85,12 @@ async function conversationForLink(c: Context, token: string) {
     throw new Refused(403, "This link is for someone else. Sign in as the person it was sent to.");
   }
   return waitingConversation(c.env, c.core.port, c.tenant, verified.payload.pid);
+}
+
+async function namesIn({ auth, request, tenant }: Context): Promise<(userId: string) => string> {
+  const { members } = await auth.api.listMembers({ headers: request.headers, query: { organizationId: tenant.companyId } });
+  const names = new Map(members.map(({ userId, user }) => [userId, user.name]));
+  return (userId) => names.get(userId) ?? "someone no longer in the shop";
 }
 
 const signedIn = ({ tenant }: Context) => ({ companyId: tenant.companyId, subject: tenant.subject });
@@ -197,6 +203,44 @@ const ROUTES: Route[] = [
     },
   },
   {
+    method: "GET", path: /^\/access-log$/, op: "read_access_log",
+    run: async (c) => {
+      const [nameOf, { access, records }] = await Promise.all([namesIn(c), c.core.access.log(c.tenant.companyId, 100)]);
+      return json({
+        access: access.map(({ at, actor, action, subject, detail }) => ({
+          at, action, detail, who: actor === null ? null : nameOf(actor), whom: subject === null || subject === actor ? null : nameOf(subject),
+        })),
+        records: records.map(({ at, actor, op, outcome }) => ({ at, who: nameOf(actor), op, outcome })),
+      });
+    },
+  },
+  {
+    method: "GET", path: /^\/access-review$/, op: "review_access",
+    run: async (c) => {
+      const { core, tenant } = c;
+      const period = karachiDate(core.now()).slice(0, 7);
+      const [nameOf, members, confirmed] = await Promise.all([
+        namesIn(c), core.port.listMemberships(tenant.companyId), core.access.confirmation(tenant.companyId, period),
+      ]);
+      return json({
+        period, confirmedAt: confirmed?.at ?? null,
+        people: members.filter((m) => m.status === "active").map(({ subject, role }) => ({ userId: subject, name: nameOf(subject), role })),
+      });
+    },
+  },
+  {
+    method: "POST", path: /^\/access-review\/confirm$/, op: "review_access",
+    run: async ({ request, core, tenant }) => {
+      const Holders = z.array(z.strictObject({ userId: Id, role: RoleName })).min(1).max(500);
+      const { people } = await bodyOf(request, z.strictObject({ people: Holders }));
+      const period = karachiDate(core.now()).slice(0, 7);
+      if (!(await core.access.confirm(tenant.companyId, period, tenant.subject, people))) {
+        throw new Refused(409, "The list of people has changed. Look at it again.");
+      }
+      return json({ status: "confirmed", period });
+    },
+  },
+  {
     method: "POST", path: /^\/settings$/, op: "change_settings",
     run: async ({ auth, request, tenant }) => {
       const { name } = await bodyOf(request, z.strictObject({ name: Name }));
@@ -260,7 +304,7 @@ async function join(path: string, { request, auth }: { request: Request; auth: A
   return json({ status: "joined" });
 }
 
-async function answer(request: Request, env: Cloudflare.Env, core: CustomerCore, auth: Auth): Promise<Response> {
+async function answer(request: Request, env: Cloudflare.Env, core: CustomerCore, { auth, actAs }: AuthHandle): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname.slice("/api/v1".length);
   // A browser sends Origin with every POST, so another site cannot use this person's cookie.
@@ -269,6 +313,7 @@ async function answer(request: Request, env: Cloudflare.Env, core: CustomerCore,
 
   const caller = await resolveCaller(auth, core.port, request);
   if (caller.kind === "signed_out") throw new Refused(401, "Please sign in.");
+  actAs(caller.person.userId);
   const joined = await join(path, { request, auth }, caller.kind === "member");
   if (joined !== null) return joined;
   if (caller.kind === "no_company") throw new Refused(403, "You do not belong to a shop.");
@@ -282,9 +327,9 @@ async function answer(request: Request, env: Cloudflare.Env, core: CustomerCore,
   return route.run({ request, env, core, auth, person, tenant, companyName, params: route.path.exec(path)!.slice(1) });
 }
 
-export async function handleApi(request: Request, env: Cloudflare.Env, core: CustomerCore, auth: Auth): Promise<Response> {
+export async function handleApi(request: Request, env: Cloudflare.Env, core: CustomerCore, handle: AuthHandle): Promise<Response> {
   try {
-    return await answer(request, env, core, auth);
+    return await answer(request, env, core, handle);
   } catch (error) {
     if (error instanceof Refused) return json({ error: error.message }, error.status);
     // Better Auth's own refusals, such as removing the only owner.

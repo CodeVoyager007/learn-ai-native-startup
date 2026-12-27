@@ -1,9 +1,10 @@
-/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0006 applied. Made-up people; it removes them. */
+/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0007 applied. Made-up people; it removes them. */
 import { env } from "cloudflare:test";
 import { neon } from "@neondatabase/serverless";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NativeNeonAdapter } from "../../src/dsor/native-neon-adapter.ts";
 import { NeonFeedbackStore } from "../../src/feedback.ts";
+import { NeonAccessStore } from "../../src/tenant/access.ts";
 import { openAuth, type AuthHandle } from "../../src/tenant/auth.ts";
 import { resolveCaller } from "../../src/tenant/tenant.ts";
 import { NeonUsageStore, usageRow } from "../../src/usage.ts";
@@ -14,7 +15,7 @@ const BASE = "https://door.expiry-tracking.invalid";
 const run = crypto.randomUUID().slice(0, 8);
 const COMPANY_TABLES = [
   "companies", "company_shops", "memberships", "linked_numbers", "whatsapp_link_codes", "stock", "bills", "postings", "idempotency",
-  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage", "feedback",
+  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage", "feedback", "access_log", "access_reviews",
 ];
 const SIGN_IN_TABLES = [
   "auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit",
@@ -188,6 +189,93 @@ describe.skipIf(url === "")("neon customer door", () => {
     await numbers.unlinkPhone(`${phone}-2`);
     expect(await numbers.phoneOf(a, viewer.id)).toBeNull();
     expect(await numbers.redeem({ codeHash: await code(viewer, a, "again"), phone, now })).toBe("linked");
+  });
+
+  it("writes the access log itself, says who did it, and shows it to that shop only", async () => {
+    const access = new NeonAccessStore(url);
+    const act = openAuth({ databaseUrl: url, secret: crypto.randomUUID() + crypto.randomUUID(), baseUrl: BASE });
+    try {
+      const name = `neon-log-${run}`, password = crypto.randomUUID();
+      const { response } = await act.auth.api.signUpEmail({ body: { name, email: `${name}@example.com`, password }, returnHeaders: true });
+      const { adapter: db } = await act.auth.$context;
+      const id = response.user.id;
+      act.actAs(ownerA.id);
+      await db.create({ model: "member", data: { organizationId: a, userId: id, role: "viewer", createdAt: new Date() } });
+      await db.update({ model: "member", where: [{ field: "userId", value: id }], update: { role: "reviewer" } });
+      await act.auth.api.signInEmail({ body: { email: `${name}@example.com`, password } });
+      await numbers.createCode({ companyId: a, shopId: "main", subject: id, codeHash: `made-up-log-${run}`, expiresAt: Date.now() + 60_000 });
+      expect(await numbers.redeem({ codeHash: `made-up-log-${run}`, phone: `made-up-log-${run}`, now: Date.now() })).toBe("linked");
+      await db.delete({ model: "member", where: [{ field: "userId", value: id }] });
+      // Someone changes access by hand, outside the app.
+      await sql.query("update memberships set status = 'active' where company_id = $1 and subject = $2", [a, id]);
+      await sql.query("update memberships set status = 'revoked' where company_id = $1 and subject = $2", [a, id]);
+
+      const { access: entries } = await access.log(a, 100);
+      const about = entries.filter((e) => e.subject === id || (e.actor === id && e.action === "signed_in")).reverse();
+      expect(about.map(({ actor, action, detail }) => [actor, action, detail])).toEqual([
+        [ownerA.id, "person_joined", "viewer"],
+        [ownerA.id, "role_changed", "viewer to reviewer"],
+        [id, "signed_in", null],
+        [id, "phone_linked", null],
+        [ownerA.id, "phone_unlinked", null],
+        [ownerA.id, "person_removed", "reviewer"],
+        [null, "changed_directly", "reviewer, active"],
+        [null, "changed_directly", "reviewer, revoked"],
+      ]);
+      const other = await access.log(b, 100);
+      expect(JSON.stringify(other)).not.toContain(id);
+      expect(other.access.map((e) => e.action)).toContain("shop_created");
+      // No email, phone or name is kept in it.
+      expect(JSON.stringify(entries)).not.toMatch(/@|made-up-log|neon-/);
+    } finally {
+      await act.close();
+    }
+  });
+
+  it("lets nobody write, change or delete the access log", async () => {
+    await expect(as("expiry_app", a, `insert into access_log (company_id, action) values ('${a}', 'signed_in')`)).rejects.toThrow(/permission denied/);
+    await expect(as("expiry_app", a, `select note_access('${a}', null, 'signed_in', null, null)`)).rejects.toThrow(/permission denied/);
+    await expect(as("expiry_app", a, "delete from access_log")).rejects.toThrow(/permission denied/);
+    // Not even the account that owns the database.
+    await expect(sql.query("update access_log set actor = null where company_id = $1", [a])).rejects.toThrow(/append-only/);
+    await expect(sql.query("delete from access_log where company_id = $1", [a])).rejects.toThrow(/append-only/);
+  });
+
+  it("confirms the access list only as it is now, once a month, for one shop", async () => {
+    const access = new NeonAccessStore(url);
+    const now = (await adapter.listMemberships(a)).filter((m) => m.status === "active").map((m) => ({ userId: m.subject, role: m.role }));
+    expect(await access.confirm(a, "2027-01", ownerA.id, now.slice(1))).toBe(false);
+    expect(await access.confirmation(a, "2027-01")).toBeNull();
+    expect(await access.confirm(a, "2027-01", ownerA.id, now)).toBe(true);
+    expect(await access.confirm(a, "2027-01", viewer.id, now)).toBe(true);
+    expect(await access.confirmation(a, "2027-01")).toMatchObject({ by: ownerA.id });
+    expect(await access.confirmation(b, "2027-01")).toBeNull();
+    await expect(sql.query("delete from access_reviews where company_id = $1", [a])).rejects.toThrow(/append-only/);
+  });
+
+  it("forgets sign-in data that has run out, and keeps the rest", async () => {
+    const add = (id: string, ends: string) => sql.query(
+      `insert into auth_session (id, "expiresAt", token, "updatedAt", "ipAddress", "userId") values ($1, now() + $2::interval, $1, now(), 'made-up', $3)`, [id, ends, ownerA.id]);
+    await add(`old-${run}`, "-1 minute");
+    await add(`new-${run}`, "1 hour");
+    await numbers.createCode({ companyId: b, shopId: "main", subject: ownerB.id, codeHash: `old-code-${run}`, expiresAt: Date.now() - 1000 });
+    const counts = await new NeonAccessStore(url).forgetExpired();
+    expect(counts.sessions).toBeGreaterThanOrEqual(1);
+    expect(counts.linkCodes).toBeGreaterThanOrEqual(1);
+    const left = await sql.query("select id from auth_session where id = any($1::text[])", [[`old-${run}`, `new-${run}`]]);
+    expect(left).toEqual([{ id: `new-${run}` }]);
+  });
+
+  it("still deletes a whole company, with its log and a linked phone", async () => {
+    const id = `made-up-gone-${run}`;
+    await adapter.seedCompany({
+      companyId: id, shops: [{ shopId: "main" }], stock: [], memberships: [{ subject: "made-up-person", role: "owner", shopIds: ["main"] }],
+      linkedNumbers: [],
+    });
+    await sql.query("insert into linked_numbers (phone, company_id, shop_id, subject) values ($1, $1, 'main', 'made-up-person')", [id]);
+    expect((await sql.query("select 1 from access_log where company_id = $1", [id])).length).toBeGreaterThan(0);
+    await sql.query("delete from companies where company_id = $1", [id]);
+    expect(await sql.query("select 1 from access_log where company_id = $1", [id])).toEqual([]);
   });
 
   it("changes a role and removes a person at once, together with their number", async () => {

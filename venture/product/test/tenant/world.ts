@@ -17,6 +17,7 @@ import { createSliceScriptedModels } from "../../src/slice/scripted-model.ts";
 import type { RecordedPhotoRead } from "../../src/slice/photo-reader.ts";
 import { createAuth } from "../../src/tenant/auth.ts";
 import { MemoryUsageStore } from "../memory-usage.ts";
+import type { AccessStore, Confirmation } from "../../src/tenant/access.ts";
 import type { LinkCode, NumberStore } from "../../src/whatsapp/numbers.ts";
 
 export const BASE = "https://door.expiry-tracking.invalid";
@@ -64,6 +65,26 @@ export class MemoryNumbers implements NumberStore {
   }
 }
 
+/** The log itself is written by database triggers, which the Neon tests check. Here a test puts entries in by hand. */
+function memoryAccess(port: () => DsorPort) {
+  const entries = new Map<string, Awaited<ReturnType<AccessStore["log"]>>>();
+  const reviews = new Map<string, Confirmation>();
+  const store: AccessStore = {
+    log: async (companyId) => entries.get(companyId) ?? { access: [], records: [] },
+    confirmation: async (companyId, period) => reviews.get(`${companyId}:${period}`) ?? null,
+    async confirm(companyId, period, by, people) {
+      const flat = (list: Array<{ id: string; role: string }>) => list.map(({ id, role }) => `${id}:${role}`).sort().join();
+      const now = (await port().listMemberships(companyId)).filter((m) => m.status === "active").map((m) => ({ id: m.subject, role: m.role }));
+      if (flat(now) !== flat(people.map((p) => ({ id: p.userId, role: p.role })))) return false;
+      const key = `${companyId}:${period}`;
+      if (!reviews.has(key)) reviews.set(key, { at: NOW, by });
+      return true;
+    },
+    forgetExpired: async () => ({ sessions: 0 }),
+  };
+  return { store, entries };
+}
+
 /** Stands in for the database triggers in migration 0003, which the Neon tests check. */
 function followMembers(fake: FakeAdapter, db: Rows, numbers: MemoryNumbers): DsorPort {
   const seen = new Map<string, string>();
@@ -108,12 +129,14 @@ export async function tenantWorld() {
   const usage = new MemoryUsageStore();
   const fake = new FakeAdapter();
   const port = followMembers(fake, db, numbers);
+  const access = memoryAccess(() => port);
+  const actors: string[] = [];
   const clock = { now: NOW };
   const sent: Array<{ to: string; text: string }> = [];
   const photos: Record<string, RecordedPhotoRead> = {};
   const signer = await createApprovalSigner(crypto.getRandomValues(new Uint8Array(32)), { baseUrl: `${BASE}/approvals` });
   const core: CustomerCore = {
-    port, numbers, usage, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
+    port, numbers, usage, access: access.store, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
     door: new Door({ port, signer, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), now: () => clock.now, approvalTtlMs: 86_400_000 }),
     ...createSliceScriptedModels(),
     // The "photo" bytes are only a key into recorded reads.
@@ -129,7 +152,7 @@ export async function tenantWorld() {
   const secret = crypto.randomUUID() + crypto.randomUUID();
   overrideCustomer({
     core: async () => core,
-    auth: (connector) => ({ auth: createAuth({ database: memoryAdapter(db), secret, baseUrl: BASE, connector }), close: async () => {} }),
+    auth: (connector) => ({ auth: createAuth({ database: memoryAdapter(db), secret, baseUrl: BASE, connector }), actAs: (userId) => void actors.push(userId), close: async () => {} }),
   });
 
   const call = async (path: string, init: { method?: string; cookie?: string; body?: unknown; headers?: Record<string, string>; redirect?: "manual"; noOrigin?: boolean } = {}) => {
@@ -175,7 +198,7 @@ export async function tenantWorld() {
     const row: FakeSeedStock = { shopId: "main", medicine: `Medicine ${batch} (made-up)`, batch, expiry, quantity: 5, unitPricePkr: "45.00" };
     fake.seedCompany({ companyId, shops: [{ shopId: "main" }], memberships: [], linkedNumbers: [], stock: [row] });
   };
-  return { db, fake, port, core, usage, clock, sent, photos, numbers, call, signUp, company, join, stock };
+  return { db, fake, port, core, usage, accessEntries: access.entries, actors, clock, sent, photos, numbers, call, signUp, company, join, stock };
 }
 
 export type TenantWorld = Awaited<ReturnType<typeof tenantWorld>>;

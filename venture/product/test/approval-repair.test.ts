@@ -12,8 +12,9 @@ const approve = (token: string) => ({ token, decision: "approve" as const, lines
 const ringAlarm = (stub: SliceRpc) => runDurableObjectAlarm(stub as unknown as Stub);
 const proposalIn = (state: FakeAdapterState) => Object.values(state.companies)[0].proposals[0];
 
-async function waitingBill(clockMs?: number) {
-  const { stub } = await setupSlice({ stock: [], ...(clockMs === undefined ? {} : { clockMs }) });
+async function waitingBill() {
+  // Alarms run on the computer's own clock. A made-up time in the past would ring them at once, before a test looks.
+  const { stub } = await setupSlice({ stock: [], clockMs: Date.now() });
   const sent = await sendSliceMessage(stub, { from: TEST_LINKED_NUMBER, text: ORDER_BILL_MESSAGE, photoRef: "photo-clean" });
   return { stub, token: extractToken(sent.reply) };
 }
@@ -80,8 +81,7 @@ describe("an approved bill and its waiting task", () => {
 
 describe("the alarm", () => {
   it("rings only when the link ends, while a link is all that waits", async () => {
-    // Alarms run on the computer's own clock, so this shop's clock is the same.
-    const { stub } = await waitingBill(Date.now());
+    const { stub } = await waitingBill();
     await ringAlarm(stub);
     const { store } = await stub.describeState();
     const at = await runInDurableObject(stub as unknown as Stub, (_object, ctx) => ctx.storage.getAlarm());

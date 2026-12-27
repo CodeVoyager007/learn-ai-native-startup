@@ -4,6 +4,8 @@ import { startExpiryRun, type WorkflowStartPort } from "./starter.ts";
 
 /** 00:00 UTC on the 1st, which is 5am in Karachi. */
 export const EXPIRY_CRON = "0 0 1 * *";
+/** 20:30 UTC each day, which is 1:30am in Karachi. */
+export const CLEAN_UP_CRON = "30 20 * * *";
 
 const KARACHI = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit",

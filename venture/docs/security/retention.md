@@ -1,0 +1,23 @@
+# How long we keep each kind of data
+
+27 December 2026. The pilot rule was confirmed by the founder on 24 December 2026 (`../data-permission.md`, section 4).
+
+| Data | Kept for | How it is deleted | Works today? |
+| --- | --- | --- | --- |
+| Bill photos, and what the AI read from them | The pilot, and up to 30 days after it ends | By hand | **Gap.** No job does it. Step 30 builds it |
+| Chats with the worker | The same | By hand | **Gap**, the same |
+| Bills, stock, approvals, feedback, usage rows | The same | By hand: deleting the shop removes them all | Tested on the test database. No schedule |
+| Access log and monthly checks | As long as the shop | Together with the shop. Nobody can delete one line | Yes, tested |
+| Linked phone number | Until it is unlinked, or the person leaves | At once | Yes, tested |
+| A signed-in device: network address and browser | Until the sign-in ends, or 7 days without use | Daily job | Built, not live |
+| Invitations, which hold an email | Until they run out | Daily job | Built, not live |
+| Sign-ins of AI apps | Until they run out | Daily job | Built, not live |
+| Sign-in attempt counts, which hold a network address | 1 day | Daily job | Built, not live |
+| WhatsApp linking codes (hashed) | 10 minutes to use | Daily job | Built, not live |
+| WhatsApp message IDs | 8 days | The phone's inbox, after its next message | Yes |
+| Half-finished bill checks | 30 days | By itself | Yes |
+| Logs | 7 days | Cloudflare | Yes |
+
+The daily job is `forget_expired()` in `product/migrations/0007_access_log.sql`. It runs at 1:30 at night in Karachi and writes only counts to the log.
+
+**Decided by the founder on 27 December 2026:** bill photos keep the pilot rule. A photo is kept for the pilot and up to 30 days after it, so we can look back at a mistake.

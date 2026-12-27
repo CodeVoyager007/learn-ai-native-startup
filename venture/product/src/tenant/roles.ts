@@ -33,6 +33,8 @@ export const ROLE_TABLE = {
   remove_member: OWNER_ONLY,
   change_role: OWNER_ONLY,
   change_settings: OWNER_ONLY,
+  read_access_log: OWNER_ONLY,
+  review_access: OWNER_ONLY,
   start_expiry_run: OWNER_ONLY,
 } as const satisfies Record<string, readonly Role[]>;
 

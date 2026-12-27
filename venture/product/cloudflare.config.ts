@@ -66,6 +66,7 @@ export default defineConfig(({ mode }) => {
       },
       triggers: [
         triggers.scheduled({ schedule: "0 0 1 * *" }),
+        triggers.scheduled({ schedule: "30 20 * * *" }),
         triggers.queue({
           name: `${name}-outbox`,
           deadLetterQueue: `${name}-outbox-dead`,

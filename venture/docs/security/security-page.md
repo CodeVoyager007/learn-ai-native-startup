@@ -1,0 +1,51 @@
+# Security at Expiry Tracking
+
+**Draft, 27 December 2026. Not published.** It describes the code as it is now. Points marked "not live yet" wait for a deploy. We hold no security certificate, and no outside expert has checked us.
+
+## Your shop's data stays apart
+
+- Every person belongs to one shop, and the app works out the shop from the sign-in. Nobody can type or ask for another shop.
+- The database refuses to show one shop's rows to another.
+- We test this with two made-up shops on every change.
+
+## Who can do what
+
+| | Owner | Reviewer | Viewer |
+| --- | --- | --- | --- |
+| See expiring stock, send a bill | Yes | Yes | Yes |
+| Approve a bill or a return | Yes | Only what someone else sent | No |
+| Invite, remove or change people | Yes | No | No |
+| See who did what | Yes | No | No |
+
+- Nothing enters your stock list until a person approves it on our own signed page. A "yes" in a chat never approves anything.
+- The owner can see who signed in, who changed access, and who approved what. *Not live yet.*
+- Each month the owner is asked to check who has access. *Not live yet.*
+
+## How it is protected
+
+- Everything travels over https. Plain http is refused.
+- Passwords are stored in a form nobody can read back. After five wrong tries in a minute, you have to wait.
+- Approval links work once, for one person, for 24 hours.
+- You can sign out your other devices if you lose a phone.
+
+## Where it is kept, and for how long
+
+- The database is in Singapore. `subprocessors.md` lists every company that handles your data.
+- `retention.md` says how long we keep each kind of data.
+- Ask us to delete your data at any time. We do it within 7 days and confirm it in writing.
+
+## What the AI sees
+
+Google's Gemini reads your bill photos and helps answer your messages. On the plan we use today, people at Google may read them. We will not take a real bill until we have decided on that plan.
+
+## What we don't have yet
+
+- A second step at sign-in, such as a code on your phone
+- A password reset, or a check that your email is yours
+- A filter that hides personal details before the AI reads a bill
+- A tested way to bring the database back after a disaster
+- An outside security test
+
+## Report a problem
+
+Write to the founder on WhatsApp, on the number you use for the pilot. If something goes wrong with your data, we tell you as soon as we know.

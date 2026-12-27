@@ -95,7 +95,12 @@ export function createAuth(options: AuthOptions) {
 }
 
 export type Auth = ReturnType<typeof createAuth>;
-export type AuthHandle = { auth: Auth; close(): Promise<void> };
+export type AuthHandle = {
+  auth: Auth;
+  /** Names the signed-in person for the access log, which the database writes with each change after this. */
+  actAs(userId: string): void;
+  close(): Promise<void>;
+};
 
 /**
  * Better Auth needs real transactions and stays in its own role for a whole connection,
@@ -106,11 +111,13 @@ export function openAuth(options: { databaseUrl: string; secret: string; baseUrl
   url.hostname = url.hostname.replace("-pooler.", ".");
   const pool = new Pool({ connectionString: url.toString(), max: 1 });
   const connect = pool.connect.bind(pool);
+  let actor = "";
   const database = {
     async connect() {
       const client = await connect();
       try {
         await client.query(AS_SIGN_IN);
+        if (actor !== "") await client.query("select set_config('app.actor', $1, false)", [actor]);
       } catch (error) {
         client.release(true);
         throw error;
@@ -121,6 +128,9 @@ export function openAuth(options: { databaseUrl: string; secret: string; baseUrl
   };
   return {
     auth: createAuth({ database: database as unknown as Pool, secret: options.secret, baseUrl: options.baseUrl, connector: options.connector }),
+    actAs: (userId) => {
+      actor = userId;
+    },
     close: () => pool.end(),
   };
 }

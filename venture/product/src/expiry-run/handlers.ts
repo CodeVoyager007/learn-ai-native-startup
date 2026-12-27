@@ -7,7 +7,8 @@ import { consumeEvent, relayOutbox } from "./outbox.ts";
 import { REVIEW_EVENT_TYPE } from "./review.ts";
 import type { OutboxEvent } from "./run-store.ts";
 import { requireExpiryRuntime } from "./runtime.ts";
-import { startMonthlyRuns } from "./schedule.ts";
+import { requireCustomerCore } from "../customer/runtime.ts";
+import { CLEAN_UP_CRON, startMonthlyRuns } from "./schedule.ts";
 import { cloudflareInstanceId, cloudflareWorkflowPort } from "./workflow-id.ts";
 
 const RETRY_SECONDS = 30;
@@ -37,6 +38,11 @@ async function route(request: Request, env: Cloudflare.Env, ctx: ExecutionContex
 }
 
 export async function handleScheduled(controller: ScheduledController, env: Cloudflare.Env): Promise<void> {
+  if (controller.cron === CLEAN_UP_CRON) {
+    const { access } = await requireCustomerCore(env);
+    console.log(JSON.stringify({ event: "clean_up", deleted: await access.forgetExpired() }));
+    return;
+  }
   const { store } = await requireExpiryRuntime(env);
   const workflow = cloudflareWorkflowPort(env.EXPIRY_RETURN);
   await startMonthlyRuns({ store, workflow, scheduledTime: controller.scheduledTime });

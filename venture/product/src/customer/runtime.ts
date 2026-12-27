@@ -11,6 +11,7 @@ import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { createGeminiModels, createGeminiPhotoReader } from "../slice/gemini.ts";
 import type { RecordedPhotoRead } from "../slice/photo-reader.ts";
+import { NeonAccessStore, type AccessStore } from "../tenant/access.ts";
 import { openAuth, type AuthHandle } from "../tenant/auth.ts";
 import { graphSender, type Media, type WhatsAppSender } from "../whatsapp/graph.ts";
 import { NeonUsageStore, type UsageStore } from "../usage.ts";
@@ -28,6 +29,7 @@ export type CustomerCore = {
   signer: ApprovalSigner;
   numbers: NumberStore;
   usage: UsageStore;
+  access: AccessStore;
   /** Seals the questions asked in a chat. Made from the approval key, but not usable as it. */
   confirmKey: Uint8Array;
   baseUrl: string;
@@ -98,6 +100,7 @@ export async function customerCore(env: Cloudflare.Env): Promise<CustomerCore | 
     door: new Door({ port, signer, now, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), approvalTtlMs: LINK_TTL_MS }),
     numbers: new NeonNumberStore(secrets.DATABASE_URL),
     usage: new NeonUsageStore(secrets.DATABASE_URL),
+    access: new NeonAccessStore(secrets.DATABASE_URL),
     ...createGeminiModels(secrets.GEMINI_API_KEY),
     readPhoto: createGeminiPhotoReader(secrets.GEMINI_API_KEY),
     whatsapp: whatsappSetup(secrets),

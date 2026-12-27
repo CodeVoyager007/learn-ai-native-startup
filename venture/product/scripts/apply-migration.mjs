@@ -59,6 +59,8 @@ const tables = [
   "handled_events",
   "usage",
   "feedback",
+  "access_log",
+  "access_reviews",
   "whatsapp_link_codes",
   "auth_user",
   "auth_session",
