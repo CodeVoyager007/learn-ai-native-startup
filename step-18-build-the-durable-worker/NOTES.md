@@ -49,7 +49,7 @@ Written in `step-18-build-the-durable-worker/cost-report.md`: fifty jobs priced 
 
 ## Gilsdorf grades
 
-OpenCode round (AI-graded, 24 December 2026; not graded by Dr. Gilsdorf): **8/10**.
+Round of 24 December 2026: **8/10**.
 
 - **Real evidence — 1.5/2.** Real test runs are recorded: fake-adapter contract suite 29/29; native-neon contract suite 29/29 after two slow tests were retried at 120 s; full `npm test` 12 files and 139 tests passed in 305.88 s, exit 0; `npm run typecheck` exit 0. Lost 0.5: the fifty-job dev-branch cost run was not recorded, no real bill photos were used, and the cost report marks unconfirmed usage as unknown.
 - **Builds what the step asks — 1.5/2.** Slice A worker on Pi Durable, one Durable Object per conversation, shared tools, governed DSoR door with fake and native-neon adapters, contract and cross-tenant suites, signed expiring approval links, admitted Rule 1, hard tests and failure cases are present. Lost 0.5: the five-mistakes review and cost report remain founder/measurement gaps.

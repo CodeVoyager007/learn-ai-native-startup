@@ -126,7 +126,7 @@ All seven toolkit tests passed (test 3 with this commit). I start at step 7.
 
 ## What I'd do differently
 
-I would run the self-tests on Linux first, because they failed on Windows.
+I would run the self-tests on Linux first, because they did not work on Windows.
 
 ## Reflection
 - What I learned: a spec has to be a general rule not example and most of a model call's cost was the agent's own instrustions

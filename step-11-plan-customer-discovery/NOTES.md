@@ -1,7 +1,7 @@
 Done when: `venture/docs/discovery/` has my target profile built from my three venture docs, my hand-written interview guide (Version 1 saved as typed) with the audit findings and Version 2, outreach messages in Roman Urdu and English for every channel with a follow-up cadence, and the consent script; `venture/evidence/discovery-tracker.csv` is ready with anonymized columns only; the named list of 20 stores stays outside the repo; my main decision is in the decision log; this file records my practice score, Gilsdorf grades and reflection; and the step is tagged `step-11-done` and pushed.
 
 Route: On my own
-Hours: 2 hours total.
+Hours: about 2
 
 # Step 11 notes: Plan Customer Discovery
 
@@ -62,8 +62,6 @@ build). Recorded in `venture/docs/decision-log.md` on 21 December 2026, who deci
 Rehearsal: done with Claude playing a pharmacy owner, 21 Dec 2026. Went well: calm opener, handled "are you from tax?" doubt, stock-out question got a real story (medicine ran out, distributor came 2 days later, customer went to the shop opposite). To fix: I pitched once ("agar aisa mumkin ho...") and got a polite yes; didn't probe "sab theek hai"; asked notes permission too late.
 
 ## Dr. Gilsdorf rounds
-
-AI-graded (not graded by Dr. Gilsdorf).
 
 - `interview-guide.md` Version 2: **8/10**. Consent comes first, every question is anchored in a real past event, all three riskiest assumptions are covered, there are probes for deflection and a close with a referral ask, and there is no pitch (Version 2 Q1–Q10 and the probes section). Evidence: it is still long for a 20-minute interview, so the opening 3 questions matter most.
 

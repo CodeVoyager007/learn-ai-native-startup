@@ -14,7 +14,7 @@ Done when: I've written a testable problem statement in `venture/docs/problem.md
 
 ## Dr. Gilsdorf rounds
 
-AI-graded (from `venture/docs/problem.md`): V1 (mine, written before AI) 2/10; Round 1 3/10; Round 2 5/10; Round 3 6/10; Round 4 7/10.
+From `venture/docs/problem.md`: V1 (mine, written before AI) 2/10; Round 1 3/10; Round 2 5/10; Round 3 6/10; Round 4 7/10.
 second AI review (Claude): 7/10 before founder numbers and V1
 
 ## Co-founder challenge

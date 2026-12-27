@@ -1,7 +1,7 @@
 Done when: A reviewer can check a waiting bill's lines inside Claude or ChatGPT and flag the doubtful ones, and approving still happens only on the signed page.
 
 Route: Fast track
-Hours: approximately 5
+Hours: about 5
 
 # Step 22 notes: Your First MCP App
 

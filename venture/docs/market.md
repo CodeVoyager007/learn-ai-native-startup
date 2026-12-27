@@ -488,9 +488,8 @@ not a reason to inflate the market: use the smallest number you can defend.
 > or memory. Two of ten paid me, Rs 500 and Rs 600, and both came through my uncle's friend.
 > No stranger has paid.
 >
-> **What would change my mind:** (from my decision log, 21 December 2026) Owners on my road
-> already use a cheap app, or they will not pay, or fear of tax and digital records stops the
-> daily photos, or a real competitor appears on my road.
+> **What would change my mind:** if 3 owners told me they already track expiry well on
+> paper or another app.
 
 **The sceptical investor's case against this verdict (my co-founder's argument, not the
 founder's).** The verdict is conservative, and a sceptical investor would push on three

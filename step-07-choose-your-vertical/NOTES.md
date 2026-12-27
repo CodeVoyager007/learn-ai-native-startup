@@ -34,7 +34,7 @@ Missed: 6 (Domain 3, 3.1, re-read Key concepts), 7 (Domain 2, 2.1, re-read Key c
 
 ## What I'd do differently
 
-I would count the shops I can walk to before choosing, so I don't switch from kiryana to medical stores.
+Before choosing, I would count the shops near me that I can walk to. That way, I won't have to switch from kiryana stores to medical stores later.
 
 ## Reflection
 

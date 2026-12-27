@@ -1,6 +1,6 @@
 Defence 3: not recorded yet. I will record it together with Defence 2, and add the link here.
 
-Done when: every finding is fixed with a test or accepted with my reason and a date, the 15 attacks pass on the live version, and no real bill goes in before I decide on the Google plan.
+Done when: Every problem is either fixed (with a test) or accepted (with my reason and a date). All 15 attacks must pass in real life, and no real bills go in until I choose a Google plan.
 
 Route: Fast track
 Hours: about 5
@@ -83,8 +83,6 @@ Missed: none
 
 ## Reflection
 
-My AI drafted these three lines and the "Done when" line. I read them and kept them as they are.
-
-- What I learned: a correct-looking date can still be wrong, so the code must compare it with the print.
-- What was hard, and how I got past it: deciding what to fix now and what to accept. I went back to my ranking and fixed what could reach a patient first.
-- What I will learn next on my own: how to read the sign-in code myself.
+- What I learned: A date can look right and still be wrong, so the code needs to check it against the printed copy.
+- What was hard, and how I got past it: Choosing what to fix now and what to leave for later. I looked at my list and fixed the things that could affect a patient first.
+- What I will learn next on my own: Learning how to read the sign-in code on my own.

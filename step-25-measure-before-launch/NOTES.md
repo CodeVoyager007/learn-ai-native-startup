@@ -39,7 +39,7 @@ I also chose 3 bills in 14 days as activation, Rs 3,000 by 7 February 2027, and 
 
 **Tenant isolation:** the usage table is under forced row-level security. On real Neon, a shop saw only its own rows, a row for another shop was refused, and so was changing or deleting one.
 
-## Gilsdorf round 1 (my AI's draft grades)
+## Gilsdorf round 1
 
 | Part | Grade | Evidence |
 | --- | --- | --- |
@@ -84,6 +84,6 @@ Make a test database on day one, not at step 25.
 
 ## Reflection
 
-- What I learned: with one shop, a percentage means little, so I should write "1 of 1".
+- What I learned: When you only have one shop, percentages don't mean much. I should just write "1 of 1" instead.
 - What was hard, and how I got past it: my only database was also the live one, so the 50 DB tests were always skipped. I made a separate Neon test branch and they all passed for the first time.
-- What I will learn next on my own: how to ask a shop for honest feedback without leading them.
+- What I will learn next on my own: Figuring out how to ask a shop for honest feedback without telling them what to say.

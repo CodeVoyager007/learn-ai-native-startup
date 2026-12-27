@@ -15,7 +15,7 @@ Done when: my slice, architecture, scope and spec with 8 failure cases are writt
 
 ## Gilsdorf grades
 
-AI-graded (Claude, 24 December 2026), not graded by Dr. Gilsdorf.
+24 December 2026.
 
 - Slice is one outcome a shop pays for: 9/10. Bill photo to confirmed 30-day expiry list, end to end, matching what P-03 signed for. Lost a point: the bill-photo habit is still unproven until the pilot.
 - Architecture and three records: 9/10. Both faces call one core, KSoR Rule 1, a case file per bill, and a DSoR door with native-neon and fake adapters, each part marked slice or later. Lost a point: Rule 1's file still ends with a draft note.

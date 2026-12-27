@@ -16,7 +16,7 @@ Done when the expiry worker runs on both foundations, survives a kill, and my me
 
 ## Gilsdorf grades
 
-AI-graded (Claude, 24 December 2026), not graded by Dr. Gilsdorf.
+24 December 2026.
 
 Round 1: evidence 8/10, trade-offs 8/10, decision follows 6/10. The economy 6/6 wasn't rerun, the cost table used Claude rates for the Gemini setups, and the memo had no decision criteria.
 

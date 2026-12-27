@@ -144,6 +144,6 @@ Check which features Claude and ChatGPT support before designing the step.
 
 ## Reflection
 
-- What I learned: asking before an action is not a lock. In Claude the AI said yes for me, so the real check has to stay on the signed page.
-- What was hard: neither Claude nor ChatGPT fully supports tasks yet, so I built fallbacks and had to test them in both apps.
-- What I'll learn next: how to reach an owner who closed the chat, starting with WhatsApp messages once my token is renewed.
+- What I learned: Just asking before doing something does not keep it safe. In Claude, the AI said "yes" for me, so the real check must happen on the signed page.
+- What was hard: Neither Claude nor ChatGPT can fully do tasks yet. I had to build backup plans and test them in both apps.
+- What I'll learn next: Figuring out how to message an owner who closed the chat. I will start with WhatsApp once my token is updated.

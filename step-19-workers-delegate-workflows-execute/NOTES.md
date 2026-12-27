@@ -1,7 +1,7 @@
 Done when: the monthly expiry return run works as a Cloudflare Workflow with a stable ID per company and month, never starts twice, waits for the owner's review, keeps an append-only case file, and one full run for a made-up company has finished on the dev branch with its step history saved.
 
 Route: Fast track
-Hours: in class 0 · at home 9 · with real people 0 · total 9
+Hours: about 9
 
 # Step 19 notes: Workers Delegate, Workflows Execute
 
