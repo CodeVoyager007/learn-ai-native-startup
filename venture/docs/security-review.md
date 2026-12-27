@@ -66,6 +66,19 @@ The first eleven come from the Claude session that wrote the code, 12 to 26 from
 | 28 | Input | **A bill can be printed wrong.** If the bill says 08/28 and the box says 08/27, the date and the print agree, so nothing is marked (co-founder talk) | Signed page | Medium (rank 1) | **Fix before the pilot on 4 January 2027** (founder): the approval page tells the owner to check the date on the box, not only the bill. Not built yet |
 | 29 | Secrets | **Someone who gets into the founder's Cloudflare or Neon account can read every shop's data.** We haven't checked how those accounts are protected (co-founder talk) | Accounts, not code | High before the first real bill (rank 3) | **Fix** (founder): two-step sign-in for Cloudflare, Neon, Google, GitHub and email before 4 January 2027, and all secret keys replaced once before the first real bill. Not done yet |
 
+### Before the pilot: the list
+
+Nothing here is built yet. All of it is due before 4 January 2027, and no real bill goes in until it is done.
+
+- [ ] 13 and 14 first: a half-saved approval, and an approved bill that misses the stock list
+- [ ] 27: ask for the password again before every approval
+- [ ] 28: the approval page says to check the date on the box
+- [ ] 29: two-step sign-in on five accounts, and new secret keys (founder)
+- [ ] 9: "Approve anyway?" on a flagged line
+- [ ] 15 to 26: the smaller fixes
+
+The founder set 27 to 29 for after 27 December and before 4 January.
+
 ### The trace, checked on the live app
 
 On 27 December 2026 a made-up owner asked for a return through the connector, and the app sent the code back. The stored log shows the question (`askedBy: code`), then the yes (`yesFrom: code`) with the draft's ID. Stock didn't change. We searched all 24 stored lines for emails, links, tokens, batches, medicines, network addresses and phone numbers, and found none. A yes from a form was tested in code only, not live.
