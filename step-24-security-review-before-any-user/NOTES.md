@@ -1,3 +1,5 @@
+Defence video: will be added before submission (new -v2 tag).
+
 Defence 3: not recorded yet. I will record it together with Defence 2, and add the link here.
 
 Done when: Every problem is either fixed (with a test) or accepted (with my reason and a date). All 15 attacks must pass in real life, and no real bills go in until I choose a Google plan.

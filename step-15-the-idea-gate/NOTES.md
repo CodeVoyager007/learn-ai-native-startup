@@ -1,3 +1,5 @@
+Defence video: will be added before submission (new -v2 tag).
+
 Done when my idea gate has linked evidence for all four gates, my own decision with what would reverse it, and Defence 2 recorded.
 
 ## Defence 2 link
