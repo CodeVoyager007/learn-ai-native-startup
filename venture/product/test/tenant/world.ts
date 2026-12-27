@@ -16,6 +16,7 @@ import { loadAdmittedRules } from "../../src/ksor/rules.ts";
 import { createSliceScriptedModels } from "../../src/slice/scripted-model.ts";
 import type { RecordedPhotoRead } from "../../src/slice/photo-reader.ts";
 import { createAuth } from "../../src/tenant/auth.ts";
+import { MemoryUsageStore } from "../memory-usage.ts";
 import type { LinkCode, NumberStore } from "../../src/whatsapp/numbers.ts";
 
 export const BASE = "https://door.expiry-tracking.invalid";
@@ -104,6 +105,7 @@ export async function tenantWorld() {
       "auth_oauth_consent", "auth_oauth_client_assertion"].map((k) => [k, []]),
   );
   const numbers = new MemoryNumbers();
+  const usage = new MemoryUsageStore();
   const fake = new FakeAdapter();
   const port = followMembers(fake, db, numbers);
   const clock = { now: NOW };
@@ -111,7 +113,7 @@ export async function tenantWorld() {
   const photos: Record<string, RecordedPhotoRead> = {};
   const signer = await createApprovalSigner(crypto.getRandomValues(new Uint8Array(32)), { baseUrl: `${BASE}/approvals` });
   const core: CustomerCore = {
-    port, numbers, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
+    port, numbers, usage, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
     door: new Door({ port, signer, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), now: () => clock.now, approvalTtlMs: 86_400_000 }),
     ...createSliceScriptedModels(),
     // The "photo" bytes are only a key into recorded reads.
@@ -173,7 +175,7 @@ export async function tenantWorld() {
     const row: FakeSeedStock = { shopId: "main", medicine: `Medicine ${batch} (made-up)`, batch, expiry, quantity: 5, unitPricePkr: "45.00" };
     fake.seedCompany({ companyId, shops: [{ shopId: "main" }], memberships: [], linkedNumbers: [], stock: [row] });
   };
-  return { db, fake, port, core, clock, sent, photos, numbers, call, signUp, company, join, stock };
+  return { db, fake, port, core, usage, clock, sent, photos, numbers, call, signUp, company, join, stock };
 }
 
 export type TenantWorld = Awaited<ReturnType<typeof tenantWorld>>;

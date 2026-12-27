@@ -5,6 +5,7 @@
  */
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
+import { problemOf } from "../log.ts";
 import { expiryCoordinator, RUN_COST_PKR } from "./coordinator-object.ts";
 import { relayOutbox } from "./outbox.ts";
 import { closeRun, readShopStock, recordPrepareDecision, recordStopped, reviewAlreadyOver, saveDrafts, starterMayStill, type RunStatus, type ShopRun } from "./prepare.ts";
@@ -12,6 +13,7 @@ import { awaitOwnerReview } from "./review.ts";
 import { requireExpiryRuntime } from "./runtime.ts";
 import { karachiDate } from "./schedule.ts";
 import { expiryRunId, type ExpiryRunParams } from "./starter.ts";
+import { runCorrelation, usageRow } from "../usage.ts";
 import { cloudflareInstanceId } from "./workflow-id.ts";
 
 export type ExpiryRunOutput = {
@@ -84,6 +86,16 @@ export class ExpiryReturnWorkflow extends WorkflowEntrypoint<Cloudflare.Env, Exp
         await coordinator.finish(ticket);
       });
     }
+    // Counted once the drafts are ready: the owner may take 7 days to answer. A count that fails never fails the run.
+    await step.do("count the run", async () => {
+      const correlationId = await runCorrelation(runId);
+      console.log(JSON.stringify({ event: "job", company: companyId, job: "expiry_run", item: runId, calls: 0, correlationId }));
+      try {
+        await runtime.usage.add(companyId, [usageRow({ usageId: `${correlationId}:run`, companyId, correlationId, itemId: runId, job: "expiry_run", work: "no_model", at: runtime.now() })]);
+      } catch (error) {
+        console.error("a run was not counted", correlationId, problemOf(error));
+      }
+    });
     await relay("relay prepared drafts");
 
     const over = await step.do("check for earlier decisions", async () => reviewAlreadyOver(runtime, { runId, companyId }));

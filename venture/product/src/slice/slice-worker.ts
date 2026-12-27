@@ -17,7 +17,7 @@ import { customerCore, type CustomerCore } from "../customer/runtime.ts";
 import { Door } from "../dsor/door.ts";
 import { FakeAdapter, type FakeAdapterState } from "../dsor/fake-adapter.ts";
 import type { FakeHook } from "../dsor/port.ts";
-import type { ApprovalLinkInfo, OpenApprovalResult, SignedIn, StoreSnapshot, SubmitApprovalInput, TenantContext } from "../dsor/types.ts";
+import type { ApprovalLinkInfo, OpenApprovalResult, SignedIn, StoreSnapshot, SubmitApprovalInput, SubmitApprovalResult, TenantContext } from "../dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { problemOf } from "../log.ts";
@@ -36,6 +36,7 @@ import {
 import { describeReturnDrafts, surfaceReturnDrafts } from "../expiry-run/owner-review.ts";
 import { expiryRuntime } from "../expiry-run/runtime.ts";
 import { karachiDate } from "../expiry-run/schedule.ts";
+import { correlationOf, outcomeOf, usageRow, type UsageRow } from "../usage.ts";
 import { SendRefused, type Media } from "../whatsapp/graph.ts";
 import { mayApprove } from "../tenant/roles.ts";
 import { formatReturnProposed } from "./format.ts";
@@ -72,6 +73,8 @@ const CLOCK_BASE_KEY = "slice:clock-base";
 const CLOCK_OFFSET_KEY = "slice:clock-offset";
 const OUTBOX_KEY = "slice:outbox";
 const NAME_KEY = "live:name";
+const USAGE_KEY = "usage:waiting";
+const LONGEST_REVIEW_MIN = 60;
 const PHOTO_PART_BYTES = 1024 * 1024; // one stored value holds at most 2 MB
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 const MAX_TEXT = 4000;
@@ -302,9 +305,71 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     for (let i = 0; i < info.parts; i += 1) {
       bytes.set((await storage.get(`photo-part:${photoRef}:${i}`)) as Uint8Array, i * PHOTO_PART_BYTES);
     }
-    const read = await core.readPhoto({ bytes, mime: info.mime });
+    let read: RecordedPhotoRead;
+    try {
+      read = await core.readPhoto({ bytes, mime: info.mime });
+    } catch (error) {
+      await storage.put(`photo-failed:${photoRef}:${crypto.randomUUID()}`, core.now());
+      throw error;
+    }
     await storage.put(`photo-read:${photoRef}`, read);
     return read;
+  }
+
+  // ---------- usage ----------
+
+  /** Kept here until the ledger has them, so a database that is down loses no row and breaks no job. */
+  async #recordUsage(rows: UsageRow[]): Promise<void> {
+    const core = this.#core;
+    if (core === null) return;
+    const { storage } = this.#ctx;
+    const waiting = [...((await storage.get(USAGE_KEY)) as UsageRow[] | undefined) ?? [], ...rows];
+    if (waiting.length === 0) return;
+    if (rows.length > 0) await storage.put(USAGE_KEY, waiting);
+    try {
+      await core.usage.add(this.#host.config.companyId, waiting);
+      const written = new Set(waiting.map((row) => row.usageId));
+      const left = (((await storage.get(USAGE_KEY)) as UsageRow[] | undefined) ?? []).filter((row) => !written.has(row.usageId));
+      await (left.length === 0 ? storage.delete(USAGE_KEY) : storage.put(USAGE_KEY, left));
+    } catch (error) {
+      console.error("usage rows are still waiting", problemOf(error));
+    }
+  }
+
+  /** One row for each model call of this message, read from Pi's own record of the calls. */
+  async #recordTurn(correlationId: string, photoRef: string | undefined): Promise<void> {
+    const core = this.#core;
+    if (core === null) return;
+    const { companyId } = this.#host.config;
+    const { storage } = this.#ctx;
+    const job = photoRef === undefined ? "question" : "bill";
+    const itemId = photoRef === undefined
+      ? null
+      : ((await core.port.listProposals(companyId)).find((p) => p.correlationId === correlationId)?.proposalId ?? null);
+    const same = { companyId, correlationId, job, itemId } as const;
+    const rows: UsageRow[] = [];
+    if (photoRef !== undefined) {
+      const read = (await storage.get(`photo-read:${photoRef}`)) as RecordedPhotoRead | undefined;
+      if (read?.usage !== undefined) rows.push(usageRow({ ...same, ...read.usage, usageId: `${correlationId}:photo`, work: "read_photo", at: core.now() }));
+      for (const [key, at] of await storage.list<number>({ prefix: `photo-failed:${photoRef}:` })) {
+        rows.push(usageRow({ ...same, usageId: `${correlationId}:photo-failed:${key.slice(-36)}`, work: "read_photo", failed: true, at }));
+      }
+    }
+    const conversation = await this.#harness.conversation(ROOT_CONVERSATION_ID, BACKGROUND_CONTEXT);
+    const newest = await conversation?.entries({ order: "descending" }, 200, undefined, BACKGROUND_CONTEXT);
+    calls: for (const entry of newest?.items ?? []) {
+      for (const [n, message] of (entry.model ?? []).entries()) {
+        if (message.role === "user") break calls;
+        if (message.role !== "assistant") continue;
+        const { input, cacheRead, cacheWrite, output, cost } = message.usage;
+        rows.push(usageRow({
+          ...same, usageId: `${correlationId}:chat:${entry.id}:${n}`, work: "chat", model: message.model, tokensIn: input + cacheRead + cacheWrite, tokensOut: output,
+          listUsd: cost.total, failed: message.stopReason === "error" || message.stopReason === "aborted", at: message.timestamp,
+        }));
+      }
+    }
+    await this.#recordUsage(rows);
+    console.log(JSON.stringify({ event: "job", company: companyId, job, item: itemId, calls: rows.length, correlationId }));
   }
 
   /** Sends what is waiting, one at a time and at most once each. */
@@ -369,6 +434,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     this.#harness.resume();
     await this.#waitUntilResting(2000);
     await this.#deliver();
+    await this.#recordUsage([]);
   }
 
   async #waitUntilResting(timeoutMs: number): Promise<void> {
@@ -586,8 +652,10 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         throw new Error("this conversation belongs to another company");
       }
 
+      const correlationId = await correlationOf(this.#host.config.conversation, input.turn);
       await this.#harness.commit(async (tx) => {
         const job = await tx.doc(SliceJobDoc);
+        job.correlationId = correlationId;
         job.from = input.from;
         job.photoRef = input.photoRef ?? null;
       }, BACKGROUND_CONTEXT);
@@ -612,6 +680,8 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         });
       }
 
+      // The job is done and answered, so a failure to count it must not make it look failed.
+      await this.#recordTurn(correlationId, input.photoRef).catch((error) => console.error("a job was not counted", correlationId, problemOf(error)));
       await this.#surfaceReturnDrafts(input.from, resolved.tenant);
 
       await this.#waitUntilResting(2000);
@@ -641,7 +711,12 @@ export class SliceWorker extends DurableObject implements SliceRpc {
 
   async openApprovalLink(input: { token: string; signedIn: SignedIn }): Promise<OpenApprovalResult> {
     return await this.#withLock(async () => {
-      return await this.#host.door.openApprovalLink(input.token, { asOf: this.#host.config.asOf, signedIn: input.signedIn });
+      const opened = await this.#host.door.openApprovalLink(input.token, { asOf: this.#host.config.asOf, signedIn: input.signedIn });
+      if (this.#core !== null && opened.status === "open") {
+        const key = `opened:${opened.view.proposalId}`;
+        if ((await this.#ctx.storage.get(key)) === undefined) await this.#ctx.storage.put(key, this.#core.now());
+      }
+      return opened;
     });
   }
 
@@ -671,6 +746,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       if (result.status === "error") {
         return { status: "error", error: result.error };
       }
+      await this.#recordDecision(result).catch((error) => console.error("a decision was not counted", problemOf(error)));
 
       const proposal = await adapter.getProposal(result.companyId, result.proposalId);
       const taskIdValue = result.taskId ?? proposal?.taskId ?? null;
@@ -737,6 +813,22 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     });
   }
 
+  /** Whether the person had to correct it, and about how long they looked. */
+  async #recordDecision(result: Exclude<SubmitApprovalResult, { status: "error" }>): Promise<void> {
+    const core = this.#core;
+    if (core === null) return;
+    const { proposal, proposalId, companyId } = result;
+    const openedAt = (await this.#ctx.storage.get(`opened:${proposalId}`)) as number | undefined;
+    const changed = proposal.mode === "return" && proposal.confirmed?.returnLine?.quantity !== (proposal.draft as { quantity?: number }).quantity;
+    await this.#recordUsage([usageRow({
+      usageId: `${proposalId}:review`, companyId, correlationId: proposal.correlationId ?? (await correlationOf(proposalId)), itemId: proposalId,
+      job: proposal.mode === "return" ? "return" : "bill", work: "review", at: core.now(),
+      outcome: result.status === "rejected" ? "rejected" : changed ? "corrected" : outcomeOf(result.corrections),
+      reviewMinutes: openedAt === undefined ? null : Math.min(LONGEST_REVIEW_MIN, Math.round((core.now() - openedAt) / 6000) / 10),
+    })]);
+    await this.#ctx.storage.delete(`opened:${proposalId}`);
+  }
+
   async resendApproval(input: ResendApprovalRpcInput): Promise<ResendApprovalRpcResult> {
     return await this.#withLock(async () => {
       const door = this.#host.door;
@@ -773,7 +865,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
   }
 
   /** A return proposed from Claude or ChatGPT, in the person's own conversation object. */
-  async proposeReturn({ signedIn, shopId, batch, quantity }: ProposeReturnInput): Promise<ProposeReturnResult> {
+  async proposeReturn({ signedIn, shopId, batch, quantity, correlationId }: ProposeReturnInput): Promise<ProposeReturnResult> {
     return await this.#withLock(async () => {
       const { config, adapter, door } = this.#host;
       const membership = signedIn.companyId === config.companyId ? await adapter.getMembership(config.companyId, signedIn.subject) : undefined;
@@ -802,7 +894,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       const { data } = result;
       if (data.status === "refused") return { ok: false as const, message: data.message };
       const { link, line, proposalId } = data;
-      await this.#waitForDecision(link, (await config.phoneOf(tenant.subject)) ?? "");
+      await this.#waitForDecision(link, (await config.phoneOf(tenant.subject)) ?? "", correlationId);
       if (link.approver !== tenant.subject) {
         await this.#host.appendOutbox({
           to: (await config.phoneOf(link.approver)) ?? "",
@@ -819,7 +911,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
   }
 
   /** Starts the task that sleeps until this link is used or expires, and notes it on the proposal. */
-  async #waitForDecision(link: ApprovalLinkInfo, notify: string): Promise<void> {
+  async #waitForDecision(link: ApprovalLinkInfo, notify: string, correlationId?: string): Promise<void> {
     const { config, adapter } = this.#host;
     const root = await this.#root();
     await this.#arm({ ...this.#harness.wake(), active: true });
@@ -834,6 +926,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     if (proposal !== undefined) {
       proposal.taskId = Number(taskId);
       proposal.conversation = config.conversation;
+      if (correlationId !== undefined) proposal.correlationId = correlationId;
       await adapter.saveProposal(proposal);
     }
   }

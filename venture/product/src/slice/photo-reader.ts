@@ -5,6 +5,7 @@
  * a network. The output shape is the same recorded read the door receives.
  */
 import type { RecordedBillRead } from "../dsor/types.ts";
+import type { CallUsage } from "../usage.ts";
 
 export type RecordedPhotoLine = {
   lineNo?: number;
@@ -27,6 +28,8 @@ export type RecordedPhotoRead = {
   billDate?: string | null;
   billedTo?: string | null;
   lines: RecordedPhotoLine[];
+  /** What reading it used. Never part of the bill. */
+  usage?: CallUsage;
 };
 
 export function toRecordedBillRead(read: RecordedPhotoRead): RecordedBillRead {

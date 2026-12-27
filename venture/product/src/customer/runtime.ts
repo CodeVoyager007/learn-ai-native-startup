@@ -13,6 +13,7 @@ import { createGeminiModels, createGeminiPhotoReader } from "../slice/gemini.ts"
 import type { RecordedPhotoRead } from "../slice/photo-reader.ts";
 import { openAuth, type AuthHandle } from "../tenant/auth.ts";
 import { graphSender, type Media, type WhatsAppSender } from "../whatsapp/graph.ts";
+import { NeonUsageStore, type UsageStore } from "../usage.ts";
 import { NeonNumberStore, type NumberStore } from "../whatsapp/numbers.ts";
 
 export const APPROVALS_PATH = "/approvals";
@@ -26,6 +27,7 @@ export type CustomerCore = {
   door: Door;
   signer: ApprovalSigner;
   numbers: NumberStore;
+  usage: UsageStore;
   /** Seals the questions asked in a chat. Made from the approval key, but not usable as it. */
   confirmKey: Uint8Array;
   baseUrl: string;
@@ -95,6 +97,7 @@ export async function customerCore(env: Cloudflare.Env): Promise<CustomerCore | 
     confirmKey: await keyFor(secrets.EXPIRY_APPROVAL_KEY, "mcp-confirmation:v1"),
     door: new Door({ port, signer, now, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), approvalTtlMs: LINK_TTL_MS }),
     numbers: new NeonNumberStore(secrets.DATABASE_URL),
+    usage: new NeonUsageStore(secrets.DATABASE_URL),
     ...createGeminiModels(secrets.GEMINI_API_KEY),
     readPhoto: createGeminiPhotoReader(secrets.GEMINI_API_KEY),
     whatsapp: whatsappSetup(secrets),

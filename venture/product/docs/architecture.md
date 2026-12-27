@@ -46,6 +46,7 @@ The host app owns the chat, the model choice and the screen on face 2. We own th
 - **Tenant module and forced row-level security (slice, steps 18 to 20):** every Neon transaction sets the shop and switches to a database role that cannot skip row-level security; the cross-tenant suite is later (step 30) and must keep passing in every later step.
 - **Role and authority re-checked in the database (slice, step 18):** inside the DSoR door, permission denied by default.
 - **Audit log, SSoR decisions and DSoR evidence (slice, steps 18 and 19):** every decision, refusal included, is recorded before any answer.
+- **Usage rows (step 25):** what each job used and whether a person had to correct it, one correlation ID per job, under forced row-level security. The weekly report reads only these.
 - **Security review before any user (step 24);** privacy filter for personal data if needed (later, step 31); evals in Vitest and Promptfoo (slice, steps 6, 16, 18 and 24; connector evals step 34); production readiness (step 35).
 
 ### Layer 4: data and infrastructure (ours)
@@ -124,6 +125,7 @@ The case file never authorizes a DSoR action; authority lives in the DSoR door a
 | --- | --- | --- |
 | Worker, Durable Objects (conversation state, bill photos in the slice) | The founder's Cloudflare account | Slice |
 | Expiry ledger, case files, auth and roles | The founder's Neon account (row-level security) | Slice |
+| Usage rows: counts, costs and IDs, no bill contents | The founder's Neon account (row-level security) | Step 25 |
 | Bill photo and read text at processing time | Google Gemini API (key in the founder's terminal, not in files) | Slice |
 | Messages and bill photos in transit | WhatsApp (Meta) | Slice |
 | Code-to-shop mapping, original signed permissions | The founder's private folder outside the repo | Slice |

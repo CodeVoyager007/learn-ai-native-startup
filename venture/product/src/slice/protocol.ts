@@ -69,7 +69,7 @@ export type WhatsAppInput = {
 export type IssueLinkInput = { signedIn: SignedIn; proposalId: string };
 
 /** From the connector. The person comes from the tenant module, never from the tool's input. */
-export type ProposeReturnInput = { signedIn: SignedIn; shopId: string; batch: string; quantity: number };
+export type ProposeReturnInput = { signedIn: SignedIn; shopId: string; batch: string; quantity: number; correlationId: string };
 
 export type ProposeReturnResult =
   | {

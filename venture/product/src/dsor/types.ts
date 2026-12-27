@@ -361,6 +361,8 @@ export type ProposalRecord = {
   approver?: string;
   /** The conversation object whose task waits for the decision. */
   conversation?: string;
+  /** The job that made it, so its usage and the decision can be joined. Older records have none. */
+  correlationId?: string;
   mode: ProposalMode;
   status: ProposalStatus;
   createdAt: number;

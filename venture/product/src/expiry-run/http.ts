@@ -3,6 +3,8 @@ import { formatDisplayDate } from "../dates.ts";
 import { decideReturnDraft, openReturnDraft, type DraftDecision } from "./owner-review.ts";
 import type { ReturnDraftRecord } from "./run-store.ts";
 import { REVIEW_PATH, type ExpiryRuntime } from "./runtime.ts";
+import { problemOf } from "../log.ts";
+import { runCorrelation, usageRow } from "../usage.ts";
 import { createWebhookReceiver } from "./webhook.ts";
 
 export const WEBHOOK_PATH = "/webhooks/distributor-confirmation";
@@ -50,6 +52,20 @@ function reviewForm(draft: ReturnDraftRecord, token: string): string {
 <button name="decision" value="approve">Approve</button> <button name="decision" value="reject">Reject</button></form>`;
 }
 
+/** These drafts can't be edited, so an approved one is always accepted as it was. */
+async function countDecision(runtime: ExpiryRuntime, companyId: string, draftId: string, status: "approved" | "rejected"): Promise<void> {
+  try {
+    const draft = await runtime.store.getDraft(companyId, draftId);
+    if (draft === null) return;
+    await runtime.usage.add(companyId, [usageRow({
+      usageId: `${draftId}:review`, companyId, correlationId: await runCorrelation(draft.runId), itemId: draftId, job: "expiry_run", work: "review",
+      outcome: status === "approved" ? "accepted" : "rejected", at: runtime.now(),
+    })]);
+  } catch (error) {
+    console.error("a decision was not counted", problemOf(error));
+  }
+}
+
 async function review(request: Request, runtime: ExpiryRuntime, relay: Relay): Promise<Response> {
   const answer = (status: DraftDecision["status"]) => page(MESSAGES[status].http, `<p>${MESSAGES[status].text}</p>`);
   const { origin, pathname, searchParams } = new URL(request.url);
@@ -75,6 +91,7 @@ async function review(request: Request, runtime: ExpiryRuntime, relay: Relay): P
   if (status === "approved" || status === "rejected" || status === "nothing_left") {
     const verified = await runtime.signer.verify(token, runtime.now());
     if (verified.ok) relay(verified.payload.cid);
+    if (verified.ok && status !== "nothing_left") await countDecision(runtime, verified.payload.cid, verified.payload.pid, status);
   }
   return answer(status);
 }

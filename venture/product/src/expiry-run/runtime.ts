@@ -7,6 +7,7 @@ import type { SignedIn } from "../dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { signedInAs } from "../tenant/tenant.ts";
+import { NeonUsageStore, type UsageStore } from "../usage.ts";
 import { NeonRunStore } from "./neon-run-store.ts";
 import type { RunStore } from "./run-store.ts";
 
@@ -16,6 +17,7 @@ const MIN_KEY_LENGTH = 32;
 
 export type ExpiryRuntime = {
   store: RunStore;
+  usage: UsageStore;
   door: Door;
   signer: ApprovalSigner;
   now(): number;
@@ -56,6 +58,7 @@ export async function expiryRuntime(env: Cloudflare.Env): Promise<ExpiryRuntime 
   const now = () => Date.now();
   return {
     store: new NeonRunStore(DATABASE_URL),
+    usage: new NeonUsageStore(DATABASE_URL),
     door: new Door({
       port: new NativeNeonAdapter({ connectionString: DATABASE_URL }),
       rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE),

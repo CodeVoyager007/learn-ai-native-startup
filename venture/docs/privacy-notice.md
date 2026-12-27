@@ -12,6 +12,7 @@ We are Expiry Tracking. This page says what we collect from your shop, why, wher
 - **Your account:** your name, email, role and a password. We store the password in a form nobody can read back.
 - **Your WhatsApp number and messages**, if you link it, to answer you.
 - **A record of what was approved, by whom and when**, so a mistake can be traced.
+- **Counts of how you use it:** when you sent a bill, whether you corrected it, about how long you took and what it cost us. No medicine or name is in these counts.
 
 We don't collect customers' or patients' details, your sales, or bank and card details. If a bill shows someone's personal number, please cover it before you send the photo.
 

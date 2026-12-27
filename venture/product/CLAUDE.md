@@ -58,6 +58,12 @@ Do not upgrade or swap these versions without the founder's approval.
     - The seal ties the yes to one person, shop, tool and set of values for 10 minutes. The role is checked again on the second call.
     - `jobStatusOf` is the only place that says how a run is going. Tasks, `get_job_status` and the bill screen all use it.
     - An event holds a job ID and one short sentence, never record contents, and is served only after the Queue delivered it.
+  - **Usage rows (step 25, `src/usage.ts`, `src/usage-report.ts`):** what the words mean is in `../docs/metrics.md`.
+    - One job has one correlation ID, on its usage rows, its log lines and its proposal. One row for each model call, one for a job that calls no model, one for a person's decision. Any new model call must write its row.
+    - A row has a fixed ID, so writing it twice changes nothing. The product may add and read rows, never change or delete one.
+    - A row never holds a medicine, batch, name, number or message ID.
+    - Counting never breaks a job. The worker keeps rows it could not write and tries again; a row from the connector or the monthly run that fails is only logged.
+    - The database tests and `scripts/made-up-jobs.mjs` run only on the Neon `test` branch, whose address is outside the repo. The tests empty the database they run on, so never give them `.dev.vars`.
     - The run checks that its starter still may, inside each step that matters. Put the same check in any new step that writes.
   - **Two membership tables:** Better Auth owns `auth_member`; database triggers copy each change to `memberships`. Change people only through Better Auth.
 - **Accounts holding data:** the founder's Cloudflare account (Worker, Durable Objects, bill photos) and the founder's Neon account (ledger, case files, auth); Google Gemini processes photos and text; WhatsApp (Meta) carries messages. Retention and pilot codes: `../docs/data-permission.md`.

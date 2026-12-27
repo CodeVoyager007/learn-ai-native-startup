@@ -46,9 +46,9 @@ export const proposeReturnTool = sharedTool({
         "This saves a draft that must be approved on its signed page. Nothing goes to the distributor yet, and stock does not change.",
     };
   },
-  async run({ env, tenant }, { batch, quantity }) {
+  async run({ env, tenant, requestId }, { batch, quantity }) {
     const { companyId, shopId, subject } = tenant;
-    const result = await conversationOf(env, conversationName(companyId, subject)).proposeReturn({ signedIn: { companyId, subject }, shopId, batch, quantity });
+    const result = await conversationOf(env, conversationName(companyId, subject)).proposeReturn({ signedIn: { companyId, subject }, shopId, batch, quantity, correlationId: requestId });
     if (!result.ok) return { ok: false, message: `${result.message} ${NEXT}` };
     const { status, itemId, line, youMayApprove } = result;
     return {
@@ -106,6 +106,7 @@ export function createProposeReturnTool(
         link: data.link,
         to: job.from,
         sender: resolved.tenant,
+        correlationId: job.correlationId,
         message: (url) => formatReturnProposed(data.line, url),
       });
       return {

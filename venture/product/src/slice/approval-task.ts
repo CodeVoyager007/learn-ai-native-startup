@@ -141,8 +141,9 @@ export async function startApprovalTask(args: {
   to: string;
   sender: TenantContext;
   message: (url: string) => string;
+  correlationId: string | undefined;
 }): Promise<string | null> {
-  const { host, approvalTask, api, context, link, to, sender, message } = args;
+  const { host, approvalTask, api, context, link, to, sender, message, correlationId } = args;
   const { companyId } = sender;
   const taskId = await api.createTask(
     approvalTask,
@@ -154,6 +155,7 @@ export async function startApprovalTask(args: {
   if (proposal !== undefined) {
     proposal.taskId = Number(taskId);
     proposal.conversation = host.config.conversation;
+    if (correlationId !== undefined) proposal.correlationId = correlationId;
     await host.adapter.saveProposal(proposal);
   }
   const own = link.approver === sender.subject;

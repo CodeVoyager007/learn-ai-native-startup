@@ -7,6 +7,7 @@ import type { TenantContext } from "../src/dsor/types.ts";
 import type { ExpiryRuntime } from "../src/expiry-run/runtime.ts";
 import { ADMITTED_RULES_BUNDLE } from "../src/ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../src/ksor/rules.ts";
+import { MemoryUsageStore } from "./memory-usage.ts";
 import { MemoryRunStore } from "./step19-memory-store.ts";
 
 export const SHOP = "test-shop";
@@ -63,7 +64,7 @@ export async function makeWorld(companyId: string, options: { emptyShelf?: boole
   });
   const webhookSecret = crypto.getRandomValues(new Uint8Array(32));
   const runtime: ExpiryRuntime = {
-    store, door, signer, now: () => clock.now,
+    store, usage: new MemoryUsageStore(), door, signer, now: () => clock.now,
     signedIn: async (request) => (request.headers.get("cookie") === "made-up-owner" ? { companyId, subject: OWNER } : null),
     webhookSecretFor: async (id) => (id === companyId ? webhookSecret : null),
   };

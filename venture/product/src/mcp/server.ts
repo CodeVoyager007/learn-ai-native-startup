@@ -22,6 +22,7 @@ import { listExpiringStockTool } from "../tools/list-expiring-stock.ts";
 import { asOffered, codecFor, confirmed, type AskedBy } from "./confirm.ts";
 import { INSTRUCTIONS } from "./instructions.ts";
 import { addLongWork, asTask, EXTENSIONS, knowsTasks } from "./long-work.ts";
+import { runCorrelation, usageRow } from "../usage.ts";
 import { resultOf, type SharedTool, type ToolAnswer, type ToolCall } from "../tools/shared.ts";
 
 const REPORT_URI = "expiry://report/next-30-days";
@@ -41,7 +42,7 @@ const refusal = (text: string): CallToolResult => ({ isError: true, content: [{ 
  * app, so it does not prove that a person saw the question. item is the ID of what the call made.
  */
 type Outcome = "ok" | "refused" | "asked";
-type Notes = { askedBy?: AskedBy; yesFrom?: AskedBy; item?: string };
+type Notes = { askedBy?: AskedBy; yesFrom?: AskedBy; item?: string; run?: string };
 async function logged<T>(call: ToolCall, tool: string, run: (correlationId: string) => Promise<{ outcome: Outcome; value: T; notes?: Notes }>): Promise<T> {
   const correlationId = crypto.randomUUID();
   const start = Date.now();
@@ -69,6 +70,16 @@ async function answerOf(tool: SharedTool, call: ToolCall, args: Record<string, u
   }
 }
 
+/** The AI app's own model does the thinking, so our row has no tokens. The answer never waits on a failure here. */
+async function countRequest({ core, tenant, requestId }: ToolCall, correlationId: string, itemId: string | null): Promise<void> {
+  const { companyId } = tenant;
+  try {
+    await core.usage.add(companyId, [usageRow({ usageId: `${requestId}:request`, companyId, correlationId, itemId, job: "app_request", work: "no_model", at: core.now() })]);
+  } catch (error) {
+    console.error("a request was not counted", correlationId, problemOf(error));
+  }
+}
+
 const runTool = (tool: SharedTool, person: ToolCall, given: Record<string, unknown>, ctx: ServerContext) =>
   logged<CallToolResult | InputRequiredResult>(person, tool.name, async (correlationId) => {
     const call = { ...person, requestId: correlationId };
@@ -86,7 +97,10 @@ const runTool = (tool: SharedTool, person: ToolCall, given: Record<string, unkno
       if (!answer.ok) return { outcome: "refused", value: refusal(answer.message) };
       const result = resultOf(answer);
       const item = tool.confirm === undefined ? undefined : (answer.data.itemId ?? answer.data.jobId) as string | undefined;
-      return { outcome: "ok", notes: { yesFrom, item }, value: answer.job !== undefined && knowsTasks(ctx) ? asTask(answer.job, result) : result };
+      // A run has its own ID, so the request that started it is counted under the run's.
+      const run = answer.job === undefined ? undefined : await runCorrelation(answer.job.jobId);
+      await countRequest(call, run ?? correlationId, item ?? null);
+      return { outcome: "ok", notes: { yesFrom, item, run }, value: answer.job !== undefined && knowsTasks(ctx) ? asTask(answer.job, result) : result };
     } catch (error) {
       console.error("an MCP tool failed", correlationId, problemOf(error));
       throw new Error(`Something went wrong, so this is not confirmed. Check the app before trying again. Reference: ${correlationId}`);

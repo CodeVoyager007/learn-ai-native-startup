@@ -2,6 +2,7 @@
 import { createModels } from "@earendil-works/pi-ai/models";
 import { googleProvider } from "@earendil-works/pi-ai/providers/google";
 import { z } from "zod";
+import { listCostUsd } from "../usage.ts";
 import type { Media } from "../whatsapp/graph.ts";
 import type { RecordedPhotoRead } from "./photo-reader.ts";
 
@@ -78,8 +79,16 @@ export function createGeminiPhotoReader(apiKey: string): (photo: Media) => Promi
       }),
     });
     if (!response.ok) throw new Error(`the photo reader answered ${response.status}`);
-    const answer = (await response.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }> };
+    const answer = (await response.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }>; usageMetadata?: Record<string, number | undefined> };
     const parts = answer.candidates?.[0]?.content?.parts ?? [];
-    return PhotoAnswer.parse(JSON.parse(parts.filter((p) => !p.thought).map((p) => p.text ?? "").join("")));
+    const { promptTokenCount = 0, candidatesTokenCount = 0, thoughtsTokenCount = 0, cachedContentTokenCount = 0 } = answer.usageMetadata ?? {};
+    const tokensOut = candidatesTokenCount + thoughtsTokenCount;
+    return {
+      ...PhotoAnswer.parse(JSON.parse(parts.filter((p) => !p.thought).map((p) => p.text ?? "").join(""))),
+      usage: {
+        model: GEMINI_MODEL, tokensIn: promptTokenCount, tokensOut,
+        listUsd: listCostUsd(GEMINI_MODEL, { input: promptTokenCount, output: tokensOut, cached: cachedContentTokenCount }),
+      },
+    };
   };
 }

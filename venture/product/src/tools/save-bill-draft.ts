@@ -99,6 +99,7 @@ export function createSaveBillDraftTool(
           link: data.correctionLink,
           to: job.from,
           sender: resolved.tenant,
+          correlationId: job.correlationId,
           message: (url) => `${data.message}\nCorrection link: ${url}`,
         });
         return {
@@ -128,6 +129,7 @@ export function createSaveBillDraftTool(
         link: data.link,
         to: job.from,
         sender: resolved.tenant,
+        correlationId: job.correlationId,
         message: (url) => formatDraftRead(draft, url),
       });
       return {

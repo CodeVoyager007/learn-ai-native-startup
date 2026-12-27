@@ -1,10 +1,11 @@
-/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 and 0004 applied. Made-up people; it removes them. */
+/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0005 applied. Made-up people; it removes them. */
 import { env } from "cloudflare:test";
 import { neon } from "@neondatabase/serverless";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NativeNeonAdapter } from "../../src/dsor/native-neon-adapter.ts";
 import { openAuth, type AuthHandle } from "../../src/tenant/auth.ts";
 import { resolveCaller } from "../../src/tenant/tenant.ts";
+import { NeonUsageStore, usageRow } from "../../src/usage.ts";
 import { hashLinkCode, NeonNumberStore } from "../../src/whatsapp/numbers.ts";
 
 const url = (env as unknown as { DATABASE_URL?: string }).DATABASE_URL ?? "";
@@ -12,7 +13,7 @@ const BASE = "https://door.expiry-tracking.invalid";
 const run = crypto.randomUUID().slice(0, 8);
 const COMPANY_TABLES = [
   "companies", "company_shops", "memberships", "linked_numbers", "whatsapp_link_codes", "stock", "bills", "postings", "idempotency",
-  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox",
+  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage",
 ];
 const SIGN_IN_TABLES = [
   "auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit",
@@ -76,6 +77,22 @@ describe.skipIf(url === "")("neon customer door", () => {
     ]);
     expect(await caller(ownerA)).toMatchObject({ kind: "member", tenant: { companyId: a, shopId: "main", role: "owner" } });
     expect(await caller(ownerB)).toMatchObject({ kind: "member", tenant: { companyId: b } });
+  });
+
+  it("adds each usage row once, for its own company only, and never changes or deletes one", async () => {
+    const usage = new NeonUsageStore(url);
+    const row = (companyId: string, id: string) => usageRow({
+      usageId: id, companyId, correlationId: `job-${id}`, job: "bill", work: "chat", at: 1_767_225_600_123, model: "made-up-model", tokensIn: 900, tokensOut: 40, listUsd: 0.00037,
+    });
+    const review = usageRow({ usageId: "u-2", companyId: a, correlationId: "job-u-1", job: "bill", work: "review", at: 1_767_225_700_000, outcome: "accepted", reviewMinutes: 2.5 });
+    await usage.add(a, [row(a, "u-1"), review]);
+    await usage.add(a, [row(a, "u-1"), review]);
+    await usage.add(b, [row(b, "u-1")]);
+    expect(await usage.list(a)).toEqual([row(a, "u-1"), review]);
+    expect(await usage.list(b)).toEqual([row(b, "u-1")]);
+    await expect(as("expiry_app", a, `insert into usage (company_id, usage_id, correlation_id, job, work, tokens_in, tokens_out, paid_usd, failed, at) values ('${b}', 'x', 'x', 'bill', 'chat', 0, 0, 0, false, 0)`)).rejects.toThrow(/row-level security/);
+    await expect(as("expiry_app", a, "update usage set tokens_in = 0")).rejects.toThrow(/permission denied/);
+    await expect(as("expiry_app", a, "delete from usage")).rejects.toThrow(/permission denied/);
   });
 
   it("shows the ledger's role only the company that was set, in every table", async () => {

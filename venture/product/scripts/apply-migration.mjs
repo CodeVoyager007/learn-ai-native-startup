@@ -57,6 +57,7 @@ const tables = [
   "return_drafts",
   "outbox",
   "handled_events",
+  "usage",
   "whatsapp_link_codes",
   "auth_user",
   "auth_session",
