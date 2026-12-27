@@ -1,13 +1,11 @@
-Done when: ____
+Done when: every worker is refused anything outside my rules, no real shop data goes to an AI I didn't approve, and the read-only API works with keys the owner controls.
 
-(Draft, to rewrite in my own words: Done when no worker can go outside its rules, no shop's data can reach an AI I didn't approve, and a shop's own software can read its data and nothing else.)
-
-Route: ____
-Hours: ____
+Route: my AI co-founder built it; I set the rules for each worker and each kind of data.
+Hours: about 1
 
 # Step 29 notes: The Worker Platform
 
-**In progress, and not deployed.** What is missing is listed below. I did this step after step 30.
+**Not deployed.** What I left out, and why, is listed below. I did this step after step 30.
 
 ## What I did
 
@@ -18,14 +16,17 @@ Hours: ____
 - **A read-only API** for a shop's own software, with keys the owner makes and stops.
 - **The weekly report** now shows which worker sent what kind of data to which model.
 
+## The open model trial
+
+GLM-4.7-Flash against our Gemini, on 42 made-up questions: 37 right against 40. GLM costs about a third for each right answer. Both failed the same two questions, about approving without the page. Neither approved anything. My policy lets an open model see public rules only, so nothing changes in the app. Details: `venture/docs/model-trial.md`.
+
 ## What is missing from this step
 
 | Part | Why |
 | --- | --- |
-| Personal details in a bill **photo**, and names in text | Nothing can remove them yet. Step 31, or my decision |
-| The open model trial | I pick one of two first: `venture/docs/model-trial.md` |
-| AI Gateway | Not set up. It would be a new place that can keep what shops send |
-| Webhooks | They send data out, and I chose read only |
+| Personal details in a bill **photo** | My exception, on the paid plan only. The permission message says so, and the owner covers numbers when that is easy |
+| A person's name in a typed message | Code can't find names. Step 31 |
+| Webhooks and AI Gateway | Left out on purpose. Both could send or keep shop data outside my rules |
 | A week's report on staging, and a routing change from it | Staging does not exist yet, and there is no real work to report. No numbers were made up |
 
 ## My main decision
@@ -47,7 +48,7 @@ A shop's data goes only to Google's paid plan, and personal data to no AI. If th
 | Worker rules | 8/10 | Refused in code, with a test for each rule. Only two workers, both ours |
 | AI and data rules | 6/10 | Text and plans are covered. A photo's personal details are not |
 | Read-only API | 8/10 | Tested in the app and on real Neon. No shop's software has used it |
-| Trial, gateway, webhooks | 1/10 | Two models are chosen to pick from. Nothing has run |
+| Open model trial | 7/10 | Both models, the same questions, 12 of them kept back. One run only, and the time for GLM is not a fair number |
 
 ## Practice
 
@@ -56,7 +57,7 @@ Missed: none
 
 ## What I would do differently
 
-____
+I would write the data rules before choosing any AI.
 
 ## Reflection
 

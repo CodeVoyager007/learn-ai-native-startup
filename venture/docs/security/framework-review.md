@@ -42,7 +42,7 @@ The bill protects people, not shops (section 2). For us that means:
 | 12(1) | A record of requests and notices about personal data | **Gap** | No list of "show me" or "delete me" requests |
 | 13 | Report a breach within 72 hours where possible, and keep a record | **Gap** | We only promise "as soon as we know": `docs/pilot-terms.md`. No written plan |
 | 14 | Children: check age, ask a parent | **Gap** | We don't ask for age. Shop accounts are for work, but nothing stops a person under 18 |
-| 15 | Extra care for sensitive data, such as financial information, health records or CNIC numbers | **Part** | We ask for none. A bill photo could still show some, and nothing hides it (step 31) |
+| 15 | Extra care for sensitive data, such as financial information, health records or CNIC numbers | **Part** | We ask for none. A bill photo could still show some, and it goes to Google's paid plan with the photo: the founder's exception, told to the shop (`docs/data-permission.md`) |
 | 16, 17 | Show a person their data within 30 days | **Part** | Promised in `docs/privacy-notice.md`. By hand |
 | 19, 20 | Correct it within 30 days | **Part** | Promised in the same notice. By hand |
 | 26 | Erase it within 14 days | **Part** | We promise 14. The job is built and tested, not live: `docs/deletion.md` in the product folder |

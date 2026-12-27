@@ -20,7 +20,9 @@ The founder can pause, resume or retire a worker for every shop: `scripts/worker
 | Personal data: a person's name, number, email or CNIC | No AI. It is removed first | Mobile numbers, emails and CNICs with dashes are cut from text. **See the gap below** |
 | A test shop's made-up data | Google, free or paid | Only shops named in the `TEST_SHOPS` setting. Every other shop counts as real |
 
-**The gap: a photo.** A bill photo can show a salesman's name or number. The code can't see that, and Google reads the whole photo. Names in a text are not found either. So the rule "remove it first" is **not fully kept** yet. No real photo goes to any AI today, because we are on the free plan. Before we switch to the paid plan, the founder must choose what happens to photos.
+**The exception: a bill photo** (founder, 27 December 2026). A photo can show a salesman's name or number, and nothing we have can remove it. On Google's paid plan the whole photo may be sent anyway. The shop is told this in the permission message, and covers a number when that is easy. On the free plan no real photo is sent at all.
+
+**Still a gap:** code can't find a person's name in a typed message either.
 
 ## 3. When the AI is down
 
@@ -38,7 +40,9 @@ Our instructions, that person's own chat, and the message, cut at 2,000 letters.
 - 60 calls a minute for each key, and 10 keys for each shop.
 - The description for developers is at `/api/v1/openapi.json`. It is made from the tools themselves.
 
-## Not decided
+## Left out on purpose
 
-- **Messages to a shop's software (webhooks).** The step asks for them. They send data out, and the founder chose read only, so they are not built.
-- **AI Gateway.** The step asks that every AI call goes through Cloudflare's gateway. It is not set up: it would be a new place that can keep what shops send, unless its log is off.
+The founder left out two things that step 29 asks for: both could send or keep shop data outside these rules.
+
+- **Messages to a shop's software (webhooks).** They would send data out.
+- **Cloudflare's AI Gateway.** It would be a new place that can keep what shops send.

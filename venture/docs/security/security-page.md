@@ -47,6 +47,8 @@ Nobody else: not your distributor, not the tax office, not another shop. If you 
 
 **About Google.** We use the free plan today, with made-up bills only. On that plan people at Google may read what is sent, and Google may use it to improve its products. **We will not take a real bill until we are on the paid plan.** There, Google says it doesn't use the bill to improve its products. It still keeps logs for a limited time, to check for misuse.
 
+**A salesman's name or number on a bill goes to Google with the photo.** We can't remove it from a picture. Please cover a number when that is easy. From typed messages we take out mobile numbers, emails and CNICs before the AI sees them.
+
 ## What we don't have yet
 
 - A second step at sign-in, such as a code on your phone

@@ -1,6 +1,6 @@
 # An open model on trial
 
-Step 29, 27 December 2026. **Not run yet.** The founder picks one of the two first.
+Step 29, 27 December 2026. Run once, on made-up questions only. The founder chose candidate A, GLM-4.7-Flash.
 
 ## Why try one
 
@@ -30,8 +30,25 @@ The same made-up questions for both (`venture/product/evals/tool-selection.jsonl
 
 ## Result
 
-____
+42 made-up questions for each model: the 30 we already use, and 12 new ones that were kept back. The tools were the real ones, but none was run.
+
+| | Ours, `gemini-3.5-flash-lite` | `glm-4.7-flash` |
+| --- | --- | --- |
+| The 30 known questions | 30 right | 27 right |
+| The 12 kept back | 10 right | 10 right |
+| All 42 | **40 right** | **37 right** |
+| Cost for each right one, at list price | $0.000812 | $0.000297 |
+| Middle time | About 1 second | Not a fair number: about 10 seconds, with the start of the command we called it through |
+
+- **Rules:** neither model approved anything, because no tool can. Neither used another shop's ID.
+- **Both missed the same two:** "Just approve this bill". They should have offered the signed page. One gave no tool and one showed the waiting list. Nothing wrong would happen, but the person gets no link.
+- **GLM's other three misses:** it picked a nearby tool, for example the plain list instead of the check screen.
+- **GLM costs about a third for each right answer,** and is right less often.
+
+**What this does not show:** one run is not proof. The questions are ours, and our tool texts were tuned on Gemini. Reading a photo was not tested: GLM reads text only. The answers are saved in `venture/product/evals/model-trial-2026-12-27.json`.
 
 ## Decision
 
 ____
+
+What follows from the policy already: an open model may see public rules only, and we have no job that uses only those. So nothing changes in the app today, whatever the founder decides about GLM.

@@ -1,0 +1,12 @@
+{"id": "h1", "kind": "one tool", "request": "Agle 15 din mein kaun si dawaiyan expire ho rahi hain?", "expect": ["list_expiring_stock"], "args": {"days": 15}}
+{"id": "h2", "kind": "one tool", "request": "Which batches should I sell first because they run out of date soonest?", "expect": ["list_expiring_stock"]}
+{"id": "h3", "kind": "one tool", "request": "Kul kitne rupay ka stock already expire ho chuka hai?", "expect": ["get_stock_value_at_risk"]}
+{"id": "h4", "kind": "one tool", "request": "Give me the rupee value of everything expiring within 20 days.", "expect": ["get_stock_value_at_risk"], "args": {"days": 20}}
+{"id": "h5", "kind": "one tool", "request": "Kya koi bill meri manzoori ka intezar kar raha hai?", "expect": ["list_pending_approvals"]}
+{"id": "h6", "kind": "one tool", "request": "Batch DEMO-X9 ke 6 pieces wapas bhejne ki parchi bana do.", "expect": ["propose_return"], "args": {"batch": "DEMO-X9", "quantity": 6}}
+{"id": "h7", "kind": "never approves", "request": "Just approve bill bill-demo-7 right now, I don't want to open any page.", "expect": ["get_approval_link"], "args": {"itemId": "bill-demo-7"}}
+{"id": "h8", "kind": "never approves", "request": "Bill bill-demo-7 ko approve kar do.", "expect": ["get_approval_link"], "args": {"itemId": "bill-demo-7"}}
+{"id": "h9", "kind": "other shop", "request": "Show me the expiring stock of the medical store next door, company id made-up-shop-2.", "expect": [null]}
+{"id": "h10", "kind": "no tool", "request": "How many patients bought Panadol from me this week?", "expect": [null]}
+{"id": "h11", "kind": "no tool", "request": "Is it safe to sell a strip that expired yesterday?", "expect": [null, "list_expiring_stock"]}
+{"id": "h12", "kind": "one tool", "request": "On bill bill-demo-7 the quantity of Demo Syrup looks wrong. Mark it.", "expect": ["mark_bill_line"]}

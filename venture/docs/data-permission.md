@@ -50,6 +50,8 @@ The WhatsApp channel and the ledger database are built in the coming MVP steps, 
 
 ## 5. The permission request to send
 
+**Don't send this until Google's paid plan is on.** It describes the paid plan, and it is not true before that.
+
 Send this as a WhatsApp message and wait for a written reply. If the founder changes the retention numbers in section 4, change them here too.
 
 **Roman Urdu**
@@ -65,11 +67,11 @@ Assalam-o-Alaikum. Main Ayesha, Azam Town se. Woh 4 haftay ka free expiry-tracki
 
 Yeh data is liye hai ke bill parh kar list aap ko bhejun, aap use theek karein, aur qareeb khatam hone wali dawaiyan batayein. Pehle hafte mein main yeh bhi count karti hoon ke kitni lines sahi parhi gayin.
 
-Data mere apne cloud accounts (Cloudflare aur ek database) mein rehta hai, aur tasveer ko parhne ke liye AI model (Google Gemini) ko di jaati hai. Main abhi Google ka free plan istemal karti hoon: is mein Google ke log tasveer dekh sakte hain, aur Google use apni cheezein behtar karne ke liye istemal kar sakta hai. Is ke ilawa sirf main dekh sakti hoon: na distributor, na tax office, na koi doosri dukaan. Jo main likhti hoon us mein aap ka naam ya dukaan ka naam nahi hota, aap ka ek code hota hai.
+Data mere apne cloud accounts (Cloudflare aur ek database) mein rehta hai, aur tasveer ko parhne ke liye AI model (Google Gemini) ko di jaati hai. Main Google ka paid plan istemal karti hoon: Google kehta hai ke woh is data ko apni cheezein behtar karne ke liye istemal nahi karta, lekin ghalat istemal rokne ke liye thore waqt ka record rakhta hai. Tasveer WhatsApp ke zariye aati hai. Google poori tasveer parhta hai, is liye agar bill par kisi salesman ka naam ya number ho to woh bhi us ke saath jata hai. Asaan ho to number chhupa kar bhejein. App mein sirf aap, aap ke log aur main dekh sakti hoon: na distributor, na tax office, na koi doosri dukaan. Jo main likhti hoon us mein aap ka naam ya dukaan ka naam nahi hota, aap ka ek code hota hai.
 
 Pilot ke dauran data rehta hai aur pilot khatam hone ke 30 din baad delete kar diya jayega. Aap kabhi bhi keh sakte hain, main 14 din mein delete kar doon gi. Sirf yeh record 6 mahine rehta hai ke kya manzoor hua aur kab: is mein naam, dawai ya price nahi hoti.
 
-Aap ka sales register, customer ki tafseel ya payment main nahi leti; pilot free hai. Agar bill par kisi shakhs ki zaati tafseel (jaise salesman ka number) ho to bhejne se pehle chhupa sakte hain.
+Aap ka sales register, customer ki tafseel ya payment main nahi leti; pilot free hai. 
 
 Ijazat dene ke liye yahi reply kar dein: "Haan, ijazat hai." Is se aap kisi cheez ke paband nahi hote; aap kabhi bhi rok sakte hain.
 ```
@@ -87,11 +89,11 @@ Hello. I'm Ayesha from Azam Town. For the free 4-week expiry-tracking pilot we a
 
 I use this data only to read the bill, send you the list to check, and tell you which batches are close to expiry. In the first week I also count how many lines were read right.
 
-The data is kept in my own cloud accounts (Cloudflare and a database), and the photo is sent to an AI model (Google Gemini) to read it. I use Google's free plan today: on it, people at Google may read the photo, and Google may use it to improve its products. Apart from that, only I can see it: not your distributor, not the tax office, not any other shop. In anything I write or share, your name and your shop's name are removed; you are a code.
+The data is kept in my own cloud accounts (Cloudflare and a database), and the photo is sent to an AI model (Google Gemini) to read it. I use Google's paid plan: Google says it doesn't use this data to improve its products, but it keeps logs for a limited time to check for misuse. The photo comes to me through WhatsApp. Google reads the whole photo, so if a salesman's name or number is on the bill, that goes with it. Please cover the number when that is easy. In the app, only you, your people and I can see it: not your distributor, not the tax office, not any other shop. In anything I write or share, your name and your shop's name are removed; you are a code.
 
 I keep it during the pilot and delete it 30 days after the pilot ends. You can ask me at any time and I will delete it within 14 days. Only a bare record of what was approved, and when, stays for 6 months: no names, medicines or prices.
 
-I do not take your sales register, customer details or payments; the pilot is free of charge. If a bill shows a person's personal detail (such as a salesman's phone number), you can cover it before sending.
+I do not take your sales register, customer details or payments; the pilot is free of charge.
 
 To give permission, reply: "Yes, I agree." This does not commit you to anything, and you can stop at any time.
 ```
@@ -115,6 +117,6 @@ A further pilot shop gets the same subsection and the same request, with its own
 
 ## 7. Open items for the founder
 
-- **Switch to Google's paid plan before the first real bill** (step 24, finding 11). Then change section 5 and `privacy-notice.md`, which still describe the free plan, **before the request is sent**. Section 5 should also name WhatsApp.
+- **Switch to Google's paid plan before the first real bill** (step 24, finding 11). Section 5 already describes the paid plan and names WhatsApp (27 December 2026). `privacy-notice.md` still describes the free plan: change it on the day of the switch, **before the request is sent**.
 - Check section 3 against `venture/product/docs/architecture.md` (written 24 December 2026) and update this page and the request if the storage or model provider changes.
 - Send the request to P-03 before the first real bill photo, then paste the redacted reply in section 6.

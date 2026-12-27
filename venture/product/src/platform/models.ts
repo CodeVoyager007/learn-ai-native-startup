@@ -21,6 +21,8 @@ const gemini = { provider: "google", model: GEMINI_MODEL, activities: ["chat", "
 
 /** Prices are in usage.ts, beside the sum that uses them. */
 export const MODELS: readonly ModelEntry[] = [
+  // A bill photo is shop data even if a person's name or number is printed on it: the founder's one exception,
+  // written in the permission message. Personal data in text is taken out first (context.ts).
   { ...gemini, plan: "paid", dataClasses: ["public", "made_up", "shop"] },
   // On the free plan people at Google may read what is sent, so no real shop's data goes there.
   { ...gemini, plan: "free", dataClasses: ["public", "made_up"] },
