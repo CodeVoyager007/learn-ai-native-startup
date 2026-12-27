@@ -41,8 +41,8 @@ Not graded. There are no real numbers to grade yet.
 
 ## Practice
 
-Practice: ____
-Missed: ____
+Practice: 11 of 11 (1 B, 2 C D, 3 A, 4 D, 5 B, 6 A, 7 C, 8 D, 9 C, 10 B, 11 B)
+Missed: none
 
 ## What I would do differently
 
