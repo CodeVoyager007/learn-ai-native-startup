@@ -11,6 +11,8 @@ import { startExpiryRun } from "../expiry-run/starter.ts";
 import { cloudflareWorkflowPort } from "../expiry-run/workflow-id.ts";
 import { problemOf } from "../log.ts";
 import { reviewDraftOf } from "../review/draft.ts";
+import { NotAllowed, RUN_PAUSED } from "../platform/workers.ts";
+import { hashApiKey, MAX_KEYS, newApiKey } from "../tenant/api-keys.ts";
 import type { Auth, AuthHandle } from "../tenant/auth.ts";
 import { ROLES, type Operation } from "../tenant/roles.ts";
 import { resolveCaller, type Person } from "../tenant/tenant.ts";
@@ -250,6 +252,31 @@ const ROUTES: Route[] = [
     },
   },
   {
+    method: "GET", path: /^\/api-keys$/, op: "manage_api_keys",
+    run: async ({ core, tenant }) => json({ keys: await core.apiKeys.list(tenant.companyId) }),
+  },
+  {
+    method: "POST", path: /^\/api-keys$/, op: "manage_api_keys",
+    run: async ({ request, core, tenant }) => {
+      const { name } = await bodyOf(request, z.strictObject({ name: Name }));
+      const secret = newApiKey();
+      const keyId = crypto.randomUUID();
+      if (!(await core.apiKeys.add(tenant.companyId, { keyId, keyHash: await hashApiKey(secret), name, createdBy: tenant.subject }))) {
+        throw new Refused(409, `A shop can have ${MAX_KEYS} keys. Stop one first.`);
+      }
+      // The only time the key is ever shown.
+      return json({ keyId, secret }, 201);
+    },
+  },
+  {
+    method: "POST", path: /^\/api-keys\/revoke$/, op: "manage_api_keys",
+    run: async ({ request, core, tenant }) => {
+      const { keyId } = await bodyOf(request, z.strictObject({ keyId: Id }));
+      if (!(await core.apiKeys.revoke(tenant.companyId, keyId, tenant.subject))) throw new Refused(404, "That key was not found, or is already stopped.");
+      return json({ status: "stopped" });
+    },
+  },
+  {
     method: "POST", path: /^\/settings$/, op: "change_settings",
     run: async ({ auth, request, tenant }) => {
       const { name } = await bodyOf(request, z.strictObject({ name: Name }));
@@ -284,7 +311,12 @@ const ROUTES: Route[] = [
       const { store } = await requireExpiryRuntime(env);
       const period = karachiDate(core.now()).slice(0, 7);
       // One run per company and month: asking again finds the same run.
-      await startExpiryRun({ workflow: cloudflareWorkflowPort(env.EXPIRY_RETURN), store, companyId: tenant.companyId, period, startedBy: { subject: tenant.subject, requestId: crypto.randomUUID() } });
+      try {
+        await startExpiryRun({ workflow: cloudflareWorkflowPort(env.EXPIRY_RETURN), store, workers: core.workers, companyId: tenant.companyId, period, startedBy: { subject: tenant.subject, requestId: crypto.randomUUID() } });
+      } catch (error) {
+        if (error instanceof NotAllowed) throw new Refused(409, RUN_PAUSED);
+        throw error;
+      }
       return json({ status: "started", period }, 202);
     },
   },

@@ -2,11 +2,11 @@
 import { createModels } from "@earendil-works/pi-ai/models";
 import { googleProvider } from "@earendil-works/pi-ai/providers/google";
 import { z } from "zod";
+import { GEMINI_MODEL } from "../platform/models.ts";
 import { listCostUsd } from "../usage.ts";
 import type { Media } from "../whatsapp/graph.ts";
 import type { RecordedPhotoRead } from "./photo-reader.ts";
 
-export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 export function createGeminiModels(apiKey: string) {

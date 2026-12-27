@@ -40,26 +40,19 @@ async function companyOf(auth: Auth, port: DsorPort, person: Person, how: Tenant
   });
   if (member === null) return { kind: "no_company", person };
 
-  const [company, membership] = await Promise.all([
-    port.getCompany(member.organizationId),
-    port.getMembership(member.organizationId, userId),
-  ]);
+  const found = await tenantOf(port, member.organizationId, userId, how);
+  return found === null ? { kind: "no_company", person } : { kind: "member", person, ...found };
+}
+
+/** For a shop's own software: the company and the person who made the key come from the stored key, never from the request. */
+export const resolveKeyCaller = (port: DsorPort, key: { companyId: string; createdBy: string }) =>
+  tenantOf(port, key.companyId, key.createdBy, { method: "api_key", detail: "the shop's own software" });
+
+async function tenantOf(port: DsorPort, companyId: string, userId: string, auth: TenantAuth): Promise<{ companyName: string; tenant: TenantContext } | null> {
+  const [company, membership] = await Promise.all([port.getCompany(companyId), port.getMembership(companyId, userId)]);
   const shop = company?.shops.find((s) => membership?.shopIds.includes(s.shopId));
-  if (company?.status !== "active" || membership?.status !== "active" || shop === undefined) {
-    return { kind: "no_company", person };
-  }
-  return {
-    kind: "member",
-    person,
-    companyName: company.name,
-    tenant: {
-      companyId: company.companyId,
-      shopId: shop.shopId,
-      subject: userId,
-      role: membership.role,
-      auth: how,
-    },
-  };
+  if (company?.status !== "active" || membership?.status !== "active" || shop === undefined) return null;
+  return { companyName: company.name, tenant: { companyId: company.companyId, shopId: shop.shopId, subject: userId, role: membership.role, auth } };
 }
 
 export async function signedInAs(auth: Auth, port: DsorPort, request: Request): Promise<SignedIn | null> {

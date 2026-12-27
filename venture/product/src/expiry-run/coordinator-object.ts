@@ -1,4 +1,5 @@
 /** The coordinator as a Durable Object: every change is stored before the caller hears back. */
+import { WORKERS } from "../platform/workers.ts";
 import { DurableObject } from "cloudflare:workers";
 import {
   Coordinator,
@@ -10,7 +11,7 @@ import {
 
 /** A safety cap the founder set, not a cost estimate. The budget is for one month of runs. */
 export const MONTHLY_BUDGET_PKR = "500.00";
-export const RUN_COST_PKR = "10.00";
+export const RUN_COST_PKR = WORKERS["expiry-run"].capPkr!;
 export const COORDINATOR_NAME = "expiry-return";
 
 const STATE_KEY = "coordinator";

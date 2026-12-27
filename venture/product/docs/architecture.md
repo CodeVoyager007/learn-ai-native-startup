@@ -37,7 +37,7 @@ The host app owns the chat, the model choice and the screen on face 2. We own th
 - **Memory that remembers but never decides (slice for conversation state, step 18):** per-conversation Durable Object state and Neon records. Semantic memory with pgvector is later (steps 32 and 43). Memory never authorizes, prices or decides.
 - **Screens:** the signed approval page (slice, step 20) and the bill screen in Claude and ChatGPT (step 22), one React component for both (`screens.md`); more screens later (step 38).
 - **Paid check:** pilot is free; the paid check is later (step 37).
-- **Model router:** Google Gemini through Pi AI, economy default `google/gemini-3.5-flash-lite` from step 16 (slice, step 18); Cloudflare AI Gateway routing by activity and data class is later (step 29).
+- **Model router:** Google Gemini through Pi AI, economy default `google/gemini-3.5-flash-lite` from step 16 (slice, step 18); which data may go to it is decided in `src/platform/models.ts` (step 29, `platform-policy.md`). AI Gateway is not set up.
 - **The three records:** KSoR knows, SSoR tracks, DSoR acts (section 4).
 
 ### Layer 3: trust (ours)
@@ -55,7 +55,7 @@ The host app owns the chat, the model choice and the screen on face 2. We own th
 - **Durable Objects with SQLite storage, founder's Cloudflare account (slice, step 18):** conversation state; in the slice also the bill photos kept as evidence. Moving photos to R2 is later if volume needs it.
 - **Cloudflare Workflows, Queues and Cron Triggers (later, steps 19 and 29).**
 - **One Cloudflare Worker (slice, step 18):** serves both faces.
-- **Model access:** Google Gemini API for reading photos and text (slice, step 18); AI Gateway later (step 29).
+- **Model access:** Google Gemini API for reading photos and text (slice, step 18); AI Gateway is not set up.
 - **Payments:** none in the pilot; Stripe or a regional processor later (step 37).
 - **Customer systems (later, step 45):** accounting software such as QuickBooks or Xero, or a distributor's system, reached only through a DSoR external adapter. The founder's own records always stay in Neon.
 

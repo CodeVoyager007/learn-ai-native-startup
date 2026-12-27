@@ -20,7 +20,7 @@ async function runWith(companyId: string, prepare: (w: Awaited<ReturnType<typeof
   await run.modify(async (m) => m.forceEventTimeout({ name: "wait for owner review" }));
   prepare(w);
   await startExpiryRun({
-    workflow: cloudflareWorkflowPort(testEnv.EXPIRY_RETURN), store: w.store, companyId, period: "2027-01", startedBy: { subject: STARTER, requestId: "request-1" },
+    workflow: cloudflareWorkflowPort(testEnv.EXPIRY_RETURN), store: w.store, workers: w.runtime.workers, companyId, period: "2027-01", startedBy: { subject: STARTER, requestId: "request-1" },
   });
   await run.waitForStatus("complete");
   const records = await w.store.listRecords(companyId, matterIdOf(runId, SHOP));
@@ -64,7 +64,7 @@ describe("step 23 authority at run time", () => {
     overrideExpiryRuntime(async () => w.runtime);
     await using run = await introspectWorkflowInstance(testEnv.EXPIRY_RETURN, cloudflareInstanceId(expiryRunId("cron-co", "2027-01")));
     await run.modify(async (m) => m.forceEventTimeout({ name: "wait for owner review" }));
-    await startExpiryRun({ workflow: cloudflareWorkflowPort(testEnv.EXPIRY_RETURN), store: w.store, companyId: "cron-co", period: "2027-01" });
+    await startExpiryRun({ workflow: cloudflareWorkflowPort(testEnv.EXPIRY_RETURN), store: w.store, workers: w.runtime.workers, companyId: "cron-co", period: "2027-01" });
     await run.waitForStatus("complete");
     expect(await run.getOutput()).toMatchObject({ status: "expired_unreviewed", drafts: 2 });
   });

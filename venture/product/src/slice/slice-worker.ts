@@ -7,6 +7,10 @@
  * outbox standing in for WhatsApp messages. Nothing here creates a cloud
  * resource; state lives in the Durable Object's own SQLite storage.
  */
+import { planMessage } from "../platform/context.ts";
+import { underContract } from "../platform/guard.ts";
+import { routeModel, type ModelEntry } from "../platform/models.ts";
+import { NotAllowed, requireActive, WORKERS, type Activity, type WorkerId } from "../platform/workers.ts";
 import { thingsIn, wipeAll } from "../deletion/wipe.ts";
 import { DurableObject } from "cloudflare:workers";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
@@ -22,7 +26,6 @@ import type { ApprovalLinkInfo, OpenApprovalResult, SignedIn, StoreSnapshot, Sub
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { problemOf } from "../log.ts";
-import { createConfirmBillTool } from "../tools/confirm-bill.ts";
 import { createListExpiringStockTool } from "../tools/list-expiring-stock.ts";
 import { createReadBillPhotoTool } from "../tools/read-bill-photo.ts";
 import { createProposeReturnTool } from "../tools/propose-return.ts";
@@ -67,6 +70,10 @@ import { createSliceScriptedModels } from "./scripted-model.ts";
 import { SliceJobDoc } from "./state.ts";
 
 const ALARM_HEARTBEAT_MS = 60_000;
+const WORKER = "chat-assistant" satisfies WorkerId;
+const PAUSED_REPLY = "I am paused right now, so nothing was read or saved. Please try again later. Your stock list and approvals in the app still work.";
+const READER_DOWN_REPLY = "The AI that reads bills is not answering right now, so nothing was read or saved. Please send the photo again later.";
+const NO_MODEL_REPLY = "I can't use the AI for your shop yet, so I sent nothing to it and saved nothing. The app still shows your stock list and approvals.";
 const DEFAULT_APPROVAL_TTL_MS = 24 * 60 * 60 * 1000;
 
 const CONFIG_KEY = "slice:config";
@@ -199,11 +206,10 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         name: "expiry-slice",
         sections: [section("slice", () => this.#instructions, { tag: false })],
         tools: [
-          createReadBillPhotoTool(this.#host),
-          createSaveBillDraftTool(this.#host, this.#approvalTask),
-          createConfirmBillTool(this.#host),
-          createProposeReturnTool(this.#host, this.#approvalTask),
-          createListExpiringStockTool(this.#host),
+          underContract(WORKER, createReadBillPhotoTool(this.#host)),
+          underContract(WORKER, createSaveBillDraftTool(this.#host, this.#approvalTask)),
+          underContract(WORKER, createProposeReturnTool(this.#host, this.#approvalTask)),
+          underContract(WORKER, createListExpiringStockTool(this.#host)),
         ],
         tasks: [this.#approvalTask],
       });
@@ -353,7 +359,9 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     const itemId = photoRef === undefined
       ? null
       : ((await core.port.listProposals(companyId)).find((p) => p.correlationId === correlationId)?.proposalId ?? null);
-    const same = { companyId, correlationId, job, itemId } as const;
+    const same = {
+      companyId, correlationId, job, itemId, worker: WORKER, workerVersion: WORKERS[WORKER].version, dataClass: core.testShops.has(companyId) ? "made_up" : "shop",
+    } as const;
     const rows: UsageRow[] = [];
     if (photoRef !== undefined) {
       const read = (await storage.get(`photo-read:${photoRef}`)) as RecordedPhotoRead | undefined;
@@ -721,6 +729,10 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         throw new Error("this conversation belongs to another company");
       }
 
+      // Is this worker on, and may its model see this shop's data? If not, nothing is sent and the person is told.
+      const model = await this.#modelFor(resolved.tenant.companyId, input.photoRef === undefined ? "chat" : "read_photo");
+      if (typeof model === "string") return { reply: model, refused: true };
+
       const correlationId = await correlationOf(this.#host.config.conversation, input.turn);
       await this.#harness.commit(async (tx) => {
         const job = await tx.doc(SliceJobDoc);
@@ -731,12 +743,14 @@ export class SliceWorker extends DurableObject implements SliceRpc {
 
       const root = await this.#root();
       await this.#arm({ ...this.#harness.wake(), active: true });
-      const submission = await root.submit({ type: "input", content: input.text, requestId: input.turn }, BACKGROUND_CONTEXT);
+      const submission = await root.submit({ type: "input", content: planMessage(input.text, model.maxCharsIn), requestId: input.turn }, BACKGROUND_CONTEXT);
       const settled = await submission.wait(BACKGROUND_CONTEXT);
-      const reply =
+      const said =
         settled.status === "done" && settled.type === "input"
           ? await this.#readAnswerText(settled.answer)
           : "";
+      // Our own words, because a model that got no photo may call it "not a bill".
+      const reply = (await this.#photoUnread(input.photoRef)) ? READER_DOWN_REPLY : said;
 
       const answered = this.#host.outbox.some((m) => m.turn === input.turn && m.kind === "draft_link" && m.to === input.from);
       if (!answered) {
@@ -757,6 +771,28 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       await this.#arm(this.#harness.wake());
       this.#host.turn = undefined;
       return { reply };
+  }
+
+  /** The reader never answered for this photo. There is no other model to try, by the founder's policy. */
+  async #photoUnread(photoRef: string | undefined): Promise<boolean> {
+    if (this.#core === null || photoRef === undefined) return false;
+    const { storage } = this.#ctx;
+    if ((await storage.get(`photo-read:${photoRef}`)) !== undefined) return false;
+    return (await storage.list({ prefix: `photo-failed:${photoRef}:`, limit: 1 })).size > 0;
+  }
+
+  async #modelFor(companyId: string, activity: Activity): Promise<ModelEntry | string> {
+    const core = this.#core;
+    const dataClass = core === null || core.testShops.has(companyId) ? "made_up" : "shop";
+    if (core !== null) {
+      try {
+        await requireActive(core.workers, WORKER);
+      } catch (error) {
+        if (error instanceof NotAllowed) return PAUSED_REPLY;
+        throw error;
+      }
+    }
+    return routeModel({ worker: WORKER, activity, dataClass }) ?? NO_MODEL_REPLY;
   }
 
   /** Shows waiting return drafts with fresh links. A failure here never breaks the chat. */

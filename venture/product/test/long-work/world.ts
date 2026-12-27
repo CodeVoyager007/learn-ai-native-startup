@@ -19,7 +19,7 @@ export async function longWorld() {
   store.seedCompany(w.a, [{ shopId: "main", ownerSubject: w.ownerA.userId }]);
   store.seedCompany(w.b, [{ shopId: "main", ownerSubject: w.ownerB.userId }]);
   const runtime: ExpiryRuntime = {
-    store, usage: w.usage, door: w.core.door, signer: w.core.signer, now: () => w.clock.now, signedIn: async () => null, webhookSecretFor: async () => null,
+    store, workers: w.workers, usage: w.usage, door: w.core.door, signer: w.core.signer, now: () => w.clock.now, signedIn: async () => null, webhookSecretFor: async () => null,
   };
   overrideExpiryRuntime(async () => runtime);
   const owner = (await signInMcp(w, w.ownerA)).token;

@@ -1,4 +1,5 @@
 /** Step 19: our colon run id stays in our records; Cloudflare gets an underscore id. Made-up data. */
+import { memoryWorkers } from "./memory-platform.ts";
 import { describe, expect, it } from "vitest";
 import { expiryRunId, startExpiryRun } from "../src/expiry-run/starter.ts";
 import { cloudflareInstanceId, cloudflareWorkflowPort } from "../src/expiry-run/workflow-id.ts";
@@ -59,7 +60,7 @@ describe("step 19 workflow ids", () => {
         return rows.get(runId) ?? null;
       },
     };
-    const input = { workflow: cloudflareWorkflowPort(binding), store, companyId: "test-company", period: "2027-01" };
+    const input = { workflow: cloudflareWorkflowPort(binding), store, workers: memoryWorkers(), companyId: "test-company", period: "2027-01" };
     await expect(startExpiryRun(input)).rejects.toThrow("simulated restart");
     const again = await startExpiryRun(input);
     const runId = "company:test-company:expiry-return:2027-01";

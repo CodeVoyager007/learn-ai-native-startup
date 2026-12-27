@@ -36,6 +36,7 @@ export const ROLE_TABLE = {
   read_access_log: OWNER_ONLY,
   review_access: OWNER_ONLY,
   start_expiry_run: OWNER_ONLY,
+  manage_api_keys: OWNER_ONLY,
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Operation = keyof typeof ROLE_TABLE;

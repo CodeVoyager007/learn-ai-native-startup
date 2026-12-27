@@ -3,6 +3,8 @@
  * The Workflow instance id is fixed by company and period, so Cloudflare
  * refuses a second create even when our own start record was never written.
  */
+import { requireActive, requireProcess, WORKERS, type WorkerStates } from "../platform/workers.ts";
+
 /** The person who started a run by hand, and the request it came from. The monthly schedule has none. */
 export type StartedBy = { subject: string; requestId: string };
 export type ExpiryRunParams = { runId: string; companyId: string; period: string; startedBy?: StartedBy };
@@ -41,12 +43,17 @@ export async function startExpiryRun(input: {
   companyId: string;
   period: string;
   startedBy?: StartedBy;
+  workers: WorkerStates;
 }): Promise<StartResult> {
   const { workflow, store, companyId, period, startedBy } = input;
   const runId = expiryRunId(companyId, period);
 
   const recorded = await store.findStart(runId);
   if (recorded !== null) return { runId, instanceId: recorded, status: "already_started" };
+
+  // Before anything is created: a month refused now can still start once the worker is on again.
+  requireProcess("expiry-run", "expiry-return", WORKERS["expiry-run"].capPkr!);
+  await requireActive(input.workers, "expiry-run");
 
   let instanceId: string;
   let status: StartResult["status"];

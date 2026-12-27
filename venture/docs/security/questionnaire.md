@@ -28,7 +28,8 @@
 | 22 | Is personal data hidden before the AI sees it? | **Gap** | Step 31 is not done |
 | 23 | Do you check your packages for known problems? | **Part.** By hand, on 27 December 2026: none found | `docs/security-review.md` |
 | 24 | Who can see our bills? | **Yes, all are named.** In the app: the shop's owner and staff, and on our side the founder only. Outside it: WhatsApp carries the photo, Cloudflare stores it, Google reads it, and Neon stores what was read from it | `docs/security/subprocessors.md`; `docs/privacy-notice.md` |
+| 25 | Is there an API, and what can a key do? | **Part.** Built and tested, not live. It only reads the key's own shop. The owner can stop a key at once, and only its hash is kept | `src/customer/public-api.ts`; `test/platform/public-api.test.ts` |
 
 ## The count
 
-7 yes, 10 part, 6 gaps, and 1 plain "no". Question 12 counts as a part, and question 24 as a yes.
+7 yes, 11 part, 6 gaps, and 1 plain "no". Question 12 counts as a part, and question 24 as a yes.

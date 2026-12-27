@@ -1,4 +1,5 @@
 /** The Cron start: one run per active company, each with its own fixed id. */
+import type { WorkerStates } from "../platform/workers.ts";
 import type { RunStore } from "./run-store.ts";
 import { startExpiryRun, type WorkflowStartPort } from "./starter.ts";
 
@@ -20,12 +21,13 @@ export async function startMonthlyRuns(input: {
   store: RunStore;
   workflow: WorkflowStartPort;
   scheduledTime: number;
+  workers: WorkerStates;
 }): Promise<void> {
   const period = karachiDate(input.scheduledTime).slice(0, 7);
   const failures: string[] = [];
   for (const companyId of await input.store.listActiveCompanies()) {
     try {
-      await startExpiryRun({ workflow: input.workflow, store: input.store, companyId, period });
+      await startExpiryRun({ workflow: input.workflow, store: input.store, workers: input.workers, companyId, period });
     } catch (error) {
       failures.push(`${companyId}: ${error instanceof Error ? error.message : "unknown error"}`);
     }

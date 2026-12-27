@@ -95,6 +95,10 @@ async function home(me){
     add(box("Who did what",button("Show",async()=>{const {access,records}=await api("/access-log");history.replaceChildren(
       el("h2",{textContent:"Signing in and access"}),list(access.map(a=>when(a.at)+": "+(a.who||"Done outside the app")+", "+a.action.replaceAll("_"," ")+(a.whom?", "+a.whom:"")+(a.detail?" ("+a.detail+")":""))),
       el("h2",{textContent:"Bills, stock and returns"}),list(records.map(r=>when(r.at)+": "+r.who+", "+r.op.replaceAll("_"," ")+", "+(r.outcome==="DENY"?"refused":"allowed")+(r.bill?", bill "+(r.bill.invoiceNumber||"without a number")+" from "+(r.bill.distributor||"an unnamed distributor"):""))))}),history));
+    const {keys}=await api("/api-keys"),fresh=el("p");
+    add(box("Keys for your own software",el("p",{textContent:"A key lets your software read your expiring stock. It can't change anything. Give each program its own key."}),
+      list(keys.map(k=>k.revoked?k.name+", stopped":[k.name+(k.lastUsedAt?", last used "+when(k.lastUsedAt):", not used yet")+" ",button("Stop",async()=>{await api("/api-keys/revoke",{keyId:k.keyId});start()})])),
+      form([["name","What will use it",{maxLength:100}]],"Make a key",async v=>{const made=await api("/api-keys",v);fresh.textContent="Copy this key now. It is shown only once: "+made.secret}),fresh));
     add(box("Shop name",form([["name","Name, as it is printed on your bills",{value:me.company,maxLength:100}]],"Save",async v=>{await api("/settings",v);start()})));
   }
   add(box("Lost a phone?",signOutOthers(),el("p",{textContent:"If WhatsApp was linked on it, unlink that number above too."})));

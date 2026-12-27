@@ -11,6 +11,7 @@
  * - Distributor confirmation is a SIMULATED signed webhook, deduped by event id.
  * - A coordinator per worker holds budget, locks and a stop switch.
  */
+import { memoryWorkers } from "./memory-platform.ts";
 import { describe, expect, it } from "vitest";
 
 const COMPANY = "test-company";
@@ -111,15 +112,15 @@ describe("step 19 handoff: expiry return run", () => {
     const store = fakeStartStore({ crashOnFirstRecord: true });
 
     // First attempt: Workflow is created, then the worker dies before recording it.
-    await expect(startExpiryRun({ workflow, store, companyId: COMPANY, period: PERIOD })).rejects.toThrow();
+    await expect(startExpiryRun({ workflow, store, workers: memoryWorkers(), companyId: COMPANY, period: PERIOD })).rejects.toThrow();
 
     // Retry after the restart: must find the existing run, not create a second one.
-    const second = await startExpiryRun({ workflow, store, companyId: COMPANY, period: PERIOD });
+    const second = await startExpiryRun({ workflow, store, workers: memoryWorkers(), companyId: COMPANY, period: PERIOD });
     expect(second.instanceId).toBe(RUN_ID);
     expect(second.status).toBe("already_started");
 
     // A third start (two people asked) is also harmless.
-    const third = await startExpiryRun({ workflow, store, companyId: COMPANY, period: PERIOD });
+    const third = await startExpiryRun({ workflow, store, workers: memoryWorkers(), companyId: COMPANY, period: PERIOD });
     expect(third.instanceId).toBe(RUN_ID);
 
     expect(workflow.creates).toBe(1);

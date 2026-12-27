@@ -10,9 +10,11 @@ import { NativeNeonAdapter } from "../dsor/native-neon-adapter.ts";
 import type { DsorPort } from "../dsor/port.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
+import { NeonWorkerStates, type WorkerStates } from "../platform/workers.ts";
 import { createGeminiModels, createGeminiPhotoReader } from "../slice/gemini.ts";
 import type { RecordedPhotoRead } from "../slice/photo-reader.ts";
 import { NeonAccessStore, type AccessStore } from "../tenant/access.ts";
+import { NeonApiKeyStore, type ApiKeyStore } from "../tenant/api-keys.ts";
 import { openAuth, type AuthHandle } from "../tenant/auth.ts";
 import { graphSender, type Media, type WhatsAppSender } from "../whatsapp/graph.ts";
 import { NeonUsageStore, type UsageStore } from "../usage.ts";
@@ -32,6 +34,10 @@ export type CustomerCore = {
   usage: UsageStore;
   access: AccessStore;
   deletion: DeletionLedger;
+  apiKeys: ApiKeyStore;
+  workers: WorkerStates;
+  /** Shops with made-up data only. Every other shop is treated as real. */
+  testShops: ReadonlySet<string>;
   /** Seals the questions asked in a chat. Made from the approval key, but not usable as it. */
   confirmKey: Uint8Array;
   baseUrl: string;
@@ -45,7 +51,7 @@ export type CustomerCore = {
 
 const NEEDED = ["DATABASE_URL", "BETTER_AUTH_SECRET", "EXPIRY_APPROVAL_KEY", "PUBLIC_BASE_URL", "GEMINI_API_KEY"] as const;
 const WHATSAPP = ["WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN"] as const;
-type Secrets = Partial<Record<(typeof NEEDED)[number] | (typeof WHATSAPP)[number], string>>;
+type Secrets = Partial<Record<(typeof NEEDED)[number] | (typeof WHATSAPP)[number] | "TEST_SHOPS", string>>;
 
 type Override = { core(): Promise<CustomerCore>; auth(connector: boolean): AuthHandle };
 let override: Override | null = null;
@@ -104,6 +110,9 @@ export async function customerCore(env: Cloudflare.Env): Promise<CustomerCore | 
     usage: new NeonUsageStore(secrets.DATABASE_URL),
     access: new NeonAccessStore(secrets.DATABASE_URL),
     deletion: new NeonDeletionLedger(secrets.DATABASE_URL),
+    apiKeys: new NeonApiKeyStore(secrets.DATABASE_URL),
+    workers: new NeonWorkerStates(secrets.DATABASE_URL),
+    testShops: new Set((secrets.TEST_SHOPS ?? "").split(",").map((id) => id.trim()).filter(Boolean)),
     ...createGeminiModels(secrets.GEMINI_API_KEY),
     readPhoto: createGeminiPhotoReader(secrets.GEMINI_API_KEY),
     whatsapp: whatsappSetup(secrets),

@@ -61,7 +61,7 @@ export type BillRecord = {
 };
 
 export type TenantAuth = {
-  method: "linked_number" | "approval_link" | "scheduled_run" | "session" | "oauth";
+  method: "linked_number" | "approval_link" | "scheduled_run" | "session" | "oauth" | "api_key";
   detail: string;
 };
 

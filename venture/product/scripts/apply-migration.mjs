@@ -62,6 +62,8 @@ const tables = [
   "access_log",
   "access_reviews",
   "shop_deletions",
+  "worker_states",
+  "api_keys",
   "whatsapp_link_codes",
   "auth_user",
   "auth_session",

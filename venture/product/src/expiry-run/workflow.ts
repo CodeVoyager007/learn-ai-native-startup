@@ -3,6 +3,7 @@
  * continues where it stopped. The lock is held only while drafts are prepared,
  * not during the 7-day wait.
  */
+import { WORKERS } from "../platform/workers.ts";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
 import { problemOf } from "../log.ts";
@@ -91,7 +92,7 @@ export class ExpiryReturnWorkflow extends WorkflowEntrypoint<Cloudflare.Env, Exp
       const correlationId = await runCorrelation(runId);
       console.log(JSON.stringify({ event: "job", company: companyId, job: "expiry_run", item: runId, calls: 0, correlationId }));
       try {
-        await runtime.usage.add(companyId, [usageRow({ usageId: `${correlationId}:run`, companyId, correlationId, itemId: runId, job: "expiry_run", work: "no_model", at: runtime.now() })]);
+        await runtime.usage.add(companyId, [usageRow({ usageId: `${correlationId}:run`, companyId, correlationId, itemId: runId, job: "expiry_run", work: "no_model", worker: "expiry-run", workerVersion: WORKERS["expiry-run"].version, at: runtime.now() })]);
       } catch (error) {
         console.error("a run was not counted", correlationId, problemOf(error));
       }

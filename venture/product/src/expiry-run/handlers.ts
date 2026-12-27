@@ -43,9 +43,9 @@ export async function handleScheduled(controller: ScheduledController, env: Clou
     console.log(JSON.stringify({ event: "clean_up", deleted: await access.forgetExpired() }));
     return;
   }
-  const { store } = await requireExpiryRuntime(env);
+  const { store, workers } = await requireExpiryRuntime(env);
   const workflow = cloudflareWorkflowPort(env.EXPIRY_RETURN);
-  await startMonthlyRuns({ store, workflow, scheduledTime: controller.scheduledTime });
+  await startMonthlyRuns({ store, workers, workflow, scheduledTime: controller.scheduledTime });
 }
 
 export async function handleQueue(batch: MessageBatch<OutboxEvent>, env: Cloudflare.Env): Promise<void> {

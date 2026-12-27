@@ -1,4 +1,5 @@
 /** The monthly expiry run from a chat: start it, then ask how it is going. The run itself is step 19's Workflow. */
+import { NotAllowed, RUN_PAUSED } from "../platform/workers.ts";
 import { z } from "zod";
 import { JOB_STATES, jobStatusOf, thisMonthsRun, type JobStatus } from "../expiry-run/job-status.ts";
 import { requireExpiryRuntime } from "../expiry-run/runtime.ts";
@@ -38,7 +39,13 @@ export const startExpiryRunTool = sharedTool({
     const { store } = await requireExpiryRuntime(env);
     const { companyId, subject } = tenant;
     const { period } = parseRunId(thisMonthsRun(companyId, core.now()));
-    const { runId, status } = await startExpiryRun({ workflow: cloudflareWorkflowPort(env.EXPIRY_RETURN), store, companyId, period, startedBy: { subject, requestId } });
+    const started = await startExpiryRun({ workflow: cloudflareWorkflowPort(env.EXPIRY_RETURN), store, workers: core.workers, companyId, period, startedBy: { subject, requestId } })
+      .catch((error) => {
+        if (error instanceof NotAllowed) return null;
+        throw error;
+      });
+    if (started === null) return { ok: false, message: RUN_PAUSED };
+    const { runId, status } = started;
     const job = await jobOf(call, runId);
     if (job === null) throw new Error("the run was started but its record is missing");
     const alreadyStarted = status === "already_started";

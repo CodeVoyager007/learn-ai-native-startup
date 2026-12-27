@@ -3,6 +3,7 @@ import { handleMcp } from "../mcp/server.ts";
 import { MCP_PATH } from "../tenant/auth.ts";
 import { handleWhatsApp, WHATSAPP_PATH } from "../whatsapp/webhook.ts";
 import { handleApi } from "./api.ts";
+import { handlePublicApi, isPublicApi } from "./public-api.ts";
 import { appPage } from "./pages.ts";
 import { APPROVALS_PATH, customerCore, openCustomerAuth } from "./runtime.ts";
 
@@ -37,6 +38,8 @@ export async function handleCustomer(request: Request, env: Cloudflare.Env, ctx:
   if (core === null) return null;
   if (page) return appPage(pathname === APPROVALS_PATH);
   if (pathname === WHATSAPP_PATH) return core.whatsapp === null ? null : handleWhatsApp(request, env, core.whatsapp);
+
+  if (isPublicApi(pathname)) return handlePublicApi(request, env, core);
 
   const handle = openCustomerAuth(env, connect || mcp || CONTINUES.has(pathname));
   const { auth, close } = handle;

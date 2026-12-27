@@ -32,6 +32,8 @@ export type WeeklyReport = {
   waiting: number;
   medianReviewMinutes: number | null;
   quietShops: number;
+  /** Calls to a model in the last 7 days: which worker, model, kind of work and kind of data. */
+  routes: Array<{ worker: string; model: string; work: string; dataClass: string; calls: number; failed: number; listUsd: number }>;
 };
 
 const DAY = 86_400_000;
@@ -53,6 +55,14 @@ function billsSent(rows: readonly UsageRow[]): number[] {
     if (job === "bill" && work !== "review") first.set(correlationId, Math.min(at, first.get(correlationId) ?? at));
   }
   return [...first.values()];
+}
+
+function routesOf(calls: readonly UsageRow[]): WeeklyReport["routes"] {
+  const groups = Map.groupBy(calls, (r) => JSON.stringify([r.worker ?? "before step 29", r.model ?? "unknown", r.work, r.dataClass ?? "not noted"]));
+  return [...groups].sort(([x], [y]) => x.localeCompare(y)).map(([key, rows]) => {
+    const [worker, model, work, dataClass] = JSON.parse(key) as string[];
+    return { worker, model, work, dataClass, calls: rows.length, failed: rows.filter((r) => r.failed).length, listUsd: rows.reduce((sum, r) => sum + (r.listUsd ?? 0), 0) };
+  });
 }
 
 export function weeklyReport(all: readonly ShopUsage[], now: number): WeeklyReport {
@@ -112,6 +122,7 @@ export function weeklyReport(all: readonly ShopUsage[], now: number): WeeklyRepo
     rejected: count("rejected"),
     waiting: billJobs.size - withoutDraft - reviews.length,
     medianReviewMinutes: minutes.length === 0 ? null : (minutes[(minutes.length - 1) >> 1] + minutes[minutes.length >> 1]) / 2,
+    routes: routesOf(calls.filter((r) => r.at > now - 7 * DAY)),
     quietShops: shops.filter((s) => now >= s.startedAt + 14 * DAY && !inRange(s.bills, now - 7 * DAY, now + 1)).length,
   };
 }
@@ -146,6 +157,10 @@ export function reportText(report: WeeklyReport, about: { now: number; rupeesPer
     `| Started in the week of | Shops | ${Array.from({ length: WEEKS }, (_, n) => `Week ${n + 1}`).join(" | ")} |`,
     `| --- | --- |${" --- |".repeat(WEEKS)}`,
     ...report.cohorts.map(({ week, shops, weeks }) => `| ${week} | ${shops} | ${weeks.map(say).join(" | ")} |`),
+    "", "## Which model saw what, last 7 days", "",
+    "| Worker | Model | Work | Data | Calls | Failed | Cost on the paid plan |", "| --- | --- | --- | --- | --- | --- | --- |",
+    ...report.routes.map((r) => `| ${r.worker} | ${r.model} | ${r.work} | ${r.dataClass} | ${r.calls} | ${r.failed} | ${rupees(r.listUsd)} |`),
+    "", "Switches to another model: none. By our policy we wait and tell the shop.",
     "", `Rs ${about.rupeesPerDollar} for a dollar. Reminders, money received and introductions are not in these rows: the founder writes them down.`, "",
   ].join("\n");
 }

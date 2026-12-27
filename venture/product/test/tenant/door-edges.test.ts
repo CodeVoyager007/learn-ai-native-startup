@@ -68,7 +68,7 @@ describe("step 20 edges", () => {
     const viewer = await w.join(w.ownerA, "viewer-a", "viewer");
     const store = new MemoryRunStore();
     overrideExpiryRuntime(async () => ({
-      store, usage: w.usage, door: w.core.door, signer: w.core.signer, now: () => w.clock.now, webhookSecretFor: async () => null, signedIn: async () => null,
+      store, workers: w.workers, usage: w.usage, door: w.core.door, signer: w.core.signer, now: () => w.clock.now, webhookSecretFor: async () => null, signedIn: async () => null,
     }));
     const ask = (cookie: string, path = "/api/v1/return-drafts") => w.call(path, { cookie, body: {} });
     expect((await ask(viewer.cookie)).status).toBe(403);

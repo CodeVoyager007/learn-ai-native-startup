@@ -1,9 +1,11 @@
-/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0007 applied. Made-up people; it removes them. */
+/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0009 applied. Made-up people; it removes them. */
 import { env } from "cloudflare:test";
 import { neon } from "@neondatabase/serverless";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NativeNeonAdapter } from "../../src/dsor/native-neon-adapter.ts";
 import { NeonFeedbackStore } from "../../src/feedback.ts";
+import { CALLS_A_MINUTE, hashApiKey, MAX_KEYS, NeonApiKeyStore, newApiKey } from "../../src/tenant/api-keys.ts";
+import { NeonWorkerStates } from "../../src/platform/workers.ts";
 import { NeonAccessStore } from "../../src/tenant/access.ts";
 import { openAuth, type AuthHandle } from "../../src/tenant/auth.ts";
 import { resolveCaller } from "../../src/tenant/tenant.ts";
@@ -15,7 +17,7 @@ const BASE = "https://door.expiry-tracking.invalid";
 const run = crypto.randomUUID().slice(0, 8);
 const COMPANY_TABLES = [
   "companies", "company_shops", "memberships", "linked_numbers", "whatsapp_link_codes", "stock", "bills", "postings", "idempotency",
-  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage", "feedback", "access_log", "access_reviews",
+  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage", "feedback", "access_log", "access_reviews", "api_keys",
 ];
 const SIGN_IN_TABLES = [
   "auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit",
@@ -261,6 +263,59 @@ describe.skipIf(url === "")("neon customer door", () => {
     const db = (await handle.auth.$context).adapter;
     const found = await db.findMany<{ id: string; name: string }>({ model: "user", where: [{ field: "id", operator: "in", value: [viewer.id, "made-up-nobody"] }] });
     expect(found.map(({ id, name }) => [id, name])).toEqual([[viewer.id, "neon-viewer-a"]]);
+  });
+
+  it("keeps a software key inside its shop, counts it exactly, and stops it at once", async () => {
+    const keys = new NeonApiKeyStore(url);
+    const now = Date.now();
+    const make = async (companyId: string, by: string) => {
+      const secret = newApiKey(), keyId = crypto.randomUUID();
+      const added = await keys.add(companyId, { keyId, keyHash: await hashApiKey(secret), name: "Made-up till", createdBy: by });
+      return { added, keyId, hash: await hashApiKey(secret), secret };
+    };
+    const mine = await make(a, ownerA.id);
+    expect(await keys.use(mine.hash, now)).toEqual({ ok: true, companyId: a, createdBy: ownerA.id, scopes: ["stock.read"] });
+    expect(await keys.use(await hashApiKey(newApiKey()), now)).toEqual({ ok: false, reason: "unknown" });
+    expect((await keys.list(b)).length).toBe(0);
+    expect(await keys.revoke(b, mine.keyId, ownerB.id)).toBe(false);
+    // Calls at the same moment are each counted once.
+    const later = now + 120_000;
+    const together = await Promise.all(Array.from({ length: CALLS_A_MINUTE + 5 }, () => keys.use(mine.hash, later)));
+    expect(together.filter((r) => r.ok)).toHaveLength(CALLS_A_MINUTE);
+    // The app's role can't lengthen a key's rights, move it or bring it back under another hash.
+    for (const change of ["scopes = '{}'", `company_id = '${b}'`, "key_hash = 'x'", "created_by = 'x'"]) {
+      await expect(as("expiry_app", a, `update api_keys set ${change}`)).rejects.toThrow(/permission denied/);
+    }
+    await expect(sql.query("update api_keys set scopes = array['stock.write'] where key_id = $1", [mine.keyId])).rejects.toThrow(/check/);
+    expect(await keys.revoke(a, mine.keyId, ownerA.id)).toBe(true);
+    expect(await keys.use(mine.hash, later + 120_000)).toEqual({ ok: false, reason: "unknown" });
+    expect(await keys.revoke(a, mine.keyId, ownerA.id)).toBe(false);
+
+    const rows = JSON.stringify(await sql.query("select * from api_keys where company_id = $1", [a]));
+    expect(rows).not.toContain(mine.secret);
+    const { access: log } = await new NeonAccessStore(url).log(a, 10);
+    expect(log.slice(0, 2).map(({ actor, action, detail }) => [actor, action, detail])).toEqual([
+      [ownerA.id, "software_key_stopped", "Made-up till"], [ownerA.id, "software_key_made", "Made-up till"],
+    ]);
+    for (let n = 0; n < MAX_KEYS; n += 1) expect((await make(a, ownerA.id)).added).toBe(true);
+    expect((await make(a, ownerA.id)).added).toBe(false);
+  }, 60_000);
+
+  it("lets the app read which workers are on, and never switch one", async () => {
+    const states = new NeonWorkerStates(url);
+    expect([await states.status("chat-assistant"), await states.status("expiry-run")]).toEqual(["active", "active"]);
+    expect(await states.status("not-a-worker" as never)).toBeNull();
+    for (const query of ["update worker_states set status = 'suspended'", "delete from worker_states", "insert into worker_states values ('x', 'active', 'x')"]) {
+      await expect(as("expiry_app", a, query)).rejects.toThrow(/permission denied/);
+    }
+  });
+
+  it("keeps which worker did a job, and what kind of data the model saw", async () => {
+    const usage = new NeonUsageStore(url);
+    const row = usageRow({ usageId: `worker-${run}`, companyId: a, correlationId: `worker-${run}`, job: "question", work: "chat", model: "made-up", listUsd: 0, worker: "chat-assistant", workerVersion: 1, dataClass: "made_up", at: 1 });
+    await usage.add(a, [row]);
+    expect((await usage.list(a)).find((r) => r.usageId === row.usageId)).toEqual(row);
+    await expect(usage.add(a, [{ ...row, usageId: `personal-${run}`, dataClass: "personal" }])).rejects.toThrow(/check/);
   });
 
   it("lets nobody write, change or delete the access log", async () => {

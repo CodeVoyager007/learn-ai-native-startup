@@ -1,4 +1,5 @@
 /** Made-up shop, stock and bill for the expiry return run tests. */
+import { memoryWorkers } from "./memory-platform.ts";
 import { env } from "cloudflare:test";
 import { createApprovalSigner } from "../src/approvals/link.ts";
 import { Door } from "../src/dsor/door.ts";
@@ -64,7 +65,7 @@ export async function makeWorld(companyId: string, options: { emptyShelf?: boole
   });
   const webhookSecret = crypto.getRandomValues(new Uint8Array(32));
   const runtime: ExpiryRuntime = {
-    store, usage: new MemoryUsageStore(), door, signer, now: () => clock.now,
+    store, workers: memoryWorkers(), usage: new MemoryUsageStore(), door, signer, now: () => clock.now,
     signedIn: async (request) => (request.headers.get("cookie") === "made-up-owner" ? { companyId, subject: OWNER } : null),
     webhookSecretFor: async (id) => (id === companyId ? webhookSecret : null),
   };

@@ -20,6 +20,8 @@ Every table below has row-level security, switched on and forced. Tested on real
 | `access_log`, `access_reviews` | Sign-ins, changes of access, monthly checks | `company_id` | With the shop. Never line by line |
 | `shop_deletions` | After a shop is deleted: what was approved and when, and counts of what was deleted. No names | The deleted shop's random ID. The app can't read it at all | After 6 months, daily job (not live) |
 | `refusals` | A refused action, from callers who may have no shop | **None for an unknown caller** | See "No shop key" |
+| `api_keys` | Keys for a shop's own software: a hash, a name, who made it and when it was used | `company_id` | With the shop |
+| `worker_states` | Which of our own workers are on, and why. No customer data | None needed | Never |
 | `auth_organization`, `auth_member`, `auth_invitation` | The shop and its people, for the sign-in. An invitation holds an email | `organizationId` | With the shop |
 | `auth_user`, `auth_account`, `auth_session` | A person: name, email, hashed password, network address | **The person, not a shop** | Sessions daily (not live). The person: with their shop (not live) |
 | `auth_oauth_client`, `auth_oauth_consent`, `auth_oauth_access_token`, `auth_oauth_refresh_token`, `auth_oauth_client_assertion`, `auth_oauth_client_resource`, `auth_oauth_resource` | AI apps that a person connected, and their tokens | **The person or the AI app** | Expired tokens daily (not live) |

@@ -29,6 +29,10 @@ export type UsageRow = {
   outcome: Outcome | null;
   /** From opening the page to deciding, at most an hour. A rough measure. */
   reviewMinutes: number | null;
+  /** Which of our workers did it, and what kind of data went to a model. Null for a person's own AI app or software. */
+  worker: string | null;
+  workerVersion: number | null;
+  dataClass: string | null;
   at: number;
 };
 /** What one call to a model used. */
@@ -63,7 +67,7 @@ export const runCorrelation = (runId: string) => correlationOf("expiry_run", run
 type Given = Pick<UsageRow, "usageId" | "companyId" | "correlationId" | "job" | "work" | "at"> & Partial<UsageRow>;
 export function usageRow(given: Given): UsageRow {
   const row = {
-    itemId: null, model: null, tokensIn: 0, tokensOut: 0, listUsd: given.model ? null : 0, failed: false, outcome: null, reviewMinutes: null, ...given,
+    itemId: null, model: null, tokensIn: 0, tokensOut: 0, listUsd: given.model ? null : 0, failed: false, outcome: null, reviewMinutes: null, worker: null, workerVersion: null, dataClass: null, ...given,
   };
   return { ...row, paidUsd: PAID_PLAN ? (row.listUsd ?? 0) : 0 };
 }
@@ -80,7 +84,7 @@ export function assertOwnRows(companyId: string, rows: readonly UsageRow[]): voi
 
 const COLUMNS = `usage_id text, company_id text, correlation_id text, job text, item_id text, work text, model text,
   tokens_in integer, tokens_out integer, list_usd double precision, paid_usd double precision, failed boolean,
-  outcome text, review_minutes double precision, at double precision`;
+  outcome text, review_minutes double precision, worker text, worker_version integer, data_class text, at double precision`;
 const NAMES = COLUMNS.split(",").map((column) => column.trim().split(/\s+/)[0]);
 const snake = (key: string) => key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
 const camel = (key: string) => key.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
