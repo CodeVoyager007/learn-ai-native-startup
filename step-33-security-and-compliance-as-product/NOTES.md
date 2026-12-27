@@ -74,8 +74,8 @@ My AI played a shop owner with two branches. It asked three questions.
 
 ## Practice
 
-Practice: ____
-Missed: ____
+Practice: 10 of 11 (1 B, 2 A C, 3 D, 4 B, 5 C, 6 A, 7 D, 8 C, 9 D, 10 C, 11 A)
+Missed: 10 (Domain 5, 5.2, re-read Key concepts)
 
 ## What I would do differently
 
@@ -86,9 +86,3 @@ I would write the security page before building, so the gaps show up early.
 - What I learned: saying "no" or "gap" honestly is better than a fake "yes", because buyers check.
 - What was hard, and how I got past it: picking a framework when no shop has asked for one yet.
 - What I will learn next on my own: how two-step sign-in can work for shop owners who only use WhatsApp.
-
-(Draft, to rewrite in my own words, after the role-play:
-
-- What I learned: a buyer's simple question can find a bug that all our tests missed.
-- What was hard, and how I got past it: I promised things from memory. Checking each promise against the code and the plan's limits showed which ones were not true yet.
-- What I will learn next on my own: how to bring a database back from a copy, and how to keep that copy safe.)
