@@ -10,13 +10,15 @@ Expiry tracking for small medical stores: the owner sends a distributor bill pho
 
 The only pilot shop so far is **P-03**. A non-binding letter of intent was signed on 23 December 2026 for a free 4-week pilot from about 4 January 2027, agreeing to send distributor bill photos and feedback (`../evidence/letter-of-intent.md`). That letter covers sending the bill photos; the request below adds the written permission for how the data is stored, who sees it and how long it is kept.
 
+**No real bill goes in until the founder decides on the Google plan** (founder, 27 December 2026). On the free Gemini plan we use today, Google's terms say people at Google may read what we send, that it may be used to improve Google's products, and that confidential or personal data should not be sent (https://ai.google.dev/gemini-api/terms, read on 27 December 2026).
+
 As of 24 December 2026 no real bill photo has been processed: the step 16 worker runs on made-up fixture data only. Do not process the first real photo until the shop's written reply is in hand and a redacted copy is pasted in section 6.
 
 ## 2. What the slice touches
 
 | Data | Why we need it | Where it is stored | Who can see it | How long we keep it (confirmed 24 December 2026) |
 | --- | --- | --- | --- | --- |
-| **Distributor bill photos** sent on WhatsApp. A bill typically shows the shop's name, address or phone, the distributor's name, invoice number and date, medicine names, batch numbers, expiry dates, quantities, prices, and possibly a salesman's name. | To read the batches, expiry dates and quantities into the list the owner checks; to re-read a line the owner corrects; as evidence of what the owner sent. | The WhatsApp chat; the copy our worker receives in the founder's Cloudflare account (Durable Object storage and our own storage); the photo is sent to the AI model provider (Google Gemini) to be read. | The founder only. Google's Gemini API processes the photo to return the read lines, and WhatsApp (Meta) carries the message. Not the distributor, not the tax office, not other shops, not the founder's AI coding chats. | During the free pilot, deleted within 30 days after the pilot ends. Deleted within 7 days whenever the owner asks. |
+| **Distributor bill photos** sent on WhatsApp. A bill typically shows the shop's name, address or phone, the distributor's name, invoice number and date, medicine names, batch numbers, expiry dates, quantities, prices, and possibly a salesman's name. | To read the batches, expiry dates and quantities into the list the owner checks; to re-read a line the owner corrects; as evidence of what the owner sent. | The WhatsApp chat; the copy our worker receives in the founder's Cloudflare account (Durable Object storage and our own storage); the photo is sent to the AI model provider (Google Gemini) to be read. | The founder. On Google's free plan, people at Google may also read the photo (27 December 2026). Google's Gemini API processes the photo to return the read lines, and WhatsApp (Meta) carries the message. Not the distributor, not the tax office, not other shops, not the founder's AI coding chats. | During the free pilot, deleted within 30 days after the pilot ends. Deleted within 7 days whenever the owner asks. |
 | **Read lines (AI draft)**: medicine, batch, expiry, quantity, and price if read; which lines the AI is unsure about; the worker's message back. | To show the owner the list to confirm or correct; to count how many lines were read right in week 1. | The worker and our own database (Neon on the founder's account, row-level security); the model provider processes the text in the prompt. | The founder only. | Same as the bill photos. |
 | **Owner's replies on WhatsApp**: confirmations, corrected lines, captions, and the shop's WhatsApp number. | The correction is what enters the ledger; the replies are the record of what the owner approved. | The WhatsApp chat; the worker and our database; anonymized counts in the founder's private pilot notes. | The founder only. | Same as the bill photos; the WhatsApp number only while the shop is in the pilot. |
 | **The shop's expiry ledger**: confirmed lines per batch (medicine, batch, expiry, quantity, price if read, source bill date, confirm/correct state, near-expiry flag). | This is the product's record: which batches expire soon and what they are worth. A later bill updates it. | Our own database (Neon, row-level security), under the shop code only. The mapping from code to real shop is in the founder's private folder. | The founder only. | During the free pilot, deleted within 30 days after the pilot ends unless a paid plan is agreed in writing first. Deleted within 7 days whenever the owner asks. |
@@ -62,7 +64,7 @@ Assalam-o-Alaikum. Main Ayesha, Azam Town se. Woh 4 haftay ka free expiry-tracki
 
 Yeh data is liye hai ke bill parh kar list aap ko bhejun, aap use theek karein, aur qareeb khatam hone wali dawaiyan batayein. Pehle hafte mein main yeh bhi count karti hoon ke kitni lines sahi parhi gayin.
 
-Data mere apne cloud accounts (Cloudflare aur ek database) mein rehta hai, aur tasveer ko parhne ke liye AI model (Google Gemini) ko di jaati hai. Sirf main dekh sakti hoon: na distributor, na tax office, na koi doosri dukaan. Jo main likhti hoon us mein aap ka naam ya dukaan ka naam nahi hota, aap ka ek code hota hai.
+Data mere apne cloud accounts (Cloudflare aur ek database) mein rehta hai, aur tasveer ko parhne ke liye AI model (Google Gemini) ko di jaati hai. Main abhi Google ka free plan istemal karti hoon: is mein Google ke log tasveer dekh sakte hain, aur Google use apni cheezein behtar karne ke liye istemal kar sakta hai. Is ke ilawa sirf main dekh sakti hoon: na distributor, na tax office, na koi doosri dukaan. Jo main likhti hoon us mein aap ka naam ya dukaan ka naam nahi hota, aap ka ek code hota hai.
 
 Pilot ke dauran data rehta hai aur pilot khatam hone ke 30 din baad delete kar diya jayega. Aap kabhi bhi keh sakte hain, main 7 din mein delete kar doon gi.
 
@@ -83,7 +85,7 @@ Hello. I'm Ayesha from Azam Town. For the free 4-week expiry-tracking pilot we a
 
 I use this data only to read the bill, send you the list to check, and tell you which batches are close to expiry. In the first week I also count how many lines were read right.
 
-The data is kept in my own cloud accounts (Cloudflare and a database), and the photo is sent to an AI model (Google Gemini) to read it. Only I can see it: not your distributor, not the tax office, not any other shop. In anything I write or share, your name and your shop's name are removed; you are a code.
+The data is kept in my own cloud accounts (Cloudflare and a database), and the photo is sent to an AI model (Google Gemini) to read it. I use Google's free plan today: on it, people at Google may read the photo, and Google may use it to improve its products. Apart from that, only I can see it: not your distributor, not the tax office, not any other shop. In anything I write or share, your name and your shop's name are removed; you are a code.
 
 I keep it during the pilot and delete it 30 days after the pilot ends. You can ask me at any time and I will delete it within 7 days.
 
@@ -111,5 +113,6 @@ A further pilot shop gets the same subsection and the same request, with its own
 
 ## 7. Open items for the founder
 
+- **Decide on the Google plan before the first real bill** (step 24, finding 11). If the plan changes, change section 5 and `privacy-notice.md` too.
 - Check section 3 against `venture/product/docs/architecture.md` (written 24 December 2026) and update this page and the request if the storage or model provider changes.
 - Send the request to P-03 before the first real bill photo, then paste the redacted reply in section 6.

@@ -12,13 +12,14 @@ import { Refused } from "../customer/conversations.ts";
 import type { CustomerCore } from "../customer/runtime.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules, RULE1_DOCUMENT } from "../ksor/rules.ts";
+import { problemOf } from "../log.ts";
 import { BILL_REVIEW_URI } from "../review/bill-review.ts";
 import { BILL_REVIEW_HTML } from "../screens/screens.generated.ts";
 import { mcpResource, type Auth } from "../tenant/auth.ts";
 import { resolveTokenCaller } from "../tenant/tenant.ts";
 import { MCP_TOOLS } from "../tools/index.ts";
 import { listExpiringStockTool } from "../tools/list-expiring-stock.ts";
-import { asOffered, codecFor, confirmed } from "./confirm.ts";
+import { asOffered, codecFor, confirmed, type AskedBy } from "./confirm.ts";
 import { INSTRUCTIONS } from "./instructions.ts";
 import { addLongWork, asTask, EXTENSIONS, knowsTasks } from "./long-work.ts";
 import { resultOf, type SharedTool, type ToolAnswer, type ToolCall } from "../tools/shared.ts";
@@ -34,18 +35,25 @@ const PROMPT =
 
 const refusal = (text: string): CallToolResult => ({ isError: true, content: [{ type: "text", text }] });
 
-/** One line per call: who by company, what and how it ended. Never a record, a name or a token. */
+/**
+ * One line per call: who by company, what and how it ended. Never a record, a name or a token.
+ * askedBy and yesFrom say how a question was put and answered. A "code" came back through the AI
+ * app, so it does not prove that a person saw the question. item is the ID of what the call made.
+ */
 type Outcome = "ok" | "refused" | "asked";
-async function logged<T>(call: ToolCall, tool: string, run: (correlationId: string) => Promise<{ outcome: Outcome; value: T }>): Promise<T> {
+type Notes = { askedBy?: AskedBy; yesFrom?: AskedBy; item?: string };
+async function logged<T>(call: ToolCall, tool: string, run: (correlationId: string) => Promise<{ outcome: Outcome; value: T; notes?: Notes }>): Promise<T> {
   const correlationId = crypto.randomUUID();
   const start = Date.now();
   let outcome: Outcome | "error" = "error";
+  let notes: Notes = {};
   try {
     const done = await run(correlationId);
     outcome = done.outcome;
+    notes = done.notes ?? {};
     return done.value;
   } finally {
-    console.log(JSON.stringify({ event: "mcp_call", company: call.tenant.companyId, tool, outcome, correlationId, ms: Date.now() - start }));
+    console.log(JSON.stringify({ event: "mcp_call", company: call.tenant.companyId, tool, outcome, ...notes, correlationId, ms: Date.now() - start }));
   }
 }
 
@@ -66,19 +74,21 @@ const runTool = (tool: SharedTool, person: ToolCall, given: Record<string, unkno
     const call = { ...person, requestId: correlationId };
     try {
       let args = given;
+      let yesFrom: AskedBy | undefined;
       if (tool.confirm !== undefined) {
         // Someone who may not do it is refused before they are asked anything.
         if (!(await call.core.door.may(call.tenant, tool.op))) return { outcome: "refused", value: refusal(NOT_ALLOWED) };
         const asked = await confirmed(tool, call, given, ctx);
-        if (!asked.proceed) return asked;
-        args = asked.args;
+        if (!asked.proceed) return { ...asked, notes: { askedBy: asked.askedBy } };
+        ({ args, yesFrom } = asked);
       }
       const answer = await answerOf(tool, call, args);
       if (!answer.ok) return { outcome: "refused", value: refusal(answer.message) };
       const result = resultOf(answer);
-      return { outcome: "ok", value: answer.job !== undefined && knowsTasks(ctx) ? asTask(answer.job, result) : result };
+      const item = tool.confirm === undefined ? undefined : (answer.data.itemId ?? answer.data.jobId) as string | undefined;
+      return { outcome: "ok", notes: { yesFrom, item }, value: answer.job !== undefined && knowsTasks(ctx) ? asTask(answer.job, result) : result };
     } catch (error) {
-      console.error("an MCP tool failed", correlationId, error instanceof Error ? error.name : "unknown error");
+      console.error("an MCP tool failed", correlationId, problemOf(error));
       throw new Error(`Something went wrong, so this is not confirmed. Check the app before trying again. Reference: ${correlationId}`);
     }
   });
@@ -164,7 +174,7 @@ export async function handleMcp(request: Request, env: Cloudflare.Env, core: Cus
   try {
     return await serve(request);
   } catch (error) {
-    console.error("an MCP request failed", error instanceof Error ? error.name : "unknown error");
+    console.error("an MCP request failed", problemOf(error));
     return problem(500, "Something went wrong. Nothing was confirmed.");
   }
 }

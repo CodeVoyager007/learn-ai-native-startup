@@ -119,7 +119,7 @@ export function createSaveBillDraftTool(
         };
       }
 
-      const draft = normalizeBillRead(read);
+      const draft = normalizeBillRead(read, host.config.asOf);
       const linkUrl = await startApprovalTask({
         host,
         approvalTask,

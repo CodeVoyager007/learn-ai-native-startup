@@ -9,7 +9,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const line = (n: number, over = {}) => ({ medicine: `Medicine ${n} (made-up)`, batch: `B-${n}`, expiry: "2027-02-10", quantity: n, unitPricePkr: "10.00", ...over });
+const line = (n: number, over = {}) => ({ medicine: `Medicine ${n} (made-up)`, batch: `B-${n}`, expiry: "2027-02-10", expiryRaw: "10/02/2027", quantity: n, unitPricePkr: "10.00", ...over });
 /** Line 2 is marked doubtful by the reader and line 4 has a value it could not read. */
 const LINES = [line(1), line(2, { uncertain: true, uncertainFields: ["expiry"] }), line(3), line(4, { quantity: null })];
 

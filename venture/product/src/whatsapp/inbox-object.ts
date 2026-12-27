@@ -7,6 +7,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { requireCustomerCore, type CustomerCore } from "../customer/runtime.ts";
 import type { LinkedIdentity } from "../dsor/types.ts";
+import { problemOf } from "../log.ts";
 import type { SliceRpc } from "../slice/protocol.ts";
 import { conversationName } from "./conversation-name.ts";
 import type { Media } from "./graph.ts";
@@ -58,7 +59,7 @@ export class WhatsAppInbox extends DurableObject<Cloudflare.Env> {
         await this.#handle(core, key, queued);
         await storage.delete(key);
       } catch (error) {
-        console.error("a WhatsApp message will be tried again", error instanceof Error ? error.message : "unknown error");
+        console.error("a WhatsApp message will be tried again", problemOf(error));
         await storage.setAlarm(Date.now() + RETRY_MS);
         return;
       }
@@ -74,7 +75,7 @@ export class WhatsAppInbox extends DurableObject<Cloudflare.Env> {
     try {
       await core.whatsapp?.sender.sendText(queued.message.from, text);
     } catch (error) {
-      console.error("a WhatsApp reply was not confirmed as sent", error instanceof Error ? error.message : "unknown error");
+      console.error("a WhatsApp reply was not confirmed as sent", problemOf(error));
     }
   }
 

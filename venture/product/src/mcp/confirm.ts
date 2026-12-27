@@ -12,8 +12,10 @@ import { resultOf, type SharedTool, type ToolCall } from "../tools/shared.ts";
 const TTL_SECONDS = 10 * 60;
 const KEY = "confirm";
 
-type Seal = { via: "form" | "code"; what: string };
-export type Confirmation = { proceed: true } | { proceed: false; outcome: "asked" | "refused"; value: CallToolResult | InputRequiredResult };
+/** How the question was put. A form is shown by the app itself. A code only comes back from the AI app. */
+export type AskedBy = "form" | "code";
+type Seal = { via: AskedBy; what: string };
+export type Confirmation = { proceed: true; yesFrom?: AskedBy } | { proceed: false; outcome: "asked" | "refused"; askedBy?: AskedBy; value: CallToolResult | InputRequiredResult };
 
 /** A sealed state says who asked, in a form nobody else can use or change. */
 export const codecFor = ({ core, tenant }: ToolCall) =>
@@ -71,12 +73,12 @@ async function decide(tool: SharedTool, call: ToolCall, args: Record<string, unk
       if (seal.via !== "form" || seal.what !== what) return no("That answer was for a different request. Nothing was done. Ask again.");
       const answer = inputResponse(ctx.mcpReq.inputResponses, KEY);
       if (answer.kind === "elicit") {
-        if (answer.action === "accept") return { proceed: true };
-        return { proceed: false, outcome: "asked", value: plain(answer.action === "decline" ? "The person said no. Nothing was done." : "The person did not answer. Nothing was done.", false) };
+        if (answer.action === "accept") return { proceed: true, yesFrom: "form" };
+        return { proceed: false, outcome: "asked", askedBy: "form", value: plain(answer.action === "decline" ? "The person said no. Nothing was done." : "The person did not answer. Nothing was done.", false) };
       }
     }
     return {
-      proceed: false, outcome: "asked",
+      proceed: false, outcome: "asked", askedBy: "form",
       value: inputRequired({
         inputRequests: { [KEY]: inputRequired.elicit({ message: question, requestedSchema: { type: "object", properties: {} } }) },
         requestState: await codec.mint({ via: "form", what }, ctx),
@@ -86,7 +88,7 @@ async function decide(tool: SharedTool, call: ToolCall, args: Record<string, unk
 
   if (code === undefined) {
     return {
-      proceed: false, outcome: "asked",
+      proceed: false, outcome: "asked", askedBy: "code",
       value: resultOf({
         ok: true,
         summary: "Nothing has been done yet. Show the person the question in needsConfirmation word for word. Only if they say yes, call this tool again with the same values and the confirmationCode. It works for 10 minutes.",
@@ -100,5 +102,5 @@ async function decide(tool: SharedTool, call: ToolCall, args: Record<string, unk
   } catch {
     return no("This confirmation code is not valid for this request, or it is older than 10 minutes. Nothing was done. Call again without a code to ask the person again.");
   }
-  return seal.via === "code" && seal.what === what ? { proceed: true } : no("This confirmation code was for a different request. Nothing was done. Call again without a code to ask the person again.");
+  return seal.via === "code" && seal.what === what ? { proceed: true, yesFrom: "code" } : no("This confirmation code was for a different request. Nothing was done. Call again without a code to ask the person again.");
 }

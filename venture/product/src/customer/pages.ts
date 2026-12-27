@@ -63,6 +63,7 @@ function noCompany(){
     ?box("You are invited to a shop",button("Join the shop",async()=>{await api("/invitations/accept",{invitationId:invite});history.replaceState(null,"","/app");query.delete("invite");start()}))
     :box("Set up your shop",form([["name","Shop name, as it is printed on your bills",{maxLength:100}]],"Create shop",async v=>{await api("/company",v);start()})),signOut());
 }
+const signOutOthers=()=>button("Sign out my other devices",async()=>{await call("/api/auth/revoke-other-sessions",{});say("Your other devices are signed out.")});
 const signOut=()=>button("Sign out",async()=>{await call("/api/auth/sign-out",{});location.assign("/app")});
 
 async function home(me){
@@ -89,6 +90,7 @@ async function home(me){
       form([["email","Invite by email",{type:"email"}],["role","Role",null,roles]],"Make invitation link",async v=>{link.textContent="Send them this link: "+(await api("/invitations",v)).url}),link));
     add(box("Shop name",form([["name","Name, as it is printed on your bills",{value:me.company,maxLength:100}]],"Save",async v=>{await api("/settings",v);start()})));
   }
+  add(box("Lost a phone?",signOutOthers(),el("p",{textContent:"If WhatsApp was linked on it, unlink that number above too."})));
   add(signOut());
 }
 

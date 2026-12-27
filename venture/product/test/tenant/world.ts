@@ -192,7 +192,7 @@ export async function twoCompanies() {
 
 export const billRead = (over: Partial<RecordedPhotoRead> = {}): RecordedPhotoRead => ({
   is_bill: true, distributor: "Demo Distributor (made-up)", invoiceNumber: "INV-20", billDate: "2026-12-25",
-  lines: [{ medicine: "ORS Sachet (made-up)", batch: "NEW-1", expiry: "2027-01-20", quantity: 6, unitPricePkr: "45.00" }],
+  lines: [{ medicine: "ORS Sachet (made-up)", batch: "NEW-1", expiry: "2027-01-20", expiryRaw: "20/01/2027", quantity: 6, unitPricePkr: "45.00" }],
   ...over,
 });
 

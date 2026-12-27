@@ -80,3 +80,32 @@ export function normalizeExpiry(raw: string | null | undefined): ParsedExpiry {
   }
   return { expiry: null, expiryDisplay: null, uncertainFromMonthYear: false, note: null };
 }
+
+const MONTH_WORD = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december)$/;
+
+/** The month, and the day if there is one, as printed on a bill. Days come before months. Null when it can't be read. */
+export function readPrintedDate(printed: string): { month: string; day: string | null } | null {
+  const parts = printed.toLowerCase().replace(/^\s*exp(iry)?(\s*date)?\b[\s.:]*/, "").trim().split(/[\s/.,-]+/).filter((p) => p !== "");
+  if (parts.length < 2 || parts.length > 3) return null;
+  const [y, m, d] = /^\d{4}$/.test(parts[0]) ? parts : [...parts].reverse();
+  const month = MONTH_WORD.test(m) ? MONTHS.findIndex((name) => m.startsWith(name.toLowerCase())) + 1 : /^\d{1,2}$/.test(m) ? Number(m) : 0;
+  if (!/^(\d{2}|\d{4})$/.test(y) || month < 1 || month > 12) return null;
+  const yearMonth = `${y.length === 2 ? `20${y}` : y}-${String(month).padStart(2, "0")}`;
+  if (d === undefined) return { month: yearMonth, day: null };
+  const day = `${yearMonth}-${d.padStart(2, "0")}`;
+  return isValidIsoDate(day) ? { month: yearMonth, day } : null;
+}
+
+const MAX_YEARS_AHEAD = 5;
+
+/** Why a person should check an expiry the photo reader gave, or null. The reader's date is never trusted alone. */
+export function expiryDoubt(expiry: string, printed: string | null, billDate: string | null, today: string): string | null {
+  const print = printed === null ? null : readPrintedDate(printed);
+  if (print === null) return `The expiry was read as ${expiry}, but the printed date ${printed === null ? "was not copied" : `"${printed}" can't be read`}. Check it.`;
+  if (print.day === null ? !expiry.startsWith(print.month) : print.day !== expiry) return `The expiry was read as ${expiry}, but the bill says "${printed}". Check it.`;
+  if (billDate !== null && expiry < billDate) return `The expiry ${expiry} is before the bill's own date ${billDate}. Check it.`;
+  if (expiry < today) return `The expiry ${expiry} has already passed. Check it.`;
+  const [year, ...rest] = today.split("-");
+  if (expiry > [Number(year) + MAX_YEARS_AHEAD, ...rest].join("-")) return `The expiry ${expiry} is more than ${MAX_YEARS_AHEAD} years ahead. Check it.`;
+  return null;
+}

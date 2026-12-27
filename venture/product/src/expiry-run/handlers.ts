@@ -1,6 +1,8 @@
 /** Connects the run to the Worker's fetch, scheduled and queue events. */
 import { handleCustomer } from "../customer/http.ts";
 import { handleExpiryRequest } from "./http.ts";
+import { guarded } from "../guard.ts";
+import { problemOf } from "../log.ts";
 import { consumeEvent, relayOutbox } from "./outbox.ts";
 import { REVIEW_EVENT_TYPE } from "./review.ts";
 import type { OutboxEvent } from "./run-store.ts";
@@ -22,7 +24,10 @@ async function notifyReviewed(env: Cloudflare.Env, runId: string): Promise<void>
   }
 }
 
-export async function handleFetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext): Promise<Response> {
+export const handleFetch = (request: Request, env: Cloudflare.Env, ctx: ExecutionContext): Promise<Response> =>
+  guarded(request, (checked) => route(checked, env, ctx));
+
+async function route(request: Request, env: Cloudflare.Env, ctx: ExecutionContext): Promise<Response> {
   const answered = await handleCustomer(request, env, ctx);
   if (answered !== null) return answered;
   return handleExpiryRequest(request, () => requireExpiryRuntime(env), (runtime, companyId) => {
@@ -41,10 +46,12 @@ export async function handleQueue(batch: MessageBatch<OutboxEvent>, env: Cloudfl
   const { store, now } = await requireExpiryRuntime(env);
   for (const message of batch.messages) {
     try {
-      await consumeEvent(message.body, { store, now, notifyReviewed: (runId) => notifyReviewed(env, runId) });
+      const outcome = await consumeEvent(message.body, { store, now, notifyReviewed: (runId) => notifyReviewed(env, runId) });
+      // The run's ID joins this line to the mcp_call that started it.
+      console.log(JSON.stringify({ event: "outbox", type: message.body.type, item: message.body.payload.runId, outcome }));
       message.ack();
     } catch (error) {
-      console.error("outbox event will be retried", message.id, error instanceof Error ? error.message : "unknown error");
+      console.error("outbox event will be retried", message.id, problemOf(error));
       message.retry({ delaySeconds: RETRY_SECONDS });
     }
   }

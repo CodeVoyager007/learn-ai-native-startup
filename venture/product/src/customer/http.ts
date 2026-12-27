@@ -8,7 +8,7 @@ import { APPROVALS_PATH, customerCore, openCustomerAuth } from "./runtime.ts";
 
 /** Better Auth's own company routes take a company ID, so they stay closed. Ours are in api.ts. */
 const SIGN_IN_ROUTES = new Set([
-  "POST /api/auth/sign-up/email", "POST /api/auth/sign-in/email", "POST /api/auth/sign-out", "GET /api/auth/get-session",
+  "POST /api/auth/sign-up/email", "POST /api/auth/sign-in/email", "POST /api/auth/sign-out", "POST /api/auth/revoke-other-sessions", "GET /api/auth/get-session",
 ]);
 
 /** What an AI app needs to sign a person in: find us, register itself, ask the person, get a token. */

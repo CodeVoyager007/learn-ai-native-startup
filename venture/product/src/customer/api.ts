@@ -9,6 +9,7 @@ import { requireExpiryRuntime } from "../expiry-run/runtime.ts";
 import { karachiDate } from "../expiry-run/schedule.ts";
 import { startExpiryRun } from "../expiry-run/starter.ts";
 import { cloudflareWorkflowPort } from "../expiry-run/workflow-id.ts";
+import { problemOf } from "../log.ts";
 import { reviewDraftOf } from "../review/draft.ts";
 import type { Auth } from "../tenant/auth.ts";
 import { ROLES, type Operation } from "../tenant/roles.ts";
@@ -291,7 +292,7 @@ export async function handleApi(request: Request, env: Cloudflare.Env, core: Cus
     if (typeof status === "number" && status >= 400 && status < 500) {
       return json({ error: error instanceof Error ? error.message : "Refused." }, status);
     }
-    console.error("an app request failed", error instanceof Error ? error.message : "unknown error");
+    console.error("an app request failed", problemOf(error));
     return json({ error: "Something went wrong. Nothing was confirmed; check before you try again." }, 500);
   }
 }

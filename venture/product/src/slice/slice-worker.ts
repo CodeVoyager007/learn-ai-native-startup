@@ -20,6 +20,7 @@ import type { FakeHook } from "../dsor/port.ts";
 import type { ApprovalLinkInfo, OpenApprovalResult, SignedIn, StoreSnapshot, SubmitApprovalInput, TenantContext } from "../dsor/types.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
+import { problemOf } from "../log.ts";
 import { createConfirmBillTool } from "../tools/confirm-bill.ts";
 import { createListExpiringStockTool } from "../tools/list-expiring-stock.ts";
 import { createReadBillPhotoTool } from "../tools/read-bill-photo.ts";
@@ -325,12 +326,12 @@ export class SliceWorker extends DurableObject implements SliceRpc {
           await this.#host.setDelivery(id, "sent");
         } catch (error) {
           await this.#host.setDelivery(id, error instanceof SendRefused ? "refused" : "unknown");
-          console.error("a WhatsApp message was not confirmed as sent", error instanceof Error ? error.message : "unknown error");
+          console.error("a WhatsApp message was not confirmed as sent", problemOf(error));
         }
       }
     });
     this.#deliveries = run.catch((error) => {
-      console.error("WhatsApp messages are still waiting", error instanceof Error ? error.message : "unknown error");
+      console.error("WhatsApp messages are still waiting", problemOf(error));
     });
     return this.#deliveries;
   }
@@ -634,7 +635,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         dedupeKey: `return-drafts:${this.#host.turn ?? crypto.randomUUID()}`,
       });
     } catch (error) {
-      console.error("return drafts were not shown", error instanceof Error ? error.message : "unknown error");
+      console.error("return drafts were not shown", problemOf(error));
     }
   }
 

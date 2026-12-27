@@ -15,6 +15,7 @@ import {
 } from "../approvals/link.ts";
 import {
   addDays,
+  expiryDoubt,
   formatDisplayDate,
   isValidIsoDate,
   isoDateOf,
@@ -119,7 +120,12 @@ function readLineNo(rawLine: unknown, index: number): number {
   return index + 1;
 }
 
-export function normalizeBillRead(read: RecordedBillRead): BillDraft {
+/** today is the shop's date: a date that has passed, or is far ahead, is marked for checking. */
+export function normalizeBillRead(read: RecordedBillRead, today: string): BillDraft {
+  const billDateText = trimOrNull(read.billDate);
+  const billDate =
+    billDateText !== null && isValidIsoDate(billDateText) ? billDateText : null;
+
   const rawLines = Array.isArray(read.lines) ? read.lines : [];
   const lines: PhotoLineDraft[] = rawLines.map((raw, index) => {
     const lineNo = readLineNo(raw, index);
@@ -134,7 +140,7 @@ export function normalizeBillRead(read: RecordedBillRead): BillDraft {
         expiry: expiryGiven,
         expiryDisplay: formatDisplayDate(expiryGiven),
         uncertainFromMonthYear: false,
-        note: null,
+        note: expiryDoubt(expiryGiven, expiryRaw, billDate, today),
       };
     } else {
       parsed = normalizeExpiry(expiryRaw ?? expiryGiven);
@@ -154,7 +160,7 @@ export function normalizeBillRead(read: RecordedBillRead): BillDraft {
     for (const field of raw.uncertainFields ?? []) {
       if ((UNCERTAIN_FIELDS_ORDER as readonly string[]).includes(field)) fieldSet.add(field);
     }
-    if (parsed.uncertainFromMonthYear) fieldSet.add("expiry");
+    if (parsed.uncertainFromMonthYear || parsed.note !== null) fieldSet.add("expiry");
     const uncertainFields = UNCERTAIN_FIELDS_ORDER.filter((field) => fieldSet.has(field));
 
     const notes = [...(raw.notes ?? [])];
@@ -176,10 +182,6 @@ export function normalizeBillRead(read: RecordedBillRead): BillDraft {
       notes,
     };
   });
-
-  const billDateText = trimOrNull(read.billDate);
-  const billDate =
-    billDateText !== null && isValidIsoDate(billDateText) ? billDateText : null;
 
   return {
     distributor: trimOrNull(read.distributor),
@@ -815,8 +817,8 @@ export class Door {
     if (!auth.ok) return auth.result;
 
     const now = this.#now();
-    const draft = normalizeBillRead(input.read);
     const asOf = runtime.asOf;
+    const draft = normalizeBillRead(input.read, asOf);
 
     if (input.read.is_bill !== true) {
       const decision = await this.#port.appendDecision({

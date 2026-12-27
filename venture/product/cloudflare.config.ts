@@ -7,6 +7,14 @@ export default defineConfig({
     compatibilityDate: "2026-12-24",
     // Next to the Neon database in Singapore. If the database moves, move this too.
     placement: { region: "aws:ap-southeast-1" },
+    // Our own log lines are kept (7 days, free up to 500 MB a day). Cloudflare's line for each request is not:
+    // it holds the address, which can carry an approval link, and the person's network address.
+    observability: {
+      enabled: true,
+      redactQueryString: true,
+      logs: { enabled: true, invocationLogs: false },
+      traces: { enabled: false },
+    },
     entrypoint,
     env: {
       PI_WORKER: bindings.durableObject({

@@ -9,6 +9,7 @@ import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { jwt } from "better-auth/plugins/jwt";
 import { organization } from "better-auth/plugins/organization";
 import { memberAc, ownerAc } from "better-auth/plugins/organization/access";
+import { signInLog } from "../log.ts";
 import { AS_SIGN_IN } from "../neon-roles.ts";
 
 export const MCP_PATH = "/mcp";
@@ -55,6 +56,7 @@ export function createAuth(options: AuthOptions) {
     baseURL: options.baseUrl,
     trustedOrigins: [options.baseUrl],
     secret: options.secret,
+    logger: { log: signInLog },
     database: options.database,
     user: { modelName: "auth_user" },
     session: { modelName: "auth_session" },

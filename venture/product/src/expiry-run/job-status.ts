@@ -4,6 +4,7 @@
  * no medicine, price or distributor.
  */
 import type { TenantContext } from "../dsor/types.ts";
+import { problemOf } from "../log.ts";
 import { matterIdOf, resumeMatter } from "./case-file.ts";
 import { requireExpiryRuntime, type ExpiryRuntime } from "./runtime.ts";
 import { karachiDate } from "./schedule.ts";
@@ -94,7 +95,7 @@ export async function jobLine(env: Cloudflare.Env, tenant: TenantContext, now: n
     const status = await jobStatusOf(env, await requireExpiryRuntime(env), tenant, thisMonthsRun(tenant.companyId, now));
     return status?.message ?? null;
   } catch (error) {
-    console.error("the job status could not be read", error instanceof Error ? error.name : "unknown error");
+    console.error("the job status could not be read", problemOf(error));
     return null;
   }
 }

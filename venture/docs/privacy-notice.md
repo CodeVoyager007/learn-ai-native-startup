@@ -1,0 +1,40 @@
+# Privacy notice for pilot shops
+
+Draft, 27 December 2026. **A lawyer should read this and the pilot terms before any real shop's data arrives. This is not legal advice.**
+
+We are Expiry Tracking. This page says what we collect from your shop, why, where it goes and how to have it deleted.
+
+## What we collect, and why
+
+- **Photos of your distributor bills**, to read the batches, expiry dates, quantities and prices.
+- **What the AI read, and your corrections**, so you can check every line, and so we can count how many lines were read right.
+- **Your expiry list**, made only from lines you approved, to tell you what expires soon.
+- **Your account:** your name, email, role and a password. We store the password in a form nobody can read back.
+- **Your WhatsApp number and messages**, if you link it, to answer you.
+- **A record of what was approved, by whom and when**, so a mistake can be traced.
+
+We don't collect customers' or patients' details, your sales, or bank and card details. If a bill shows someone's personal number, please cover it before you send the photo.
+
+## Where it goes
+
+- **Cloudflare** runs the app and keeps photos and chats.
+- **Neon** keeps the database, in Singapore.
+- **Google (Gemini)** reads the bill photo and helps answer your messages. We use its free plan today. On that plan Google may use what we send to improve its products, and people at Google may read it.
+- **Meta (WhatsApp)** carries your messages.
+- **Claude or ChatGPT**, only if you connect one yourself. What it reads goes to that company, under your own agreement with it.
+
+These companies work outside your country too. We never show your data to your distributor, the tax office or another shop, and we never sell it.
+
+## Who can see it
+
+The people you invite to your shop, by their role, and the founder of Expiry Tracking, to run the service and fix problems.
+
+## How long we keep it
+
+- **During the pilot**, and up to 30 days after it ends. Then we delete it.
+- **Technical logs:** 7 days. They hold IDs, times and results, not your bills, names or numbers.
+- **Counts without names**, such as how many lines were read right, may be kept.
+
+## How to have it deleted
+
+Ask us at any time, on WhatsApp or in writing. We delete our copies within 7 days and confirm it in writing. WhatsApp, Google and any AI app you connected keep their own copies under their own rules. You can also ask to see or correct what we hold.
