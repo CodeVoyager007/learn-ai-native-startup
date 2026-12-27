@@ -1,3 +1,5 @@
+Defence video: will be added before submission (new -v2 tag).
+
 Defence 4: not recorded yet. Waiting for pilot P-03 from Jan 4. The link goes here.
 
 Done when (draft, to rewrite): every number from the pilot stands beside its step 25 target, and I have made a decision and written what would reverse it.
