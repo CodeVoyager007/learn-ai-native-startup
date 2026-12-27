@@ -2,8 +2,6 @@ Done when: my slice A worker runs on Pi Durable with one Durable Object per conv
 
 # Step 18 notes: Build the Durable Worker
 
-Draft from the 24 December 2026 session; founder to edit.
-
 ## What I did
 
 - **Foundation:** Pi Durable in a Cloudflare Durable Object (the step 16 choice). One object per conversation, named `company:<companyId>:conversation:<conversationId>`. The slice A worker is `SliceWorker` in `venture/product/src/slice/slice-worker.ts`, using the Pi Durable harness with its SQLite Durable Object storage.

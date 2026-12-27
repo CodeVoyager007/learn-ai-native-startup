@@ -481,9 +481,16 @@ not a reason to inflate the market: use the smallest number you can defend.
 
 > **My verdict:** a strong profitable company in a smaller market, not venture scale.
 >
-> **The evidence that decided it:** [founder to write in your own words]
+> **The evidence that decided it:** (drafted from my interviews and this file, 27 December
+> 2026) I decided on 21 December from the size: Rs 1 crore a year needs about 280 stores, and
+> all of Karachi is only about Rs 7 crore. The interviews came after and point the same way.
+> No owner I spoke to was recorded using a pharmacy app. They use a register, WhatsApp, Excel
+> or memory. Two of ten paid me, Rs 500 and Rs 600, and both came through my uncle's friend.
+> No stranger has paid.
 >
-> **What would change my mind:** [founder to write in your own words]
+> **What would change my mind:** (from my decision log, 21 December 2026) Owners on my road
+> already use a cheap app, or they will not pay, or fear of tax and digital records stops the
+> daily photos, or a real competitor appears on my road.
 
 **The sceptical investor's case against this verdict (my co-founder's argument, not the
 founder's).** The verdict is conservative, and a sceptical investor would push on three

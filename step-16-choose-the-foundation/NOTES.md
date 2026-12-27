@@ -2,8 +2,6 @@ Done when the expiry worker runs on both foundations, survives a kill, and my me
 
 ## What I did
 
-Draft from the 24 December 2026 session; founder to edit.
-
 - Set up `venture/product/` with the pinned versions in `CLAUDE.md` (`agents` 0.35.1, `@earendil-works/pi-durable` 1.8.0, `@earendil-works/pi-ai` 1.8.0, `@openai/agents` 0.23.2, Node 24) and `AGENTS.md` pointing Codex to it.
 - Wrote `venture/product/spec.md` (since moved to `venture/product/docs/foundation-test-spec.md` in step 17) for one read-only expiry worker with one tool, `list_expiring_stock`, made-up stock only, and the three failure tests.
 - Built the worker twice: Pi Durable in `src/pi-worker.ts` and OpenAI Agents SDK in `src/sdk-worker.ts`, using the same prompt, tool description, fixture and tests.
@@ -13,8 +11,8 @@ Draft from the 24 December 2026 session; founder to edit.
   - **SdkWorker:** resumed by loading the saved `RunState` string from Durable Object storage into a fresh agent, finished with the same golden answer, 2 model turns, 1 user message, 1 tool result, fixture unchanged.
   - Limit: the model was scripted and the tool read-only, so this proves saved-state resume after eviction, not exactly-once side effects on an external service.
 - Scored the economy model `google/gemini-3.5-flash-lite` in Promptfoo on the golden question and the out-of-scope question with code checks: 2 of 2 cases passed, 7 of 7 assertions passed; golden question cost $0.0010167 (Rs 0.28), out-of-scope $0.0001461 (Rs 0.04), total $0.0011628 (Rs 0.32), catalog-estimated. Results are in `venture/product/evals/economy-results.json`.
-- Wrote `venture/docs/foundation-memo.md` with test results, kill results, economy score, and per-shop-month costs for Pi Durable, the OpenAI Agents SDK and Claude Managed Agents; decision line left blank for me.
-- Added a draft foundation row to `venture/docs/decision-log.md`; who decided is left for me.
+- Wrote `venture/docs/foundation-memo.md` with test results, kill results, economy score, and per-shop-month costs for Pi Durable, the OpenAI Agents SDK and Claude Managed Agents; the decision is mine and is in the decision log.
+- Added the foundation row to `venture/docs/decision-log.md`. Who decided: me.
 
 ## Gilsdorf grades
 

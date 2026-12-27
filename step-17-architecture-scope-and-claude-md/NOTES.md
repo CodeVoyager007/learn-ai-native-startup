@@ -2,8 +2,6 @@ Done when: my slice, architecture, scope and spec with 8 failure cases are writt
 
 ## What I did
 
-Draft from the 24 December 2026 session; founder to edit.
-
 - I picked my slice (slice A) and my 10 failure cases from options my co-founder drafted; the choices are mine (24 December 2026).
 - Moved step 16's worker spec to `venture/product/docs/foundation-test-spec.md` and updated its references in `venture/docs/foundation-memo.md`, `venture/product/src/pi-worker.ts`, `venture/product/src/sdk-worker.ts` and the test files (comments and test names only; no test logic changed).
 - Wrote `venture/product/spec.md` for slice A: the job, inputs, tools, approvals on a signed link (face 2 screen later), outputs, my 10 failure cases (the step asks for at least 8), and the flag window stated as 30 days everywhere, changed from step 14's 90 on 23 December 2026.

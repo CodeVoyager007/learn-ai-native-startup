@@ -32,6 +32,10 @@ Answered on my own first, then graded.
 Practice: 9 of 11 (1 D, 2 B C, 3 A, 4 D, 5 C, 6 B, 7 A, 8 A, 9 D, 10 B, 11 B)
 Missed: 6 (Domain 3, 3.1, re-read Key concepts), 7 (Domain 2, 2.1, re-read Key concepts)
 
+## What I'd do differently
+
+I would count the shops I can walk to before choosing, so I don't switch from kiryana to medical stores.
+
 ## Reflection
 
 - What I learned: A vertical is one buyer, one repeating job and one result only, not an industry. Picking kiryana stores taught me reach matters more than market size.

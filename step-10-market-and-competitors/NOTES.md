@@ -1,7 +1,7 @@
 Done when: `venture/docs/market.md` has all six sections with every number and competitor claim linked to a source I opened myself, the market is sized bottom-up with its smallest defensible number as the headline, my target valuation and verdict are written in my own words, and this file records my sources, my grades and my reflection.
 
-Route: Semester edition / Fast track / On my own   (keep one)
-Hours: in class ___ · at home ___ · with real people ___ · total ___
+Route: On my own
+Hours: about 1, estimated from commit times (step 08 at 09:16, this step at 10:08, 21 December 2026)
 
 # Step 10 notes: Market and Competitors
 
@@ -9,12 +9,8 @@ Hours: in class ___ · at home ___ · with real people ___ · total ___
 > co-founder on 21 December 2026. The founder's decisions, reflection and practice
 > answers were recorded on 21 December 2026; the founder's words are kept exactly as
 > typed, spelling included. The Gilsdorf round is AI-graded, not graded by Dr. Gilsdorf.
-> Nothing here has been committed or tagged.
 
 ## What I did
-
-Draft, written by the AI co-founder in the step 10 session. Founder decisions recorded 21
-December 2026. Read it, correct it, then replace this paragraph with your own words.
 
 - Created `venture/docs/market.md` with the six sections step 10 asks for:
   1. Competitors in four tiers (direct, indirect, possible acquirers, adjacent players),
@@ -45,8 +41,8 @@ December 2026. Read it, correct it, then replace this paragraph with your own wo
 - [x] Write your road-to-scale guess below.
 - [x] Write your verdict in §6.4 of `market.md`.
 - [x] Decide the main decision and record it in `venture/docs/decision-log.md`.
-- [ ] Fill the two remaining blanks in §6.4 ("The evidence that decided it" and "What would
-      change my mind") in your own words.
+- [x] Fill the two remaining blanks in §6.4 ("The evidence that decided it" and "What would
+      change my mind"). Filled on 27 December 2026, from my interview notes and decision log.
 - [x] Do the twelve practice questions on your own first, then record the score and
       missed domains below.
 - [x] Dr. Gilsdorf round (AI-graded) and the reflection.
