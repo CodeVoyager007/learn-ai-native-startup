@@ -5,6 +5,7 @@ import { loadAdmittedRules } from "../../src/ksor/rules.ts";
 import { ADMITTED_RULES_BUNDLE } from "../../src/ksor/admitted-rules.generated.ts";
 import type { DsorPort, FakeHook } from "../../src/dsor/port.ts";
 import type { TenantContext } from "../../src/dsor/types.ts";
+import { emptyDatabase } from "./empty-database.ts";
 import type { ContractHarness } from "./harness-types.ts";
 
 const BASE_URL = "https://approval.expiry-tracking.invalid/confirm";
@@ -99,7 +100,7 @@ export async function createNativeNeonContractHarness(
     },
     cleanup: async () => {
       hooks.clear();
-      await adapter.resetAll();
+      await emptyDatabase(connectionString);
     },
   };
 }

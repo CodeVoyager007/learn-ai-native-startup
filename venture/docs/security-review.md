@@ -48,8 +48,8 @@ The first eleven come from the Claude session that wrote the code, 12 to 26 from
 | 10 | Data | **Deleting a shop's data is done by hand.** We promise 7 days, but no script covers every store, now including the logs | Step 30 | Low until real data | **Accept** (founder, 27 December 2026): "deleting a shop's data by hand is fine for one pilot shop." Look again at step 30 |
 | 11 | Data | **Real bills would go to Google's free plan.** Google's terms say people may read what is sent there and that it can be used to improve its products, and tell us not to send confidential or personal data. Our permission message says "Only I can see it", which is not true on that plan | `venture/docs/data-permission.md`, `src/slice/gemini.ts`; [Google's terms](https://ai.google.dev/gemini-api/terms) | High before the first real bill (rank 3) | **Fix** (founder). The permission message and privacy notice now say it. No real bill goes in until the founder decides on the plan |
 | 12 | Input | **An odd expiry is not marked**, even when it matches the print: before the bill's date, already past, or more than 5 years ahead (second review, 2) | `src/dsor/door.ts` | Medium (rank 1) | **Fix** (founder). Fixed together with finding 1. A date the owner types on the signed page is not checked this way yet; finding 9 will cover it |
-| 13 | Data | **A half-saved approval.** The link is used up first, and the records are saved after it in separate calls (3) | `src/dsor/door.ts`, `submitApprovalLink` | Medium (rank 4) | **Accept, fix before the pilot on 4 January 2027**: it needs a failure in the middle, and the owner sees an error and has the paper bill |
-| 14 | Data | **An approved bill may not reach the stock list**, if the waiting task has ended. The second review says nobody is told. We checked: the person approving sees an error, but nothing repairs it (4) | `src/slice/slice-worker.ts`, `submitApproval` | Medium (ranks 1, 4) | **Accept, fix before the pilot on 4 January 2027**: rare, shown as an error, and no real stock depends on it yet |
+| 13 | Data | **A half-saved approval.** The link is used up first, and the records are saved after it in separate calls (3) | `src/dsor/door.ts`, `submitApprovalLink` | Medium (rank 4) | **Fix** (founder). Fixed in code in step 28, not deployed yet: the link, the decision and its records are saved together or not at all. `test/contract/dsor-contract.ts`, "DSOR-REC" |
+| 14 | Data | **An approved bill may not reach the stock list**, if the waiting task has ended. The second review says nobody is told. We checked: the person approving sees an error, but nothing repairs it (4) | `src/slice/slice-worker.ts`, `submitApproval` | Medium (ranks 1, 4) | **Fix** (founder). Fixed in code in step 28, not deployed yet: the app finishes the bill itself, once. `test/approval-repair.test.ts` |
 | 15 | Input | **On WhatsApp, bill text reaches the model without a length limit** or the "this is data" wrapper the connector uses (6) | `src/tools/read-bill-photo.ts`, `src/slice/gemini.ts` | Medium (rank 2) | **Accept, fix before the pilot on 4 January 2027**: no chat tool can approve, and the attacks with false bills passed |
 | 16 | Input | **A return can be approved for more than was proposed**; it then fails after the link is used (7) | `src/dsor/door.ts` | Low | **Accept, fix before the pilot on 4 January 2027**: stock stays right, only a link is wasted |
 | 17 | Sign-in | **A confirmation code works more than once** in its 10 minutes (8). Adds to finding 6 | `src/mcp/confirm.ts` | Low | **Accept, fix before the pilot on 4 January 2027**: the same yes makes only a draft, never an approval |
@@ -68,9 +68,9 @@ The first eleven come from the Claude session that wrote the code, 12 to 26 from
 
 ### Before the pilot: the list
 
-Nothing here is built yet. All of it is due before 4 January 2027, and no real bill goes in until it is done.
+13 and 14 are built but not live. The rest is not built. All of it is due before 4 January 2027, and no real bill goes in until it is done.
 
-- [ ] 13 and 14 first: a half-saved approval, and an approved bill that misses the stock list
+- [ ] 13 and 14 first: a half-saved approval, and an approved bill that misses the stock list. Fixed in code on 27 December (step 28); ticked once it is live
 - [ ] 27: ask for the password again before every approval
 - [ ] 28: the approval page says to check the date on the box
 - [ ] 29: two-step sign-in on five accounts, and new secret keys (founder)

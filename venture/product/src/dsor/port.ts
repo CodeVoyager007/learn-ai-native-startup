@@ -70,6 +70,20 @@ export type ApplyReturnArgs = {
 
 export type AuditAppend = { kind: AuditKind; at: number; data: unknown };
 
+export type NewDecision = Omit<DecisionRecord, "decisionId" | "auditSeq" | "hash" | "at"> & { decisionId?: string; at?: number };
+export type NewEvidence = Omit<EvidenceRecord, "evidenceId" | "createdAt"> & { evidenceId?: string; createdAt?: number };
+export type NewCaseRecord = Omit<CaseRecord, "recordId" | "recordedAt"> & { recordId?: string; recordedAt?: number };
+
+/** One person's answer on a signed link, with every record it leaves. */
+export type ApprovalDecision = {
+  now: number;
+  usedFor: "approved" | "rejected";
+  decision: NewDecision;
+  evidence: NewEvidence | null;
+  cases: NewCaseRecord[];
+  proposal: ProposalRecord;
+};
+
 export interface DsorPort {
   // ----- identity and authority (founder records) -----
   resolveLinkedNumber(phoneNumber: string): Promise<LinkedIdentity | undefined>;
@@ -106,10 +120,10 @@ export interface DsorPort {
   appendAudit(companyId: string, entry: AuditAppend): Promise<AuditEntry>;
   listAudit(companyId: string): Promise<AuditEntry[]>;
   verifyAuditChain(companyId: string): Promise<{ ok: boolean; brokenAtSeq?: number }>;
-  appendEvidence(evidence: Omit<EvidenceRecord, "evidenceId" | "createdAt"> & { evidenceId?: string; createdAt?: number }): Promise<EvidenceRecord>;
+  appendEvidence(evidence: NewEvidence): Promise<EvidenceRecord>;
   getEvidence(companyId: string, evidenceId: string): Promise<EvidenceRecord | undefined>;
   listEvidence(companyId: string): Promise<EvidenceRecord[]>;
-  appendCaseRecord(record: Omit<CaseRecord, "recordId" | "recordedAt"> & { recordId?: string; recordedAt?: number }): Promise<CaseRecord>;
+  appendCaseRecord(record: NewCaseRecord): Promise<CaseRecord>;
   listCaseRecords(companyId: string, filter?: { caseId?: string }): Promise<CaseRecord[]>;
 
   // ----- proposals and approval links -----
@@ -121,11 +135,8 @@ export interface DsorPort {
   getApprovalLinkByHash(tokenHash: string): Promise<ApprovalLinkRecord | undefined>;
   getApprovalLink(companyId: string, linkId: string): Promise<ApprovalLinkRecord | undefined>;
   listApprovalLinks(companyId: string, proposalId: string): Promise<ApprovalLinkRecord[]>;
-  consumeApprovalLink(
-    companyId: string,
-    linkId: string,
-    args: { now: number; usedFor: "approved" | "rejected" },
-  ): Promise<ConsumeLinkResult>;
+  /** Uses up the link and saves the decision with everything that belongs to it: all of it, or nothing. */
+  saveApprovalDecision(companyId: string, linkId: string, approval: ApprovalDecision): Promise<ConsumeLinkResult>;
 
   // ----- refusals that happen before a tenant is resolved -----
   appendRefusal(entry: RefusalLogEntry): Promise<void>;

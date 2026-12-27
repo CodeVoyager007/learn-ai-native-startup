@@ -25,6 +25,8 @@ export type OutboxAppendInput = {
 export type ApprovalCompletion = {
   kind: OutboxKind;
   text: string;
+  /** The ledger did not say whether it was written, so asking again is safe and needed. */
+  again?: boolean;
 };
 
 /** What a conversation knows about its shop. Fixed values in tests, live ones on WhatsApp. */
@@ -204,10 +206,10 @@ export class SliceHost {
     if (proposal.mode === "return") {
       const result = await door.confirmReturn(tenant, { proposalId: input.proposalId }, { asOf: config.asOf });
       if (result.ok) return { kind: "return_recorded", text: formatReturnConfirmed(result.data) };
-      return { kind: "unknown", text: result.error.message };
+      return { kind: "unknown", text: result.error.message, again: result.error.retry === "after_reconciliation" };
     }
     const result = await door.confirmBill(tenant, { proposalId: input.proposalId }, { asOf: config.asOf });
     if (result.ok) return { kind: "bill_recorded", text: formatBillRecorded(result.data) };
-    return { kind: "unknown", text: result.error.message };
+    return { kind: "unknown", text: result.error.message, again: result.error.retry === "after_reconciliation" };
   }
 }

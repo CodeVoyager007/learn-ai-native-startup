@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ContractFactory, ContractHarness } from "./harness-types.ts";
 import type { PortSetup } from "../../src/dsor/port.ts";
-import { PortAccessError } from "../../src/dsor/port.ts";
+import { PortAccessError, type DsorPort } from "../../src/dsor/port.ts";
+import { Door } from "../../src/dsor/door.ts";
 import type {
   BillDraft,
   DoorErrorCode,
@@ -152,6 +153,26 @@ export async function expectPortError(promise: Promise<unknown>, code: DoorError
     throw new Error(`expected PortAccessError ${code}, got ${String(caught)}`);
   }
   expect(caught.code).toBe(code);
+}
+
+/** The same ledger, but its n-th write from now is lost, as when a connection drops. */
+function loseWrite(port: DsorPort, n: number): { port: DsorPort; lost: () => boolean } {
+  let seen = 0;
+  const writes = /^(append|save|update|consume|create|claim|complete|execute)/;
+  const wrapped = new Proxy(port, {
+    get(target, prop) {
+      const value = Reflect.get(target, prop, target) as unknown;
+      if (typeof value !== "function") return value;
+      return (...args: unknown[]) => {
+        if (typeof prop === "string" && writes.test(prop)) {
+          seen += 1;
+          if (seen === n) return Promise.reject(new Error("made-up: the connection dropped"));
+        }
+        return (value as (...a: unknown[]) => unknown).apply(target, args);
+      };
+    },
+  });
+  return { port: wrapped, lost: () => seen >= n };
 }
 
 export function defineDoorContract(factory: ContractFactory): void {
@@ -750,6 +771,57 @@ export function defineDoorContract(factory: ContractFactory): void {
       const verdict = await h.port.verifyAuditChain(CO.companyId);
       expect(verdict.ok).toBe(false);
       expect(verdict.brokenAtSeq).toBe(target);
+    });
+
+    it.each(["approve", "reject"] as const)("DSOR-REC: %s is saved whole or not at all, whichever write is lost, and the same link still works", async (decision) => {
+      await h.seed(companySetup());
+      const tenant = await resolveCaller(h);
+      const draft = baseDraft();
+      const saved = await saveDraft(h, tenant, { read: readOf(draft) });
+      if (saved.status !== "draft_saved") throw new Error("expected a draft");
+      // One correction, so the most records there can be are saved.
+      const lines = editableFromDraft(draft).map((line) => ({ ...line, quantity: line.quantity + 1 }));
+      const before = await h.port.snapshot(CO.companyId);
+
+      for (let n = 1; ; n += 1) {
+        const broken = loseWrite(h.port, n);
+        const door = new Door({ port: broken.port, rules: h.rules, signer: h.signer, now: () => h.clock.now(), approvalTtlMs: 86_400_000 });
+        const attempt = await door.submitApprovalLink(saved.link.token, { decision, lines }, RUNTIME).catch((error: unknown) => error);
+        if (!broken.lost()) {
+          expect(attempt).toMatchObject({ status: decision === "approve" ? "approved" : "rejected" });
+          break;
+        }
+        const { links, proposals, decisions, cases, evidence } = await h.port.snapshot(CO.companyId);
+        expect({ links, proposals, decisions, cases, evidence }, `write ${n} lost`).toEqual({
+          links: before.links, proposals: before.proposals, decisions: before.decisions, cases: before.cases, evidence: before.evidence,
+        });
+      }
+
+      const done = await h.port.snapshot(CO.companyId);
+      expect(done.links.map((link) => link.status)).toEqual(["used"]);
+      expect(done.proposals[0].status).toBe(decision === "approve" ? "approved" : "rejected");
+      const types = done.cases.slice(before.cases.length).map((record) => record.type);
+      expect(types).toEqual(decision === "approve" ? ["owner_confirmed", "owner_corrected"] : ["owner_rejected"]);
+      expect((await h.port.verifyAuditChain(CO.companyId)).ok).toBe(true);
+    });
+
+    it("DSOR-REC: two decisions on one link at the same moment save exactly one of them", async () => {
+      await h.seed(companySetup());
+      const tenant = await resolveCaller(h);
+      const draft = baseDraft();
+      const saved = await saveDraft(h, tenant, { read: readOf(draft) });
+      if (saved.status !== "draft_saved") throw new Error("expected a draft");
+      const answers = await Promise.all([
+        h.door.submitApprovalLink(saved.link.token, { decision: "approve", lines: editableFromDraft(draft) }, RUNTIME),
+        h.door.submitApprovalLink(saved.link.token, { decision: "reject" }, RUNTIME),
+      ]);
+      const won = answers.filter((answer) => answer.status !== "error");
+      expect(won).toHaveLength(1);
+      expect(answers.find((answer) => answer.status === "error")).toMatchObject({ error: { code: "APPROVAL_ALREADY_USED" } });
+      const { proposals, decisions, cases } = await h.port.snapshot(CO.companyId);
+      expect(proposals[0].status).toBe(won[0].status);
+      expect(decisions.filter((d) => d.op === "approve_bill" || d.op === "reject_bill")).toHaveLength(1);
+      expect(cases.filter((c) => c.type === "owner_confirmed" || c.type === "owner_rejected")).toHaveLength(1);
     });
 
     it("DSOR-UNK-01a: a write that throws after the ledger write is OUTCOME_UNKNOWN, never success or failure, and is reconciled without a second write", async () => {

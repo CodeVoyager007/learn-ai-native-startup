@@ -30,6 +30,8 @@ import {
   ApprovalSignal,
   approvalTaskInput,
   createApprovalTask,
+  REJECTED_TEXT,
+  tellDecision,
   type ApprovalTaskInput,
   type ApprovalTaskState,
 } from "./approval-task.ts";
@@ -40,7 +42,7 @@ import { correlationOf, outcomeOf, usageRow, type UsageRow } from "../usage.ts";
 import { SendRefused, type Media } from "../whatsapp/graph.ts";
 import { mayApprove } from "../tenant/roles.ts";
 import { formatReturnProposed } from "./format.ts";
-import { SliceHost, type OutboxState } from "./host.ts";
+import { SliceHost, type ApprovalCompletion, type OutboxState } from "./host.ts";
 import type { RecordedPhotoRead } from "./photo-reader.ts";
 import { LIVE_SYSTEM_PROMPT, SLICE_SYSTEM_PROMPT } from "./prompt.ts";
 import type {
@@ -74,6 +76,9 @@ const CLOCK_OFFSET_KEY = "slice:clock-offset";
 const OUTBOX_KEY = "slice:outbox";
 const NAME_KEY = "live:name";
 const USAGE_KEY = "usage:waiting";
+/** One key for each decision that is not yet known to be finished. Its value counts the tries. */
+const DECIDING = "deciding:";
+const MAX_DECISION_TRIES = 30; // one a minute
 const LONGEST_REVIEW_MIN = 60;
 const PHOTO_PART_BYTES = 1024 * 1024; // one stored value holds at most 2 MB
 const WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -333,6 +338,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       await (left.length === 0 ? storage.delete(USAGE_KEY) : storage.put(USAGE_KEY, left));
     } catch (error) {
       console.error("usage rows are still waiting", problemOf(error));
+      await this.#arm(this.#harness.wake());
     }
   }
 
@@ -395,8 +401,9 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         }
       }
     });
-    this.#deliveries = run.catch((error) => {
+    this.#deliveries = run.catch(async (error) => {
       console.error("WhatsApp messages are still waiting", problemOf(error));
+      await this.#arm(this.#harness.wake());
     });
     return this.#deliveries;
   }
@@ -424,9 +431,17 @@ export class SliceWorker extends DurableObject implements SliceRpc {
   }
 
   async #arm(wake: Wake): Promise<void> {
-    const heartbeat = Date.now() + ALARM_HEARTBEAT_MS;
-    const at = wake.at === undefined ? heartbeat : Math.min(heartbeat, wake.at);
-    await this.#ctx.storage.setAlarm(at);
+    const { storage } = this.#ctx;
+    const waitingRows = (await storage.get(USAGE_KEY)) !== undefined;
+    const deciding = (await storage.list({ prefix: DECIDING, limit: 1 })).size > 0;
+    const unsent = this.#core?.whatsapp != null && this.#host.outbox.some((m) => m.delivery === "waiting");
+    // Read again after the waits above, so an older call never puts a newer alarm aside.
+    const now = this.#harness?.wake() ?? wake;
+    // A minute's heartbeat only while something is unfinished. A link that waits for a person rings at its end.
+    const unfinished = wake.active || now.active || waitingRows || deciding || unsent;
+    const times = [...(unfinished ? [Date.now() + ALARM_HEARTBEAT_MS] : []), ...(now.at === undefined ? [] : [now.at])];
+    if (times.length === 0) await storage.deleteAlarm();
+    else await storage.setAlarm(Math.min(...times));
   }
 
   override async alarm(): Promise<void> {
@@ -435,6 +450,57 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     await this.#waitUntilResting(2000);
     await this.#deliver();
     await this.#recordUsage([]);
+    if ((await this.#ctx.storage.list({ prefix: DECIDING, limit: 1 })).size > 0) await this.#withLock(() => this.#finishDecisions());
+    await this.#arm(this.#harness.wake());
+  }
+
+  /** Decisions whose task ended, or never heard them. Each one is finished here, once. */
+  async #finishDecisions(): Promise<void> {
+    const { storage } = this.#ctx;
+    for (const [key, tries] of await storage.list<number>({ prefix: DECIDING })) {
+      const proposalId = key.slice(DECIDING.length);
+      try {
+        if (await this.#finishDecision(proposalId)) {
+          await storage.delete(key);
+          continue;
+        }
+      } catch (error) {
+        console.error("a decision is still unfinished", problemOf(error));
+      }
+      if (tries + 1 < MAX_DECISION_TRIES) await storage.put(key, tries + 1);
+      else {
+        await storage.delete(key);
+        console.error(JSON.stringify({ event: "decision_not_finished", item: proposalId, tries: tries + 1 }));
+      }
+    }
+    await this.#deliver();
+  }
+
+  /** True when nothing is left to do. The door makes a repeat safe: a posting that exists is found, never written again. */
+  async #finishDecision(proposalId: string): Promise<boolean> {
+    const { config, adapter } = this.#host;
+    const proposal = await adapter.getProposal(config.companyId, proposalId);
+    if (proposal?.status !== "approved" && proposal?.status !== "rejected") return true;
+    const approved = proposal.status === "approved";
+
+    if (proposal.taskId !== null) {
+      const taskId = proposal.taskId as TaskId<null>;
+      const task = await this.#harness.getTask(taskId, BACKGROUND_CONTEXT);
+      if (task !== undefined && task.state.status !== "terminal") {
+        const key = proposal.signalKey ?? `${proposalId}:v${proposal.approvalVersion}`;
+        await this.#arm({ ...this.#harness.wake(), active: true });
+        const heard = await this.#harness.signal(taskId, ApprovalSignal, key, { decision: approved ? "approve" : "reject" }, BACKGROUND_CONTEXT);
+        if (heard === "delivered" || heard === "duplicate") return !approved;
+        // The deadline came first. The task is ending, so the next try does its work.
+        if (heard === "closed") return false;
+      }
+    }
+    const outcome: ApprovalCompletion = approved
+      ? await this.#host.completeApproved({ companyId: config.companyId, proposalId })
+      : { kind: "rejected", text: REJECTED_TEXT };
+    const to = (await config.phoneOf(proposal.subject)) ?? "";
+    await tellDecision(this.#host, { to, proposalId, version: proposal.approvalVersion }, outcome);
+    return outcome.again !== true;
   }
 
   async #waitUntilResting(timeoutMs: number): Promise<void> {
@@ -730,6 +796,14 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       if (input.lines !== undefined) submitInput.lines = input.lines;
       if (input.returnQuantity !== undefined) submitInput.returnQuantity = input.returnQuantity;
 
+      // Noted first: if this object stops now, the alarm finds the decision and finishes it.
+      const deciding = await door.proposalOf(input.token);
+      const noted = deciding === null ? null : `${DECIDING}${deciding}`;
+      if (noted !== null) {
+        await this.#ctx.storage.put(noted, 0);
+        await this.#arm({ ...this.#harness.wake(), active: true });
+      }
+
       let result;
       try {
         result = await door.submitApprovalLink(input.token, submitInput, { asOf: config.asOf, signedIn: input.signedIn });
@@ -744,61 +818,33 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         };
       }
       if (result.status === "error") {
+        // A link used before may belong to a decision that was never finished.
+        if (noted !== null) await this.#finishDecisions();
         return { status: "error", error: result.error };
       }
       await this.#recordDecision(result).catch((error) => console.error("a decision was not counted", problemOf(error)));
 
-      const proposal = await adapter.getProposal(result.companyId, result.proposalId);
-      const taskIdValue = result.taskId ?? proposal?.taskId ?? null;
-      if (taskIdValue === null) {
-        return {
-          status: "error",
-          error: {
-            code: "PROPOSAL_NOT_PENDING",
-            message: "This approval request has no waiting approval task.",
-            retry: "none",
-          },
-        };
-      }
-      const taskId = taskIdValue as unknown as TaskId<null>;
-
+      const taskId = result.taskId as TaskId<null> | null;
       await this.#arm({ ...this.#harness.wake(), active: true });
-      const delivered = await this.#harness.signal(
-        taskId,
-        ApprovalSignal,
-        result.signalKey,
-        { decision: input.decision },
-        BACKGROUND_CONTEXT,
-      );
-      if (delivered === "invalid") {
-        return {
-          status: "error",
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "The approval decision could not be delivered.",
-            retry: "none",
-          },
-        };
-      }
-      if (delivered === "closed" || delivered === "not_found") {
-        return {
-          status: "error",
-          error: {
-            code: "OUTCOME_UNKNOWN",
-            message: "The approval could not be delivered to the waiting run.",
-            retry: "after_reconciliation",
-          },
-        };
-      }
-
-      // The answer to the approver comes back on the page; this tells the sender on WhatsApp.
-      if (input.wait === false) {
+      const delivered =
+        taskId === null
+          ? "not_found"
+          : await this.#harness.signal(taskId, ApprovalSignal, result.signalKey, { decision: input.decision }, BACKGROUND_CONTEXT);
+      if (delivered !== "delivered" && delivered !== "duplicate") {
+        // No task is waiting, so the decision is finished here.
+        await this.#finishDecisions();
+      } else if (input.wait === false) {
+        // The answer to the approver comes back on the page; this tells the sender on WhatsApp.
         return { status: result.status, reply: null };
+      } else {
+        await this.#harness.waitForTask(taskId as TaskId<null>, BACKGROUND_CONTEXT);
+        await this.#waitUntilResting(2000);
+        await this.#deliver();
+        const after = await adapter.getProposal(result.companyId, result.proposalId);
+        // Still "approved" means the stock list was not confirmed. The alarm tries again.
+        if (noted !== null && after?.status !== "approved") await this.#ctx.storage.delete(noted);
+        await this.#arm(this.#harness.wake());
       }
-
-      await this.#harness.waitForTask(taskId, BACKGROUND_CONTEXT);
-      await this.#waitUntilResting(2000);
-      await this.#deliver();
 
       const finalMessages = this.#host.outbox.filter(
         (message) =>

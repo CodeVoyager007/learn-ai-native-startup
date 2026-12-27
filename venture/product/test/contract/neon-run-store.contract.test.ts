@@ -12,6 +12,7 @@ import { expiryRunId } from "../../src/expiry-run/starter.ts";
 import { ADMITTED_RULES_BUNDLE } from "../../src/ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../../src/ksor/rules.ts";
 import { makeWorld, OWNER, SHOP } from "../step19-fixtures.ts";
+import { emptyDatabase } from "./empty-database.ts";
 import { defineRunStoreContract } from "./run-store-contract.ts";
 
 const url = (env as unknown as { DATABASE_URL?: string }).DATABASE_URL ?? "";
@@ -31,13 +32,13 @@ describe.skipIf(url === "")("neon", () => {
     return {
       store: new NeonRunStore(url),
       seedCompany: (companyId, shopId, subject) => seed(adapter, companyId, shopId, subject),
-      cleanup: () => adapter.resetAll(),
+      cleanup: () => emptyDatabase(url),
     };
   });
 
   it("prepares, rebuilds and approves a draft through the real door and store", async () => {
     const adapter = new NativeNeonAdapter({ connectionString: url });
-    await adapter.resetAll();
+    await emptyDatabase(url);
     const world = await makeWorld("test-company");
     const row = { medicine: "ORS Sachet (made-up)", batch: "DEMO-S02", expiry: "2027-01-18", unitPricePkr: "45.00", shopId: SHOP };
     await adapter.seedCompany({
@@ -63,12 +64,12 @@ describe.skipIf(url === "")("neon", () => {
     expect(await closeRun(runtime, { runId, companyId: "test-company", shopIds: [SHOP] })).toEqual({ status: "reviewed", drafts: 1, approved: 1 });
     const matter = resumeMatter(await runtime.store.listRecords("test-company", matterIdOf(runId, SHOP)));
     expect(matter).toMatchObject({ status: "ended", outcome: "reviewed", drafts: [{ status: "approved" }] });
-    await adapter.resetAll();
+    await emptyDatabase(url);
   });
 
   it("the database itself refuses to edit or delete a case record", async () => {
     const adapter = new NativeNeonAdapter({ connectionString: url });
-    await adapter.resetAll();
+    await emptyDatabase(url);
     await seed(adapter, "test-company", "test-shop", "demo-owner");
     const runId = expiryRunId("test-company", "2027-01");
     const matterId = matterIdOf(runId, "test-shop");
@@ -83,6 +84,6 @@ describe.skipIf(url === "")("neon", () => {
     await expect(attempt("update case_records set origin = 'confirmed'")).rejects.toThrow(/append-only/);
     await expect(attempt("delete from case_records")).rejects.toThrow(/append-only/);
     await attempt("delete from companies where company_id = 'test-company'");
-    await adapter.resetAll();
+    await emptyDatabase(url);
   });
 });

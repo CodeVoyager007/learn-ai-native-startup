@@ -1,0 +1,45 @@
+# The checks that must pass before anything is merged to main. No key, no database and no real data:
+# model answers are recorded, and the ledger is the made-up one.
+name: Product checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # The name GitHub shows, and the one to choose in the branch rule for main.
+    name: product-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      # Actions are pinned to a commit, because a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Cross-tenant suite
+        run: npx vitest run test/tenant/cross-tenant.test.ts test/contract/fake-adapter.contract.test.ts
+      - name: Tool-selection eval, from recorded answers
+        run: npx vitest run test/tool-selection.test.ts
+      - name: All tests
+        run: npx vitest run
+      - name: Screen tests in a real browser
+        run: npx playwright-core install --with-deps chromium && npm run test:screens

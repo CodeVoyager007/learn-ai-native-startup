@@ -29,12 +29,16 @@ export async function validSignature(appSecret: string, body: Uint8Array, header
 
 const MediaInfo = z.object({ url: z.url(), mime_type: z.string(), file_size: z.coerce.number() });
 
-export function graphSender(options: { accessToken: string; phoneNumberId: string }): WhatsAppSender {
+const META_TIMEOUT_MS = 20_000;
+
+export function graphSender(options: { accessToken: string; phoneNumberId: string; timeoutMs?: number }): WhatsAppSender {
+  const limit = () => AbortSignal.timeout(options.timeoutMs ?? META_TIMEOUT_MS);
   const headers = { authorization: `Bearer ${options.accessToken}` };
   return {
     async sendText(to, text) {
       const response = await fetch(`${GRAPH}/${options.phoneNumberId}/messages`, {
         method: "POST",
+        signal: limit(),
         headers: { ...headers, "content-type": "application/json" },
         body: JSON.stringify({ messaging_product: "whatsapp", to, type: "text", text: { body: text } }),
       });
@@ -44,13 +48,13 @@ export function graphSender(options: { accessToken: string; phoneNumberId: strin
     },
     async fetchMedia(id) {
       const query = new URLSearchParams({ phone_number_id: options.phoneNumberId });
-      const answer = await fetch(`${GRAPH}/${encodeURIComponent(id)}?${query}`, { headers });
+      const answer = await fetch(`${GRAPH}/${encodeURIComponent(id)}?${query}`, { headers, signal: limit() });
       if (!answer.ok) throw new Error(`Meta answered ${answer.status} for the photo's address`);
       const info = MediaInfo.parse(await answer.json());
       const url = new URL(info.url);
       if (url.protocol !== "https:" || !MEDIA_HOST.test(url.hostname)) throw new Error("the photo's address is not Meta's");
       if (!PHOTO_TYPES.has(info.mime_type) || info.file_size > MAX_PHOTO_BYTES) throw new Error("the photo's type or size is not supported");
-      const file = await fetch(url, { headers });
+      const file = await fetch(url, { headers, signal: limit() });
       if (!file.ok) throw new Error(`Meta answered ${file.status} for the photo`);
       const bytes = new Uint8Array(await file.arrayBuffer());
       if (bytes.length > MAX_PHOTO_BYTES) throw new Error("the photo is too large");

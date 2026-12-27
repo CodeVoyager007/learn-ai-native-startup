@@ -15,7 +15,7 @@ import {
 } from "@earendil-works/pi-durable";
 import { obj, str } from "@earendil-works/pi-schema";
 import type { ApprovalLinkInfo, ProposalMode, TenantContext } from "../dsor/types.ts";
-import type { SliceHost } from "./host.ts";
+import type { ApprovalCompletion, SliceHost } from "./host.ts";
 
 export const APPROVAL_TASK_KIND = "app.slice.approval";
 
@@ -52,6 +52,15 @@ export function approvalTaskInput(link: ApprovalLinkInfo, to: string, companyId:
   };
 }
 
+/** The key makes a repeat harmless, so the task and a later repair tell the sender once between them. */
+export async function tellDecision(
+  host: SliceHost,
+  { to, proposalId, version }: Pick<ApprovalTaskInput, "to" | "proposalId" | "version">,
+  { kind, text }: ApprovalCompletion,
+): Promise<void> {
+  await host.appendOutbox({ to, proposalId, kind, text, dedupeKey: `approval:${proposalId}:v${version}:${kind}` });
+}
+
 export function createApprovalTask(host: SliceHost): Task<ApprovalTaskInput, ApprovalTaskState, null, object> {
   return defineTask<ApprovalTaskInput, ApprovalTaskState, null, object>({
     name: APPROVAL_TASK_KIND,
@@ -79,34 +88,16 @@ export function createApprovalTask(host: SliceHost): Task<ApprovalTaskInput, App
               companyId: input.companyId,
               proposalId: input.proposalId,
             });
-            await host.appendOutbox({
-              to: input.to,
-              proposalId: input.proposalId,
-              kind: outcome.kind,
-              text: outcome.text,
-              dedupeKey: `approval:${input.proposalId}:v${input.version}:${outcome.kind}`,
-            });
+            await tellDecision(host, input, outcome);
           } else if (signal?.kind === "value" && signal.value.decision === "reject") {
-            await host.appendOutbox({
-              to: input.to,
-              proposalId: input.proposalId,
-              kind: "rejected",
-              text: REJECTED_TEXT,
-              dedupeKey: `approval:${input.proposalId}:v${input.version}:rejected`,
-            });
+            await tellDecision(host, input, { kind: "rejected", text: REJECTED_TEXT });
           } else {
             const expired = await host.door.expireApproval(input.companyId, input.proposalId);
             const shouldTell =
               expired.kind === "expired" ||
               (expired.kind === "already_decided" && expired.proposalStatus === "expired");
             if (shouldTell) {
-              await host.appendOutbox({
-                to: input.to,
-                proposalId: input.proposalId,
-                kind: "expired",
-                text: EXPIRED_TEXT,
-                dedupeKey: `approval:${input.proposalId}:v${input.version}:expired`,
-              });
+              await tellDecision(host, input, { kind: "expired", text: EXPIRED_TEXT });
             }
           }
           await runtime.commit(

@@ -5,7 +5,7 @@
  * before any side effect, and a port call for the ledger write. The door never
  * touches a database or vendor API directly; it only calls DsorPort.
  */
-import type { DsorPort } from "./port.ts";
+import type { DsorPort, NewCaseRecord, NewEvidence } from "./port.ts";
 import type { AdmittedRules } from "../ksor/rules.ts";
 import { mayApprove, mayDo, type Operation } from "../tenant/roles.ts";
 import {
@@ -1412,10 +1412,7 @@ export class Door {
       };
     }
     if (link.status === "expired" || now >= link.expiresAt) {
-      await this.#port.consumeApprovalLink(link.companyId, link.linkId, {
-        now,
-        usedFor: input.decision === "approve" ? "approved" : "rejected",
-      });
+      await this.#port.updateApprovalLink(link.companyId, link.linkId, { status: "expired" });
       return {
         status: "error",
         error: { code: "APPROVAL_EXPIRED", message: "This approval link has expired. Ask for a new link.", retry: "after_owner_action" },
@@ -1520,211 +1517,129 @@ export class Door {
       }
     }
 
-    const consumed = await this.#port.consumeApprovalLink(link.companyId, link.linkId, {
-      now,
-      usedFor: decision === "approve" ? "approved" : "rejected",
-    });
-    if (consumed.kind !== "consumed") {
-      if (consumed.kind === "expired") {
-        return {
-          status: "error",
-          error: { code: "APPROVAL_EXPIRED", message: "This approval link has expired. Ask for a new link.", retry: "after_owner_action" },
-        };
-      }
-      if (consumed.kind === "already_used") {
-        return {
-          status: "error",
-          error: { code: "APPROVAL_ALREADY_USED", message: "This approval link was already used.", retry: "none" },
-        };
-      }
-      return {
-        status: "error",
-        error: { code: "APPROVAL_INVALID", message: "This approval link is not valid.", retry: "none" },
-      };
-    }
-
-    const op =
-      proposal.mode === "return"
-        ? decision === "approve"
-          ? "approve_return"
-          : "reject_return"
-        : decision === "approve"
-          ? "approve_bill"
-          : "reject_bill";
-
-    const allowRuleCitations = proposal.mode !== "return" ? this.#ruleCitations() : [];
-    const allowDecision = await this.#port.appendDecision({
-      companyId: proposal.companyId,
-      shopId: proposal.shopId,
-      subject: link.subject,
-      role: authority.role,
-      op,
-      outcome: "ALLOW",
-      reasonCode: null,
-      reason: null,
-      ruleCitations: allowRuleCitations,
-      proposalId: proposal.proposalId,
-      idempotencyKey: null,
-      inputHash: null,
-      at: now,
-    });
-    const decisionId = allowDecision.decisionId;
-
-    if (decision === "reject") {
-      await this.#port.appendCaseRecord({
-        caseId: proposal.proposalId,
-        companyId: proposal.companyId,
-        shopId: proposal.shopId,
-        type: "owner_rejected",
-        origin: "confirmed",
-        data: { proposalId: proposal.proposalId, mode: proposal.mode, decisionId },
-        status: "active",
-        supersedesId: null,
-        occurredAt: runtime.asOf,
-        ksorVersions: allowRuleCitations,
-        dsorIntentId: null,
-        dsorDecisionId: decisionId,
-        evidenceId: null,
-      });
-      proposal.status = "rejected";
-      proposal.decidedAt = now;
-      proposal.updatedAt = now;
-      proposal.linkId = link.linkId;
-      await this.#port.saveProposal(proposal);
-      return {
-        status: "rejected",
-        proposalId: proposal.proposalId,
-        companyId: proposal.companyId,
-        shopId: proposal.shopId,
-        subject: proposal.subject,
-        signalKey: proposal.signalKey ?? `${proposal.proposalId}:v${proposal.approvalVersion}`,
-        taskId: proposal.taskId,
-        decisionId,
-        proposal: structuredClone(proposal),
-      };
-    }
-
-    if (proposal.mode === "return") {
-      const returnLine = confirmedReturnLine as ReturnDraft & { medicine: string; expiry: string };
-      const evidence = await this.#port.appendEvidence({
-        companyId: proposal.companyId,
-        shopId: proposal.shopId,
-        proposalId: proposal.proposalId,
-        kind: "approval_decision",
-        ref: `proposal:${proposal.proposalId}:v${proposal.approvalVersion}`,
-        contentHash: await sha256HexOf({ proposalId: proposal.proposalId, returnLine }),
-        summary: { proposalId: proposal.proposalId, mode: "return", returnLine, corrections: [] },
-        createdAt: now,
-      });
-      await this.#port.appendCaseRecord({
-        caseId: proposal.proposalId,
-        companyId: proposal.companyId,
-        shopId: proposal.shopId,
-        type: "owner_confirmed",
-        origin: "confirmed",
-        data: { proposalId: proposal.proposalId, mode: "return", returnLine },
-        status: "active",
-        supersedesId: null,
-        occurredAt: runtime.asOf,
-        ksorVersions: [],
-        dsorIntentId: null,
-        dsorDecisionId: decisionId,
-        evidenceId: evidence.evidenceId,
-      });
-      proposal.confirmed = { returnLine, asOf: runtime.asOf };
-      proposal.status = "approved";
-      proposal.decidedAt = now;
-      proposal.updatedAt = now;
-      proposal.linkId = link.linkId;
-      await this.#port.saveProposal(proposal);
-      return {
-        status: "approved",
-        proposalId: proposal.proposalId,
-        companyId: proposal.companyId,
-        shopId: proposal.shopId,
-        subject: proposal.subject,
-        mode: proposal.mode,
-        approvalVersion: proposal.approvalVersion,
-        signalKey: proposal.signalKey ?? `${proposal.proposalId}:v${proposal.approvalVersion}`,
-        taskId: proposal.taskId,
-        decisionId,
-        proposal: structuredClone(proposal),
-        corrections: [],
-      };
-    }
-
-    const draft = proposal.draft as BillDraft;
-    const bill = confirmedBill as ConfirmedBill;
-    const corrections = computeCorrections(draft.lines, bill.lines);
-    const evidence = await this.#port.appendEvidence({
-      companyId: proposal.companyId,
-      shopId: proposal.shopId,
-      proposalId: proposal.proposalId,
-      kind: "owner_confirmed_bill",
-      ref: `proposal:${proposal.proposalId}:v${proposal.approvalVersion}`,
-      contentHash: await sha256HexOf(bill),
-      summary: { proposalId: proposal.proposalId, bill, corrections },
-      createdAt: now,
-    });
-    await this.#port.appendCaseRecord({
-      caseId: proposal.proposalId,
-      companyId: proposal.companyId,
-      shopId: proposal.shopId,
-      type: "owner_confirmed",
-      origin: "confirmed",
-      data: { proposalId: proposal.proposalId, mode: proposal.mode, bill, corrections },
-      status: "active",
+    const { proposalId, companyId, shopId, mode, approvalVersion } = proposal;
+    const isReturn = mode === "return";
+    const ksorVersions = isReturn ? [] : this.#ruleCitations();
+    const decisionId = `dec-${crypto.randomUUID()}`;
+    const saved: ProposalRecord = {
+      ...proposal,
+      status: decision === "approve" ? "approved" : "rejected",
+      decidedAt: now,
+      updatedAt: now,
+      linkId: link.linkId,
+    };
+    const caseRecord = {
+      caseId: proposalId,
+      companyId,
+      shopId,
+      origin: "confirmed" as const,
+      status: "active" as const,
       supersedesId: null,
       occurredAt: runtime.asOf,
-      ksorVersions: allowRuleCitations,
+      ksorVersions,
       dsorIntentId: null,
       dsorDecisionId: decisionId,
-      evidenceId: evidence.evidenceId,
-    });
-    if (corrections.length > 0 && proposal.aiReadCaseRecordId !== null) {
-      await this.#port.appendCaseRecord({
-        caseId: proposal.proposalId,
-        companyId: proposal.companyId,
-        shopId: proposal.shopId,
-        type: "owner_corrected",
-        origin: "confirmed",
-        data: {
-          proposalId: proposal.proposalId,
-          mode: proposal.mode,
-          bill,
-          lines: bill.lines,
-          corrections,
-        },
-        status: "active",
-        supersedesId: proposal.aiReadCaseRecordId,
-        occurredAt: runtime.asOf,
-        ksorVersions: allowRuleCitations,
-        dsorIntentId: null,
-        dsorDecisionId: decisionId,
-        evidenceId: evidence.evidenceId,
-      });
+    };
+    const cases: NewCaseRecord[] = [];
+    let corrections: ReturnType<typeof computeCorrections> = [];
+    let evidence: (NewEvidence & { evidenceId: string }) | null = null;
+    const evidenceBase = {
+      evidenceId: `ev-${crypto.randomUUID()}`,
+      companyId,
+      shopId,
+      proposalId,
+      ref: `proposal:${proposalId}:v${approvalVersion}`,
+      createdAt: now,
+    };
+
+    if (decision === "reject") {
+      cases.push({ ...caseRecord, type: "owner_rejected", data: { proposalId, mode, decisionId }, evidenceId: null });
+    } else if (isReturn) {
+      const returnLine = confirmedReturnLine as ReturnDraft & { medicine: string; expiry: string };
+      evidence = {
+        ...evidenceBase,
+        kind: "approval_decision",
+        contentHash: await sha256HexOf({ proposalId, returnLine }),
+        summary: { proposalId, mode, returnLine, corrections: [] },
+      };
+      cases.push({ ...caseRecord, type: "owner_confirmed", data: { proposalId, mode, returnLine }, evidenceId: evidence.evidenceId });
+      saved.confirmed = { returnLine, asOf: runtime.asOf };
+    } else {
+      const bill = confirmedBill as ConfirmedBill;
+      corrections = computeCorrections((proposal.draft as BillDraft).lines, bill.lines);
+      evidence = {
+        ...evidenceBase,
+        kind: "owner_confirmed_bill",
+        contentHash: await sha256HexOf(bill),
+        summary: { proposalId, bill, corrections },
+      };
+      const { evidenceId } = evidence;
+      cases.push({ ...caseRecord, type: "owner_confirmed", data: { proposalId, mode, bill, corrections }, evidenceId });
+      if (corrections.length > 0 && proposal.aiReadCaseRecordId !== null) {
+        cases.push({
+          ...caseRecord,
+          type: "owner_corrected",
+          data: { proposalId, mode, bill, lines: bill.lines, corrections },
+          supersedesId: proposal.aiReadCaseRecordId,
+          evidenceId,
+        });
+      }
+      saved.confirmed = { bill, asOf: runtime.asOf, lines: confirmedLines };
     }
 
-    proposal.confirmed = { bill, asOf: runtime.asOf, lines: confirmedLines };
-    proposal.status = "approved";
-    proposal.decidedAt = now;
-    proposal.updatedAt = now;
-    proposal.linkId = link.linkId;
-    await this.#port.saveProposal(proposal);
-    return {
-      status: "approved",
-      proposalId: proposal.proposalId,
-      companyId: proposal.companyId,
-      shopId: proposal.shopId,
+    // The link, the decision, its records and the request change together, so a lost connection leaves
+    // either the whole answer or a link that still works.
+    const outcome = await this.#port.saveApprovalDecision(companyId, link.linkId, {
+      now,
+      usedFor: decision === "approve" ? "approved" : "rejected",
+      decision: {
+        decisionId,
+        companyId,
+        shopId,
+        subject: link.subject,
+        role: authority.role,
+        op: `${decision}_${isReturn ? "return" : "bill"}`,
+        outcome: "ALLOW",
+        reasonCode: null,
+        reason: null,
+        ruleCitations: ksorVersions,
+        proposalId,
+        idempotencyKey: null,
+        inputHash: null,
+        at: now,
+      },
+      evidence,
+      cases,
+      proposal: saved,
+    });
+    if (outcome.kind !== "consumed") {
+      const error: DoorError =
+        outcome.kind === "expired"
+          ? { code: "APPROVAL_EXPIRED", message: "This approval link has expired. Ask for a new link.", retry: "after_owner_action" }
+          : outcome.kind === "already_used"
+            ? { code: "APPROVAL_ALREADY_USED", message: "This approval link was already used.", retry: "none" }
+            : { code: "APPROVAL_INVALID", message: "This approval link is not valid.", retry: "none" };
+      return { status: "error", error };
+    }
+
+    const answer = {
+      proposalId,
+      companyId,
+      shopId,
       subject: proposal.subject,
-      mode: proposal.mode,
-      approvalVersion: proposal.approvalVersion,
-      signalKey: proposal.signalKey ?? `${proposal.proposalId}:v${proposal.approvalVersion}`,
+      signalKey: proposal.signalKey ?? `${proposalId}:v${approvalVersion}`,
       taskId: proposal.taskId,
       decisionId,
-      proposal: structuredClone(proposal),
-      corrections,
+      proposal: structuredClone(saved),
     };
+    if (decision === "reject") return { status: "rejected", ...answer };
+    return { status: "approved", ...answer, mode, approvalVersion, corrections };
+  }
+
+  /** The request a link was signed for, or null when we did not sign it. It says nothing about who may use it. */
+  async proposalOf(token: string): Promise<string | null> {
+    const verified = await this.#signer.verify(token, this.#now());
+    return verified.ok ? verified.payload.pid : null;
   }
 
   async resendApproval(

@@ -10,9 +10,13 @@ import { canonicalJson, sha256Hex } from "./canonical.ts";
 import { multiplyMoney } from "../money.ts";
 import type {
   ApplyReturnArgs,
+  ApprovalDecision,
   AuditAppend,
   CorrectConfirmedBillArgs,
   DsorPort,
+  NewCaseRecord,
+  NewDecision,
+  NewEvidence,
   PortSetup,
   PostConfirmedBillArgs,
   StockRead,
@@ -95,26 +99,6 @@ const CASE_SELECT = `record_id, case_id, company_id, shop_id, type, origin,
 
 const AUDIT_SELECT = `seq, company_id, kind, at, prev_hash, hash, data::text AS data_json`;
 
-const TABLES = [
-  "refusals",
-  "approval_links",
-  "proposals",
-  "case_records",
-  "evidence",
-  "audit_log",
-  "decisions",
-  "intents",
-  "postings",
-  "bills",
-  "stock",
-  "linked_numbers",
-  "memberships",
-  "company_shops",
-  "idempotency",
-  "events",
-  "companies",
-];
-
 function text(value: unknown): string {
   if (typeof value !== "string") throw new Error(`Expected string, got ${typeof value}`);
   return value;
@@ -139,6 +123,12 @@ function parseOptionalJson<T>(value: unknown): T | undefined {
 }
 
 const APPEND_TRIES = 12;
+const DIVISION_BY_ZERO = "22012";
+
+type AuditHead = { seq: number; prevHash: string };
+/** One record, the statements that save it, and where the audit chain is after them. */
+type Write<T> = { saved: T; specs: SqlSpec[]; head: AuditHead };
+const nextHead = (entry: AuditEntry): AuditHead => ({ seq: entry.seq, prevHash: entry.hash });
 
 export class NativeNeonAdapter implements DsorPort {
   readonly #sql: NeonSql;
@@ -590,11 +580,6 @@ export class NativeNeonAdapter implements DsorPort {
         params: [companyId, seq, JSON.stringify({ tampered: true })],
       },
     ]);
-  }
-
-  async resetAll(): Promise<void> {
-    const list = TABLES.join(", ");
-    await this.#sql.query(`truncate table ${list} restart identity cascade`);
   }
 
   // ---------- identity and authority ----------
@@ -1260,55 +1245,55 @@ export class NativeNeonAdapter implements DsorPort {
 
   // ---------- decisions, audit, evidence, case file ----------
 
-  async appendDecision(
-    decision: Omit<DecisionRecord, "decisionId" | "auditSeq" | "hash" | "at"> & {
-      decisionId?: string;
-      at?: number;
-    },
-  ): Promise<DecisionRecord> {
+  async appendDecision(decision: NewDecision): Promise<DecisionRecord> {
     return this.#appendInTurn(async () => {
-      const { decisionId: maybeId, at: maybeAt, ...rest } = decision;
-      const decisionId = maybeId ?? `dec-${crypto.randomUUID()}`;
-      const at = maybeAt ?? Date.now();
-      const base = { ...rest, decisionId, at };
-      const head = await this.#auditHead(decision.companyId);
-      const audit = await this.#auditSpec(decision.companyId, head, "decision", at, base);
-      const record: DecisionRecord = { ...base, auditSeq: audit.entry.seq, hash: audit.entry.hash };
-      await this.#run({ "app.company_id": decision.companyId }, [
-        audit.spec,
-        {
-          text: `insert into decisions (decision_id, company_id, shop_id, subject, role, op,
-                   outcome, reason_code, reason, rule_citations, proposal_id, idempotency_key,
-                   input_hash, at, audit_seq, hash)
-                 values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11, $12, $13, $14, $15, $16)`,
-          params: [
-            decisionId,
-            decision.companyId,
-            decision.shopId,
-            decision.subject,
-            decision.role,
-            decision.op,
-            decision.outcome,
-            decision.reasonCode ?? null,
-            decision.reason ?? null,
-            JSON.stringify(decision.ruleCitations),
-            decision.proposalId ?? null,
-            decision.idempotencyKey ?? null,
-            decision.inputHash ?? null,
-            at,
-            audit.entry.seq,
-            audit.entry.hash,
-          ],
-        },
-        this.#eventSpec(
-          decision.companyId,
-          "decision_recorded",
-          { decisionId, op: record.op, outcome: record.outcome },
-          Date.now(),
-        ),
-      ]);
-      return record;
+      const { saved, specs } = await this.#decisionWrite(decision, await this.#auditHead(decision.companyId));
+      await this.#run({ "app.company_id": decision.companyId }, specs);
+      return saved;
     });
+  }
+
+  async #decisionWrite(decision: NewDecision, head: AuditHead): Promise<Write<DecisionRecord>> {
+    const { decisionId: maybeId, at: maybeAt, ...rest } = decision;
+    const decisionId = maybeId ?? `dec-${crypto.randomUUID()}`;
+    const at = maybeAt ?? Date.now();
+    const base = { ...rest, decisionId, at };
+    const audit = await this.#auditSpec(decision.companyId, head, "decision", at, base);
+    const record: DecisionRecord = { ...base, auditSeq: audit.entry.seq, hash: audit.entry.hash };
+    const specs = [
+      audit.spec,
+      {
+        text: `insert into decisions (decision_id, company_id, shop_id, subject, role, op,
+                 outcome, reason_code, reason, rule_citations, proposal_id, idempotency_key,
+                 input_hash, at, audit_seq, hash)
+               values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11, $12, $13, $14, $15, $16)`,
+        params: [
+          decisionId,
+          decision.companyId,
+          decision.shopId,
+          decision.subject,
+          decision.role,
+          decision.op,
+          decision.outcome,
+          decision.reasonCode ?? null,
+          decision.reason ?? null,
+          JSON.stringify(decision.ruleCitations),
+          decision.proposalId ?? null,
+          decision.idempotencyKey ?? null,
+          decision.inputHash ?? null,
+          at,
+          audit.entry.seq,
+          audit.entry.hash,
+        ],
+      },
+      this.#eventSpec(
+        decision.companyId,
+        "decision_recorded",
+        { decisionId, op: record.op, outcome: record.outcome },
+        Date.now(),
+      ),
+    ];
+    return { saved: record, specs, head: nextHead(audit.entry) };
   }
 
   async appendAudit(companyId: string, entry: AuditAppend): Promise<AuditEntry> {
@@ -1351,51 +1336,54 @@ export class NativeNeonAdapter implements DsorPort {
     return { ok: true };
   }
 
-  async appendEvidence(
-    evidence: Omit<EvidenceRecord, "evidenceId" | "createdAt"> & { evidenceId?: string; createdAt?: number },
-  ): Promise<EvidenceRecord> {
+  async appendEvidence(evidence: NewEvidence): Promise<EvidenceRecord> {
     return this.#appendInTurn(async () => {
-      const evidenceId = evidence.evidenceId ?? `ev-${crypto.randomUUID()}`;
-      const createdAt = evidence.createdAt ?? Date.now();
-      const record: EvidenceRecord = {
-        evidenceId,
-        companyId: evidence.companyId,
-        shopId: evidence.shopId,
-        proposalId: evidence.proposalId,
-        kind: evidence.kind,
-        ref: evidence.ref,
-        contentHash: evidence.contentHash,
-        createdAt,
-      };
-      if (evidence.summary !== undefined) record.summary = structuredClone(evidence.summary);
-      const head = await this.#auditHead(evidence.companyId);
-      const audit = await this.#auditSpec(evidence.companyId, head, "evidence", createdAt, {
-        evidenceId,
-        kind: record.kind,
-        ref: record.ref,
-        proposalId: record.proposalId,
-      });
-      await this.#run({ "app.company_id": evidence.companyId }, [
-        {
-          text: `insert into evidence (evidence_id, company_id, shop_id, proposal_id, kind,
-                   ref, content_hash, summary, created_at)
-                 values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9)`,
-          params: [
-            evidenceId,
-            evidence.companyId,
-            evidence.shopId,
-            evidence.proposalId ?? null,
-            evidence.kind,
-            evidence.ref,
-            evidence.contentHash,
-            evidence.summary === undefined ? null : JSON.stringify(evidence.summary),
-            createdAt,
-          ],
-        },
-        audit.spec,
-      ]);
-      return record;
+      const { saved, specs } = await this.#evidenceWrite(evidence, await this.#auditHead(evidence.companyId));
+      await this.#run({ "app.company_id": evidence.companyId }, specs);
+      return saved;
     });
+  }
+
+  async #evidenceWrite(evidence: NewEvidence, head: AuditHead): Promise<Write<EvidenceRecord>> {
+    const evidenceId = evidence.evidenceId ?? `ev-${crypto.randomUUID()}`;
+    const createdAt = evidence.createdAt ?? Date.now();
+    const record: EvidenceRecord = {
+      evidenceId,
+      companyId: evidence.companyId,
+      shopId: evidence.shopId,
+      proposalId: evidence.proposalId,
+      kind: evidence.kind,
+      ref: evidence.ref,
+      contentHash: evidence.contentHash,
+      createdAt,
+    };
+    if (evidence.summary !== undefined) record.summary = structuredClone(evidence.summary);
+    const audit = await this.#auditSpec(evidence.companyId, head, "evidence", createdAt, {
+      evidenceId,
+      kind: record.kind,
+      ref: record.ref,
+      proposalId: record.proposalId,
+    });
+    const specs = [
+      {
+        text: `insert into evidence (evidence_id, company_id, shop_id, proposal_id, kind,
+                 ref, content_hash, summary, created_at)
+               values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9)`,
+        params: [
+          evidenceId,
+          evidence.companyId,
+          evidence.shopId,
+          evidence.proposalId ?? null,
+          evidence.kind,
+          evidence.ref,
+          evidence.contentHash,
+          evidence.summary === undefined ? null : JSON.stringify(evidence.summary),
+          createdAt,
+        ],
+      },
+      audit.spec,
+    ];
+    return { saved: record, specs, head: nextHead(audit.entry) };
   }
 
   async getEvidence(companyId: string, evidenceId: string): Promise<EvidenceRecord | undefined> {
@@ -1418,51 +1406,54 @@ export class NativeNeonAdapter implements DsorPort {
     return rows.map((row) => this.#mapEvidence(row));
   }
 
-  async appendCaseRecord(
-    record: Omit<CaseRecord, "recordId" | "recordedAt"> & { recordId?: string; recordedAt?: number },
-  ): Promise<CaseRecord> {
+  async appendCaseRecord(record: NewCaseRecord): Promise<CaseRecord> {
     return this.#appendInTurn(async () => {
-      const recordId = record.recordId ?? `rec-${crypto.randomUUID()}`;
-      const recordedAt = record.recordedAt ?? Date.now();
-      const full: CaseRecord = { ...record, recordId, recordedAt };
-      const head = await this.#auditHead(record.companyId);
-      const audit = await this.#auditSpec(record.companyId, head, "case_record", recordedAt, {
-        recordId,
-        caseId: full.caseId,
-        type: full.type,
-        origin: full.origin,
-        status: full.status,
-        supersedesId: full.supersedesId,
-        evidenceId: full.evidenceId,
-      });
-      await this.#run({ "app.company_id": record.companyId }, [
-        {
-          text: `insert into case_records (record_id, case_id, company_id, shop_id, type, origin,
-                   data, status, supersedes_id, occurred_at, recorded_at, ksor_versions,
-                   dsor_intent_id, dsor_decision_id, evidence_id)
-                 values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, $12::jsonb, $13, $14, $15)`,
-          params: [
-            recordId,
-            full.caseId,
-            full.companyId,
-            full.shopId,
-            full.type,
-            full.origin,
-            full.data === undefined ? null : JSON.stringify(full.data),
-            full.status,
-            full.supersedesId ?? null,
-            full.occurredAt,
-            recordedAt,
-            JSON.stringify(full.ksorVersions ?? []),
-            full.dsorIntentId ?? null,
-            full.dsorDecisionId ?? null,
-            full.evidenceId ?? null,
-          ],
-        },
-        audit.spec,
-      ]);
-      return full;
+      const { saved, specs } = await this.#caseWrite(record, await this.#auditHead(record.companyId));
+      await this.#run({ "app.company_id": record.companyId }, specs);
+      return saved;
     });
+  }
+
+  async #caseWrite(record: NewCaseRecord, head: AuditHead): Promise<Write<CaseRecord>> {
+    const recordId = record.recordId ?? `rec-${crypto.randomUUID()}`;
+    const recordedAt = record.recordedAt ?? Date.now();
+    const full: CaseRecord = { ...record, recordId, recordedAt };
+    const audit = await this.#auditSpec(record.companyId, head, "case_record", recordedAt, {
+      recordId,
+      caseId: full.caseId,
+      type: full.type,
+      origin: full.origin,
+      status: full.status,
+      supersedesId: full.supersedesId,
+      evidenceId: full.evidenceId,
+    });
+    const specs = [
+      {
+        text: `insert into case_records (record_id, case_id, company_id, shop_id, type, origin,
+                 data, status, supersedes_id, occurred_at, recorded_at, ksor_versions,
+                 dsor_intent_id, dsor_decision_id, evidence_id)
+               values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, $12::jsonb, $13, $14, $15)`,
+        params: [
+          recordId,
+          full.caseId,
+          full.companyId,
+          full.shopId,
+          full.type,
+          full.origin,
+          full.data === undefined ? null : JSON.stringify(full.data),
+          full.status,
+          full.supersedesId ?? null,
+          full.occurredAt,
+          recordedAt,
+          JSON.stringify(full.ksorVersions ?? []),
+          full.dsorIntentId ?? null,
+          full.dsorDecisionId ?? null,
+          full.evidenceId ?? null,
+        ],
+      },
+      audit.spec,
+    ];
+    return { saved: full, specs, head: nextHead(audit.entry) };
   }
 
   async listCaseRecords(companyId: string, filter?: { caseId?: string }): Promise<CaseRecord[]> {
@@ -1484,17 +1475,19 @@ export class NativeNeonAdapter implements DsorPort {
   // ---------- proposals and approval links ----------
 
   async saveProposal(proposal: ProposalRecord): Promise<void> {
-    await this.#run({ "app.company_id": proposal.companyId }, [
-      {
-        text: `insert into proposals (proposal_id, company_id, shop_id, record)
-               values ($1, $2, $3, $4::jsonb)
-               on conflict (proposal_id) do update set
-                 company_id = excluded.company_id,
-                 shop_id = excluded.shop_id,
-                 record = excluded.record`,
-        params: [proposal.proposalId, proposal.companyId, proposal.shopId, JSON.stringify(proposal)],
-      },
-    ]);
+    await this.#run({ "app.company_id": proposal.companyId }, [this.#proposalSpec(proposal)]);
+  }
+
+  #proposalSpec(proposal: ProposalRecord): SqlSpec {
+    return {
+      text: `insert into proposals (proposal_id, company_id, shop_id, record)
+             values ($1, $2, $3, $4::jsonb)
+             on conflict (proposal_id) do update set
+               company_id = excluded.company_id,
+               shop_id = excluded.shop_id,
+               record = excluded.record`,
+      params: [proposal.proposalId, proposal.companyId, proposal.shopId, JSON.stringify(proposal)],
+    };
   }
 
   async getProposal(companyId: string, proposalId: string): Promise<ProposalRecord | undefined> {
@@ -1598,32 +1591,56 @@ export class NativeNeonAdapter implements DsorPort {
     return rows.map((row) => parseJson<ApprovalLinkRecord>(row.record_json));
   }
 
-  async consumeApprovalLink(
-    companyId: string,
-    linkId: string,
-    args: { now: number; usedFor: "approved" | "rejected" },
-  ): Promise<ConsumeLinkResult> {
-    const link = await this.getApprovalLink(companyId, linkId);
-    if (!link) return { kind: "not_found" };
-    if (link.status === "used") return { kind: "already_used" };
-    if (link.status === "revoked") return { kind: "revoked" };
-    if (link.status === "expired") return { kind: "expired" };
-    if (args.now >= link.expiresAt) {
-      await this.updateApprovalLink(companyId, linkId, { status: "expired" });
-      return { kind: "expired" };
-    }
-    const updated: ApprovalLinkRecord = {
-      ...link,
-      status: "used",
-      usedAt: args.now,
-      usedFor: args.usedFor,
-    };
-    await this.updateApprovalLink(companyId, linkId, {
-      status: "used",
-      usedAt: args.now,
-      usedFor: args.usedFor,
+  async saveApprovalDecision(companyId: string, linkId: string, approval: ApprovalDecision): Promise<ConsumeLinkResult> {
+    const { now, usedFor, proposal } = approval;
+    return this.#appendInTurn(async () => {
+      const link = await this.getApprovalLink(companyId, linkId);
+      if (!link) return { kind: "not_found" };
+      if (link.status === "used") return { kind: "already_used" };
+      if (link.status === "revoked") return { kind: "revoked" };
+      if (link.status === "expired" || now >= link.expiresAt) return { kind: "expired" };
+      const used: ApprovalLinkRecord = { ...link, status: "used", usedAt: now, usedFor };
+
+      const decision = await this.#decisionWrite(approval.decision, await this.#auditHead(companyId));
+      const specs = [...decision.specs];
+      let { head } = decision;
+      if (approval.evidence !== null) {
+        const evidence = await this.#evidenceWrite(approval.evidence, head);
+        specs.push(...evidence.specs);
+        head = evidence.head;
+      }
+      for (const record of approval.cases) {
+        const saved = await this.#caseWrite(record, head);
+        specs.push(...saved.specs);
+        head = saved.head;
+      }
+      try {
+        await this.#run({ "app.company_id": companyId }, [
+          {
+            // Locks the link and the request. If either was decided or replaced meanwhile there is no
+            // row, the division fails, and Postgres saves nothing of this transaction.
+            text: `select 1 / count(*) from (
+                     select 1 from approval_links l join proposals p
+                         on p.company_id = l.company_id and p.proposal_id = l.proposal_id
+                      where l.company_id = $1 and l.link_id = $2
+                        and l.record->>'status' = 'active' and p.record->>'status' = 'pending_approval'
+                        for update) open_link`,
+            params: [companyId, linkId],
+          },
+          {
+            text: "update approval_links set record = $3::jsonb where company_id = $1 and link_id = $2",
+            params: [companyId, linkId, JSON.stringify(used)],
+          },
+          ...specs,
+          this.#proposalSpec(proposal),
+        ]);
+      } catch (error) {
+        if ((error as { code?: string }).code !== DIVISION_BY_ZERO) throw error;
+        const status = (await this.getApprovalLink(companyId, linkId))?.status;
+        return { kind: status === "revoked" || status === "expired" ? status : "already_used" };
+      }
+      return { kind: "consumed", link: used };
     });
-    return { kind: "consumed", link: updated };
   }
 
   // ---------- refusals ----------

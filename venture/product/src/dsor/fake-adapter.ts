@@ -7,10 +7,14 @@ import { canonicalJson, sha256Hex } from "./canonical.ts";
 import { multiplyMoney } from "../money.ts";
 import type {
   ApplyReturnArgs,
+  ApprovalDecision,
   AuditAppend,
   CorrectConfirmedBillArgs,
   DsorPort,
   FakeHook,
+  NewCaseRecord,
+  NewDecision,
+  NewEvidence,
   PortSetup,
   PostConfirmedBillArgs,
   StockRead,
@@ -738,12 +742,13 @@ export class FakeAdapter implements DsorPort {
 
   // ---------- decisions, audit, evidence, case file ----------
 
-  async appendDecision(
-    decision: Omit<DecisionRecord, "decisionId" | "auditSeq" | "hash" | "at"> & {
-      decisionId?: string;
-      at?: number;
-    },
-  ): Promise<DecisionRecord> {
+  async appendDecision(decision: NewDecision): Promise<DecisionRecord> {
+    const saved = await this.#addDecision(decision);
+    await this.#commit();
+    return structuredClone(saved);
+  }
+
+  async #addDecision(decision: NewDecision): Promise<DecisionRecord> {
     const data = this.#companyData(decision.companyId);
     const { decisionId: maybeId, at: maybeAt, ...rest } = decision;
     const decisionId = maybeId ?? this.#nextId("dec");
@@ -757,8 +762,7 @@ export class FakeAdapter implements DsorPort {
       op: record.op,
       outcome: record.outcome,
     });
-    await this.#commit();
-    return structuredClone(record);
+    return record;
   }
 
   async appendAudit(companyId: string, entry: AuditAppend): Promise<AuditEntry> {
@@ -792,9 +796,13 @@ export class FakeAdapter implements DsorPort {
     return { ok: true };
   }
 
-  async appendEvidence(
-    evidence: Omit<EvidenceRecord, "evidenceId" | "createdAt"> & { evidenceId?: string; createdAt?: number },
-  ): Promise<EvidenceRecord> {
+  async appendEvidence(evidence: NewEvidence): Promise<EvidenceRecord> {
+    const saved = await this.#addEvidence(evidence);
+    await this.#commit();
+    return structuredClone(saved);
+  }
+
+  async #addEvidence(evidence: NewEvidence): Promise<EvidenceRecord> {
     const data = this.#companyData(evidence.companyId);
     const evidenceId = evidence.evidenceId ?? this.#nextId("ev");
     const createdAt = evidence.createdAt ?? Date.now();
@@ -806,8 +814,7 @@ export class FakeAdapter implements DsorPort {
       ref: record.ref,
       proposalId: record.proposalId,
     });
-    await this.#commit();
-    return structuredClone(record);
+    return record;
   }
 
   async getEvidence(companyId: string, evidenceId: string): Promise<EvidenceRecord | undefined> {
@@ -819,9 +826,13 @@ export class FakeAdapter implements DsorPort {
     return structuredClone(this.#state.companies[companyId]?.evidence ?? []);
   }
 
-  async appendCaseRecord(
-    record: Omit<CaseRecord, "recordId" | "recordedAt"> & { recordId?: string; recordedAt?: number },
-  ): Promise<CaseRecord> {
+  async appendCaseRecord(record: NewCaseRecord): Promise<CaseRecord> {
+    const saved = await this.#addCaseRecord(record);
+    await this.#commit();
+    return structuredClone(saved);
+  }
+
+  async #addCaseRecord(record: NewCaseRecord): Promise<CaseRecord> {
     const data = this.#companyData(record.companyId);
     const recordId = record.recordId ?? this.#nextId("rec");
     const recordedAt = record.recordedAt ?? Date.now();
@@ -836,8 +847,7 @@ export class FakeAdapter implements DsorPort {
       supersedesId: full.supersedesId,
       evidenceId: full.evidenceId,
     });
-    await this.#commit();
-    return structuredClone(full);
+    return full;
   }
 
   async listCaseRecords(companyId: string, filter?: { caseId?: string }): Promise<CaseRecord[]> {
@@ -849,11 +859,15 @@ export class FakeAdapter implements DsorPort {
   // ---------- proposals and approval links ----------
 
   async saveProposal(proposal: ProposalRecord): Promise<void> {
+    this.#putProposal(proposal);
+    await this.#commit();
+  }
+
+  #putProposal(proposal: ProposalRecord): void {
     const data = this.#companyData(proposal.companyId);
     const index = data.proposals.findIndex((p) => p.proposalId === proposal.proposalId);
     if (index >= 0) data.proposals[index] = structuredClone(proposal);
     else data.proposals.push(structuredClone(proposal));
-    await this.#commit();
   }
 
   async getProposal(companyId: string, proposalId: string): Promise<ProposalRecord | undefined> {
@@ -902,25 +916,18 @@ export class FakeAdapter implements DsorPort {
     return structuredClone(links.filter((l) => l.proposalId === proposalId));
   }
 
-  async consumeApprovalLink(
-    companyId: string,
-    linkId: string,
-    args: { now: number; usedFor: "approved" | "rejected" },
-  ): Promise<ConsumeLinkResult> {
-    const data = this.#state.companies[companyId];
-    const link = data?.links.find((l) => l.linkId === linkId);
+  async saveApprovalDecision(companyId: string, linkId: string, approval: ApprovalDecision): Promise<ConsumeLinkResult> {
+    const { now, usedFor, decision, evidence, cases, proposal } = approval;
+    const link = this.#state.companies[companyId]?.links.find((l) => l.linkId === linkId);
     if (!link) return { kind: "not_found" };
     if (link.status === "used") return { kind: "already_used" };
     if (link.status === "revoked") return { kind: "revoked" };
-    if (link.status === "expired") return { kind: "expired" };
-    if (args.now >= link.expiresAt) {
-      link.status = "expired";
-      await this.#commit();
-      return { kind: "expired" };
-    }
-    link.status = "used";
-    link.usedAt = args.now;
-    link.usedFor = args.usedFor;
+    if (link.status === "expired" || now >= link.expiresAt) return { kind: "expired" };
+    Object.assign(link, { status: "used", usedAt: now, usedFor });
+    await this.#addDecision(decision);
+    if (evidence !== null) await this.#addEvidence(evidence);
+    for (const record of cases) await this.#addCaseRecord(record);
+    this.#putProposal(proposal);
     await this.#commit();
     return { kind: "consumed", link: structuredClone(link) };
   }

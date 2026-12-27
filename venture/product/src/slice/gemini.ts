@@ -68,10 +68,13 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
-export function createGeminiPhotoReader(apiKey: string): (photo: Media) => Promise<RecordedPhotoRead> {
+const READ_TIMEOUT_MS = 45_000;
+
+export function createGeminiPhotoReader(apiKey: string, timeoutMs = READ_TIMEOUT_MS): (photo: Media) => Promise<RecordedPhotoRead> {
   return async ({ bytes, mime }) => {
     const response = await fetch(ENDPOINT, {
       method: "POST",
+      signal: AbortSignal.timeout(timeoutMs),
       headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: INSTRUCTIONS }, { inlineData: { mimeType: mime, data: toBase64(bytes) } }] }],

@@ -1,6 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
   "at": "2026-12-26T18:55:52.735Z",
+  "toolsFingerprint": "7ce7d27e0b8604b552fa48e5d01803c4e1ac10308c50e5e2b30e6f084a642626",
   "passed": 30,
   "of": 30,
   "results": [
