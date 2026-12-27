@@ -55,6 +55,8 @@ describe("step 25: the weekly report on fifty made-up jobs", () => {
   it("writes counts, never a percentage of our shops, and names no shop", () => {
     const text = reportText(report, { now: NOW, rupeesPerDollar: 275.95, note: "Made up." });
     expect(text).toContain("| Bills accepted without correction | 18 of 24 | 80 percent |");
+    // The book's rate (36.8) keeps the bill nobody has decided yet.
+    expect(text).toContain("- Verified autonomy: 18 of 25.");
     expect(text).toContain("too early");
     expect(text).not.toContain("made-up-");
     expect(text.replace("80 percent", "")).not.toMatch(/percent|%/);

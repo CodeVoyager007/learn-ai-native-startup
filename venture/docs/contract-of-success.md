@@ -20,3 +20,16 @@ Use roles and shop codes only. The signed original stays in the founder's privat
 This page is not a sale. Either side can stop at any time with one message. The pilot terms and the privacy notice go with it.
 
 Signed by the sponsor, with the date: on the paper copy only.
+
+## P-03's page: what we know so far
+
+**Not agreed and not signed. Waiting for pilot P-03 from Jan 4.** The middle column comes from the letter of intent of 23 December 2026, which binds nobody.
+
+| Part | Known from the letter | Still to agree with P-03 |
+| --- | --- | --- |
+| Sponsor | The owner signed it | That the owner is also the person who will send and check bills |
+| The result, in the shop's words | Nothing | Their own sentence |
+| Start and end | About 4 January 2027, four weeks, so about 31 January | The exact day |
+| What the shop does | Sends bill photos and gives feedback | Checks each list against the paper |
+| How we measure it | Nothing | 3 bills approved in 14 days, and 80 percent with no correction |
+| Price if it worked | "Consider about Rs 3,000/month" | An amount, and a first payment by 7 February 2027 |

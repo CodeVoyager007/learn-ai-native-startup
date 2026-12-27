@@ -61,6 +61,7 @@ Assalam-o-Alaikum. Main Ayesha, Azam Town se. Woh 4 haftay ka free expiry-tracki
 2. Jo AI bill se parhe: dawai ka naam, batch, expiry, quantity aur price.
 3. Aap ke jawab, jab aap list confirm karein ya koi line theek karein.
 4. Aap ki dukaan ka expiry ledger jo in confirm ki hui lines se banta hai.
+5. App ke baare mein aap ki raaye ke chhotay notes, aap ke naam ke baghair.
 
 Yeh data is liye hai ke bill parh kar list aap ko bhejun, aap use theek karein, aur qareeb khatam hone wali dawaiyan batayein. Pehle hafte mein main yeh bhi count karti hoon ke kitni lines sahi parhi gayin.
 
@@ -82,6 +83,7 @@ Hello. I'm Ayesha from Azam Town. For the free 4-week expiry-tracking pilot we a
 2. What the AI reads from each bill: medicine, batch, expiry, quantity and price.
 3. Your replies when you confirm the list or correct a line.
 4. Your shop's expiry ledger, built from the lines you confirm.
+5. Short notes of what you tell me about the app, without your name.
 
 I use this data only to read the bill, send you the list to check, and tell you which batches are close to expiry. In the first week I also count how many lines were read right.
 

@@ -138,6 +138,7 @@ export function reportText(report: WeeklyReport, about: { now: number; rupeesPer
     `| Cost per job, paid | ${perJob(report.paidUsd)} | |`,
     `| Cost per job, if we were on Google's paid plan | ${perJob(report.listUsd)} | |`, "",
     `- Bills: ${report.billsSent} sent, ${report.billsWithoutDraft} made no draft. ${report.acceptedWithoutCorrection.yes} accepted, ${report.corrected} corrected, ${report.rejected} rejected, ${report.waiting} waiting.`,
+    `- Verified autonomy: ${say({ yes: report.acceptedWithoutCorrection.yes, of: report.billsSent })}. Of every bill sent, the ones accepted without correction. A failed or waiting bill stays in the count.`,
     `- Time to decide on a bill, middle value: ${report.medianReviewMinutes === null ? "not known" : `${report.medianReviewMinutes} minutes`}. Rough: from opening the page to deciding.`,
     `- Model calls: ${report.modelCalls}, ${report.failedCalls} failed. ${report.tokensIn} tokens in, ${report.tokensOut} out.${report.unpricedCalls > 0 ? ` ${report.unpricedCalls} have no price, so the cost is too low.` : ""}`,
     `- Stop rule: ${report.quietShops === 0 ? "no shop past its second week has gone 7 days without a bill." : `${report.quietShops} past the second week sent no bill for 7 days. Go and talk to them.`}`,

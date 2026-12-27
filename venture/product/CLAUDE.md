@@ -91,6 +91,7 @@ Do not upgrade or swap these versions without the founder's approval.
 - Neon tests: `node --env-file=$HOME/.expiry-test.env node_modules/vitest/vitest.mjs run --no-file-parallelism test/contract`. They empty the Neon `test` branch. They refuse the address in `.dev.vars`, which is the live database.
 - `node --env-file=.dev.vars scripts/score-tool-selection.mjs`: does the model pick the right connector tool? The requests are in `evals/tool-selection.jsonl`, about two minutes. Run it after changing a tool's description.
 - `.github/workflows/product-checks.yml`: the same checks on GitHub, on every push and pull request, with no key. The Neon tests are not in it.
+- `node --env-file=.dev.vars scripts/feedback.mjs week --test-shops demo-company`: a week of pilot feedback, shops numbered. `add` writes one item to the live database, so only the founder runs it, with no name in the note (`src/feedback.ts`).
 - `npm run typecheck`: `cf workers types`, then `tsc` for the Worker and for the screens.
 - `npm run types`: regenerate Worker types after a config change.
 - `cf` commands: the agent runs them only with the founder's permission. Secrets are set by the founder in their own terminal.

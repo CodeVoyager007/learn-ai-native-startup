@@ -1,8 +1,9 @@
-/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0005 applied. Made-up people; it removes them. */
+/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0006 applied. Made-up people; it removes them. */
 import { env } from "cloudflare:test";
 import { neon } from "@neondatabase/serverless";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NativeNeonAdapter } from "../../src/dsor/native-neon-adapter.ts";
+import { NeonFeedbackStore } from "../../src/feedback.ts";
 import { openAuth, type AuthHandle } from "../../src/tenant/auth.ts";
 import { resolveCaller } from "../../src/tenant/tenant.ts";
 import { NeonUsageStore, usageRow } from "../../src/usage.ts";
@@ -13,7 +14,7 @@ const BASE = "https://door.expiry-tracking.invalid";
 const run = crypto.randomUUID().slice(0, 8);
 const COMPANY_TABLES = [
   "companies", "company_shops", "memberships", "linked_numbers", "whatsapp_link_codes", "stock", "bills", "postings", "idempotency",
-  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage",
+  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage", "feedback",
 ];
 const SIGN_IN_TABLES = [
   "auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit",
@@ -93,6 +94,17 @@ describe.skipIf(url === "")("neon customer door", () => {
     await expect(as("expiry_app", a, `insert into usage (company_id, usage_id, correlation_id, job, work, tokens_in, tokens_out, paid_usd, failed, at) values ('${b}', 'x', 'x', 'bill', 'chat', 0, 0, 0, false, 0)`)).rejects.toThrow(/row-level security/);
     await expect(as("expiry_app", a, "update usage set tokens_in = 0")).rejects.toThrow(/permission denied/);
     await expect(as("expiry_app", a, "delete from usage")).rejects.toThrow(/permission denied/);
+  });
+
+  it("keeps each shop's feedback once, for itself only, and never changes or deletes it", async () => {
+    const feedback = new NeonFeedbackStore(url);
+    const item = { kind: "bug" as const, prompted: false, correlationId: null, note: "Made-up: the list came late", at: 1_767_225_600_000 };
+    expect([await feedback.add(a, item), await feedback.add(a, { ...item, at: item.at + 1 }), await feedback.add(b, item)]).toEqual([true, false, true]);
+    expect(await feedback.list(a)).toEqual([item]);
+    expect(await feedback.list(b)).toEqual([item]);
+    await expect(as("expiry_app", a, `insert into feedback (company_id, feedback_id, kind, prompted, note, at) values ('${b}', 'x', 'bug', false, 'made-up', 0)`)).rejects.toThrow(/row-level security/);
+    await expect(as("expiry_app", a, "update feedback set note = 'changed'")).rejects.toThrow(/permission denied/);
+    await expect(as("expiry_app", a, "delete from feedback")).rejects.toThrow(/permission denied/);
   });
 
   it("shows the ledger's role only the company that was set, in every table", async () => {

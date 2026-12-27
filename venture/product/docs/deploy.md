@@ -11,6 +11,25 @@ Staging is set up but **not deployed yet** (27 December 2026). It has its own st
 
 The founder says yes before each deploy, to either one.
 
+## The first staging deploy
+
+It waits for the founder's `staging` branch in Neon. On 27 December 2026 the staging build passed.
+
+1. Founder: in Neon, make a new branch called `staging` from the live one, **schema only**, so no live row is copied. If Neon doesn't offer that, make an empty database on it. Save its connection string as `DATABASE_URL=...` in `~/.expiry-staging.env`, outside the repo.
+2. Check that its address is not the live one or the `test` one, without printing any of them.
+3. Apply the migrations it doesn't have, up to `0006_feedback.sql`.
+4. Make the queues `expiry-tracking-staging-outbox` and `expiry-tracking-staging-outbox-dead`, if they are missing.
+5. `npx cf deploy --mode staging`
+6. Founder: set the five secrets in their own terminal: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `EXPIRY_APPROVAL_KEY`, `PUBLIC_BASE_URL`, `GEMINI_API_KEY`. Each one differs from the live app's, except the Google key.
+7. Run the checks under After, with a made-up shop.
+
+## Waiting to go live
+
+| What | From | Needs |
+| --- | --- | --- |
+| Whole approvals, bill repair and time limits | Step 28 | A deploy |
+| The feedback table, `0006_feedback.sql` | Step 26 | The migration only. The app doesn't use it; the founder's command does |
+
 ## Before
 
 - [ ] All tests pass with no key: `npx vitest run`

@@ -13,6 +13,7 @@ We are Expiry Tracking. This page says what we collect from your shop, why, wher
 - **Your WhatsApp number and messages**, if you link it, to answer you.
 - **A record of what was approved, by whom and when**, so a mistake can be traced.
 - **Counts of how you use it:** when you sent a bill, whether you corrected it, about how long you took and what it cost us. No medicine or name is in these counts.
+- **Short notes of what you tell us about the app**, in our words and without your name, so we can fix it.
 
 We don't collect customers' or patients' details, your sales, or bank and card details. If a bill shows someone's personal number, please cover it before you send the photo.
 
