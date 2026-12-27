@@ -33,6 +33,8 @@ I also chose 3 bills in 14 days as activation, Rs 3,000 by 7 February 2027, and 
 | All tests, with made-up data | 337 passed. The screen tests pass too |
 | Database tests, on the Neon `test` branch for the first time | 51 of 51: the 50 that were always skipped before, and 1 new one |
 | Weekly report on 50 made-up jobs | The same totals as counted by hand |
+| Live check, 27 December 2026 (version `3b6b7412`) | One read-only request on the demo shop wrote exactly one row, with the same ID as its log line. Strangers were still refused |
+| Live weekly report, demo shop left out | 0 jobs, and "too early" everywhere, which is right |
 | Cost of this step | Rs 0 |
 
 **Tenant isolation:** the usage table is under forced row-level security. On real Neon, a shop saw only its own rows, a row for another shop was refused, and so was changing or deleting one.
@@ -48,7 +50,6 @@ I also chose 3 bills in 14 days as activation, Rs 3,000 by 7 February 2027, and 
 
 ## Still open
 
-- Not live yet. The live database needs the new table first, then the deploy, then one made-up job to check.
 - P-03's answer on how many bills they get: to ask this week, and write here.
 - A row from the connector or the monthly run is lost if the database fails at that moment. The log shows it. The WhatsApp worker keeps its rows and tries again.
 - Review minutes are rough: from opening the page to deciding, at most an hour.
