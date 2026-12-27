@@ -54,8 +54,8 @@ Still to decide: how old stock comes in. The three ways are in `venture/docs/onb
 
 ## Practice
 
-Practice: ____
-Missed: ____
+Practice: 11 of 11 (1 C, 2 B D, 3 A, 4 D, 5 A, 6 B, 7 C, 8 D, 9 A, 10 C, 11 C)
+Missed: none
 
 ## What I would do differently
 
