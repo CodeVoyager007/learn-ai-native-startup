@@ -4,9 +4,9 @@
 
 | Data | Kept for | How it is deleted | Works today? |
 | --- | --- | --- | --- |
-| Bill photos, and what the AI read from them | The pilot, and up to 30 days after it ends | By hand | **Gap.** No job does it. Step 30 builds it |
-| Chats with the worker | The same | By hand | **Gap**, the same |
-| Bills, stock, approvals, feedback, usage rows | The same | By hand: deleting the shop removes them all | Tested on the test database. No schedule |
+| Bill photos, and what the AI read from them | The pilot, and up to 30 days after it ends | The founder starts the deletion job | Built (step 30), not live. Nothing starts it by itself on day 30 |
+| Chats with the worker | The same | The same job | Built, not live |
+| Bills, stock, approvals, feedback, usage rows | The same | The same job | Built, not live. Tested on the test database |
 | Access log and monthly checks | As long as the shop | Together with the shop. Nobody can delete one line | Yes, tested |
 | Linked phone number | Until it is unlinked, or the person leaves | At once | Yes, tested |
 | A signed-in device: network address and browser | Until the sign-in ends, or 7 days without use | Daily job | Built, not live |
@@ -19,8 +19,8 @@
 | Logs | 7 days | Cloudflare | Yes |
 | Daily copies of the database | 7 days | By themselves | **Planned**, due before 4 January 2027. A deleted shop could stay in them for up to 7 days more. The promise is 14 days, which covers it |
 | Cloudflare's recovery history of chats and photos | Up to 30 days | By itself. We can't shorten it | Cloudflare [can restore](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) a chat for up to 30 days |
-| A bare record of approvals after a shop leaves: what, approved or rejected, and when | 6 months | Daily job | Being built (step 30) |
+| A bare record of approvals after a shop leaves: what, approved or rejected, and when | 6 months | Daily job | Built, not live |
 
-The daily job is `forget_expired()` in `product/migrations/0007_access_log.sql`. It runs at 1:30 at night in Karachi and writes only counts to the log.
+The daily job is `forget_expired()` in `product/migrations/0008_shop_deletion.sql`. It runs at 1:30 at night in Karachi and writes only counts to the log.
 
 **Decided by the founder on 27 December 2026:** bill photos keep the pilot rule. A photo is kept for the pilot and up to 30 days after it, so we can look back at a mistake.

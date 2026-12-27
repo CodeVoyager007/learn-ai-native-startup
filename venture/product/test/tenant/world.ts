@@ -17,6 +17,7 @@ import { createSliceScriptedModels } from "../../src/slice/scripted-model.ts";
 import type { RecordedPhotoRead } from "../../src/slice/photo-reader.ts";
 import { createAuth } from "../../src/tenant/auth.ts";
 import { MemoryUsageStore } from "../memory-usage.ts";
+import type { Counts, DeletionLedger } from "../../src/deletion/ledger.ts";
 import type { AccessStore, Confirmation } from "../../src/tenant/access.ts";
 import type { LinkCode, NumberStore } from "../../src/whatsapp/numbers.ts";
 
@@ -94,6 +95,27 @@ function memoryAccess(port: () => DsorPort) {
   return { store, entries };
 }
 
+/** The database's own part is tested on Neon. Here it only says where the shop's data lives, and what it was told. */
+function memoryDeletion(port: () => DsorPort, numbers: MemoryNumbers) {
+  const erased = new Map<string, Counts>();
+  const ledger: DeletionLedger = {
+    async close(companyId) {
+      if (erased.has(companyId)) return null;
+      const people = (await port().listMemberships(companyId)).map((m) => m.subject);
+      if (people.length === 0) return null;
+      const phones = (await Promise.all(people.map((person) => numbers.phoneOf(companyId, person)))).flatMap((found) => (found === null ? [] : [found.phone]));
+      const conversations = (await port().snapshot(companyId)).proposals.flatMap((p) => (p.conversation === undefined ? [] : [p.conversation]));
+      return { people, phones, conversations, runs: [] };
+    },
+    async erase(companyId, outside) {
+      erased.set(companyId, outside);
+      return outside;
+    },
+    left: async () => ({}),
+  };
+  return { ledger, erased };
+}
+
 /** Stands in for the database triggers in migration 0003, which the Neon tests check. */
 function followMembers(fake: FakeAdapter, db: Rows, numbers: MemoryNumbers): DsorPort {
   const seen = new Map<string, string>();
@@ -140,12 +162,13 @@ export async function tenantWorld() {
   const port = followMembers(fake, db, numbers);
   const access = memoryAccess(() => port);
   const actors: string[] = [];
+  const deletion = memoryDeletion(() => port, numbers);
   const clock = { now: NOW };
   const sent: Array<{ to: string; text: string }> = [];
   const photos: Record<string, RecordedPhotoRead> = {};
   const signer = await createApprovalSigner(crypto.getRandomValues(new Uint8Array(32)), { baseUrl: `${BASE}/approvals` });
   const core: CustomerCore = {
-    port, numbers, usage, access: access.store, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
+    port, numbers, usage, access: access.store, deletion: deletion.ledger, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
     door: new Door({ port, signer, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), now: () => clock.now, approvalTtlMs: 86_400_000 }),
     ...createSliceScriptedModels(),
     // The "photo" bytes are only a key into recorded reads.
@@ -207,7 +230,7 @@ export async function tenantWorld() {
     const row: FakeSeedStock = { shopId: "main", medicine: `Medicine ${batch} (made-up)`, batch, expiry, quantity: 5, unitPricePkr: "45.00" };
     fake.seedCompany({ companyId, shops: [{ shopId: "main" }], memberships: [], linkedNumbers: [], stock: [row] });
   };
-  return { db, fake, port, core, usage, accessEntries: access.entries, actors, clock, sent, photos, numbers, call, signUp, company, join, stock };
+  return { db, fake, port, core, usage, accessEntries: access.entries, erased: deletion.erased, actors, clock, sent, photos, numbers, call, signUp, company, join, stock };
 }
 
 export type TenantWorld = Awaited<ReturnType<typeof tenantWorld>>;

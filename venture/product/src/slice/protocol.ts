@@ -2,6 +2,7 @@
  * Shapes exchanged between the slice A Durable Object and its tests.
  * Types only; no logic lives here.
  */
+import type { Wipeable } from "../deletion/wipe.ts";
 import type {
   DoorError,
   EditableLine,
@@ -143,7 +144,7 @@ export type SliceStateView = {
   liveTasks: SliceTaskInfo[];
 };
 
-export type SliceRpc = {
+export type SliceRpc = Wipeable & {
   configure(config: SliceConfig): Promise<{ ok: true }>;
   receiveMessage(input: ReceiveMessageInput): Promise<ReceiveMessageResult>;
   openApprovalLink(input: { token: string; signedIn: SignedIn }): Promise<OpenApprovalResult>;

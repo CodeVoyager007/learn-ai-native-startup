@@ -4,6 +4,7 @@
  */
 import type { MutableModels } from "@earendil-works/pi-ai/models";
 import { createApprovalSigner, type ApprovalSigner } from "../approvals/link.ts";
+import { NeonDeletionLedger, type DeletionLedger } from "../deletion/ledger.ts";
 import { Door } from "../dsor/door.ts";
 import { NativeNeonAdapter } from "../dsor/native-neon-adapter.ts";
 import type { DsorPort } from "../dsor/port.ts";
@@ -30,6 +31,7 @@ export type CustomerCore = {
   numbers: NumberStore;
   usage: UsageStore;
   access: AccessStore;
+  deletion: DeletionLedger;
   /** Seals the questions asked in a chat. Made from the approval key, but not usable as it. */
   confirmKey: Uint8Array;
   baseUrl: string;
@@ -101,6 +103,7 @@ export async function customerCore(env: Cloudflare.Env): Promise<CustomerCore | 
     numbers: new NeonNumberStore(secrets.DATABASE_URL),
     usage: new NeonUsageStore(secrets.DATABASE_URL),
     access: new NeonAccessStore(secrets.DATABASE_URL),
+    deletion: new NeonDeletionLedger(secrets.DATABASE_URL),
     ...createGeminiModels(secrets.GEMINI_API_KEY),
     readPhoto: createGeminiPhotoReader(secrets.GEMINI_API_KEY),
     whatsapp: whatsappSetup(secrets),

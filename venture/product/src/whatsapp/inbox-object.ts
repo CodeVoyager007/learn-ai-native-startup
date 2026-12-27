@@ -6,6 +6,7 @@
  */
 import { DurableObject } from "cloudflare:workers";
 import { requireCustomerCore, type CustomerCore } from "../customer/runtime.ts";
+import { thingsIn, wipeAll } from "../deletion/wipe.ts";
 import type { LinkedIdentity } from "../dsor/types.ts";
 import { problemOf } from "../log.ts";
 import type { SliceRpc } from "../slice/protocol.ts";
@@ -38,6 +39,14 @@ export class WhatsAppInbox extends DurableObject<Cloudflare.Env> {
     // Both writes are saved together, before Meta gets its answer.
     await storage.put({ [SEEN + message.id]: at, [order]: { message, tries: 0 } satisfies Queued });
     await storage.setAlarm(at);
+  }
+
+  wipe(): Promise<number> {
+    return wipeAll(this.ctx.storage);
+  }
+
+  holds(): Promise<number> {
+    return thingsIn(this.ctx.storage);
   }
 
   override async alarm(): Promise<void> {

@@ -7,6 +7,7 @@
  * outbox standing in for WhatsApp messages. Nothing here creates a cloud
  * resource; state lives in the Durable Object's own SQLite storage.
  */
+import { thingsIn, wipeAll } from "../deletion/wipe.ts";
 import { DurableObject } from "cloudflare:workers";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { createRegistry, defineExtension, Harness, ROOT_CONVERSATION_ID, section } from "@earendil-works/pi-durable";
@@ -786,6 +787,18 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       }
       return opened;
     });
+  }
+
+  /** For the founder's deletion of a shop. Nothing works in this object until it starts again. */
+  wipe(): Promise<number> {
+    return this.#withLock(async () => {
+      await this.#deliveries;
+      return wipeAll(this.#ctx.storage);
+    });
+  }
+
+  holds(): Promise<number> {
+    return thingsIn(this.#ctx.storage);
   }
 
   async submitApproval(input: SubmitApprovalRpcInput): Promise<SubmitApprovalRpcResult> {

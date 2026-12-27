@@ -58,6 +58,7 @@ Do not upgrade or swap these versions without the founder's approval.
     - The seal ties the yes to one person, shop, tool and set of values for 10 minutes. The role is checked again on the second call.
     - `jobStatusOf` is the only place that says how a run is going. Tasks, `get_job_status` and the bill screen all use it.
     - An event holds a job ID and one short sentence, never record contents, and is served only after the Queue delivered it.
+  - **Deleting a shop (step 30, `src/deletion/`, `migrations/0008_shop_deletion.sql`, `docs/deletion.md`):** a Workflow with no web address, started only by the founder. It is the one place that works as the account that owns the database. A new table or Cloudflare store must be added to `docs/stores.md` (a test checks), and a new Durable Object that holds customer data needs `wipe` and `holds` and a place in the job.
   - **Access log and checks (step 33, `migrations/0007_access_log.sql`, `src/tenant/access.ts`):** the database writes the log in triggers, in the same transaction as the change. The app only names the person first, with `actAs`. What people do with bills and stock stays in the door's decisions; never copy it here. No name, email or phone goes in the log.
   - **Usage rows (step 25, `src/usage.ts`, `src/usage-report.ts`):** what the words mean is in `../docs/metrics.md`.
     - One job has one correlation ID, on its usage rows, its log lines and its proposal. One row for each model call, one for a job that calls no model, one for a person's decision. Any new model call must write its row.

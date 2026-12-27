@@ -59,6 +59,11 @@ export default defineConfig(({ mode }) => {
           worker: name,
           exportName: "ExpiryAdminWorkflow",
         }),
+        SHOP_DELETION: bindings.workflow({
+          name: `shop-deletion${suffix}`,
+          worker: name,
+          exportName: "ShopDeletionWorkflow",
+        }),
         EXPIRY_OUTBOX: bindings.queue({ name: `${name}-outbox` }),
         // The secrets are listed in src/expiry-run/runtime.ts and src/customer/runtime.ts, and must not be declared here:
         // a declared secret is loaded from .dev.vars into every test, and the Neon contract
@@ -83,6 +88,7 @@ export default defineConfig(({ mode }) => {
         ExpiryCoordinator: exports.durableObject({ storage: "sqlite" }),
         ExpiryReturnWorkflow: exports.workflow({ name: `expiry-return${suffix}` }),
         ExpiryAdminWorkflow: exports.workflow({ name: `expiry-admin${suffix}` }),
+        ShopDeletionWorkflow: exports.workflow({ name: `shop-deletion${suffix}` }),
       },
     },
   };

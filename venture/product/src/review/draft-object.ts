@@ -4,6 +4,7 @@
  * It holds item IDs, line numbers and marks only: no bill contents, and nothing that approves.
  */
 import { DurableObject } from "cloudflare:workers";
+import { thingsIn, wipeAll } from "../deletion/wipe.ts";
 import type { Mark, Marks } from "./lines.ts";
 
 const BILL = "bill:";
@@ -28,6 +29,14 @@ export class BillReviewDraft extends DurableObject<Cloudflare.Env> {
 
   async forget(itemId: string): Promise<void> {
     await this.ctx.storage.delete(BILL + itemId);
+  }
+
+  wipe(): Promise<number> {
+    return wipeAll(this.ctx.storage);
+  }
+
+  holds(): Promise<number> {
+    return thingsIn(this.ctx.storage);
   }
 
   /** Forgets checks nobody has touched for 30 days. */

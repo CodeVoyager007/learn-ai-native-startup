@@ -17,7 +17,7 @@ It waits for the founder's `staging` branch in Neon. On 27 December 2026 the sta
 
 1. Founder: in Neon, make a new branch called `staging` from the live one, **schema only**, so no live row is copied. If Neon doesn't offer that, make an empty database on it. Save its connection string as `DATABASE_URL=...` in `~/.expiry-staging.env`, outside the repo.
 2. Check that its address is not the live one or the `test` one, without printing any of them.
-3. Apply the migrations it doesn't have, up to `0007_access_log.sql`.
+3. Apply the migrations it doesn't have, up to `0008_shop_deletion.sql`.
 4. Make the queues `expiry-tracking-staging-outbox` and `expiry-tracking-staging-outbox-dead`, if they are missing.
 5. `npx cf deploy --mode staging`
 6. Founder: set the five secrets in their own terminal: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `EXPIRY_APPROVAL_KEY`, `PUBLIC_BASE_URL`, `GEMINI_API_KEY`. Each one differs from the live app's, except the Google key.
@@ -30,6 +30,8 @@ It waits for the founder's `staging` branch in Neon. On 27 December 2026 the sta
 | Whole approvals, bill repair and time limits | Step 28 | A deploy |
 | The feedback table, `0006_feedback.sql` | Step 26 | The migration only. The app doesn't use it; the founder's command does |
 | The access log, monthly access check and daily clean-up, `0007_access_log.sql` | Step 33 | The migration **first**, then a deploy. The owner's page reads the new tables |
+| The job that deletes a shop, `0008_shop_deletion.sql` | Step 30 | The migration **first**, then a deploy. Then one trial with a made-up shop |
+| No messages to a phone that moved to another shop | Step 30 | A deploy |
 
 ## Before
 
