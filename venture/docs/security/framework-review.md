@@ -45,7 +45,7 @@ The bill protects people, not shops (section 2). For us that means:
 | 15 | Extra care for sensitive data, such as financial information, health records or CNIC numbers | **Part** | We ask for none. A bill photo could still show some, and nothing hides it (step 31) |
 | 16, 17 | Show a person their data within 30 days | **Part** | Promised in `docs/privacy-notice.md`. By hand |
 | 19, 20 | Correct it within 30 days | **Part** | Promised in the same notice. By hand |
-| 26 | Erase it within 14 days | **Part** | We promise 7. By hand, and no script covers every store: `docs/security-review.md`, finding 10 |
+| 26 | Erase it within 14 days | **Part** | We promise 14. By hand, and no script covers every store: `docs/security-review.md`, finding 10 |
 | 28 | A way to complain in writing | **Part** | On WhatsApp: `docs/security/security-page.md`, a draft that is not published |
 | 29(1) | Give a person their data in a form a computer can read | **Gap** | No export |
 | 29(4) | No serious decision by a machine alone | **Met** | Nothing is recorded until a person approves: `test/security-injection.test.ts` |

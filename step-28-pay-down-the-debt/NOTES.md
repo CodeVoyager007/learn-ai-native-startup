@@ -61,6 +61,6 @@ I would run the debt audit before adding new features, not after.
 
 ## Reflection
 
-- What I learned: Some debt is invisible until it costs money. The idle chats would have used up the free Cloudflare limit at about 70 shops.
+- What I learned: Some debt is invisible until it costs money. The idle chats would have used up the free Cloudflare limit at about 70 chats.
 - What was hard, and how I got past it: Deciding what to leave for later. I kept door.ts as it is because splitting it now could break the pilot.
 - What I will learn next on my own: How to set up GitHub checks so they also run the database tests safely.

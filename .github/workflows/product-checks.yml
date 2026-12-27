@@ -36,7 +36,7 @@ jobs:
       - name: Type check
         run: npm run typecheck
       - name: Cross-tenant suite
-        run: npx vitest run test/tenant/cross-tenant.test.ts test/contract/fake-adapter.contract.test.ts
+        run: npx vitest run test/cross-tenant test/tenant/cross-tenant.test.ts test/mcp/connector.test.ts test/contract/fake-adapter.contract.test.ts
       - name: Tool-selection eval, from recorded answers
         run: npx vitest run test/tool-selection.test.ts
       - name: All tests

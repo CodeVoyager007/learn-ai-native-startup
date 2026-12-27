@@ -55,7 +55,7 @@ export type OutboxKind =
 
 /**
  * What happened to a WhatsApp send. "sending" is saved before the call, so after a crash the
- * message is "unknown" and is never sent again. "held": the person has not written in 24 hours.
+ * message is "unknown" and is never sent again. "held": the person has not written in 24 hours, or the phone is no longer linked to this shop.
  */
 export type Delivery = "waiting" | "sending" | "sent" | "held" | "refused" | "unknown";
 

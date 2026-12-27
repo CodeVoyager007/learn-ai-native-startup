@@ -17,7 +17,7 @@
 | 11 | Where is the data stored? | **Part.** The database is in Singapore. We have not checked where the chat storage sits | `cloudflare.config.ts`; `docs/security/subprocessors.md` |
 | 12 | Which AI companies see it, and do they train on it? | **Part. Google.** We use the free plan today, with made-up bills only. There, people at Google may read what is sent, and it may be used to improve Google's products. No real bill goes in until we are on the paid plan, where Google says it doesn't use it that way but keeps logs for a limited time to check for misuse. The switch is not done | `docs/security/subprocessors.md` |
 | 13 | How long do you keep it? | **Part.** The rule is written. Photos and chats are still deleted by hand | `docs/security/retention.md` |
-| 14 | Can you delete everything on request? | **Part.** Yes, by hand, within 7 days. No script covers every store | `docs/security-review.md`, finding 10 |
+| 14 | Can you delete everything on request? | **Part.** Yes, by hand, within 14 days. Cloudflare's own recovery history lasts up to 30. No script covers every store | `docs/security-review.md`, finding 10 |
 | 15 | Can we export our data? | **Gap** | Not built |
 | 16 | Do you have backups, and have you tested one? | **Gap** | Neon's free plan can go back [6 hours](https://neon.com/docs/introduction/plans). We have never tested it. A daily copy, kept for 7 days, and a test restore are due before 4 January 2027 |
 | 17 | Has an outsider tested your security? | **Gap.** Two reviews by AI, and 15 attacks that we wrote ourselves, all passed | `docs/security-review.md` |

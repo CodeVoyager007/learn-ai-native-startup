@@ -41,4 +41,8 @@ The people you invite to your shop, by their role, and the founder of Expiry Tra
 
 ## How to have it deleted
 
-Ask us at any time, on WhatsApp or in writing. We delete our copies within 7 days and confirm it in writing. WhatsApp, Google and any AI app you connected keep their own copies under their own rules. You can also ask to see or correct what we hold.
+Ask us at any time, on WhatsApp or in writing. We delete our copies within 14 days and confirm it in writing. Cloudflare, which keeps the chats and photos, holds a recovery history for up to 30 days. We can't shorten it, and we don't use it to bring your data back.
+
+**What stays, for 6 months:** a bare record of what was approved or rejected, and when. It has no names, medicines or prices. It is there in case you need to show, in a dispute about a return, that something was approved.
+
+ WhatsApp, Google and any AI app you connected keep their own copies under their own rules. You can also ask to see or correct what we hold.

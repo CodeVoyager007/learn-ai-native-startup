@@ -32,7 +32,7 @@
 
 - The database is in Singapore. `subprocessors.md` lists every company that handles your data.
 - `retention.md` says how long we keep each kind of data.
-- Ask us to delete your data at any time. We do it within 7 days and confirm it in writing.
+- Ask us to delete your data at any time. We do it within 14 days and confirm it in writing. Cloudflare's own recovery history of the chats can last up to 30 days. We keep only a bare record of approvals and dates, for 6 months.
 
 ## Who sees a bill
 

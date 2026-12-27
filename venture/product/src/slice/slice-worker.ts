@@ -386,8 +386,10 @@ export class SliceWorker extends DurableObject implements SliceRpc {
     const run = this.#deliveries.then(async () => {
       for (const { id, to, text } of this.#host.outbox.filter((m) => m.delivery === "waiting")) {
         const last = await core.numbers.lastInbound(to);
+        // The phone may have moved to another shop since this was written. Then it is no longer ours to message.
+        const ours = (await core.port.resolveLinkedNumber(to))?.companyId === this.#host.config.companyId;
         // WhatsApp allows free text only within 24 hours of the person's own message.
-        if (last === null || core.now() - last >= WINDOW_MS) {
+        if (!ours || last === null || core.now() - last >= WINDOW_MS) {
           await this.#host.setDelivery(id, "held");
           continue;
         }

@@ -45,7 +45,7 @@ The WhatsApp channel and the ledger database are built in the coming MVP steps, 
 
 - **Default:** keep the data while the shop is in the free 4-week pilot, then delete bill photos, read drafts, worker messages and the ledger within 30 days after the pilot ends. The 30 days let the founder finish the accuracy count and the gate evidence. Anonymized counts stay as evidence.
 - **If the pilot becomes a paid service:** set retention in writing with the shop before the first paid month, and check record-retention duties with a qualified accountant before promising anything. (The KSoR rules mention six-year tax records and three-year pharmacy records, longer while a proceeding is pending; that is the shop's duty, not a reason for us to keep data by default.)
-- **On request:** if the owner asks for deletion, delete our copies (worker storage, database, stored photos) within 7 days and confirm in writing. The owner can also delete the chat on their own phone; the founder deletes the chat on the pilot number too.
+- **On request:** if the owner asks for deletion, delete our copies (worker storage, database, stored photos) within 14 days and confirm in writing (changed from 7 by the founder on 27 December 2026, to cover the daily copies). In practice: delete within 7 days, and the copies run out 7 days later. A bare record of approvals and dates stays for 6 months. The owner can also delete the chat on their own phone; the founder deletes the chat on the pilot number too.
 - **End of pilot without continuing:** same deletion rule, confirmed to the owner in writing.
 
 ## 5. The permission request to send
@@ -67,7 +67,7 @@ Yeh data is liye hai ke bill parh kar list aap ko bhejun, aap use theek karein, 
 
 Data mere apne cloud accounts (Cloudflare aur ek database) mein rehta hai, aur tasveer ko parhne ke liye AI model (Google Gemini) ko di jaati hai. Main abhi Google ka free plan istemal karti hoon: is mein Google ke log tasveer dekh sakte hain, aur Google use apni cheezein behtar karne ke liye istemal kar sakta hai. Is ke ilawa sirf main dekh sakti hoon: na distributor, na tax office, na koi doosri dukaan. Jo main likhti hoon us mein aap ka naam ya dukaan ka naam nahi hota, aap ka ek code hota hai.
 
-Pilot ke dauran data rehta hai aur pilot khatam hone ke 30 din baad delete kar diya jayega. Aap kabhi bhi keh sakte hain, main 7 din mein delete kar doon gi.
+Pilot ke dauran data rehta hai aur pilot khatam hone ke 30 din baad delete kar diya jayega. Aap kabhi bhi keh sakte hain, main 14 din mein delete kar doon gi. Sirf yeh record 6 mahine rehta hai ke kya manzoor hua aur kab: is mein naam, dawai ya price nahi hoti.
 
 Aap ka sales register, customer ki tafseel ya payment main nahi leti; pilot free hai. Agar bill par kisi shakhs ki zaati tafseel (jaise salesman ka number) ho to bhejne se pehle chhupa sakte hain.
 
@@ -89,7 +89,7 @@ I use this data only to read the bill, send you the list to check, and tell you 
 
 The data is kept in my own cloud accounts (Cloudflare and a database), and the photo is sent to an AI model (Google Gemini) to read it. I use Google's free plan today: on it, people at Google may read the photo, and Google may use it to improve its products. Apart from that, only I can see it: not your distributor, not the tax office, not any other shop. In anything I write or share, your name and your shop's name are removed; you are a code.
 
-I keep it during the pilot and delete it 30 days after the pilot ends. You can ask me at any time and I will delete it within 7 days.
+I keep it during the pilot and delete it 30 days after the pilot ends. You can ask me at any time and I will delete it within 14 days. Only a bare record of what was approved, and when, stays for 6 months: no names, medicines or prices.
 
 I do not take your sales register, customer details or payments; the pilot is free of charge. If a bill shows a person's personal detail (such as a salesman's phone number), you can cover it before sending.
 
