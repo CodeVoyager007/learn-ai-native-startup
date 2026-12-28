@@ -22,7 +22,7 @@ The founder can pause, resume or retire a worker for every shop: `scripts/worker
 
 **The exception: a bill photo** (founder, 27 December 2026). A photo can show a salesman's name or number, and nothing we have can remove it. On Google's paid plan the whole photo may be sent anyway. The shop is told this in the permission message, and covers a number when that is easy. On the free plan no real photo is sent at all.
 
-**Known gap: a name in a typed message** (founder, 27 December 2026). Our rules can't find names: 0 of 51 in our test (`privacy-filter-eval.md`). So a typed name goes to Google with the message, on the paid plan only. We accept this for now and tell the shop.
+**Known gap: a name in a typed message** (founder, 27 December 2026). Our rules can't find names: 0 of 51 in our test. OpenAI's filter found 28 of 51, but almost none in Roman Urdu or Urdu, and it can't run on our free plan (`privacy-filter-eval.md`). So a typed name goes to Google with the message, on the paid plan only. We accept this for now and tell the shop.
 
 ## 3. When the AI is down
 

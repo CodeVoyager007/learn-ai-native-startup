@@ -5,7 +5,7 @@ Hours: about 1
 
 # Step 31 notes: Keep Personal Data in Its Place
 
-**Not finished, so not tagged.** The step asks for OpenAI's Privacy Filter beside the app. I chose not to install it for now.
+**Not tagged yet.** The step asks for OpenAI's Privacy Filter beside the app. I measured it on my own computer. It is not in the app, because Cloudflare needs a paid plan for it.
 
 ## What is done
 
@@ -13,6 +13,7 @@ Hours: about 1
 - **A made-up test set** of 103 texts, in English, Roman Urdu and Urdu script.
 - **Our own rules, measured:** they find phone numbers, emails and bank accounts, and **no names at all** (0 of 51).
 - **Planted details:** a test puts made-up numbers, an email, an account and a CNIC in a message and on a bill, and none reaches the AI or the logs.
+- **OpenAI's Privacy Filter, measured on my computer:** 28 of 51 names, against 0 with our rules. It found 9 of 12 names in English messages, 1 of 10 in Roman Urdu and 0 of 6 in Urdu script. It also marked 19 things by mistake, expiry dates among them. The report: `privacy-filter-report.md`.
 - **`privacy-check`,** a small script that looks for numbers, emails, CNICs and bank accounts in the staged files before a commit. How to run it: `venture/toolkit/privacy-check/README.md`. Its test found that the app counted some mobile numbers twice; that is fixed.
 
 ## My main decision
@@ -21,13 +22,16 @@ A person's name in a typed message goes through to Google for now. Shops are tol
 
 ## What is missing from this step
 
-- The filter itself, and its numbers. My choice.
+- The filter in the app. Cloudflare needs a paid plan for it, and it misses most names in Urdu and Roman Urdu.
+- The chat's quality with and without masking by the filter, because it is not in the app.
 - A test of whether the chat gets worse when the supplier's name is hidden.
 - Finding and deleting one photo, or one person's details. Due before 4 January 2027.
 
 ## Evidence
 
 - Our rules on 103 made-up texts: 16 of 16 phone numbers, 4 of 4 emails, 3 of 3 bank accounts, 3 of 4 CNICs, **0 of 51 names**. Nothing was marked by mistake.
+- The filter used about 2 GB of memory and about 0.2 seconds for a message on my computer.
+- **On Cloudflare's free plan, tried once** with a throwaway Worker: the Worker uploaded, its container was refused. Cloudflare said: "Deploying containers requires the Workers Paid plan." The filter's own image was never uploaded, because that needs Docker, which I don't have. The throwaway Worker was deleted and the live app was not touched.
 - All tests that need no key: 444 passed, and 13 screen tests
 - `privacy-check`: its 4 tests pass. On this commit: nothing found in 8 files
 
@@ -72,9 +76,9 @@ If he called to delete his photos: I can't delete one person yet, only a whole s
 | --- | --- | --- |
 | Every path, with a rule | 8/10 | Ten paths, each with my rule and reason. Two rules depend on people: no real names in notes, and running `privacy-check` by hand |
 | Finding numbers, emails and accounts | 8/10 | 26 of 27 in 103 made-up texts, and nothing marked by mistake. The same AI wrote the texts and the rules |
-| Finding names | 1/10 | 0 of 51. Written down as a known gap, not fixed |
+| Finding names | 2/10 | In the app: 0 of 51. The filter found 28 of 51 on my computer, but 1 of 16 in Roman Urdu and Urdu. A known gap, not fixed |
 | Keeping details from the AI and the logs | 7/10 | Planted numbers, email, account and CNIC reached neither, in a test. A bill photo still goes whole |
-| The filter the step asks for | 0/10 | Not installed. My choice |
+| The filter the step asks for | 5/10 | Measured on 103 texts, by kind and by language, with its mistakes. Not in the app, and masking was not tried on the chat |
 
 ## Practice
 

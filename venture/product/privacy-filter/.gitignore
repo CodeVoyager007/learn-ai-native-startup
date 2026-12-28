@@ -1,0 +1,5 @@
+# The model is over 900 MB. It is kept in ~/.cache/privacy-filter-model, never here.
+node_modules/
+model/
+*.onnx
+*.onnx_data*
