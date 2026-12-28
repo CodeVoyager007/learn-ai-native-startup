@@ -1,4 +1,4 @@
-Done when (draft, to rewrite): two pilot shops have signed a contract of success and use the live app, and three changes are logged with what happened.
+Done when: Two test shops sign a simple agreement, use the live app, and three changes are written down with what happened.
 
 Route: my AI co-founder prepared the documents and tools, I checked them
 Hours: about 1
@@ -59,15 +59,11 @@ Missed: none
 
 ## What I would do differently
 
-Draft, to rewrite in my own words:
-
-- I would look for the second shop in December, not wait until the pilot was close.
-- I would ask P-03 how many bills they get, and where they write expiry dates, before setting targets.
+- Start looking for the second shop in December, not late.
+- Ask P-03 how many bills they get and where they write expiry dates before picking goals.
 
 ## Reflection
 
-Draft, to rewrite in my own words:
-
-- What I learned: a pilot needs a written promise and a date, not only a shop that says yes.
-- What was hard, and how I got past it: a lot had to be ready before any customer could start. I wrote down what I can finish now and what must wait.
-- What I will learn next on my own: how to listen to an owner without explaining the product to them.
+- Learned: A test needs a written plan and a start date, not just a "yes."
+- Hard part: Too much had to be ready first. I made a list of what to do now and what to do later.
+- Next: Learn to listen to a shop owner instead of pitching the app.
