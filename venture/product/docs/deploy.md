@@ -7,20 +7,20 @@ There are two Workers, made from the same code and the same `cloudflare.config.t
 | `expiry-tracking-staging` | Every change first. Made-up data only, never a real bill | `npx cf deploy --mode staging` |
 | `expiry-tracking` | The live app | `npx cf deploy` |
 
-Staging is set up but **not deployed yet** (27 December 2026). It has its own storage, queue, workflows, keys and Neon branch, called `staging`. The `test` branch isn't used, because the database tests empty it. It has no WhatsApp keys, so a WhatsApp change can't be fully checked there.
+Staging was **first deployed on 28 December 2026** (version `780e58e7`). It has its own storage, queue, workflows, keys and Neon branch, called `staging`. The `test` branch isn't used, because the database tests empty it. It has no WhatsApp keys, so a WhatsApp change can't be fully checked there.
 
 The founder says yes before each deploy, to either one.
 
 ## The first staging deploy
 
-It waits for the founder's `staging` branch in Neon. On 27 December 2026 the staging build passed.
+Done on 28 December 2026 up to step 5: all 12 migrations on an empty database, both queues, the 58 lines of our approved rules, and the deploy. Steps 6 and 7 wait for the founder's secrets.
 
 1. Founder: in Neon, make a new branch called `staging` from the live one, **schema only**, so no live row is copied. If Neon doesn't offer that, make an empty database on it. Save its connection string as `DATABASE_URL=...` in `~/.expiry-staging.env`, outside the repo.
 2. Check that its address is not the live one or the `test` one, without printing any of them.
 3. Apply the migrations it doesn't have, up to `0012_document_dates.sql`.
 4. Make the queues `expiry-tracking-staging-outbox` and `expiry-tracking-staging-outbox-dead`, if they are missing.
 5. `npx cf deploy --mode staging`
-6. Founder: set the five secrets in their own terminal: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `EXPIRY_APPROVAL_KEY`, `PUBLIC_BASE_URL`, `GEMINI_API_KEY`. Each one differs from the live app's, except the Google key.
+6. Founder: set the secrets in their own terminal: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `EXPIRY_APPROVAL_KEY`, `PUBLIC_BASE_URL`, `GEMINI_API_KEY`, and `EXPIRY_WEBHOOK_KEY` for the monthly run and the nightly clean-up. Each one differs from the live app's, except the Google key. **Always add `--worker expiry-tracking-staging`. Without it, the command changes the live app.**
 7. Run the checks under After, with a made-up shop.
 
 ## Waiting to go live
