@@ -72,7 +72,7 @@ It is not merely an AI bootcamp that teaches tools: it is where you start a comp
 >
 > **The Domain Switch Fork is what turns the Academy from one worked example into a blueprint** ([why](#the-academy-path-four-parts-one-company)).
 
-> 🏁 **Joining today?** Fork this repo, then follow [Your first day](#your-first-day-from-fork-to-your-first-step): seven short steps from fork to your first committed step, and [the rhythm](#the-rhythm-of-every-step) you repeat in every step after it.
+> 🏁 **Joining today?** The four moves above are all you need: your agent takes you through the rest. If you want to see it all first, read [Your first day](#your-first-day-from-fork-to-your-first-step): seven short steps from fork to your first committed step, and [the rhythm](#the-rhythm-of-every-step) you repeat in every step after it.
 
 ## Career Guide 2027: where this bootcamp can take you
 
@@ -541,7 +541,7 @@ Everything in this academy happens in **your own copy of this repo**. You never 
 3. **Clone your fork** in [GitHub Desktop](https://desktop.github.com/download/): **File → Clone Repository**, pick `<your-username>/learn-ai-native-startup`, and choose **For my own purposes** ([section 2](SUBMITTING.md#2-clone-your-fork)).
 4. **Open the folder in the Code tab of Claude Desktop** (or, optionally, in Codex or OpenCode), and set the rule that refuses commits and pushes ([set up once](docs/your-coding-agent-and-github-desktop.md#set-up-once)). Each one reads the repo's `AGENTS.md` (Claude Code through `CLAUDE.md`), which tells it never to commit or push and never to write a real person's or customer's details into a file.
 5. **Choose your path.** Most learners build the default venture, Ledger Desk, through all 51 steps and Parts II to IV first (or the 51 steps, if they stop at Part I), then switch to their own domain or a client's problem in a [Domain Switch Fork](docs/domain-switch-fork.md). If you already have a tested idea, you may build it instead from step 7.
-6. **Do Step 00, the readiness check.** It takes an hour or two, isn't graded, and ends with your fork set up, your four founder checks answered and a decision: start at step 1 (the Founder's Toolkit) or test out and start at step 7.
+6. **Say `hi`, and your agent starts Step 00, the readiness check.** It takes an hour or two, isn't graded, and ends with your fork set up, your four founder checks answered and a decision: start at step 1 (the Founder's Toolkit) or test out and start at step 7.
 7. **Commit, tag and push your first step yourself** in GitHub Desktop (`step-00-done`). From here on, every step ends the same way.
 
 Then work through the steps **in order**, one at a time, following the [roadmap](#roadmap). Each step builds on the last: your company lives in one `venture/` folder that grows from step 1 to step 51, and each step's tag is the snapshot the grader reads.

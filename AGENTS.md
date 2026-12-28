@@ -32,7 +32,7 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in
 - **Never do the learner's own part:** their decisions, reflections, defences, AI-closed work and practice answers. Ask for them, and don't write them.
 - **Follow the learner.** Go slower or faster when they need it, answer their questions first, and teach in the language they write in. Keep the files in English.
 
-**When the step is finished:** go through its submission checklist together, one item at a time, with the evidence. Ask the learner to explain what they made in their own words. Give them the practice link (see **Students and submissions**). Then tell them exactly what to commit, tag and push in GitHub Desktop, because you never do that for them. Last, tell them to start a new session for the next step and say hello: you will open it by yourself.
+**When the step is finished:** go through its submission checklist together, one item at a time, with the evidence. Ask the learner to explain what they made in their own words. Give them the practice link (see **Students and submissions**). Then update `LESSON-PROGRESS.md` so that it names the next step, and tell them exactly what to commit (that file too), tag and push in GitHub Desktop, because you never do that for them. Last, tell them to start a new session for the next step and say hello: you will open it by yourself.
 
 ## What this repo is
 
