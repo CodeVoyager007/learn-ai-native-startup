@@ -46,7 +46,7 @@ A crash in the middle is safe: the job goes on from the last finished step.
 
 ## What it does not do yet
 
-- **One person or one chat only.** The job deletes a whole shop. If one person asks, it is still by hand.
+- **One person or one chat only.** The job deletes a whole shop. If one person asks, we can't do it yet, not even by hand: nothing can find or delete one photo. Due before 4 January 2027.
 - **Photos on a schedule.** During the pilot, photos stay in the chat until the shop is deleted.
 - **A person who left before the shop did:** their account goes with the shop, unless they work at another one. Until then it stays.
 - **Records that a law makes us keep.** We know of none for us. A lawyer should confirm it.

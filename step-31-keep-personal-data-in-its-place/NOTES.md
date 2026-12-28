@@ -22,7 +22,8 @@ A person's name in a typed message goes through to Google for now. Shops are tol
 ## What is missing from this step
 
 - The filter itself, and its numbers. My choice.
-- The talk with a privacy reviewer: started, not finished.
+- A test of whether the chat gets worse when the supplier's name is hidden.
+- Finding and deleting one photo, or one person's details. Due before 4 January 2027.
 
 ## Evidence
 
@@ -39,6 +40,29 @@ My AI plays a privacy reviewer for a group that wants to offer the app to its sh
 **Question 1.** You let people's names go to Google, and your own test found 0 of 51. Why should I accept that, and what exactly do you tell the shop?
 
 **My answer:** "Do not just ignore it, and I do not hide it. Numbers, emails, ID numbers, and bank accounts get removed before anything goes to Google. Names do not, because the free plan cannot run a name filter yet. So I list it as a known gap. The consent note tells the shop clearly that names in typed messages can reach Google, and asks them not to type names. A name by itself, with no number, is low risk here. I will add a name filter when I move to a paid plan."
+
+**Question 2.** Your shops mostly send photos, not typed messages. A distributor's bill often has the salesman's name and mobile number printed on it. He never agreed to anything and has never heard of you. What happens to his details when that photo arrives: who gets them, how long are they kept, and what would you do if he called and asked you to delete them?
+
+**My answer:** "First, a correction: bill photos go to Google whole, and ID numbers with no dashes aren't removed, so my last answer was too broad.
+
+For the salesman: WhatsApp brings the photo in, Cloudflare keeps it, and Google reads it—only on the paid plan. Before that, no real photo goes to Google. We keep photos for the pilot plus up to 30 days, and Cloudflare can bring a deleted one back for 30 more days.
+
+If he called to delete his photos: I can't delete one person yet, only a whole shop. So I'd look up the shop's photos using his details, delete them by hand, and tell him about the 30-day restore window. Deleting one person is next after this."
+
+**Question 3.** In your list you marked the supplier's name as "Pass" (path 3). In small markets, a supplier is often one man using his own name, like "Haji Rafiq Traders". That is a person's name going to an AI. Why isn't it hidden like a phone number, and what would break if you did hide it?
+
+**My answer:** "The supplier name is the business name on the bill, and the app needs it. Together with the invoice number, it's how we catch the same bill sent twice, and it tells the owner whose bill they're approving. If I hid it, duplicate checks would break and the owner couldn't tell bills apart. Also, my rules found 0 of 51 names, so I couldn't hide it reliably anyway. I haven't tested whether the AI works worse without it. That's a test I should run before deciding for sure"
+
+**Question 4.** Is the shops' data anonymized before it goes to the AI? Yes or no? And which test or number proves your answer?
+
+**My answer:** "No, not fully. Typed text is mostly cleaned—26 of 27 numbers, emails, bank accounts, and ID numbers get removed, and the one miss was an ID without dashes. Planted test details hit neither the AI nor the logs. Names aren't removed (0 of 51), though, and photos go to Google whole. So the honest answer is: numbers yes, names and photos no. Shops get that in the consent note."
+
+**What the reviewer found by checking my answers against the code:**
+
+- **Question 1** was too broad. I corrected it in question 2.
+- **Question 2:** nothing can find or delete one photo yet, not even by hand. It is now on the before-pilot list.
+- **Question 3:** duplicate checks would not break. Our own code does them from our stored copy, not the AI's. What nobody has tested is whether the chat gets worse without the supplier's name.
+- **Question 4** holds. The consent note says it, but no shop has been sent it yet.
 
 ## Gilsdorf round 1
 

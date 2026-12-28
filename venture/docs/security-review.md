@@ -81,6 +81,7 @@ The first eleven come from the Claude session that wrote the code, 12 to 26 from
   - **R2 needs a sign-up at a checkout page,** even for its free amount. Check that together with the Google card.
   - **A copy could keep a deleted shop's data for up to 7 days more.** Settled by the founder on 27 December 2026: the promise is now 14 days, so we delete within 7 and the copies run out by day 14.
 - [ ] Backup test: bring the database back once from a copy, with made-up shops, on a separate Neon branch, and write down how long it took
+- [ ] Find and delete one photo, or one person's details, without deleting the whole shop. Today nothing can: the only deletion removes a whole shop, and a person printed on a bill can't be looked up (step 31)
 - [ ] Breach plan, one page: tell the shop the same day if possible, and within 72 hours at most, with what was taken and what we did. That day: lock the accounts, change the keys, check what was read
 - [ ] A simple alert to the founder for unusual access, such as many failed sign-ins or a change made directly in the database
 - [ ] 9: "Approve anyway?" on a flagged line
