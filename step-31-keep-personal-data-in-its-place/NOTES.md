@@ -22,7 +22,7 @@ A person's name in a typed message goes through to Google for now. Shops are tol
 ## What is missing from this step
 
 - The filter itself, and its numbers. My choice.
-- The talk with a privacy reviewer.
+- The talk with a privacy reviewer: started, not finished.
 
 ## Evidence
 
@@ -31,6 +31,26 @@ A person's name in a typed message goes through to Google for now. Shops are tol
 - `privacy-check`: its 4 tests pass. On this commit: nothing found in 8 files
 
 **Tenant isolation:** nothing new is stored, so there is no new wall to test.
+
+## Privacy reviewer talk
+
+My AI plays a privacy reviewer for a group that wants to offer the app to its shops. My answers are word for word.
+
+**Question 1.** You let people's names go to Google, and your own test found 0 of 51. Why should I accept that, and what exactly do you tell the shop?
+
+**My answer:** "Do not just ignore it, and I do not hide it. Numbers, emails, ID numbers, and bank accounts get removed before anything goes to Google. Names do not, because the free plan cannot run a name filter yet. So I list it as a known gap. The consent note tells the shop clearly that names in typed messages can reach Google, and asks them not to type names. A name by itself, with no number, is low risk here. I will add a name filter when I move to a paid plan."
+
+## Gilsdorf round 1
+
+**Draft, for me to check. These are not my grades yet.**
+
+| Part | Grade | Evidence |
+| --- | --- | --- |
+| Every path, with a rule | 8/10 | Ten paths, each with my rule and reason. Two rules depend on people: no real names in notes, and running `privacy-check` by hand |
+| Finding numbers, emails and accounts | 8/10 | 26 of 27 in 103 made-up texts, and nothing marked by mistake. The same AI wrote the texts and the rules |
+| Finding names | 1/10 | 0 of 51. Written down as a known gap, not fixed |
+| Keeping details from the AI and the logs | 7/10 | Planted numbers, email, account and CNIC reached neither, in a test. A bill photo still goes whole |
+| The filter the step asks for | 0/10 | Not installed. My choice |
 
 ## Practice
 
@@ -44,5 +64,5 @@ Decide what personal data the app needs before building, not after.
 ## Reflection
 
 - Learned: A rule can catch numbers and still miss all names (0 out of 51).
-- Hard part: Picking between a free setup and strong privacy. I listed names as a known gap and told the shops.
+- Hard part: Picking between a free setup and strong privacy. I listed names as a known gap and wrote it in the message for shops.
 - Next: Learn how a name filter like Privacy Filter works.
