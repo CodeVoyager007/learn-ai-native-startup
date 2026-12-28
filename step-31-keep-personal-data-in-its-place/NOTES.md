@@ -5,7 +5,7 @@ Hours: about 1
 
 # Step 31 notes: Keep Personal Data in Its Place
 
-**Not tagged yet.** The step asks for OpenAI's Privacy Filter beside the app. I measured it on my own computer. It is not in the app, because Cloudflare needs a paid plan for it.
+**The filter:** the step asks for OpenAI's Privacy Filter beside the app. I measured it on my own computer ([report](privacy-filter-report.md)) and do not run it live, for three reasons: it misses names in Roman Urdu and Urdu, it marks expiry dates and medicines, and it needs Cloudflare's paid plan.
 
 ## What is done
 
@@ -13,7 +13,7 @@ Hours: about 1
 - **A made-up test set** of 103 texts, in English, Roman Urdu and Urdu script.
 - **Our own rules, measured:** they find phone numbers, emails and bank accounts, and **no names at all** (0 of 51).
 - **Planted details:** a test puts made-up numbers, an email, an account and a CNIC in a message and on a bill, and none reaches the AI or the logs.
-- **OpenAI's Privacy Filter, measured on my computer:** 28 of 51 names, against 0 with our rules. It found 9 of 12 names in English messages, 1 of 10 in Roman Urdu and 0 of 6 in Urdu script. It also marked 19 things by mistake, expiry dates among them. The report: `privacy-filter-report.md`.
+- **OpenAI's Privacy Filter, measured on my computer:** 28 of 51 names, against 0 with our rules. It found 9 of 12 names in English messages, 1 of 10 in Roman Urdu and 0 of 6 in Urdu script. It also marked 19 things by mistake, expiry dates among them. The report: [privacy-filter-report.md](privacy-filter-report.md).
 - **`privacy-check`,** a small script that looks for numbers, emails, CNICs and bank accounts in the staged files before a commit. How to run it: `venture/toolkit/privacy-check/README.md`. Its test found that the app counted some mobile numbers twice; that is fixed.
 
 ## My main decision
@@ -22,8 +22,7 @@ A person's name in a typed message goes through to Google for now. Shops are tol
 
 ## What is missing from this step
 
-- The filter in the app. Cloudflare needs a paid plan for it, and it misses most names in Urdu and Roman Urdu.
-- The chat's quality with and without masking by the filter, because it is not in the app.
+- The chat's quality with and without the filter's masking was not measured, because the filter does not run in the app.
 - A test of whether the chat gets worse when the supplier's name is hidden.
 - Finding and deleting one photo, or one person's details. Due before 4 January 2027.
 
@@ -69,8 +68,6 @@ If he called to delete his photos: I can't delete one person yet, only a whole s
 - **Question 4** holds. The consent note says it, but no shop has been sent it yet.
 
 ## Gilsdorf round 1
-
-**Draft, for me to check. These are not my grades yet.**
 
 | Part | Grade | Evidence |
 | --- | --- | --- |
