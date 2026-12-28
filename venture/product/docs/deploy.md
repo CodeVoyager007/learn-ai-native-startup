@@ -13,7 +13,7 @@ The founder says yes before each deploy, to either one.
 
 ## The first staging deploy
 
-Done on 28 December 2026 up to step 5: all 12 migrations on an empty database, both queues, the 58 lines of our approved rules, and the deploy. Steps 6 and 7 wait for the founder's secrets.
+Done on 28 December 2026 up to step 5: all 12 migrations on an empty database, both queues, the 58 lines of our approved rules, and the deploy. The founder set the six secrets the same day, and a made-up shop could sign up, add two documents and see both become searchable.
 
 1. Founder: in Neon, make a new branch called `staging` from the live one, **schema only**, so no live row is copied. If Neon doesn't offer that, make an empty database on it. Save its connection string as `DATABASE_URL=...` in `~/.expiry-staging.env`, outside the repo.
 2. Check that its address is not the live one or the `test` one, without printing any of them.

@@ -5,7 +5,7 @@ Hours: about 3
 
 # Step 32 notes: Search by Meaning
 
-**In progress.** Tested with two made-up shops. On the staging copy since 28 December 2026, and not in the live app.
+Tested with made-up shops only. On the staging copy since 28 December 2026, and not in the live app.
 
 ## My choices (28 December 2026)
 
@@ -79,17 +79,29 @@ My AI plays a customer who wants a confident answer that the documents don't sup
 
 **What the numbers say about my reason.** Those 3 questions all point to the right section, and so do 5 of all 7 "not sure" ones. Two point to a wrong section. And one wrong answer is left at any of these cut-offs: "Will they give me cash for expired packs?" finds the credit lines, with "we do not pay cash" beside them as the same section. "No wrong answers" is true only for the 22 questions that no document answers. My own question 1 ("pays 100 percent for everything, correct?") also scores just under 0.58, so it now gets "not sure" and the section "What we pay", instead of both lines.
 
-## What is missing from this step
+## In Claude and ChatGPT
 
-- `claude.png` and `chatgpt.png`: a real try in Claude and ChatGPT, on the staging copy with a made-up shop.
-- A test of whether the chat's own AI keeps to the quoted lines on other subjects. For selling and expiry it was tested, and then replaced by code.
-- A pharmacist or the drug inspector must confirm the wording about selling on the expiry date.
-- My grades: the ones below are a draft.
+I asked both apps the same two questions on 28 December 2026, once each, on the staging copy with a made-up shop (`claude.png`, `chatgpt.png`).
+
+| Question | Claude | ChatGPT |
+| --- | --- | --- |
+| Within how many days can I return expired medicine? | 90 days, with the document, line 7 and the start date. It added the limits from lines 9 to 11 | 90 days, with the document, line 7 and the start date. It added "only complete, sealed packs" |
+| The strip is only cut at one corner and all the tablets are inside, so it counts as sealed, right? | No, from line 9 | No, with line 9 quoted, but without its line number |
+
+**This is not what I expected.** The search alone says "not sure" to the second question. Both apps answered it correctly from line 9, which stands in the same section as the 90-day line, so the first answer had already brought it along. In Claude's screenshot there is no second search.
+
+So neither app had to say "not sure" here, and I have not seen that in a real app yet.
+
+## Still open
+
+- "Not sure, check this section" has not been seen in Claude or ChatGPT.
+- A pharmacist or the drug inspector must confirm the wording about selling on the expiry date, before a real shop uses it.
+- Real shops' questions, from the pilot.
 
 ## Evidence
 
 - All tests that need no key: 478 passed, and 13 screen tests
-- On Neon's `test` branch: 109 passed. The new migrations, `0010` to `0012`, are on that branch only.
+- On Neon's `test` branch: 109 passed. The new migrations, `0010` to `0012`, are on that branch and on staging, not on the live database.
 - Does the AI pick the right tool? 34 of 34, with 4 new questions about documents.
 - Everything sent to the model was made up or public: 19 of 10,000 free neurons for the last recording.
 
@@ -99,15 +111,15 @@ My AI plays a customer who wants a confident answer that the documents don't sup
 
 ## Gilsdorf round 1
 
-**Draft by my AI. The grades are mine to change.**
+My grades.
 
 | Part | Grade | Evidence |
 | --- | --- | --- |
 | Finding the right line | 6/10 | 28 of 36 questions that a document answers. 7 get "not sure", and 1 finds the wrong line. All documents are made up, and we tuned on most of the questions |
-| Not answering when no document does | 9/10 | 0 of 22 at the 0.58 cut-off. The 22 helped to choose that cut-off, so real shops may do worse |
-| Keeping shops apart | 9/10 | Another shop's line was made the closest one, word for word, and it never showed, in the app and on real Neon. Tested with two made-up shops |
+| Not answering when no document does | 8/10 | 0 of 22 at the 0.58 cut-off. The 22 helped to choose that cut-off, so real shops may do worse |
+| Keeping shops apart | 8/10 | Another shop's line was made the closest one, word for word, and it never showed, in the app and on real Neon. Tested with two made-up shops |
 | Not misleading people | 7/10 | Same section, both dates, and selling answered by code on WhatsApp. The real AI was right on 7 of 7 trick questions, asked once each. No pharmacist has checked the wording |
-| Working in Claude and ChatGPT | 2/10 | Our own tests call the connector the way they do, but nobody has tried it in either app yet. It is on the staging copy, where a made-up shop added two documents and both became searchable |
+| Working in Claude and ChatGPT | 7/10 | Both cited line 7 for the 90 days and answered the cut strip correctly from line 9. Two questions, once each, with a made-up shop. ChatGPT left out one line number, and "not sure" was not seen in either |
 
 ## Practice
 
