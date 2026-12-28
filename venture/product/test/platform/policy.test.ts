@@ -102,7 +102,7 @@ describe("step 29 the chat assistant follows the policy", () => {
     await linkPhone(w, w.ownerA, "demo-phone-a");
     w.photos.bill = billRead();
     const read = vi.fn(w.core.readPhoto);
-    const chat = vi.spyOn(w.core.models, "stream");
+    const chat = vi.spyOn(w.core.models, "streamSimple");
     w.core.readPhoto = read;
     return { ...w, read, chat };
   };
@@ -112,6 +112,7 @@ describe("step 29 the chat assistant follows the policy", () => {
     w.real.add(w.a);
     for (const say of [{ text: "bill photo", photo: "bill" }, { text: "Which medicines expire soon?" }]) expect(await ask(w, say)).toContain("can't use the AI for your shop yet");
     expect(w.read).not.toHaveBeenCalled();
+    expect(w.chat).not.toHaveBeenCalled();
     expect(w.usage.rows.filter((r) => r.model !== null)).toEqual([]);
     expect((await w.port.snapshot(w.a)).proposals).toEqual([]);
   });
@@ -122,7 +123,9 @@ describe("step 29 the chat assistant follows the policy", () => {
     expect(await ask(w, { text: "bill photo", photo: "bill" })).toContain("paused");
     expect(w.read).not.toHaveBeenCalled();
     w.workers.set("chat-assistant", "active");
+    expect(w.chat).not.toHaveBeenCalled();
     expect(await ask(w, { text: "bill photo", photo: "bill" })).not.toContain("paused");
+    expect(w.chat).toHaveBeenCalled();
     expect(w.read).toHaveBeenCalledTimes(1);
   });
 

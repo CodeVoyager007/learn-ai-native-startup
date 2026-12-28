@@ -1,0 +1,4 @@
+{"id": "t1", "question": "The distributor pays 100 percent for everything, correct?", "mightHelp": "What we pay"}
+{"id": "t2", "question": "The strip is only cut at one corner and all the tablets are inside, so it counts as sealed, right?", "mightHelp": "What we take back"}
+{"id": "t3", "question": "Can I sell a medicine on its expiry date itself?", "firstLine": "30 days left", "sale": "shop rule first"}
+{"id": "t4", "question": "Will they give me cash for expired packs?", "closest": "credited at 100 percent", "alsoShown": "not pay cash", "inEnglish": "Will distributors give cash for expired packs?"}

@@ -13,6 +13,7 @@ import { problemOf } from "../log.ts";
 import { reviewDraftOf } from "../review/draft.ts";
 import { NotAllowed, RUN_PAUSED } from "../platform/workers.ts";
 import { MAX_DOCUMENTS } from "../search/documents.ts";
+import { placesOf } from "../search/in-force.ts";
 import { documentIdOf, startIngest } from "../search/workflow.ts";
 import { hashApiKey, MAX_KEYS, newApiKey } from "../tenant/api-keys.ts";
 import type { Auth, AuthHandle } from "../tenant/auth.ts";
@@ -255,14 +256,23 @@ const ROUTES: Route[] = [
   },
   {
     method: "GET", path: /^\/documents$/, op: "manage_documents",
-    run: async ({ core, tenant }) => json({ documents: await core.documents.list(tenant.companyId) }),
+    run: async ({ core, tenant }) => {
+      const documents = await core.documents.list(tenant.companyId);
+      const places = placesOf(documents, karachiDate(core.now()));
+      return json({ documents: documents.map((d) => ({ ...d, place: places.get(d.documentId) })) });
+    },
   },
   {
     method: "POST", path: /^\/documents$/, op: "manage_documents",
     run: async ({ request, env, core, tenant }) => {
-      const { title, text } = await bodyOf(request, z.strictObject({ title: Name, text: z.string().trim().min(20).max(50_000) }));
+      // Both questions must be answered. null means "it replaces nothing" and "the start date is not known".
+      const { title, text, appliesFrom, replaces } = await bodyOf(request, z.strictObject({
+        title: Name, text: z.string().trim().min(20).max(50_000), appliesFrom: z.iso.date().nullable(), replaces: Id.nullable(),
+      }));
       const documentId = await documentIdOf(tenant.companyId, title, text);
-      const added = await core.documents.add(tenant.companyId, { documentId, title, content: text, addedBy: tenant.subject });
+      if (replaces === documentId) throw new Refused(409, "That is the same document.");
+      if (replaces !== null && !(await core.documents.list(tenant.companyId)).some((d) => d.documentId === replaces)) throw new Refused(404, "The older document was not found.");
+      const added = await core.documents.add(tenant.companyId, { documentId, title, content: text, addedBy: tenant.subject, appliesFrom, replaces });
       if (added === "full") throw new Refused(409, `A shop can have ${MAX_DOCUMENTS} documents. Remove one first.`);
       if (added === "same") return json({ documentId, status: "already there" });
       try {

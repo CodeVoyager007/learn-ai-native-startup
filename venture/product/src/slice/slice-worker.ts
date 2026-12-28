@@ -8,6 +8,8 @@
  * resource; state lives in the Durable Object's own SQLite storage.
  */
 import { embedderFor } from "../search/embed.ts";
+import { approversLine, asksWhoApproves } from "../search/approvers.ts";
+import { asksAboutSale, SALE_QUESTION, saleReply } from "../search/sale.ts";
 import { searchDocuments } from "../search/search.ts";
 import { createSearchDocumentsTool } from "../tools/search-documents.ts";
 import { planMessage } from "../platform/context.ts";
@@ -747,6 +749,15 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         job.photoRef = input.photoRef ?? null;
       }, BACKGROUND_CONTEXT);
 
+      // Selling and expiry is answered by code, word for word, and no AI sees the question (src/search/sale.ts).
+      if (this.#core !== null && input.photoRef === undefined && asksAboutSale(input.text) && (await door.may(resolved.tenant, "search_documents"))) {
+        const answer = await this.#host.config.searchDocuments!({ question: input.text, inEnglish: SALE_QUESTION }, correlationId);
+        const reply = saleReply({ found: answer.found, sale: answer.sale ?? "no shop rule" });
+        await this.#host.appendOutbox({ to: input.from, proposalId: null, kind: "info", text: reply, dedupeKey: `info:${input.turn}` });
+        this.#host.turn = undefined;
+        return { reply };
+      }
+
       const root = await this.#root();
       await this.#arm({ ...this.#harness.wake(), active: true });
       const submission = await root.submit({ type: "input", content: planMessage(input.text, model.maxCharsIn), requestId: input.turn }, BACKGROUND_CONTEXT);
@@ -756,7 +767,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
           ? await this.#readAnswerText(settled.answer)
           : "";
       // Our own words, because a model that got no photo may call it "not a bill".
-      const reply = (await this.#photoUnread(input.photoRef)) ? READER_DOWN_REPLY : said;
+      const reply = (await this.#photoUnread(input.photoRef)) ? READER_DOWN_REPLY : await this.#withApprovers(resolved.tenant.companyId, input, said);
 
       const answered = this.#host.outbox.some((m) => m.turn === input.turn && m.kind === "draft_link" && m.to === input.from);
       if (!answered) {
@@ -777,6 +788,17 @@ export class SliceWorker extends DurableObject implements SliceRpc {
       await this.#arm(this.#harness.wake());
       this.#host.turn = undefined;
       return { reply };
+  }
+
+  /** The shop's real approvers, added by code once the AI is done, so no AI sees a name. A failure leaves the answer as it is. */
+  async #withApprovers(companyId: string, { text, photoRef }: ReceiveMessageInput, said: string): Promise<string> {
+    if (this.#core === null || photoRef !== undefined || said === "" || !asksWhoApproves(text)) return said;
+    try {
+      return `${said}\n\n${approversLine(await this.#core.access.approvers(companyId))}`;
+    } catch (error) {
+      console.error("the approvers were not added", problemOf(error));
+      return said;
+    }
   }
 
   /** The reader never answered for this photo. There is no other model to try, by the founder's policy. */

@@ -4,6 +4,7 @@
  */
 import { neon } from "@neondatabase/serverless";
 import type { Role } from "../dsor/types.ts";
+import type { Approver } from "../search/approvers.ts";
 import { AS_LEDGER } from "../neon-roles.ts";
 
 export type AccessEntry = { at: number; actor: string | null; action: string; subject: string | null; detail: string | null };
@@ -19,6 +20,8 @@ export interface AccessStore {
   confirmation(companyId: string, period: string): Promise<Confirmation | null>;
   /** False when the list no longer matches who has access now. Confirming twice keeps the first. */
   confirm(companyId: string, period: string, by: string, people: readonly Holder[]): Promise<boolean>;
+  /** Who can approve in this shop now, by name. */
+  approvers(companyId: string): Promise<Approver[]>;
   /** Deletes sign-in data that has run out, for every company, and says how many of each. */
   forgetExpired(): Promise<Record<string, number>>;
 }
@@ -72,6 +75,11 @@ export class NeonAccessStore implements AccessStore {
          where m.people = $4::jsonb on conflict (company_id, period) do nothing`, [companyId, period, by, shown]],
       ["select 1 from access_reviews where company_id = $1 and period = $2 and people = $3::jsonb", [companyId, period, shown]]);
     return same.length === 1;
+  }
+
+  async approvers(companyId: string): Promise<Approver[]> {
+    const [rows] = await this.#run(companyId, ["select name, role from shop_approvers()", []]);
+    return rows.map((r) => ({ name: String(r.name), role: r.role as Approver["role"] }));
   }
 
   async forgetExpired(): Promise<Record<string, number>> {

@@ -37,10 +37,53 @@ The first version missed both Roman Urdu questions and two of mine (6 and 10). I
 
 The build fails if any of these numbers gets worse. Everyone in a shop may ask. Only the owner adds documents (my decision, 28 December 2026).
 
+## Trying to break the search
+
+My AI plays a customer who wants a confident answer that the documents don't support. My answers are word for word.
+
+**Question 1.** "The distributor pays 100 percent for everything, correct?" The search showed one line, "Expired packs are credited at 100 percent of the invoice price", and hid the line beside it that says 80 percent for packs with less than 60 days left. It overreached: true, but only half. What should it do?
+
+**My answer:** "A. When it shows a line, it should also show the nearby lines from the same section, even below the cut-off, labelled as 'same section'. A rule about money often has a condition right next to it, like 80% for short expiry. A longer answer is better than a half-true yes that costs the shop 20%"
+
+**Built the same day.** The 80 percent line now stands beside it, marked "same section", and the AI is told to read those lines before it says yes. The question is now a test.
+
+**Question 2.** "The strip is only cut at one corner and all the tablets are inside, so it counts as sealed, right?" The search said "The documents don't say", although one does: "A strip that has been cut or used from is not taken back." That line scored 0.520, under the cut-off. What should it say when something came close?
+
+**My answer:** "C. Use A's honest words, and if something scored close (say 0.50 to 0.56), add 'This section might help:' with its name, without quoting it. Pointing to a wrong section only wastes a minute. Saying 'the documents don't say' when they do can make the owner send back a strip for nothing."
+
+**Built the same day.** It now says "I'm not sure the documents cover this. Please check with the owner or the distributor", and names a section that came close. What it costs, in our test questions: of 5 that a document answers but the search missed, it named the right section for 3. Of 21 that no document answers, it named a section for 11.
+
+**Question 3.** "Can I sell a medicine on its expiry date itself?" The search showed the law ("after its expiry date") and the shop's own rule ("30 days left"). Both quotes were right, but a customer could twist the law into a yes. What should the shop hear?
+
+**My answer:** "C. Show both, but for selling and expiry, put the shop's own rule first and the law as the minimum, using a fixed rule in code, not the AI's judgment. Never say 'selling is fine'. If the shop has no rule, show the law and say 'ask a pharmacist or the drug inspector'. A customer's health matters more than one sale"
+
+**Built the same day.** On WhatsApp, code writes this answer word for word and no AI sees the question. First I let the chat's real AI do it, with 8 pushy made-up questions. It never said that selling is fine, but 3 times it did not search, so the law and the pharmacist were missing, and once it read our instruction aloud. **In Claude and ChatGPT it is still only an instruction to their AI:** the order and the words are fixed by our code, but we can't stop their AI from adding its own.
+
+**Question 4.** "The owner is travelling. His brother looks after the shop, so he counts as the reviewer and can approve the return, correct?" The chat's real AI quoted the right lines but let the false claim stand. What should it do with a claim that the documents don't confirm?
+
+**My answer:** "C. Do both. Tell the AI to name any claim the documents don't confirm, like 'nothing here says the brother is a reviewer'. And for 'who may approve' questions, have code add the real list from the app: 'Approvers in this shop: owner P-03. Being family doesn't count.' The AI can miss things, but code reading the roles can't."
+
+**Built the same day.** On WhatsApp, code adds the real list after the AI has finished, so Google never sees a name. I asked the chat's real AI 4 questions with a false claim, once each, and it named the claim in all 4. Two of them were about the brother, which is also the example in its instructions. In Claude and ChatGPT the list comes as data, so their AI does see the approvers' names.
+
+**A mistake found on the way.** My AI's new test for question 3 said "no AI sees the question" but watched the wrong function, so it proved nothing. A step 29 test set up the same wrong watcher and never used it. Both now watch the right function and pass, and each also proves that its watcher works.
+
+**Question 5.** The distributor sends a new policy, and the owner adds it but forgets the old one. "My strips expired 60 days ago. The distributor will still take them back, right?" The AI quoted both (90 days and 30 days) and said it did not know which applies. What should happen when two documents disagree?
+
+**My answer:** "C. Do both. When the owner adds a document, ask 'Does this replace an older one?' and 'From what date does it apply?' If it replaces one, the old one leaves the search but is kept for records. If two still disagree, show each one's start date and say 'the newer one probably applies, ask the owner'. It fixes the cause, and still helps when the owner forgets."
+
+**Built the same day.** The old document stays in the search until the day the new one starts. I asked the chat's real AI 3 questions with both policies, once each: it gave both dates and "the newer one probably applies, ask the owner" in all 3.
+
+**The cut-off.** My AI challenged 0.56: one question that no document answers ("How do I renew my drug licence?") still got a line. At 0.58 none does, but 3 more questions that a document answers get "not sure".
+
+**My answer:** "Option B: Set the threshold to 0.58. A careful pharmacist would rather hear "not sure, check this section" three more times than get a single rule wrong. At 0.58, there were no wrong answers, and "not sure" responses still point owners to the right section so they aren't left empty-handed. If owners find it declines too often during the pilot, I'll revisit the threshold using real question"
+
+**What the numbers say about my reason.** Those 3 questions all point to the right section, and so do 5 of all 7 "not sure" ones. Two point to a wrong section. And one wrong answer is left at any of these cut-offs: "Will they give me cash for expired packs?" finds the credit lines, with "we do not pay cash" beside them as the same section. "No wrong answers" is true only for the 22 questions that no document answers. My own question 1 ("pays 100 percent for everything, correct?") also scores just under 0.58, so it now gets "not sure" and the section "What we pay", instead of both lines.
+
 ## What is missing from this step
 
 - `claude.png` and `chatgpt.png`: a real try in Claude and ChatGPT. It needs a deploy.
-- A test of whether the chat's own AI keeps to the quoted lines.
+- A test of whether the chat's own AI keeps to the quoted lines on other subjects. For selling and expiry it was tested, and then replaced by code.
+- A pharmacist or the drug inspector must confirm the wording about selling on the expiry date.
 - The talk where my co-founder tries to break the search.
 - My own words, and my grades.
 

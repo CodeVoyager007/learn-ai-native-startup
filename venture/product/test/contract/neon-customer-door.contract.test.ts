@@ -1,4 +1,4 @@
-/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0010 applied. Made-up people; it removes them. */
+/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0011 applied. Made-up people; it removes them. */
 import { env } from "cloudflare:test";
 import { neon } from "@neondatabase/serverless";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -316,6 +316,14 @@ describe.skipIf(url === "")("neon customer door", () => {
     await usage.add(a, [row]);
     expect((await usage.list(a)).find((r) => r.usageId === row.usageId)).toEqual(row);
     await expect(usage.add(a, [{ ...row, usageId: `personal-${run}`, dataClass: "personal" }])).rejects.toThrow(/check/);
+  });
+
+  it("names this shop's approvers and nobody else, and only to the shop that asks", async () => {
+    const access = new NeonAccessStore(url);
+    expect(await access.approvers(a)).toEqual([{ name: "neon-owner-a", role: "owner" }]);
+    expect(await access.approvers(b)).toEqual([{ name: "neon-owner-b", role: "owner" }]);
+    expect(await access.approvers("no-such-shop")).toEqual([]);
+    await expect(as("expiry_auth", a, "select * from shop_approvers()")).rejects.toThrow(/permission denied/);
   });
 
   it("lets nobody write, change or delete the access log", async () => {

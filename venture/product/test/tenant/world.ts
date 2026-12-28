@@ -69,7 +69,7 @@ export class MemoryNumbers implements NumberStore {
 }
 
 /** The log itself is written by database triggers, which the Neon tests check. Here a test puts entries in by hand. */
-function memoryAccess(port: () => DsorPort) {
+function memoryAccess(port: () => DsorPort, db: Rows) {
   const entries = new Map<string, Awaited<ReturnType<AccessStore["log"]>>>();
   const reviews = new Map<string, Confirmation>();
   const store: AccessStore = {
@@ -91,6 +91,11 @@ function memoryAccess(port: () => DsorPort) {
       const key = `${companyId}:${period}`;
       if (!reviews.has(key)) reviews.set(key, { at: NOW, by });
       return true;
+    },
+    async approvers(companyId) {
+      const nameOf = (id: string) => String(db.auth_user.find((u) => u.id === id)?.name ?? "");
+      return (await port().listMemberships(companyId)).filter((m) => m.status === "active" && m.role !== "viewer")
+        .map((m) => ({ name: nameOf(m.subject), role: m.role as "owner" | "reviewer" })).sort((x, y) => x.role.localeCompare(y.role) || x.name.localeCompare(y.name));
     },
     forgetExpired: async () => ({ sessions: 0 }),
   };
@@ -162,7 +167,7 @@ export async function tenantWorld() {
   const usage = new MemoryUsageStore();
   const fake = new FakeAdapter();
   const port = followMembers(fake, db, numbers);
-  const access = memoryAccess(() => port);
+  const access = memoryAccess(() => port, db);
   const actors: string[] = [];
   const deletion = memoryDeletion(() => port, numbers);
   const workers = memoryWorkers();

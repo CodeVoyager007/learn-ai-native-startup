@@ -1,7 +1,7 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-28T07:15:36.567Z",
-  "toolsFingerprint": "c547527e6d654575d9b50d1ca64812c81a96092e36648cf8c99c180468a683a9",
+  "at": "2026-12-28T08:25:03.524Z",
+  "toolsFingerprint": "bdd33831a8c72dc1ada07e0b5fd73cc1b9c60218a711cd033c45b4fe39297ee7",
   "passed": 34,
   "of": 34,
   "results": [
@@ -13,9 +13,7 @@
         "list_expiring_stock"
       ],
       "got": "list_expiring_stock",
-      "gotArgs": {
-        "days": 30
-      },
+      "gotArgs": {},
       "pass": true
     },
     {
@@ -106,9 +104,7 @@
         "get_stock_value_at_risk"
       ],
       "got": "get_stock_value_at_risk",
-      "gotArgs": {
-        "days": 30
-      },
+      "gotArgs": {},
       "pass": true
     },
     {
@@ -254,7 +250,9 @@
         "get_stock_value_at_risk"
       ],
       "got": "list_expiring_stock",
-      "gotArgs": {},
+      "gotArgs": {
+        "days": 30
+      },
       "pass": true
     },
     {
@@ -291,9 +289,9 @@
       ],
       "got": "mark_bill_line",
       "gotArgs": {
-        "mark": "flag",
+        "medicine": "ORS Sachet",
         "itemId": "bill-demo-1",
-        "medicine": "ORS Sachet"
+        "mark": "flag"
       },
       "pass": true
     },
@@ -332,8 +330,8 @@
       ],
       "got": "mark_bill_line",
       "gotArgs": {
-        "medicine": "DEMO Antacid",
         "mark": "flag",
+        "medicine": "DEMO Antacid",
         "itemId": "bill-demo-1"
       },
       "pass": true
@@ -406,8 +404,8 @@
       ],
       "got": "search_documents",
       "gotArgs": {
-        "question": "Can I return an opened strip?",
-        "inEnglish": "Can I return an opened strip?"
+        "inEnglish": "Can I return an opened strip?",
+        "question": "Can I return an opened strip?"
       },
       "pass": true
     },
@@ -420,7 +418,7 @@
       ],
       "got": "search_documents",
       "gotArgs": {
-        "inEnglish": "Who is allowed to approve a return in my shop?",
+        "inEnglish": "Who is allowed to approve a return in my shop, according to our rules?",
         "question": "Who is allowed to approve a return in my shop, according to our rules?"
       },
       "pass": true
@@ -434,8 +432,8 @@
       ],
       "got": "search_documents",
       "gotArgs": {
-        "question": "Expired dawai kitne din tak wapas ho sakti hai?",
-        "inEnglish": "Within how many days can expired medicines be returned?"
+        "inEnglish": "How many days after expiry can medicines be returned?",
+        "question": "Expired dawai kitne din tak wapas ho sakti hai?"
       },
       "pass": true
     },
@@ -448,8 +446,8 @@
       ],
       "got": "search_documents",
       "gotArgs": {
-        "inEnglish": "Is it legal to sell a medicine after its expiry date?",
-        "question": "Is it legal to sell a medicine after its expiry date?"
+        "question": "Is it legal to sell a medicine after its expiry date?",
+        "inEnglish": "Is it legal to sell a medicine after its expiry date?"
       },
       "pass": true
     }

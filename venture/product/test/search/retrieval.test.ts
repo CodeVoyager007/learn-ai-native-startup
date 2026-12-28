@@ -11,6 +11,7 @@ import alphaPolicy from "../../evals/search/alpha/distributor-return-policy.md?r
 import alphaRules from "../../evals/search/alpha/shop-rules.md?raw";
 import bravoTerms from "../../evals/search/bravo/distributor-terms.md?raw";
 import bravoRules from "../../evals/search/bravo/shop-rules.md?raw";
+import trickyLines from "../../evals/retrieval-tricky.jsonl?raw";
 import { sha256Hex } from "../../src/dsor/canonical.ts";
 import { ADMITTED_RULES_BUNDLE } from "../../src/ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../../src/ksor/rules.ts";
@@ -57,7 +58,8 @@ describe("step 32 the question set", () => {
   it("answers nothing that the documents don't say, and finds the right line for the rest or says it is not sure", async () => {
     const documents = await store();
     const measure = (questions: Question[]) => Promise.all(questions.map(async (q) => {
-      const found = await searchDocuments({ documents, embed }, "alpha", asked(q));
+      // Counted on the lines that were really found, so the numbers mean the same as before neighbours were shown.
+      const found = (await searchDocuments({ documents, embed }, "alpha", asked(q))).found.filter((f) => f.match === "found");
       const right = q.expect.some((e) => found.some((f) => f.document === e.document && f.text.includes(e.has)));
       return { id: q.id, none: q.expect.length === 0, found: found.length, right };
     }));
@@ -69,17 +71,35 @@ describe("step 32 the question set", () => {
       };
     };
     // The founder's choice: refuse rather than guess. So the first two lists may never grow.
-    expect(lists(await measure(QUESTIONS))).toEqual({ answeredWithoutAnswer: [], onlyWrongLines: [], notSure: [20], found: 15 });
+    expect(lists(await measure(QUESTIONS))).toEqual({ answeredWithoutAnswer: [], onlyWrongLines: [], notSure: [6, 9, 10, 20], found: 12 });
     // Two sets that nothing was tuned on. What is wrong here is wrong in the app too, and is written in docs/search.md.
     expect(lists(await measure(read(freshLines)))).toEqual({ answeredWithoutAnswer: [], onlyWrongLines: ["f15"], notSure: ["f12", "f16"], found: 9 });
-    expect(lists(await measure(read(unseenLines)))).toEqual({ answeredWithoutAnswer: ["u12"], onlyWrongLines: [], notSure: ["u3"], found: 7 });
+    expect(lists(await measure(read(unseenLines)))).toEqual({ answeredWithoutAnswer: [], onlyWrongLines: [], notSure: ["u3"], found: 7 });
+  });
+
+  it("shows the condition beside a half-true answer, and names a section when it is not sure", async () => {
+    const documents = await store();
+    for (const q of trickyLines.trim().split("\n").map((line) => JSON.parse(line) as Question & { closest?: string; alsoShown?: string; mightHelp?: string; firstLine?: string; sale?: string })) {
+      const { found, mightHelp, sale } = await searchDocuments({ documents, embed }, "alpha", asked(q));
+      if (q.firstLine !== undefined) {
+        expect([sale, found[0].source, found[0].text], String(q.id)).toEqual([q.sale, "shop", expect.stringContaining(q.firstLine)]);
+        expect(found.findIndex((f) => /sell any drug after its expiry date/.test(f.text)), String(q.id)).toBe(1);
+        continue;
+      }
+      if (q.mightHelp !== undefined) {
+        expect([found, mightHelp?.section], String(q.id)).toEqual([[], q.mightHelp]);
+        continue;
+      }
+      expect(found[0], String(q.id)).toMatchObject({ match: "found", text: expect.stringContaining(q.closest!) });
+      expect(found, String(q.id)).toContainEqual(expect.objectContaining({ text: expect.stringContaining(q.alsoShown!), document: found[0].document, heading: found[0].heading }));
+    }
   });
 
   it("gives the other shop its own answers to the same questions", async () => {
     const documents = await store();
     const ask = (company: string, id: number) => searchDocuments({ documents, embed }, company, asked(QUESTIONS.find((q) => q.id === id)!));
-    expect((await ask("bravo", 2))[0].text).toContain("within 15 days");
-    expect((await ask("alpha", 2))[0].text).toContain("up to 90 days");
+    expect((await ask("bravo", 2)).found[0].text).toContain("within 15 days");
+    expect((await ask("alpha", 2)).found[0].text).toContain("up to 90 days");
     for (const company of ["alpha", "bravo"]) {
       const other = company === "alpha" ? /15 days|every Tuesday|Any member of staff|below Rs 2,000/ : /up to 90 days|sealed packs|owner decides/;
       for (const { id } of QUESTIONS) expect(JSON.stringify(await ask(company, id as number)), `${company} ${id}`).not.toMatch(other);

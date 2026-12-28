@@ -99,9 +99,9 @@ function respondToToolResult(toolName: string | undefined, payload: ToolPayload)
   }
 
   if (toolName === "search_documents") {
-    const { data, summary } = payload as { data?: { quotes: Array<{ document: string; line: number; quote: string }> }; summary?: string };
+    const { data, summary } = payload as { data?: { quotes: Array<{ document: string; line: number; quote: string }>; mightHelp: { document: string; section: string } | null }; summary?: string };
     if (data === undefined) return text(errorText(payload));
-    return text(data.quotes.length === 0 ? (summary ?? "") : data.quotes.map((q) => `${q.document}, line ${q.line}: "${q.quote}"`).join("\n"));
+    return text(data.quotes.length === 0 ? (summary ?? "").split(" One section")[0] + (data.mightHelp === null ? "" : ` This section might help: ${data.mightHelp.section}, in ${data.mightHelp.document}.`) : data.quotes.map((q) => `${q.document}, line ${q.line}: "${q.quote}"`).join("\n"));
   }
 
   return text("That tool is not available here. Nothing was recorded.");
