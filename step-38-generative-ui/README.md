@@ -1,5 +1,7 @@
 # Step 38: Generative UI: The Screen Your Customer Asks For
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 38` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 In step 22 you built one screen for one moment. Now your customers ask for things you never designed a screen for: "show me how this month compares with last", "which suppliers cost us most this quarter?", "where is every close for my three shops?". Generative UI is the answer: the customer states an intent in plain language, and the model chooses and fills the right screen from parts you built and approved, with live data from your server, in Claude and ChatGPT. In this step you build a small library of approved screen parts (a status board, a comparison, a trend, a list to act on), a dashboard tool the model fills from them, and the rules that keep it safe: the model chooses the layout, never the data or the permissions.
 
 > 🚀 **For your venture:** the owner of three shops asks Claude "how are my closes going?" and a status board appears with one row per shop. "Why is the Elm Street shop behind?" turns it into a list of that shop's open questions, each one a click from the step 22 review screen. Their accountant asks ChatGPT "compare fuel spend across my clients this quarter" and gets a comparison for the companies they serve, and only those.
@@ -145,117 +147,140 @@ Ask me ten questions a customer of mine might ask, and show me which parts you w
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 38` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-38.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A customer asks "show me which suppliers cost us most this quarter". There is no screen for it. What does generative UI do? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 38` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** The founder builds a new screen within the day and tells the customer
-- **B.** The model writes its own query for the data and passes the rows to a chart part
-- **C.** The model picks a layout from approved parts, and the server fetches the data
-- **D.** The model writes new screen code on the spot, and the AI app runs it in the chat
+#### Case 1: Questions from fourteen workshops
 
-**2.** In generative UI, what may the model decide? *Choose one.*
+> Zerbia, in Fes, sells a connector to 14 cooperatives that weave carpets. Their managers ask in an AI app. When they type, they look at the answer on their phone. When they speak, they are weaving, and the app reads the answer aloud. The connector gets a mark with each request, "typed" or "spoken".
+>
+> The model builds screens from four approved parts: a board, a list, a trend and a comparison. The fixed list of data has five queries: orders by status, orders by country, open orders by weaver and date, sales by month and stock by type.
+>
+> Every Monday, the 14 managers hold a call. Each has the same five figures on the phone, and one of them says "now the third", and everyone looks.
+>
+> About one request in fifty is in Arabic, and the rest are in French. The text answer is right even when the model picks a wrong part.
+>
+> **Constraints**
+>
+> 1. A new part must be built, and tested in both languages and in each AI app. That takes two weeks.
+> 2. This year, one manager has asked for maps, three times. Nobody else has.
 
-- **A.** New screen parts, when no approved part fits
-- **B.** Which data the customer is allowed to see
-- **C.** The query that fetches the company's data from the database
-- **D.** The layout: which approved parts to show and in what order
+**1.** This note comes from the connector's log.
 
-**3.** Which TWO keep generative UI safe? *Choose two.*
+```text
+request    which orders are late, and who is weaving them?
+part       list
+data       orders by status
+next       "yes, but who is weaving them?"
+seen       31 times in 60 days, 11 cooperatives
+```
 
-- **A.** The model names data from a fixed list; the server fetches it for the right company
-- **B.** Only parts the founder built and tested can be used
-- **C.** The model checks the customer's role before it shows any data on screen
-- **D.** Each screen is generated fresh as HTML and checked by a second model
+What should the founders do? *Choose one.*
 
-**4.** How does a founder test that the model picks the right parts for requests? *Choose one.*
+- **A.** Let the model ask for any field it needs
+- **B.** Describe the queries on the fixed list more clearly
+- **C.** Add a data query that includes the weaver
+- **D.** Build a part that shows weavers at work
 
-- **A.** A customer survey asking which of the screens they like best
-- **B.** A unit test of each part's code
-- **C.** A snapshot test of each screen's layout in one AI app
-- **D.** An intent eval: requests with the parts each should produce
+**2.** What should the connector offer for the Monday call? *Choose one.*
 
-**5.** A founder logs their choice of which data queries the dashboard may use before the co-founder argues for others. Why does the academy ask this? *Choose one.*
+- **A.** A new part of its own for each of the figures
+- **B.** A screen that the model lays out from the parts
+- **C.** One fixed screen that the founders built
+- **D.** A text with the five figures, without a screen
 
-- **A.** So the decision log has an entry before the build starts
-- **B.** So graders see the first choice made, not the one that was kept
-- **C.** The founder makes the design call first, so the decision is theirs
-- **D.** So the co-founder's suggestions count only as tie-breakers
+**3.** The founders add a request from the log to the intent eval, with its mark "typed": "What do we have in stock?" What should be the expected result? *Choose one.*
 
-**6.** A generative UI dashboard part, built on `@modelcontextprotocol/ext-apps`, shows "spend by supplier". Company A's admin asks for it. Where does the company come from? *Choose one.*
+- **A.** The comparison, with last month's stock
+- **B.** The board, with the stock of every type
+- **C.** No part, only a few plain sentences
+- **D.** The list, with every carpet and its type
 
-- **A.** From the signed-in admin's token, applied by the server's fixed query
-- **B.** From the model, which reads the company's name from the person's request
-- **C.** From the dashboard tool's input, which the model fills from the request
-- **D.** From the part's settings, which the model fills in
+**4.** The intent eval has 20 requests, 16 in French and 4 in Arabic. The target is 17, and the new version gets 18. Both misses are in Arabic. What should happen next? *Choose one.*
 
-**7.** Exhibit: an intent eval row.
+- **A.** Hold it, and build the four parts once more
+- **B.** Release it, and ask for requests in French
+- **C.** Release it, and note the two misses for repair
+- **D.** Hold it, and test many more Arabic requests
 
-| Request | Expected parts | Chosen parts |
-| --- | --- | --- |
-| "Compare this month with last" | comparison | trend, list |
+**5.** A manager types: "Show me on a map where our carpets went." What should this manager get? *Choose one.*
 
-What does this result mean? *Choose one.*
+- **A.** A note that maps aren't supported
+- **B.** A map drawn by the model this once
+- **C.** A list of the orders by country
+- **D.** A map part, once it is ready
 
-- **A.** The comparison part is broken, and must be rebuilt before release
-- **B.** The model chose the wrong parts; check how the parts are described
-- **C.** Nothing; any chart can answer a comparison request well
-- **D.** The customer worded the request badly and needs better instructions on asking
+#### Single questions
 
-**8.** Why does the academy include accessibility tests for screens? *Choose one.*
+**6.** A startup in Oaxaca shows orders to florists. Buyers write a note with each order. In a test, one note held a piece of page code, and the screen ran it. In another test, the model asked for a part called "web page", which nobody had built, and the tool tried to show it. Which TWO changes close these two holes? *Choose two.*
 
-- **A.** Screens must work for every customer, including those using assistive technology
-- **B.** Because accessible screens are smaller and load faster in the chat
-- **C.** Because AI app directories reject screens that fail accessibility checks
-- **D.** Because an accessible screen means the text answer is no longer needed
+- **A.** Each part shows a note as plain text, whatever is in it
+- **B.** The model reads each note first, and takes out any code
+- **C.** A second model looks at each screen before it is shown
+- **D.** The tool refuses every part that isn't on its list
 
-**9.** A customer asks for a screen showing "every close for my three shops". The customer manages two shops in one company and one in another, each a Better Auth organization. What should the dashboard show? *Choose one.*
+**7.** A startup's dashboard shows spending by branch. A branch manager may see only their own branch, and the owner may see all. The server returns every branch of the company, and the screen hides the rows that a manager may not see. What should the founder change? *Choose one.*
 
-- **A.** All three shops: the customer has a role in both companies
-- **B.** Only the shops in the company the customer is signed in to for this call
-- **C.** All three shops, after asking the customer to confirm in a form
-- **D.** The two shops in the larger company; that company holds most of the data
+- **A.** The model is told to leave out the other branches
+- **B.** The text answer hides the same rows as the screen
+- **C.** Managers get a part of their own, with only one row
+- **D.** The server returns only the rows that this person may see
 
-**10.** Put these in order to add generative UI: (1) the model fills a dashboard tool from approved parts; (2) build and test the approved parts; (3) define the fixed list of data queries; (4) run the intent eval. *Choose one.*
+**8.** A startup's dashboard had four approved parts, and its intent eval scored 18 of 20. Then the founder added a fifth part, "history". It shows nearly the same as the part "trend", and no customer had asked for it. Now the eval scores 13. In all five new misses, the model took one of these two parts for the other. What should the founder do? *Choose one.*
 
-- **A.** 3, 1, 2, 4
-- **B.** 4, 2, 3, 1
-- **C.** 2, 3, 1, 4
-- **D.** 1, 2, 3, 4
+- **A.** Accept either of the two parts in the eval
+- **B.** Add a sixth part for the unclear requests
+- **C.** Lower the target until the model has got used to it
+- **D.** Take the new part out again
 
-**11.** A generated dashboard shows overdue invoices, and the customer wants to approve a batch of reminders from it. What does the academy's design do? *Choose one.*
+**9.** A bookkeeper looks after three cafes in Ghent. Two belong to one company, and the third to another. The bookkeeper has a role in both companies, and is signed in to the first one. In the AI app they ask: "Compare my three cafes." What should the dashboard show? *Choose one.*
 
-- **A.** Adds approve buttons to the generated parts, which call the sending tools directly
-- **B.** Asks the model to draft the reminders and send them once the dashboard is closed
-- **C.** Rebuilds the review screen inside the dashboard, so both features share one bundle
-- **D.** Links the dashboard to the step 22 review screen, where the server checks each approval
+- **A.** All three cafes, since the bookkeeper has a role in both companies
+- **B.** The two cafes of this company, and nothing about the third
+- **C.** No cafe, until the bookkeeper has asked again for one company
+- **D.** The two cafes, and a line that the third isn't included
+
+**10.** The owner of a museum shop in Delft asks: "What hasn't sold this year?" The answer is 1,900 items of 12 types. The owner always decides for a whole type, for example to sell all old calendars at half price. The approved parts are a board, a list and a trend. An AI app shows only a small amount of data well. What should the dashboard show? *Choose one.*
+
+- **A.** A list with all 1,900 items, to scroll through
+- **B.** A board with the types, and a list for the type that is opened
+- **C.** A list with the first 50 items by name, and a button for the next 50
+- **D.** A list with the 20 items that cost the shop the most
+
+**11.** A generated dashboard lists 30 overdue invoices. The customer wants to approve reminders from it. The product already has a review screen, which shows the text of one reminder. It records who approved it, and the server checks this person's right. Some clients need a softer text. What should the founder build? *Choose one.*
+
+- **A.** A link from each row to the review screen
+- **B.** A button on each row, which sends the reminder at once
+- **C.** A button above the list, which lets the model send all 30
+- **D.** A copy of the review screen as a new part of the dashboard
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. C.** The model picks the layout; the server decides data and permissions. (A) generative UI answers now from approved parts; (B) the server fetches data, never a model-written query; (D) generated code isn't tested or governed. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**1. B.** The fixed list already has the open orders by weaver. The model picked another query 31 times, so it can't tell from the descriptions which one fits. (A) would answer this one, but then the model decides which data leaves the database. (C) is right when no query on the list has the data. This one would double a query that exists, and make the choice harder. (D) takes two weeks, and the list part already fits the question. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**2. D.** The model chooses layout only. (A) only approved parts are used; (B) permissions are the server's; (C) queries come from a fixed list the server runs. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**2. C.** "Now the third" works only if all 14 phones show the same order. A layout that the model chooses can differ from phone to phone. (A) takes many weeks, and the order on the screen would still be the model's choice. (B) is the strength of generative UI when questions differ. Here the question is the same each week, and so must the layout be. (D) is written by the model each time, so the managers would look for the third figure in different places. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Why this technology for a startup: generative UI with MCP Apps](#why-this-technology-for-a-startup-generative-ui-with-mcp-apps)
 
-**3. A, B.** The model can't widen access. Approved parts are the only building blocks. (C) the server checks the role, not the model; (D) generated code isn't tested, and a second model's check isn't a test. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**3. B.** A manager who types is looking at the phone, and the fixed list has a query for the stock by type. The board shows all types at once. (A) adds something that the manager didn't ask for. (C) is right when the request is spoken. Then the manager is weaving, and the app reads the answer aloud. (D) asks for data that no query on the fixed list has. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**4. D.** It measures the model's layout choices. (A) opinions don't measure the choice; (B) it tests the part, not the model's choice; (C) one app and one look don't test the model's choice. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**4. C.** The score is above the target, and the set has far more Arabic than the real requests. A miss touches about one request in a hundred, and its text answer is still right. The two misses are written down for repair. (A) takes weeks, and nothing shows that the parts are wrong. The model picked the wrong ones. (B) moves the problem to the customers, who should ask in their own words. (D) is right when many managers write Arabic. Here every manager would wait for a repair that few of them need. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**5. C.** Founders decide; the AI challenges. (A) the order matters for who decides, not for the log's sake; (B) the log shows who decided and why; (D) the co-founder challenges any choice; the founder still makes the call. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**5. C.** The part and the data for it exist, and they answer where the carpets went. One manager's wish doesn't pay for two weeks of work (constraints 1 and 2). (A) is true, but it leaves a question open that the connector can answer. (B) is an open screen that nobody has tested, and it may put carpets in the wrong place. (D) is right when many customers ask for something that no part can show. So far it is one of 14. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**6. A.** The company comes from the sign-in, never the model. (B) the model never decides the company; (C) tools never take the company as input; (D) parts don't decide the company. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**6. A, D.** Both rules are in the code, so they hold for each note and for each layout. (B) sounds careful, but a model can miss a piece of code, or follow what is written in it. (C) comes late and can be wrong too. It is useful for judging the layout, not for keeping code out. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**7. B.** A miss in the intent eval points to how the parts are described. (A) the part works; it wasn't chosen; (C) the wrong part shows the data poorly; (D) customers ask in their own words; the parts must be chosen well. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**7. D.** What is hidden on the screen has still been sent, and the AI app can read it. The server knows from the sign-in who is asking. (A) makes the model the guard, and it has already received the rows. (B) hides them in one more place, but they still leave the server. (C) changes what the screen can show, while the server goes on sending all branches. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**8. A.** Accessibility is part of a screen working. (B) speed isn't the reason; (C) the reason is that every customer can use them, not a directory rule; (D) the text answer stays as the fallback. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The fifth part answers no new question, and it makes the choice harder. Without it the model picked well. (A) is right when both parts serve the customer equally and both are needed. Here nobody needs the second one. (B) gives the model one more similar choice. (C) moves the target after the result, and the model doesn't learn from being used. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**9. B.** One company per call; the dashboard never crosses companies. (A) one call serves one company only; (C) a confirmation can't cross companies; (D) the signed-in company decides, not the size. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**9. D.** Each call works for the company of the sign-in, and the line keeps the bookkeeper from reading two cafes as three. (A) is what they want, and they may see each cafe. But one screen would then mix the data of two companies. (B) keeps the wall, but it lets an incomplete answer look complete. (C) is safe too, but it holds back an answer that the server can give now. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Parts first, then the data list, then the dashboard, then measure the choices. (A) the model can't use parts that don't exist yet; (B) an eval needs something to evaluate; (D) the dashboard needs parts and data to choose from. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**10. B.** The board fits the owner's decision, and the small list shows the items when they are needed. (A) is complete, but it is far too much for a chat screen. (C) keeps the screen small, and it is right when the owner decides item by item. Here the first 50 names say nothing about the types. (D) helps when a few dear items need a decision of their own. This owner decides on a whole type, and most of its items are missing. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**11. D.** Generated screens link to the existing review screen and long work, so approvals keep one checked path. (A) generated parts show data, and actions go through the checked review path; (B) sending without a confirmation skips the person; (C) a second copy of the review screen splits its checks. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
+**11. A.** The person sees the text before it goes out, and every approval takes the one path that is already checked. (B) saves a click, but nobody sees the text, and some clients need another one. (C) lets the model decide for 30 real people. (D) shows the text too, but there are then two screens with the same checks to repair and test. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -274,7 +299,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The intent eval of twenty requests, with its score in `NOTES.md`, and its intents added to the step 34 eval set
 - [ ] Tenant isolation: a comparison or status board never shows another company's figures, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-38-done` and pushed

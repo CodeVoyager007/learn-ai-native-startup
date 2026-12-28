@@ -1,5 +1,7 @@
 # Step 23: Long Work in the Chat: Tasks, Events and Confirmations
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 23` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Real work takes longer than a chat reply. A month's close runs for minutes or days, waits for people, and sometimes needs a yes before it does something that can't be undone. In this step your connector handles that work the MCP way. **Tasks** let a customer start long work from Claude or ChatGPT, get a handle back at once, and check its status or collect the result later, while your step 19 Workflow does the work. **Events** let your server tell the customer's AI app when something happens, such as "the bank feed is in" or "the close is waiting for you". And **confirmations** (MCP elicitation) make every irreversible action ask the signed-in person first, with a plain fallback for apps that can't ask.
 
 > 🚀 **For your venture:** the owner says to Claude "start October's close". Claude gets a task handle at once and says the worker is on it. An hour later an event says six questions are waiting, and the owner answers them on the step 22 screen. When the accountant says "approve the close" in ChatGPT, the connector asks "Approve October for Sample Hardware? This locks the month." before anything is locked.
@@ -61,7 +63,7 @@ In `venture/product/`:
 
 - **A task** on your longest tool (for Ledger Desk, `start_close`): it starts the step 19 Workflow with the tenant envelope (company, person, request ID), returns a task handle at once, and reports status and the result through `tasks/get`. A `get_job_status` tool gives the same answer to apps without Tasks.
 - **Events** for the moments a customer cares about (for Ledger Desk, `close.waiting_for_you` and `close.ready_to_approve`), published through a Queue, scoped to the company, carrying IDs and a short summary, never record contents.
-- **Confirmations** on every destructive or irreversible tool (for Ledger Desk, `approve_close`): elicitation in form mode with a plain question naming the company and the effect, a `requestState` sealed with an HMAC and bound to company, person, tool, arguments and an expiry, and a two-call fallback (the tool returns a confirmation code the person must send back) for apps without elicitation.
+- **Confirmations** on every destructive or irreversible tool (for Ledger Desk, `approve_close`): elicitation in form mode with a plain question naming the company and the effect, a `requestState` sealed with an HMAC and bound to company, person, tool, arguments and an expiry, and a two-call fallback for apps without elicitation (the first call changes nothing and sends a confirmation code to the person by email, never through the model, and the second call must carry it).
 - **Authority at run time:** before each consequential step, the Workflow re-checks the person's current membership and role, and stops with a clear reason if they were removed or demoted mid-run.
 - Tests for all of it, and screenshots `claude.png` and `chatgpt.png` showing a task started and a confirmation asked.
 
@@ -137,110 +139,130 @@ Play a customer who starts a long job and then goes to lunch. Walk me through wh
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 23` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-23.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A customer asks their AI app to run the month's close, which takes twenty minutes as a Cloudflare Workflow. How should the connector handle it? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 23` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Keep the tool call open for twenty minutes, sending progress updates until the close is done
-- **B.** Start a task, return a handle at once, and let the customer check status or collect it later
-- **C.** Run the close in smaller tool calls, one per account, that the model must chain together
-- **D.** Run it as one tool call and ask the customer to keep the chat open until it ends
+#### Case 1: Offers to public hospitals
 
-**2.** Where does the long work behind a task actually run? *Choose one.*
+> Rukn Offers, a startup in Irbid, Jordan, helps trading firms make offers for medical equipment to public hospitals. Engineers at the firms use its connector in Claude and ChatGPT.
+>
+> For a whole offer, a Workflow collects prices for about six hours. It only reads, from the price services of the firm's suppliers. Then it writes a draft and sends it to the firm's partners. For a single price, an engineer asks in the chat, and the supplier's service needs about twenty minutes to answer. Its price is good for that day only.
+>
+> Engineers work in shifts and take over each other's offers. Everyone in a firm may see all of its offers. The team meets each day at four and reads the drafts that are there.
+>
+> Sometimes a supplier's service gives no price at all. Then somebody has to phone the supplier.
+>
+> **Constraints**
+>
+> 1. Suppliers take calls only until two o'clock. An offer with a missing price is almost always lost.
+> 2. A firm can upload its offer to the public portal as often as it likes. Only the last one before the deadline counts.
+> 3. A question to the portal is published at once, with the firm's name. Nobody can take it back.
 
-- **A.** In a Durable Object that holds the task in memory until it finishes
-- **B.** In the model, which keeps working on the task between messages
-- **C.** In the customer's AI app, which runs the steps on the customer's computer
-- **D.** In a durable workflow, whose run ID serves as the task's handle
+**1.** An engineer asks the tool `get_price` what one microscope costs. How should the tool answer? *Choose one.*
 
-**3.** A worker is about to send money to a supplier. How should the connector confirm with the person first? *Choose one.*
+- **A.** With the last price that was saved
+- **B.** With a task handle, to check later
+- **C.** With the price, in the same call
+- **D.** With a note, then the price by email
 
-- **A.** Ask the person through elicitation, with sealed state bound to them and the arguments
-- **B.** Ask the model to confirm the customer really meant it, and send only if it agrees
-- **C.** Send the money, then email the person so that they can dispute the payment within a day
-- **D.** Ask the person to type "yes" in the chat, and accept any following message that contains yes
+**2.** A firm wants only one event for each offer. When should it come? *Choose one.*
 
-**4.** Some AI apps can't show a confirmation form. What does the academy use for them? *Choose one.*
+- **A.** When the draft of the offer is ready to read
+- **B.** When the last price for the offer has come in
+- **C.** When the Workflow starts to collect prices
+- **D.** When a supplier has given no price by noon
 
-- **A.** Block those apps from using any tool that changes data until they add form support
-- **B.** Skip the confirmation for those apps; they have no way of showing the form
-- **C.** A two-call fallback: the first call says what will happen, a second call confirms it
-- **D.** Confirm by email instead, and hold the action until the person replies to the email
+**3.** Engineers find that the connector asks "Are you sure?" far too often. The startup will keep one of these confirmations. Which tool should have it? *Choose one.*
 
-**5.** Which TWO should a sealed confirmation's request state be bound to? *Choose two.*
+- **A.** The one that uploads an offer to the portal
+- **B.** The one that sends a question to the portal
+- **C.** The one that starts to collect the prices
+- **D.** The one that writes a new draft of an offer
 
-- **A.** The text of the confirmation message shown to the person
-- **B.** The company and the person who started the call
-- **C.** The tool, its arguments and an expiry time
-- **D.** The conversation it came from in the AI app
+**4.** Two hours after an engineer has started an offer, the firm removes them from its account. What should the Workflow do? *Choose one.*
 
-**6.** A close, running as a Cloudflare Workflow, started on Monday needs a reviewer's approval on Thursday. On Wednesday the reviewer is removed from the company in Better Auth. What should happen on Thursday? *Choose one.*
+- **A.** Start again from the beginning for a colleague
+- **B.** Go on, and stop before it sends out the draft
+- **C.** Stop at once, and say that they were removed
+- **D.** Go on to the end, as they had the right to start it
 
-- **A.** The approval works: the reviewer had the role when the close began
-- **B.** The approval waits until an owner confirms the removed reviewer may still act
-- **C.** The approval works if the link was opened on Tuesday, before the removal
-- **D.** The approval step re-checks the reviewer's role and refuses, recording why
+**5.** An engineer starts an offer at seven and goes home at noon. Half an hour later, a colleague in the same firm asks ChatGPT how far it is. What should the status tool do? *Choose one.*
 
-**7.** A worker's bank feed arrives while the customer isn't in the chat. How does the server tell the customer's AI app? *Choose one.*
+- **A.** Refuse, as the handle belongs to the first engineer
+- **B.** Show nothing until the offer is ready, then the result
+- **C.** Show the status, as it would to the first engineer
+- **D.** Ask the first engineer first, and then show the status
 
-- **A.** An event to the subscribed client, sent through a queue off the tool path
-- **B.** An email to the customer with a link that takes them back into the chat
-- **C.** A tool call to the customer's AI app, made whenever the server has news
-- **D.** Nothing; the customer will ask the next time they open the chat
+#### Single questions
 
-**8.** Exhibit: a task's status responses.
+**6.** A connector starts a report that takes 40 minutes. It has four steps, and the third one waits for a file from the bank. Last week, a deploy during the third step lost two reports, and the paid searches of the first two steps had to be bought again. Where should the work run? *Choose one.*
 
-| Time | Status |
+- **A.** In the tool call itself, with a longer time limit
+- **B.** In one Queue message, which does all four steps
+- **C.** In a Workflow, which saves the result of each step
+- **D.** In the server's memory, with a status tool beside it
+
+**7.** The tool `cancel_contract` can't be undone. One AI app shows no confirmation forms, and ten customers use it. In a test there, the model added `confirmed: true` to its first call, and nobody had asked the person. What should the server do for this app? *Choose one.*
+
+- **A.** Take `confirmed: true` as a yes, and write it to the log
+- **B.** Refuse the tool there, until the app can show the form
+- **C.** Email a link, and cancel when the person opens the link
+- **D.** Name the effect, email the person a code, and wait for it
+
+**8.** When a manager confirms an action, the server gets a sealed state back. The team bound this state to the company, the tool and an expiry of ten minutes, and to nothing else. Which TWO misuses are still possible? *Choose two.*
+
+- **A.** A colleague in the same company sends the manager's state
+- **B.** Somebody in another company sends the manager's state
+- **C.** The manager's state for order 40 is sent for order 90
+- **D.** The manager's state from last week is sent once more
+
+**9.** An order to a paper mill can't be taken back. Exhibit: what happened to order 55.
+
+| Time | Event |
 | --- | --- |
-| 09:00 | working |
-| 09:12 | waiting for review |
-| 09:40 | completed, result ready |
+| 10:00 | The tool asks Mara to confirm 400 kg. The question is valid until 10:15 |
+| 10:04 | A colleague changes the order to 900 kg |
+| 10:06 | Mara confirms |
 
-What does a customer do at 09:12? *Choose one.*
+What should the server do with Mara's answer? *Choose one.*
 
-- **A.** Start the task again; it has stopped working
-- **B.** Nothing: the task finishes by itself at 09:40
-- **C.** Wait, then poll the status again until it says completed
-- **D.** Approve the review step, and the task continues to completion
+- **A.** Refuse it, and ask Mara again with the new amount
+- **B.** Send 900 kg, as this is the newest amount in the order
+- **C.** Send 400 kg, as Mara said yes to exactly this amount
+- **D.** Wait until 10:15, and send the amount in the order then
 
-**9.** Why does the academy say a polling tool is built anyway, even when the AI app supports tasks and events? *Choose one.*
+**10.** A laboratory's connector sends an event to a veterinary practice when a test result is ready. Everybody at the practice sees these events, also the trainees. About 60 cases are open at any time. Only two vets may read results. What should the event say? *Choose one.*
 
-- **A.** Polling is faster than tasks, so customers prefer it once they have tried both
-- **B.** Tasks can't report progress, so polling is needed to show it
-- **C.** It works in every AI app, as the fallback when tasks or events aren't supported
-- **D.** Events are sometimes lost, so the server must also poll the customer
-
-**10.** Put these in order for an irreversible action with elicitation: (1) the person confirms; (2) the tool returns a request for confirmation with a sealed state; (3) the server checks the sealed state and the person's current role; (4) the action runs. *Choose one.*
-
-- **A.** 2, 1, 3, 4
-- **B.** 1, 2, 3, 4
-- **C.** 2, 3, 1, 4
-- **D.** 2, 1, 4, 3
+- **A.** "Bruno, the dog of Mrs Adam: iron is low, please call"
+- **B.** "A new result is ready. Please open the laboratory's connector"
+- **C.** "Case 4471: a result is ready. Open the case to read it"
+- **D.** "Case 4471: a result is ready. It is serious, so call today"
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Tasks turn a long call into a job with a handle and status. (A) chat calls time out long before that; (C) each call is short but the model must hold a twenty-minute job together, with no handle to check or resume; (D) chat calls time out long before twenty minutes, whatever the customer does. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**1. B.** The price takes twenty minutes, far longer than one chat reply. The handle lets the engineer go on working, and ask for the result later in the same chat. (A) answers at once, but a price is good for one day only. The engineer could offer a price that no longer holds. (C) is right when a supplier answers in a few seconds. Here the call would time out long before the price comes. (D) takes the engineer out of the chat, and the model never sees the price that it was asked for. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**2. D.** The connector stays stateless; the workflow does and tracks the work. (A) a Durable Object holds state, but ordered steps, retries and waits belong in the workflow; (B) the model doesn't run between calls; (C) the AI app only starts and follows the task. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**2. D.** A missing price needs a person before two o'clock (constraint 1), and nobody would notice it in time without the event. (A) is the usual moment, and right when nobody knows when to look. Here the team reads all drafts at four anyway. (B) tells the firm that everything is fine, and nobody has to do anything. (C) tells the engineer something that they know, because they started the offer. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**3. A.** The confirmation can't be replayed by someone else or for other arguments. (B) the model isn't the person whose money it is; (C) the action is irreversible; confirmation comes first; (D) a chat reply isn't bound to the person, action and arguments. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**3. B.** A question is public at once and can never be taken back (constraint 3). The other three can be corrected or done again. (A) looks like the biggest step, but a firm can replace its offer until the deadline (constraint 2). (C) runs for hours, but it only reads, and it can be started again. (D) changes only the firm's own draft, which the team reads and can write again. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
 
-**4. C.** The plain fallback works in every app. (A) a fallback serves them safely; (B) irreversible actions always need a confirmation; (D) it pulls the customer out of the chat and slows everything. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**4. B.** The Workflow checks the person's rights before each step with consequences. Collecting prices only reads, so the first such step is sending the draft to the partners. (A) collects two hours of prices a second time, though nothing is wrong with them. (C) is right when the next step already acts for the removed person. Here it throws away reading that does no harm and that the firm can use. (D) checks the right only at the start, and sends out a draft for somebody who has no right any more. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [What you will build](#what-you-will-build)
 
-**5. B, C.** A retry by anyone else is refused. The confirmation can't be reused for other arguments or later. (A) wording can change; the binding is to people, the tool and its arguments; (D) a conversation isn't identity; a retry from the same chat by someone else must still be refused. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**5. C.** The status belongs to the firm, and everyone in it may see its offers. The server checks the company and the role, and the colleague has both. (A) is how a sealed confirmation works, which only one person may answer. A status is something else, and here the next shift needs it. (B) hides the one thing that the colleague wants to know. (D) waits for a person who has gone home, for data that the colleague may see. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [What you will build](#what-you-will-build)
 
-**6. D.** Authority is checked when the action happens, not when the work started. (A) the role at the start doesn't carry forward; (B) a removed person must not act; a current reviewer can approve instead; (C) authority is checked when the action happens, not when the link was opened. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**6. C.** After a deploy, a Workflow goes on from the last saved step, so the searches aren't bought twice. It can also wait for the bank's file. (A) loses everything when the call or the server ends. (B) is good for many small and separate jobs. Here a repeat starts at the first step and buys the searches again. (D) shows how far the work is, but the work is lost with the server. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
 
-**7. A.** Events notify the client; a queue keeps sending off the tool path. (B) email can add to it, but events notify the client directly; (C) servers don't call tools on the client; (D) they may not know to ask; that is what events solve. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**7. D.** The first call then changes nothing. The code goes to the person and never through the model, so the model can't confirm by itself. (A) counts the model's word as the person's yes. (B) is safe, but ten customers lose a tool, although a second call can do the job. (C) also reaches the person, but opening a link isn't a yes. A mail program can open links by itself. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [What you will build](#what-you-will-build)
 
-**8. D.** The status shows the task needs the person. (A) waiting is a state, not a failure; (B) it reached completion after the review was given; (C) waiting doesn't move it on; the task needs the person's review. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**8. A, C.** The state doesn't name the person, and it doesn't name the arguments, such as the order number. Both must be in the seal. (B) fails, because the state is bound to the company. (D) fails, because the state is too old after ten minutes. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [What you will build](#what-you-will-build)
 
-**9. C.** Support varies; polling is the plain fallback that always works. (A) it isn't faster; it is universal; (B) tasks report status; polling is the fallback where they aren't supported; (D) servers don't poll customers. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**9. A.** Mara said yes to 400 kg, and the order now says something else. Neither amount has a yes that fits the order. (B) sends an amount that Mara has never seen. (C) would be right if nobody had changed the order. Now it ignores the colleague's correction, and the order can't be taken back. (D) only waits, and at 10:15 there is still no yes to 900 kg. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Ask, the person confirms, the server checks the seal and role, then acts. (B) the person can't confirm before being asked; (C) the server checks the confirmation after it arrives; (D) checking after acting is too late. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The vets know which case to open, and the result stays behind their sign-in. (A) saves a click, but trainees read an owner's name and a result that they may not see. (B) is enough for a practice with one open case. With 60, the vets must look for it. (D) names the case and helps a vet to hurry, but it tells everybody something about the result. *Domain 4, Building Universal AI Applications (4.10 Long Work and Confirmations in the Chat).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -258,7 +280,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: a task handle, status or event from one company can't be read by another, with a test
 - [ ] `claude.png` and `chatgpt.png` show a task started and a confirmation asked; `NOTES.md` says which fallbacks each app needed
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-23-done` and pushed

@@ -1,5 +1,7 @@
 # Step 52: Know the Exam
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 52` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The first of three exam-preparation steps, after the capstone. Fifty-one steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. The PCSF-F exam asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, four options, and under two minutes to choose the best one, with no AI to help. In this step you learn the exam itself, map its 44 objectives to the evidence in your fork (and your Part II fork, for Domain 9), build a small scorer for your practice answers, and take a timed diagnostic that shows where you start in every domain. Step 53 revises what this step finds, and step 54 takes you to two full mock exams, a readiness gate and a booking decision.
 
 > 🚀 **For your venture:** you know why Ledger Desk takes the company from the sign-in and never from a document, because you built it that way. Could you spot the same mistake in three lines about a stranger's payroll startup, in ninety seconds? This step measures that, domain by domain, before you spend an hour revising.
@@ -24,7 +26,7 @@ It also makes your preparation honest. A score is evidence, like an interview no
 
 ## The trap to avoid
 
-The trap is preparing the way a founder pitches: confidently, from memory, with the AI filling the gaps. It feels productive and proves nothing. The exam is closed book and has no co-founder in the room. So in these three steps your AI helps you build tools, find evidence in your fork and challenge your reasoning, but it **never answers an exam-style question for you**, and it never sees a mock question at all.
+The trap is preparing the way a founder pitches: confidently, from memory, with the AI filling the gaps. It feels productive and proves nothing. The exam is closed book and has no co-founder in the room. So in these three steps your AI helps you build tools, find evidence in your fork and challenge your reasoning, but it **never answers an exam-style question for you**, and it never sees a mock question outside the practice-questions skill's timed mode.
 
 ## What you will learn
 
@@ -42,7 +44,7 @@ An `exam/` folder in this step's folder, written by you, with your AI's help whe
 - `exam/blueprint.md`: the 44 objectives, each with the steps where you practised it, the file in your fork that proves it, and your own rating
 - `exam/scorer/`: a small TypeScript tool with Zod and Vitest that reads the answer keys in the step READMEs, scores your practice answers by domain and objective, and draws a timed diagnostic weighted by the guide's domain counts
 - `exam/my-answers.md` and `exam/readiness.md`: your answers to the practice questions of steps 1 to 51, and your scores by step, domain and objective
-- `exam/patterns.md`: the patterns behind the guide's six sample questions, each with a moment from your own work
+- `exam/patterns.md`: the patterns behind the guide's seven sample questions, each with a moment from your own work
 - `exam/diagnostic-1.md`: one timed 35-question diagnostic, sat without AI, with its score by domain
 - `exam/baseline.md`: your starting point in every domain, and the domains and objectives you will revise first
 
@@ -50,7 +52,7 @@ An `exam/` folder in this step's folder, written by you, with your AI's help whe
 
 - **Scenario question**: A short situation at another startup, a question and four options; each says whether to choose one or two.
 - **Distractor**: A wrong option written to look right, usually because it trusts a compliment, a prompt or a model's word, or does more than the evidence supports.
-- **Objective**: One of the guide's 34 skills, such as 4.6 The Three Governed Records; the unit you revise by.
+- **Objective**: One of the guide's 44 skills, such as 4.6 The Three Governed Records; the unit you revise by.
 - **Domain score**: Your percentage right in one of the nine domains; the exam's result shows it, and it tells you what to revise.
 - **Diagnostic**: A short, timed sitting drawn from the practice questions in the guide's domain proportions, used to measure, not to learn.
 - **Baseline**: Your measured starting score in each domain, taken before you revise, so you can tell later whether revision worked.
@@ -73,7 +75,7 @@ An `exam/` folder in this step's folder, written by you, with your AI's help whe
 
 ## Build it with Claude Code (or Codex)
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** In the exam steps your AI helps you prepare, but it **never answers an exam-style question for you and never sees a mock question**. Close every AI app while you answer questions or sit a diagnostic, and never paste a mock question into an AI chat, now or later. Record only question numbers, domains, objectives and the sections to re-read.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** In the exam steps your AI helps you prepare, but it **never answers an exam-style question for you and never sees a mock question** outside the practice-questions skill's timed mode. Close every AI app while you answer questions or sit a diagnostic, and never paste a mock question into an AI chat, now or later. Record only question numbers, domains, objectives and the sections to re-read.
 
 > 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it questions your baseline and asks what would change your choice of where to start. As your **developer**, it builds the scorer and its tests with you. As your **domain expert**, it finds the evidence in your fork behind each objective, and says plainly where it found none. Its domain knowledge is a draft, not evidence: the exam guide and your own work are the sources.
 
@@ -94,7 +96,7 @@ Fix each item yourself, checking it against the guide, not against the summary.
 **3. Map the blueprint to your evidence.** Let your AI find the evidence; you check it and rate yourself.
 
 ```text
-Build a table in step-52-know-the-exam/exam/blueprint.md with one row for each of the 34 PCSF-F objectives in docs/pcsf-f-exam-guide.md, in the guide's order, with the domain and its question count. For each objective, use docs/pcsf-f-skills-map.md to list the steps that practised it, and find one file in my fork that proves I did it (a decision log entry, a test, an evidence file, a report or code), with its path. Don't invent evidence: if you can't find a file, write "none found", and if I haven't reached the step, write "not yet practised". Leave a "My rating" column empty for me. Never commit or push.
+Build a table in step-52-know-the-exam/exam/blueprint.md with one row for each of the 44 PCSF-F objectives in docs/pcsf-f-exam-guide.md, in the guide's order, with the domain and its question count. For each objective, use docs/pcsf-f-skills-map.md to list the steps that practised it, and find one file in my fork that proves I did it (a decision log entry, a test, an evidence file, a report or code), with its path. Don't invent evidence: if you can't find a file, write "none found", and if I haven't reached the step, write "not yet practised". Leave a "My rating" column empty for me. Never commit or push.
 ```
 
 Open every file the table names. Then fill in **My rating** yourself for each objective: *confident* (I have done it and could explain every choice), *shaky* (I have done it but couldn't defend every choice to a sceptic), or *not practised*.
@@ -102,14 +104,14 @@ Open every file the table names. Then fill in **My rating** yourself for each ob
 **4. A scorer you can trust.** Each step's practice answers use the same form: `**N. K.**` (or `**N. B, D.**` for choose-two), then `*Domain d, <domain> (x.y <objective>).*`. You decide how you will record your own answers (one line per question, such as `7.3: A` or `7.2: B, D`, is a good default) and write it at the top of `exam/my-answers.md` before you ask for the code.
 
 ```text
-In step-52-know-the-exam/exam/scorer/, build a small TypeScript tool (strict mode, Zod 4 for every input it parses, Vitest for the tests, its own package.json with pinned versions and test and score scripts). It reads the "### Answers" section of every step-NN-*/README.md from step-01 to step-51 and extracts, for each question, the step, the number, the key (one letter, or two for choose-two) and the objective. It reads my answers from step-52-know-the-exam/exam/my-answers.md in the format written at the top of that file. It writes step-52-know-the-exam/exam/readiness.md: my score per step, per domain and per objective, with "missing" for any step I haven't answered. A choose-two answer is right only if both letters match, in any order. Second command: draw a 35-question diagnostic from steps 1 to 51 in the guide's domain proportions (2, 4, 2, 17, 3, 2, 4, 1 for domains 1 to 8), with a seed, writing the questions and their options (copied from the READMEs, renumbered 1 to 35, with no answers or explanations) to exam/diagnostic-<seed>-questions.md, and a third command that scores my answers to it by domain. Write the failing tests first: a choose-one key, a choose-two key in either order, a missing step, a malformed answer line that is reported rather than guessed, and domain counts that add up to 35. Show me the plan and the tests before the code. Never commit or push.
+In step-52-know-the-exam/exam/scorer/, build a small TypeScript tool (strict mode, Zod 4 for every input it parses, Vitest for the tests, its own package.json with pinned versions and test and score scripts). It reads the "### Answers" section of every step-NN-*/README.md from step-01 to step-51 and extracts, for each question, the step, the number, the key (one letter, or two for choose-two) and the objective. It reads my answers from step-52-know-the-exam/exam/my-answers.md in the format written at the top of that file. It writes step-52-know-the-exam/exam/readiness.md: my score per step, per domain and per objective, with "missing" for any step I haven't answered. A choose-two answer is right only if both letters match, in any order. Second command: draw a 35-question diagnostic from steps 1 to 51 in the guide's domain proportions (2, 4, 2, 17, 3, 2, 4, 1 for domains 1 to 8), with a seed, writing the questions and their options (copied from the READMEs, renumbered 1 to 35, with no answers or explanations; a question under a "#### Case" heading gets its whole case copied above it) to exam/diagnostic-<seed>-questions.md, and a third command that scores my answers to it by domain. Write the failing tests first: a choose-one key, a choose-two key in either order, a missing step, a malformed answer line that is reported rather than guessed, a question from a case that comes with its case, and domain counts that add up to 35. Show me the plan and the tests before the code. Never commit or push.
 ```
 
 Read the tests before you accept the code, and check one step's extracted keys against its README by hand. A scorer that is quietly wrong will mislead every later decision.
 
 **5. Your practice-question scores.** Copy into `exam/my-answers.md` the answers you gave in each step (they are in your notes), and for any step you never answered, answer its questions now, on your own, with every AI app closed, before you look at its answers. Then run the scorer and check three rows of `readiness.md` against the `NOTES.md` files they came from.
 
-**6. Learn how the questions think.** Answer the guide's six sample questions (section 7) on your own first, then read their explanations. Write `exam/patterns.md` yourself, **without AI**: for each sample question, the pattern behind the right answer in one sentence and why each wrong option was tempting. Then add the patterns you have met in the practice questions, such as *a signal is an action that costs the buyer something*, *the company comes from the sign-in, never from input*, *enforce it in code, not in the prompt*, *reconcile an unknown outcome, never guess*, *set the target before the result*, and *price per accepted result*, each with a moment from your own fork where you did it (the step and the file).
+**6. Learn how the questions think.** Answer the guide's seven sample questions (section 7) on your own first, then read their explanations. Write `exam/patterns.md` yourself, **without AI**: for each sample question, the pattern behind the right answer in one sentence and why each wrong option was tempting. Then add the patterns you have met in the practice questions, such as *a signal is an action that costs the buyer something*, *the company comes from the sign-in, never from input*, *enforce it in code, not in the prompt*, *reconcile an unknown outcome, never guess*, *set the target before the result*, and *price per accepted result*, each with a moment from your own fork where you did it (the step and the file).
 
 **7. The timed diagnostic.** On another day if you can, run the diagnostic command with a seed you choose, close every AI app, and answer the 35 questions in 60 minutes, writing your answers on paper or in a plain text file. Pace yourself: at question 18, about 30 minutes should have passed. Flag any question you are unsure of and come back to it rather than stalling. Then score it, and write `exam/diagnostic-1.md`: your score by domain, the objectives of the questions you missed, and how long you took. You have seen these questions before, so the diagnostic measures what you kept under time pressure, not what you can work out from nothing; step 54's mocks are the unseen test.
 

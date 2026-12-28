@@ -1,5 +1,7 @@
 # Step 19: Workers Delegate, Workflows Execute
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 19` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your customer's work is more than a conversation. It is a business process with fixed steps that must run in order, survive restarts and happen exactly once: for Ledger Desk, the monthly close. In this step you build that process as a Cloudflare Workflow, started by the worker with a stable process ID. You add a signed endpoint for web events and a schedule, an outbox and a consumer that accepts each event once, a review that waits inside the Workflow, and a coordinator object per worker that holds its budget, its locks and a stop switch.
 
 > 🚀 **For your venture:** on the first working day of the month, a schedule starts each shop's close. The Workflow reconciles every account, posts what matches, waits for the owner's answers and the accountant's sign-off, and delivers the reports. If anything restarts halfway, the close continues, and nothing happens twice.
@@ -124,129 +126,166 @@ Pick the mechanism choice in my architecture decision you think is weakest, and 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 19` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-19.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A monthly close must run its steps in order, survive restarts and happen once per company per month. What should run it? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's, each at another startup's moment of decision. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 19` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** A durable workflow started with a stable ID built from the company and period
-- **B.** A queue of messages, one per step, with no record of the process as a whole
-- **C.** A scheduled script that runs every hour and checks what still needs doing
-- **D.** The worker's conversation, step by step, as the customer chats with it
+#### Case 1: Containers at the port
 
-**2.** A worker starts the April close, a Cloudflare Workflow, for Company A twice, because two people asked. What makes the second start harmless? *Choose one.*
+> Sejuk Gate, a startup in Klang, Malaysia, handles chilled food that arrives in containers. Its customers are importers. One importer gets up to thirty containers a month, and often several on one ship. The same container comes back to the port a few times a year. The port gives each landing an arrival number, and never uses a number twice.
+>
+> When a container lands, the worker starts a release process. It reads the temperatures from the container's sensor service and compares them with the importer's rules. Then the importer's quality manager signs, and the warehouse gets the release. The sensor service is the authority on temperatures. The quality manager decides about the release, and about nothing else.
+>
+> **Constraints**
+>
+> 1. By law, only the quality manager may sign. They are sometimes away for two days.
+> 2. After 20 hours, a container has to leave its place at the port. Until then, the process can book cold storage, where the food stays good for two weeks.
 
-- **A.** A lock row in Neon that the first start sets and the second start checks
-- **B.** A random process ID for each start, so the two requests never conflict with each other
-- **C.** A check that the first close has finished before the second is allowed to start
-- **D.** The process ID is built from the company and the period, so the second start finds the first
+**1.** The schedule and a clerk may both start the release of the same landing. What should the process ID be built from? *Choose one.*
 
-**3.** A change to an order in Neon and the event "order changed", bound for a Cloudflare Queue, must both happen or neither. What pattern ensures this? *Choose one.*
+- **A.** The importer and the calendar month
+- **B.** The importer and the container's number
+- **C.** The importer and the arrival number
+- **D.** The importer and the ship's voyage number
 
-- **A.** Send the event from a database trigger that fires after the change commits
-- **B.** Send the event first, then make the change, so subscribers know in advance
-- **C.** An outbox: the event is recorded in the same transaction as the change
-- **D.** Make the change, then send the event in a separate call a moment later
+**2.** It is 18 hours after a landing, and the release still has no signature. What should the process do? *Choose one.*
 
-**4.** Events can arrive more than once. Which TWO make the consumer safe? *Choose two.*
+- **A.** Book cold storage, and go on waiting for the manager
+- **B.** Pass the request on to the importer's director
+- **C.** Remind the manager, and leave the container in place
+- **D.** End as expired, and start again when the manager is back
 
-- **A.** Give each event a timestamp, and skip events older than the last one handled
-- **B.** Record each event's ID when handled, and skip IDs already seen
-- **C.** Make each handler's writes idempotent, so a repeat changes nothing
-- **D.** Acknowledge each event before handling it, so the queue never redelivers it
+**3.** The quality manager is signed in and writes to the worker: "The food was below 4 degrees all the way." Which origin should the server give this record in the case file? *Choose one.*
 
-**5.** A worker coordinates several jobs for one customer and must stop at once if its budget runs out. Its jobs run as Cloudflare Workflows. What does the academy use? *Choose one.*
+- **A.** Confirmed, as the manager's own word
+- **B.** Reported, as from any other person
+- **C.** Observed, as a reading of the temperature
+- **D.** Inferred, as the worker read it in a text
 
-- **A.** A separate database row per job, each with its own budget that the job checks
-- **B.** A budget check in each job's Workflow, reading the month's spend from Neon each time
-- **C.** A budget line in the worker's prompt, which the model checks before each job
-- **D.** A coordinator Durable Object per worker, holding its budget, locks and a stop switch
+#### Case 2: Buses for three schools
 
-**6.** A case file records each step of a matter. A step's result later turns out wrong. How should the correction be recorded? *Choose one.*
+> Darb Bus, a startup in Zarqa, Jordan, serves companies that run school buses. Each has an AI worker, with 60 dinars a month to spend.
+>
+> In the chat, the worker deals with drivers' claims, such as a parking fee. When a claim is in order, the worker wants to pay it, and the bus company's owner says yes or no through a signed link. That is one payment, and nothing follows it. The answer often takes two days, and the saved conversation can sleep that long.
+>
+> At the end of a term, one Workflow for each school counts the trips and writes a report. The school's board signs it, and then the invoice goes out. A report reserves 8 dinars of the budget and uses 6. The rest goes back when it is written, about a day later.
+>
+> **Constraints**
+>
+> 1. A board meets once a month, and it signs the exact report that it was sent.
+> 2. The stop switch halts all that the worker sends or pays. The owner presses it only when a report has counted trips wrongly.
+> 3. A report with less than its full 8 dinars stops in the middle. All reports must go to the boards by the last day of the month.
 
-- **A.** By editing the wrong entry in place, so the case file shows only correct information
-- **B.** As a new entry that supersedes the wrong one and points back to it
-- **C.** By deleting the wrong entry, so nobody is misled by it in the future
-- **D.** By adding a comment in the worker's memory, so it knows to ignore the entry
+**4.** Where should a driver's claim wait for the owner's yes or no? *Choose one.*
 
-**7.** A case file entry in Neon says a supplier's bank details changed. Who should assign how far to trust it (observed, confirmed, reported or inferred)? *Choose one.*
+- **A.** In the worker's conversation, as a tool call that waits
+- **B.** In its own Workflow, with a step that waits for an event
+- **C.** In a queue, which tries the payment until it is allowed
+- **D.** In the school's Workflow, beside the board's signature
 
-- **A.** The server, from where the claim came from, never the writer of the claim
-- **B.** The reviewer who reads it, after checking the email's sender address
-- **C.** The worker: it read the email and knows how reliable the sender seemed
-- **D.** Whoever reads the case file later, depending on what they think
+**5.** It is the morning of 30 May. The coordinator of one bus company shows this, and now the report for school C asks to start:
 
-**8.** Exhibit: a workflow's run history.
+```text
+spent this month       36
+reserved, school A      8   (started this morning)
+reserved, school B      8   (started this morning)
+```
+
+What should the coordinator do with the request for school C? *Choose one.*
+
+- **A.** Hold it until one of the other reports is written
+- **B.** Keep it for the next month, with its new budget
+- **C.** Start it now, with half of its share for safety
+- **D.** Start it now, with its full share of the budget
+
+**6.** On Monday, the owner pressed the stop switch because of the report for school B. On Tuesday, school B's board signs that report, and the signature reaches the waiting Workflow. What should the Workflow do? *Choose one.*
+
+- **A.** End the run, and ask the board to sign a corrected report
+- **B.** Send the invoice, as the run began before the stop
+- **C.** Keep the signature, and send the invoice once the stop ends
+- **D.** Send the invoice, and tell the owner that it went out
+
+#### Single questions
+
+**7.** A bakery chain's orders are in Neon. When somebody changes an order, a line must be added to a history table in the same database. An order without its line, or a line without its change, is not allowed. How should the founder build it? *Choose one.*
+
+- **A.** An outbox, and a consumer that writes the history
+- **B.** One transaction that writes the change and the line
+- **C.** A Workflow, with a step for each of the two writes
+- **D.** The change first, and then the line in a second call
+
+**8.** Scales at a recycling yard send an event for each load. A consumer adds the kilos to a total in Neon. Some events arrive twice, and some arrive an hour late, after newer ones. Which TWO rules keep the total right? *Choose two.*
+
+- **A.** Skip an event that is older than the last one
+- **B.** Save the event's ID after the total, in a second call
+- **C.** Add a late event like any other, if its ID is new
+- **D.** Save the event's ID and the new total in one transaction
+
+**9.** On 5 May, a worker recorded in a case file that a roof has been leaking since 3 May. The tenant had said so. On 9 May, a surveyor finds that the leak began on 20 April. Each record has two times: when it was true, and when it was recorded. What should the worker write? *Choose one.*
+
+- **A.** A new record: true from 20 April, recorded on 9 May
+- **B.** A new record: true from 9 May, recorded on 9 May
+- **C.** A new record: true from 20 April, recorded on 5 May
+- **D.** The old record, with 3 May changed to 20 April
+
+**10.** Exhibit: a Workflow that pays a landlord's repair bills.
 
 | Step | Status | Attempts |
 | --- | --- | --- |
-| import_bank_feed | done | 1 |
-| match_transactions | done | 3 |
-| wait_for_review | waiting | — |
-| close_period | not started | — |
+| read_bills | done | 1 |
+| match_repairs | done | 3 |
+| pay_bills | running | 2 (attempt 1: no answer from the bank) |
+| send_report | not started | 0 |
 
-What does it show? *Choose one.*
+What should the founder check first? *Choose one.*
 
-- **A.** The process failed; matching took three attempts instead of one
-- **B.** The process must restart from the beginning: a process that waits this long is stuck
-- **C.** The process retried matching twice, then reached the review, where it waits without running
-- **D.** Closing the period started early; the review step has no attempts yet
+- **A.** If the match is right, as it needed three attempts
+- **B.** If the bills must be read again before they are paid
+- **C.** If both attempts to pay send the bank the same key
+- **D.** If the time limit for the bank's answer is too short
 
-**9.** A bank sends web events to an endpoint on the startup's Cloudflare Worker, which starts Workflow steps. Which check comes first? *Choose one.*
+**11.** A worker handles claims for a tool rental firm. A claim over $500 needs the owner's yes. The owner's link shows the recorded decision, with the rule that it used. The governed door gives an evidence ID when an action has ended. In which order do the steps run: (1) the owner says yes; (2) the worker records its decision; (3) the door pays the claim; (4) the case file gets the evidence ID? *Choose one.*
 
-- **A.** Store the event and check it at the end of the day, with the others
-- **B.** Pass the event to the worker's model, so it can decide if the event looks real
-- **C.** Check that the event came from the bank's published IP address range
-- **D.** Verify the event's signature, so only real events from the bank are accepted
+- **A.** 1, 2, 3, 4
+- **B.** 2, 3, 1, 4
+- **C.** 2, 1, 4, 3
+- **D.** 2, 1, 3, 4
 
-**10.** Put these in order for a decision recorded in the case file before an action: (1) the action runs through the governed door; (2) the decision is recorded with the knowledge versions relied on; (3) the evidence is referenced by ID; (4) the worker decides what to do. *Choose one.*
+**12.** A ticket shop saves the one-time codes that customers use to sign in. Once a night, a Cron Trigger should delete all codes that are no longer valid. That is one short query for the whole table, and it does no harm if it runs twice. If a night is missed, the next one deletes more. How should the founder build it? *Choose one.*
 
-- **A.** 4, 2, 1, 3
-- **B.** 4, 1, 2, 3
-- **C.** 1, 4, 2, 3
-- **D.** 2, 4, 1, 3
-
-**11.** A Cron Trigger fires at 2 a.m. to start every customer company's nightly bank import. How should the work be started? *Choose one.*
-
-- **A.** Loop over every company inside the Cron handler and import all of them before it returns
-- **B.** Start one Workflow per company, carrying that company, with an ID per company per night
-- **C.** Let the first company's import run, then have it start the next company's when it ends
-- **D.** Import every company's lines in one Neon transaction, so the night fully works or not at all
-
-**12.** A month-end close Workflow needs an accountant's review before it posts the entries. How does the academy have the Workflow wait? *Choose one.*
-
-- **A.** The Workflow ends, and the approval page starts a new Workflow that posts the entries
-- **B.** A loop in the Workflow sleeps for a minute, then checks Neon for the approval each time
-- **C.** The worker holds the entries in its conversation and posts them when someone says yes
-- **D.** With `step.waitForEvent` and a timeout, the event sent when the accountant approves
+- **A.** The handler starts one Workflow for each company
+- **B.** The handler runs the query itself, and ends
+- **C.** The handler puts a message for each code on a queue
+- **D.** The handler asks a coordinator object for a lock first
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all twelve</summary>
 
-**1. A.** A workflow saves each step, and a stable ID makes a second start find the first. (B) nothing tracks the process or guarantees each step once; (C) a script with no saved state can repeat or skip steps; (D) a conversation is fragile and costly for a fixed process. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**1. C.** Each landing is one process, and its arrival number is never used again. So a second start finds the first, and no other landing is mistaken for it. (A) fits a process that each company runs once a month. Here an importer has up to thirty landings a month, and all but the first would be taken for repeats. (B) works until the same container lands again. Then the new landing finds the old process. (D) mixes up containers of one importer that come on the same ship. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
-**2. D.** A stable ID turns a duplicate start into a lookup. (A) a lock adds a race and a clean-up to get right; a stable ID makes the duplicate a lookup; (B) random IDs create two closes for the same month; (C) it would still run the close a second time after the first finishes. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**2. A.** Only the manager may sign (constraint 1), so the signature can't come from anyone else. Cold storage protects the food (constraint 2), and a Workflow can wait for days. (B) is a good way out when a second person has the right to decide. The law gives it to the manager alone. (C) does nothing about the place at the port, which is lost two hours later. (D) throws away the finished steps, and the container still has no place to go. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Why this technology for a startup: Workflows, schedules and an outbox](#why-this-technology-for-a-startup-workflows-schedules-and-an-outbox)
 
-**3. C.** Both are written together, so neither happens without the other. (A) a trigger can't reach a Queue, and a send after the commit can still be lost; the outbox records both together; (B) a failed change leaves an event for something that never happened; (D) a crash between the two loses the event. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**3. B.** A person confirms only what they have the authority to say. For temperatures that is the sensor service, so here the manager is one more person who reports. (A) is right for the manager's decision about the release. The manager has no authority over temperatures. (C) is for data that comes from the authority itself, here the sensor service. (D) is for something that a model concluded. The manager wrote this sentence, and nobody had to conclude it. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**4. B, C.** It accepts each event once, however often it arrives. A repeat that changes nothing is harmless. (A) events can arrive out of order, so a timestamp skips real events; IDs identify repeats; (D) acknowledging first loses the event if the handler then fails. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**4. A.** The owner approves one action that the worker wants to take, and no other step follows. That approval belongs to the worker, and a waiting tool call can last for days. (B) is right for an approval that is one stage of a longer process. Here it adds a process around a single payment. (C) asks the same question again and again, and uses up its retries long before the owner answers. (D) ties the claim to a report that has nothing to do with it, and that is written only at the end of a term. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
 
-**5. D.** One strongly consistent object holds the budget and can stop the worker. (A) per-job budgets can't stop the worker as a whole; (B) jobs reading spend separately can race past the limit; one consistent object holds the budget and the stop switch; (C) the model can't enforce a budget. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**5. D.** 36 spent and 16 reserved make 52, so 8 of the 60 dinars are free. That is just what a report needs, and one that starts now is ready on 31 May. (A) is right when less than 8 dinars are free. Here it would lose a day, and the report would be ready on 1 June (constraint 3). (B) is right when no money can be found this month. It would miss the last day (constraint 3). (C) keeps some money back, but the report then stops in the middle (constraint 3). *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
-**6. B.** Append-only: corrections supersede, so the history shows how the case got here. (A) editing in place loses how the case reached its state; (C) deleting hides what happened and why; (D) memory isn't the record, and the case file stays wrong. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**6. A.** The owner stopped the worker because this report is wrong (constraint 2). The board signed the exact report that it was sent (constraint 1), so its signature doesn't cover a corrected one. (B) treats the start of the run as a right to act later. The switch halts every new step, and only a step that is already running may finish. (C) saves a month, and is right when the stop has nothing to do with the report. Here it would send an invoice for trips that were counted wrongly. (D) acts first and reports later, while the worker is stopped. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
 
-**7. A.** The origin is assigned by the server so a writer can't raise its own trust. (B) a reviewer can add a confirming entry, but this entry's origin is set by the server from where it came; (C) a writer choosing its own trust level is what the rule prevents; (D) trust must be fixed when recorded, not chosen by each reader. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**7. B.** Both rows are in one database, so one transaction writes both or neither. (A) is the answer when an event has to leave the database, for a queue or another service. Here nothing leaves it. (C) finishes both in the end, but between the steps there is a change without its line. (D) leaves the same gap, and after a crash the line never comes. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** Saved steps, retries and a durable wait are what a workflow gives. (A) retries are normal; the step finished; (B) waiting for review is the design, not a fault; (D) close_period hasn't started. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**8. C, D.** A late load is still a load, and the ID shows if it was counted. With the ID and the total in one transaction, no crash can separate them. (A) is right for a value that only the newest event decides, such as a temperature. Here it loses kilos. (B) is nearly right. But after a crash between the two calls, the event comes again and is added twice. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** A signed endpoint refuses events anyone else forges. (A) checking later lets forged events act first; (B) a model's view isn't verification; (C) IP ranges change and can be shared; a signature proves the sender. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [Key concepts](#key-concepts)
+**9. A.** The leak began on 20 April, and the company has known it since 9 May. The new record replaces the old one, which stays readable. (B) mixes up the day of the finding with the start of the leak. (C) makes it look as if the company had known the truth four days earlier. (D) hides what the company believed until 9 May, and records are never edited. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**10. A.** Decide, record the decision before acting, act through the door, then reference its evidence. (B) recording the decision after the action loses the reason if the action fails; (C) acting before deciding is backwards; (D) a decision can't be recorded before it is made. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**10. C.** No answer doesn't mean no payment. The bank may have paid in attempt 1, and only the same key stops a second payment. (A) isn't urgent. A retry is normal, and the step ended well. (B) isn't needed, because the result of a finished step is saved. (D) may be true, and it can wait. A longer limit doesn't help with the payment that is already on its way. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will learn](#what-you-will-learn)
 
-**11. B.** The schedule only starts the work; each company's import is its own durable run, carrying its tenant, and its ID stops a second start. (A) one long handler can't resume, and a failure stops everyone after it; (C) a chain stops at the first failure; (D) one transaction across companies mixes tenants and fails for all of them together. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
+**11. D.** The owner can only say yes to a decision that is already recorded, and the evidence exists only after the payment. (A) asks for a yes before the owner can see what was decided, and by which rule. (B) is the order for a claim under $500 that somebody looks at later. This one needs the yes first. (C) writes down an ID that the door hasn't given yet. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**12. D.** The Workflow waits durably at no cost and resumes with its saved steps; the timeout is a path to escalate. (A) splitting it loses the process's saved state and its run-once guarantee; (B) polling builds the wait by hand; (C) the process, not the worker's chat, owns the posting. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will build](#what-you-will-build)
+**12. B.** The whole job is one second of work that can be repeated safely, so there is nothing to save, retry or lock. (A) is right for long work that each company needs done by itself, such as a nightly import. (C) spreads many separate pieces of work. One query does this at once. (D) protects work that must not run twice. This may. *Domain 4, Building Universal AI Applications (4.5 Business Processes on Workflows, Queues and Cron Triggers).* Re-read: [What you will learn](#what-you-will-learn)
 
 </details>
 
@@ -265,7 +304,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The coordinator holds a budget, locks and a stop switch, with a test for the stop switch
 - [ ] Tenant isolation: the process ID, the lock and every event carry the company, and a test proves an event for one company can't start or change another company's process
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-19-done` and pushed

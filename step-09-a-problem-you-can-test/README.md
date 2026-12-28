@@ -1,5 +1,7 @@
 # Step 9: A Problem You Can Test
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 09` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A startup idea is a guess about someone else's problem. In this step you write that guess so it can be proved wrong: who has the problem, how often, how badly in time or money, and what they do about it today. You sharpen it with Claude, in rounds, until a stranger could test it. Then you name the three assumptions your idea depends on most, what would have to be true for each, and what you will do if one turns out false. Claude argues against the problem before you move on.
 
 > 🚀 **For your venture:** "Small businesses hate bookkeeping" can't be tested. "Owners of independent shops with one to three outlets spend six to ten hours a month on their books, pay a part-time bookkeeper or fall months behind, and find out about cash problems too late" can, and step 12 will.
@@ -103,110 +105,138 @@ Challenge my problem hypothesis like a co-founder who wants it to be wrong. Ask 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 9` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-09.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Which problem statement can be proved wrong? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 9` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** "The property management market is worth billions of dollars and is ready for disruption by AI-native tools like ours"
-- **B.** "Owners of 2 to 5 rental flats spend 4 to 8 hours a month chasing late rent, and use spreadsheets or nothing"
-- **C.** "Our AI will save landlords time and money by automating everything they currently do by hand"
-- **D.** "Landlords find property management stressful and would welcome a smarter way of handling it"
+#### Case 1: Lost parcels in Guadalajara
 
-**2.** A founder's idea depends on several beliefs. Which is the riskiest assumption? *Choose one.*
+> Ximena wants to get money back for small online shops. When a courier loses a parcel, the shop can claim its value. Ximena's first problem statement says: "Owners who send 100 to 500 parcels a month don't claim for most of the lost ones, because one claim takes an hour."
+>
+> The two couriers publish that they lose 2 parcels in 100. Their contracts don't say if another company may make a shop's claims, but both answer such questions by email within a day. An owner can open the parcel list of any past month on the courier's site.
+>
+> Most of these shops sell on Plaza, a marketplace that finds each lost parcel and pays the shop by itself. The rest sell on their own websites. In December, shops send four times as many parcels as in other months.
+>
+> An AI Worker would make the claims. One claim costs Ximena 60 pesos, and about half of all claims succeed.
+>
+> **Constraints**
+>
+> 1. Ximena's fee is 30 percent of the money that comes back. A claim that fails brings nothing.
+> 2. Ximena wrote before the first interview: "If fewer than 5 of 10 owners left a lost parcel without a claim in the month I ask about, I change the problem."
 
-- **A.** The model can write a weekly summary of the appointment data in under a minute
-- **B.** The founder can build a working first version of the product in about six weeks
-- **C.** Clinic managers will let an outside service read their patients' appointment data
-- **D.** Clinic managers would like their weekly reports to be formatted in a cleaner layout
+**1.** It is December. Which assumption should Ximena test first? *Choose one.*
 
-**3.** A founder writes a kill criterion before interviews. Which one is best? *Choose one.*
+- **A.** That owners leave many lost parcels without a claim
+- **B.** That an AI Worker can fill in a claim without mistakes
+- **C.** That shops of this size lose a parcel in most months
+- **D.** That couriers accept a claim from another company
 
-- **A.** "If fewer than 4 of 10 owners paid for help with this last year, we change the problem or buyer"
-- **B.** "If the interviews go badly, we will rethink the idea and decide what to do next with the team"
-- **C.** "If nobody likes the idea after hearing the pitch, we will stop and look for a new idea to test"
-- **D.** "If at least 7 of 10 owners say the idea would help them, we go ahead and build it"
+**2.** Ximena wants to say how large the loss must be. From which average value of a parcel does the fee cover the cost of the claims? *Choose one.*
 
-**4.** A founder says their only competitor is a large software company. Interviews show most owners use a spreadsheet and a part-time bookkeeper. What does the founder's statement miss? *Choose one.*
+- **A.** 400 pesos
+- **B.** 120 pesos
+- **C.** 200 pesos
+- **D.** 460 pesos
 
-- **A.** That the software company will soon copy the founder, so the founder should move faster than it can
-- **B.** That the software company sells mainly to large firms, so it isn't a competitor for small owners
-- **C.** That bookkeepers are customers, not competitors, so the founder should sell to them instead of owners
-- **D.** The current alternative, the spreadsheet and bookkeeper, is the real competitor though it isn't software
+**3.** Claude argues that the problem is already solved for many of these shops. Which shops should the next version of the statement name? *Choose one.*
 
-**5.** Which TWO actions sharpen a problem hypothesis in rounds before interviews? *Choose two.*
+- **A.** The shops that sell on their own websites
+- **B.** The shops that send the most parcels a month
+- **C.** All the shops that send 100 to 500 parcels
+- **D.** The shops that sell on Plaza's marketplace
 
-- **A.** Replace vague words like "struggle" with numbers a person could report, such as hours or money per month
-- **B.** Add more benefits of the solution, so the hypothesis shows why customers will want the product
-- **C.** Widen the target group, so that more people fit the hypothesis and the market looks larger
-- **D.** Ask the coding agent to argue against the problem, and write down the strongest objection and what would settle it
+**4.** The interviews take place in January. For which month should Ximena ask about lost parcels and claims? *Choose one.*
 
-**6.** With an AI coding agent a founder could build a working demo by tonight. Why does the academy say that isn't validation? *Choose one.*
+- **A.** For October, read from the courier's list
+- **B.** For December, as the owner remembers it
+- **C.** For December, read from the courier's list
+- **D.** For the whole year, as the owner remembers it
 
-- **A.** A demo shown to friends gets kind feedback, so it should be shown to strangers instead
-- **B.** A demo counts as validation only once a stranger says they would use it every single week
-- **C.** A demo proves it can be built, not that anyone has the problem or would pay
-- **D.** A demo built in one night will have too many bugs to show to anyone, so it can't be used
+**5.** Ten interviews are done. All ten owners fit the newest problem statement.
 
-**7.** Exhibit: a founder's hypothesis table.
+```text
+Left a lost parcel without a claim that month    6 of 10
+Would pay 30 percent of what comes back          2 of 10
+Like the idea of an AI Worker for claims         9 of 10
+```
 
-| Assumption | Must be true | If false |
-| --- | --- | --- |
-| Owners spend 6+ hours a month | 6 of 10 report it | Change buyer |
-| Owners pay for help today | 4 of 10 pay | ? |
-| Owners trust AI with their books | — | — |
+What should Ximena do now? *Choose one.*
 
-What should the founder add? *Choose one.*
+- **A.** Change the problem, as only two would pay
+- **B.** Keep the problem and the fee, as nine like the idea
+- **C.** Keep the problem, and plan a test of the fee
+- **D.** Interview ten more owners before any decision
 
-- **A.** A fourth assumption about the product's main features, so that the table covers the solution as well as the problem
-- **B.** What must be true and what they will do if false for the second and third assumptions, before the interviews
-- **C.** Nothing: the first assumption is the only one that interviews can actually test
-- **D.** A column for the agent's estimate of how likely each assumption is to be true
+#### Single questions
 
-**8.** After ten interviews, a founder's riskiest assumption is shown to be false. What does the academy expect? *Choose one.*
+**6.** A founder in Quito asks ten small hotels about lost towels. Eight know the problem well. It costs each of them about 15 dollars a month, and they do nothing about it. The founder's service can't be offered for less than 40 dollars a month. What should the founder do? *Choose one.*
 
-- **A.** Follow the plan written before the interviews: change the buyer, the problem or the approach, and record why
-- **B.** Run ten more interviews with a different kind of owner before changing anything
-- **C.** Reword the assumption so that the interview results now support it, and continue as planned
-- **D.** Ignore the result for now; ten interviews is too small a sample to change a startup's direction on its own
+- **A.** Go on, because eight of ten hotels know the problem
+- **B.** Show the hotels what the towels cost them in a year
+- **C.** Ask ten more hotels, as ten answers are not many
+- **D.** Look for a bigger problem than this one
 
-**9.** Put these in the order a founder should use: (1) write the riskiest assumptions with thresholds; (2) hold interviews; (3) write the problem hypothesis; (4) sharpen it until a stranger could test it. *Choose one.*
+**7.** A founder in Kochi has written: "Spice exporters with up to 20 staff lose a lot of time on customs papers." The interviews start in a week. Which TWO changes make this sentence easier to prove wrong? *Choose two.*
 
-- **A.** 3, 1, 2, 4
-- **B.** 1, 3, 4, 2
-- **C.** 2, 3, 4, 1
-- **D.** 3, 4, 1, 2
+- **A.** Say which of the papers an AI could write
+- **B.** Say how many hours a month the papers take
+- **C.** Say how they get the papers done today
+- **D.** Say how fast the export of spices is growing
 
-**10.** A founder's hypothesis says shop owners "lose money" to late bookkeeping. Which revision is most testable? *Choose one.*
+**8.** A founder in Aarhus wants to plan shifts for bakeries. This is the plan for ten interviews.
 
-- **A.** "Owners lose an average of $2,000 a year, most of it because their bookkeeping runs weeks behind"
-- **B.** "Owners spot cash shortfalls about three weeks late, and paid an overdraft fee in the past six months"
-- **C.** "Owners would save money if they had an AI bookkeeper keeping their books up to date every day"
-- **D.** "Owners agree that bookkeeping is one of the most frustrating parts of running a small business"
+```text
+Owners ...                 True if                 If false
+plan 3+ hours a week       6 of 10 say so          change the buyer
+pay for help today         4 of 10 show a bill     change the problem
+want changes by phone      some of them say so     leave out the phone
+```
+
+Which part has to change before the first interview? *Choose one.*
+
+- **A.** The limit in the third row
+- **B.** The limit in the first row
+- **C.** The proof in the second row
+- **D.** The action in the third row
+
+**9.** A founder in Windhoek had three talks with farmers at a fair, and now wants to test the idea properly. Claude's objections usually change whom a statement names. Put the next steps in the best order: (1) set the limits for the riskiest assumptions; (2) interview ten farmers; (3) write a first problem statement from the three talks; (4) let Claude argue against the statement, and sharpen it. *Choose one.*
+
+- **A.** 3, 1, 4, 2
+- **B.** 3, 4, 1, 2
+- **C.** 1, 3, 4, 2
+- **D.** 3, 4, 2, 1
+
+**10.** A startup in Utrecht wants to call back patients for animal doctors. Its plan works only if at least half of the practices miss five or more calls a week. Every practice has a phone system that lists missed calls. The founder can visit ten practices. Which limit should the founder write down before the visits? *Choose one.*
+
+- **A.** 5 of 10 owners say that they miss too many calls
+- **B.** The ten lists show five missed calls on average
+- **C.** 5 of 10 lists show five or more missed calls
+- **D.** 2 of 10 lists show ten or more missed calls
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** It names who, how often, how badly and what they do now, so interviews can confirm or refute each part. (A) a market claim says nothing about a specific person's problem; (C) it describes the solution, not a problem anyone could disprove; (D) "stressful" and "would welcome" can't be tested against what people actually did. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**1. D.** If the couriers refuse, there is no business, and the contracts leave this open. One email answers it in a day, before any interview. (A) could end the idea too, and is usually the first thing to test. But it takes weeks of interviews, and they are wasted if the couriers refuse. (B) can be tested on a few forms at home. An owner can't answer it, and a mistake can be repaired. (C) is answered by the couriers' own number: 100 parcels bring about two losses. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**2. C.** If clinics won't share the data, nothing else matters; it is the belief that ends the idea if false. (A) likely true and easy to test, so not the riskiest; (B) build speed matters less than whether customers will take part at all; (D) a preference that can be changed cheaply, not one that ends the idea. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**2. A.** Two claims cost 120 pesos, and one of them succeeds. Its fee is 30 percent of the parcel's value, and 30 percent of 400 is 120. (B) is the cost of two claims. It would be enough only if Ximena kept all the money that comes back. (C) is right if every claim succeeds: 30 percent of 200 is 60. Half of them fail. (D) adds the cost of one claim once more. The two claims were already counted. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**3. A.** It names a result decided in advance that would make the founder change course. (B) "badly" isn't defined, so any result can be read as acceptable; (C) pitching isn't discovery, and "likes" is opinion, not evidence; (D) it is a threshold, but "would help" is a polite opinion, not something the owners did. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**3. A.** Plaza pays its shops without a claim, so they have no problem left. The shops with their own websites have to claim themselves. (B) lose the most parcels, but many of them may sell on Plaza and be paid already. (C) keeps the first version, although most of these shops get their money back already. (D) are the larger group and easy to find in one place, but Plaza already does this work for them. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**4. D.** What people do today, including doing nothing, is the competitor the founder must beat. (A) speed doesn't change who the buyer actually uses today; (B) who it sells to matters, but the competitor that counts is what owners use today: the spreadsheet and the bookkeeper; (C) bookkeepers may be either; the point is to count what buyers use now. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**4. A.** The statement speaks of a normal month, and December has four times as many parcels. The list makes October as clear as last week. (B) has the same fault, and leaves out a list that anyone can open. (C) is the freshest month, and usually the best one to ask about. Here it would make the problem look larger than it is. (D) covers every month, but nobody remembers single parcels for so long. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**5. A, D.** Numbers a person can report make the hypothesis testable. Hearing the strongest objection early shows what the interviews must test. (B) benefits describe the solution, not the problem being tested; (C) a wider group makes the hypothesis harder to test and the answers more mixed. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**5. C.** Six owners left a parcel without a claim, and the limit was five (constraint 2). So the problem stands. The fee is now the weakest point, and it needs a test and a limit of its own. (A) mixes the problem with the price. No limit for the fee was written before the interviews, and another fee may work. (B) counts a friendly opinion, and passes over the eight who wouldn't pay this fee. (D) makes sense when the owners don't fit the statement. These ten fit, and the limit was written for ten. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**6. C.** Building isn't validating; in the Idea stage, a conversation with a stranger beats a feature. (A) strangers help, but a demo still tests whether it can be built, not whether anyone has the problem; (B) a stranger's "would use" is a prediction; validation looks for the problem in what people already did and paid; (D) bugs aren't the point; a demo, however good, doesn't test the problem. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**6. D.** What people do today is the real competitor, and here it is doing nothing, for 15 dollars. A service for 40 dollars can't beat that. (A) takes knowing for needing. The hotels know it, and have decided to live with it. (B) helps when buyers don't see a large loss. Here even a full year costs less than five months of the service. (C) is right when the answers don't agree. These do, and the numbers leave no room. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**7. B.** Each assumption needs its threshold and its action decided in advance. (A) the table is about the problem's riskiest beliefs, not features; (C) payment and trust can both be tested in interviews; (D) an estimate doesn't replace a threshold and a planned action. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**7. B, C.** "A lot of time" fits every answer, but a number can turn out wrong. What they do today can be checked with each exporter, and it shows what the founder has to beat. (A) describes the solution. The interviews test if the problem is there. (D) belongs in the market section. It can be true while no exporter has this problem. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**8. A.** A kill criterion decided in advance is followed, and the decision is logged with its evidence. (B) more interviews can follow, but the plan written in advance said what to do, and it is followed now; (C) moving the goalposts after the result makes the test meaningless; (D) ten interviews are evidence; the threshold was set knowing the sample size. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**8. A.** "Some" is true with one bakery and with nine, so this row can never come out false. The other two can. (B) is a choice that the founder can defend. What counts is that it is a number, written before the talks. (C) asks for more than words, and a bill is better proof than an opinion. (D) is clear: the founder knows what to leave out. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Write the hypothesis, sharpen it, name its riskiest assumptions with thresholds, then interview. (A) sharpening after the interviews means the interviews tested a vague hypothesis; (B) assumptions come from the hypothesis, so they can't be written first; (C) interviewing before writing the hypothesis gives no way to judge the answers. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**9. B.** The statement has to be stable before it gets limits, and the limits have to be there before the first interview. (A) sets limits for a group that will probably change in the next step, so they have to be written twice. (C) sets limits before there is a statement, so nobody knows which assumptions carry it. (D) writes the limits when the answers are known, and then any result can look good. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**10. B.** It names events an owner can confirm or deny from their own recent past. (A) it has a number, but owners can't confirm an average or its cause from their own past; events they lived through can; (C) a prediction about the founder's solution, not the owner's past; (D) agreement is opinion; it says nothing about loss. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The limit says exactly what the plan needs, half of the practices with five calls, and it is read from a list and not from memory. (A) is useful when there is no list. Here an opinion would replace a number that can be read. (B) can be reached by one very large practice, while nine others miss almost none. (D) finds a few bad cases, but the plan needs half of all practices. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -221,7 +251,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Three riskiest assumptions, each with a test and a kill criterion
 - [ ] A devil's-advocate round is committed beside the statement: Claude's case against the problem, and what you changed because of it
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-09-done` and pushed

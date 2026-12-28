@@ -1,5 +1,7 @@
 # Step 43: The Worker That Learns
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 43` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Scale stage begins with a worker that gets better every month without you rewriting it. In this step you build the first half of Part IV's self-improvement platform: an experience record for every finished assignment; memory in Neon with pgvector, with provenance and permission checks, kept on your platform and outside any model provider, so it survives a change of model; dreaming as a Workflow on the cheapest model that qualifies, which reads past evidence and writes only candidate lessons; and an evaluation gate on held-out cases, code checks first, then a judge that is not the lesson's author.
 
 > 🚀 **For your venture:** after six months, Ledger Desk has seen hundreds of closes. Dreaming notices that one supplier's invoices always arrive split in two, and that owners in one segment always answer "personal" for fuel. Each becomes a candidate lesson, tested on held-out closes before any customer's worker uses it, and a lesson from one shop never reaches another.
@@ -45,7 +47,7 @@ In `venture/product/`:
 
 - An `experience` table: per finished assignment, the inputs, the worker's output, what a person accepted or corrected, cost and correlation ID, under row-level security.
 - A `memory` table with pgvector: each lesson with its text, embedding, scope (one company, or shared across companies only after explicit approval), provenance (the experience it came from), version and status; search that filters by company before similarity, always.
-- A `Dream` Workflow, scheduled weekly per company, on the cheapest model that passes a qualifying eval, that reads that company's recent experience and writes candidate lessons, each with its evidence, to a candidates table. It never writes memory.
+- A `Dream` Workflow, scheduled weekly per company and skipped when too little is new since the last run, on the cheapest model that passes a qualifying eval and may see that company's data, that reads that company's recent experience and writes candidate lessons, each with its evidence, to a candidates table. It never writes memory.
 - A way of working that recurs across case files (step 19) may be proposed as a **draft** document in your KSoR (`venture/ksor/`), with the matters it came from as evidence. Only the expert's approval admits it; the worker never approves its own procedure.
 - An evaluation gate in Promptfoo: each candidate run on held-out cases from that company's golden set, code checks first, then a model-graded check by a judge model different from the one that proposed it, with a pass bar written in advance.
 - Tests, including that a lesson from company A never reaches company B's memory or search results.
@@ -119,110 +121,141 @@ Show me three lessons the worker proposed this week, and for each ask whether I 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 43` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-43.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A worker keeps an experience record of each finished assignment. What should the record include that makes learning possible? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 43` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** What happened, including what a person corrected and why
-- **B.** The model's internal reasoning only, without the person's changes
-- **C.** A score out of ten from the worker for how well it thinks it did
-- **D.** Only the final output the customer accepted, without the corrections
+#### Case 1: Messages from bus passengers
 
-**2.** A startup's workers run on Pi Durable, with records in Neon. Where should the worker's memory of approved lessons be kept? *Choose one.*
+> Dure Ride, in Incheon, sorts passengers' messages for bus companies. For each message, its AI Worker chooses one of eight receivers (departments or outside firms) and one of three levels of urgency. Hae-won, a former station manager, has marked the right receiver and level for every case in the golden set. In October, the workshop and the drivers' office divided their work anew. The marks are older than that.
+>
+> Every message becomes one assignment. When a bus breaks down, many passengers may write about it at the same time.
+>
+> Haneul Bus, the largest customer, sends about 2,000 messages a week. It chooses its cleaning firm again every March, for one year. Sorae Bus, a small customer, sends about 200 a week, and its managers correct one in ten, half of them for one mistake.
+>
+> **Constraints**
+>
+> 1. The learning rules were committed before the first dream. A lesson needs evidence from at least five separate events.
+> 2. A model may run the dream if it scores 80 or more in the qualifying test.
+> 3. The contract with Haneul Bus allows its data to be processed only in South Korea.
 
-- **A.** In each worker's Durable Object, kept for the life of that conversation
-- **B.** On the startup's own platform, with provenance, so it outlives a model change
-- **C.** Inside the model provider's own memory feature, which saves it automatically
-- **D.** In the worker's prompt, rewritten by the founder each month
+**1.** The dream for Haneul Bus runs every Sunday. Each run reads what is new since the last one. When should the dream for Sorae Bus run? *Choose one.*
 
-**3.** What may dreaming write? *Choose one.*
+- **A.** Every night, because a small run costs little
+- **B.** Every Sunday, as one run over both records
+- **C.** Every Sunday, after the run for Haneul Bus
+- **D.** After every 1,000 new messages, on any day
 
-- **A.** Approved lessons directly into memory, so the worker improves overnight
-- **B.** Updates to the worker's prompt, applied when the next job starts
-- **C.** Candidate lessons only, never trusted memory or approved knowledge
-- **D.** New approved rules in the knowledge record, when it is sure of them
+**2.** In January, a lesson for Haneul Bus passes the gate and is approved: "Complaints about dirty seats go to the firm Daon." What should its memory record say about how long it is valid? *Choose one.*
 
-**4.** Which TWO make the evaluation gate trustworthy? *Choose two.*
+- **A.** Until March, when it has to be checked again
+- **B.** Until a manager corrects a result that used it
+- **C.** For 30 days, the same as for every new lesson
+- **D.** Without an end, because a person has approved it
 
-- **A.** The gate is skipped when a lesson seems obviously right
-- **B.** It tests candidates on held-out cases they never saw
-- **C.** The gate uses the cases the lesson was learned from
-- **D.** The judge is not the lesson's author
+**3.** A candidate lesson should help the worker tell a message for the workshop from one for the drivers' office. How should the gate mark the results on the held-out cases? *Choose one.*
 
-**5.** A lesson learned from Company A's corrections would help Company B too. Both companies' experience records sit in the same Neon tables. What is the rule? *Choose one.*
+- **A.** Three models judge each result, and the majority decides
+- **B.** A model that didn't propose the lesson judges each result
+- **C.** Hae-won marks these cases again, and code then compares
+- **D.** Code compares each result with its mark in the golden set
 
-- **A.** Lessons stay inside the company they came from; nothing crosses tenants
-- **B.** Share it; better work for every customer is the point of learning
-- **C.** Share it if the lesson text doesn't name Company A
-- **D.** Share it with Company B's consent: B is the one who benefits
+**4.** A dream proposes this candidate for Haneul Bus.
 
-**6.** Which model should run dreaming? *Choose one.*
+```text
+Lesson:    Messages about a cold bus go to the workshop,
+           not to the drivers' office.
+Evidence:  9 assignments, all corrected by a manager
+Dates:     14 November, 07:10 to 07:45
+Bus:       number 4417 on line 12, in all nine
+```
 
-- **A.** The model with the highest score on a public reasoning benchmark
-- **B.** The most expensive model available, so lessons are as good as possible
-- **C.** The cheapest model that qualifies on the founder's measures
-- **D.** The same model as the worker, so it understands the worker's mistakes
+What should happen to it? *Choose one.*
 
-**7.** Exhibit: candidate lessons after a dreaming run.
+- **A.** Send it to Hae-won, who can approve it without the gate
+- **B.** Send it to the gate, because nine is more than five
+- **C.** Reject it now, and keep the nine records as experience
+- **D.** Send it to the gate, with cases from other buses only
 
-| Candidate | Source | Gate result |
-| --- | --- | --- |
-| L-12 | 40 corrections, Company A | Passed |
-| L-13 | 2 corrections, Company A | Failed |
-| L-14 | Corrections from A and B combined | Passed |
+**5.** Four models took the qualifying test for the dream of Haneul Bus.
 
-What should the founder do? *Choose one.*
+```text
+| Model | Score | Cost a month | Runs in |
+| --- | --- | --- | --- |
+| Byeol | 93 | $9 | South Korea |
+| Nabi | 82 | $4 | South Korea |
+| Haru | 86 | $2 | Another country |
+| Sol | 74 | $1 | South Korea |
+```
 
-- **A.** Release L-14 first; it learned from the most job records of the three
-- **B.** Release all three: two passed and L-13 can be retried later
-- **C.** Drop all three; one failure shows that dreaming isn't working
-- **D.** Keep L-12 as a candidate, drop L-13, reject L-14 for mixing companies
+Which one should run it? *Choose one.*
 
-**8.** A new procedure the worker keeps using looks like it should become an approved rule. What path should it take? *Choose one.*
+- **A.** Haru, for $2 a month
+- **B.** Byeol, for $9 a month
+- **C.** Sol, for $1 a month
+- **D.** Nabi, for $4 a month
 
-- **A.** Kept in memory forever: memory is where the worker's knowledge lives
-- **B.** Added to the worker's prompt as a standing instruction, to save memory
-- **C.** Proposed to the knowledge record as a draft, for the expert to approve
-- **D.** Written into the knowledge record as approved; the worker proved it works
+#### Single questions
 
-**9.** What is provenance for a lesson? *Choose one.*
+**6.** A startup in Quito uses its model provider's own memory. An expert has approved 300 lessons there. In March the startup will change to another provider. The export gives only the text of each lesson, without its source, its date or the approval. The startup's own records of all past assignments are in Neon. What should happen to the lessons? *Choose one.*
 
-- **A.** Where the lesson came from, so it can be checked and removed
-- **B.** How often the lesson has improved results since release
-- **C.** How many times the lesson has been used
-- **D.** How confident the model is that the lesson is right, as a score
+- **A.** They are copied as approved, since an expert approved them
+- **B.** They stay with the old provider, which is kept for memory
+- **C.** They become candidates, linked to their records, for the gate
+- **D.** They are left behind, and new dreams find them again
 
-**10.** Put these in order: (1) dreaming proposes candidates; (2) experience records are written; (3) the evaluation gate tests candidates on held-out cases; (4) a passing candidate goes on to release. *Choose one.*
+**7.** A startup in Tampere plans the clearing of snow. Its gate has 40 held-out cases, and the expert marked them last month. In the same month, a colleague copied ten of them into the worker's skill as examples. The model Kaste proposes the lessons, and it also judges the plans that are written as free text. Which TWO changes does the gate need? *Choose two.*
 
-- **A.** 2, 3, 1, 4
-- **B.** 2, 1, 3, 4
-- **C.** 2, 1, 4, 3
-- **D.** 1, 2, 3, 4
+- **A.** New cases in the place of the ten that were copied
+- **B.** A second marking of all 40 cases by the expert
+- **C.** Three votes by Kaste on each plan, not one
+- **D.** Another model as the judge of the free text
+
+**8.** A startup's worker serves two dairies. From 60 corrections at Dairy A it learned: "A delivery note without a temperature goes back to the driver." The startup's expert says that this holds at every dairy. Both contracts allow the startup to share general rules, but no records or details of a customer. What has to happen before Dairy B's worker uses the lesson? *Choose one.*
+
+- **A.** Nothing may happen, because a lesson never leaves the company that it came from
+- **B.** Dairy B agrees in writing, and then the lesson is copied to its memory
+- **C.** The name of Dairy A is removed, and then the lesson is copied to Dairy B
+- **D.** The expert approves a general version, and it passes a test on Dairy B's cases
+
+**9.** A startup in Cusco applies for permits to hike. Its approved rule says: "Reserve the date first, then ask for the passport copies." The worker has begun to ask for the copies first. It did so in 30 jobs, nobody corrected it, and the permits came two days sooner. What should happen now? *Choose one.*
+
+- **A.** It becomes a lesson in memory, as 30 jobs without a correction prove it
+- **B.** The rule is changed at once, and the expert reads it afterwards
+- **C.** The worker goes back to the rule, and the idea is dropped
+- **D.** The expert gets it as a draft, and the old rule holds until then
+
+**10.** A startup in Bergen plans meals for care homes. On the held-out cases, the release in use gets 44 of 50 right. With a new candidate lesson it gets 47. The lesson repairs four cases and breaks one. In this case, the guest's file says "nut allergy", and the plan now has an almond cake on Sunday. What should happen to the candidate? *Choose one.*
+
+- **A.** Reject it, and let a later dream find a narrower one
+- **B.** Approve it, as three more cases are right than before
+- **C.** Approve it for the homes where no guest has a nut allergy
+- **D.** Approve it, and add the one case to the worker's prompt
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A.** Corrections are the raw material for lessons. (B) the corrections show what was right; (C) self-scores aren't evidence of what went wrong; (D) it hides exactly what the worker got wrong. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**1. C.** A week at Sorae brings about 200 messages and 20 corrections, half of them for one mistake. That is enough to find a lesson with five separate events (constraint 1), so a weekly run has something to read. (A) would read about three corrections each time. No lesson could reach five events in one night. (B) would find more patterns, but a dream may read only one company's records. (D) is right for a customer with very few corrections. Here the same mistakes would go on for five weeks, though one week shows them. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
-**2. B.** Memory the founder owns isn't lost when the model changes. (A) lessons must outlive one conversation, with provenance, on the founder's platform; (C) it ties lessons to one provider and leaves the founder's control; (D) it doesn't scale and loses provenance. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**2. A.** Haneul chooses its cleaning firm again every March, so the lesson may be wrong from then on. A date in the record stops it before it sends work to an old firm. (B) finds the mistake only after the wrong firm has had the work. (C) is careful, but it stops a true lesson in February for no reason. (D) is right for a fact that doesn't change. The approval says that the lesson is true today. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
-**3. C.** Dreaming proposes; gates and people decide. (A) that skips the evaluation gate; (B) that skips the evaluation gate; dreaming proposes candidates only; (D) only the expert approves KSoR rules. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**3. C.** The marks for these two receivers are older than the new division of work, so some of them are wrong now. Only the expert can put them right. After that, code can compare them exactly. (A) makes a judge more steady. But three models that don't know the new division don't know it better than one. (B) is the right second check for free text, where two good answers can look different. This judge doesn't know how the work is divided now. (D) is the right check when the marks are right. Here it would reject a lesson because it follows the new division of work. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
-**4. B, D.** Unseen cases keep the gate honest. An author grading its own lesson is biased. (A) obvious lessons can still be wrong; (C) it would only confirm what the lesson already fits. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**4. C.** Nine messages about one bus on one morning are one broken heater, so this is one event, and the rules ask for five (constraint 1). The records stay, and a later dream can use them. (A) asks the right expert, but no lesson goes around the gate, even a likely one. (B) counts assignments. That is right when each one is a separate event, but here many passengers wrote about the same bus. (D) is a stricter test, but the lesson hasn't yet earned a test. The rules were fixed before the dream. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**5. A.** A lesson leaking across tenants is a leak. (B) customer data and lessons never cross; (C) it is still built from A's data; (D) B's consent doesn't cover A's data; nothing built from one company's data crosses tenants. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**5. D.** The cheapest model that qualifies should run the dream, but it must also be allowed to see the data. Nabi scores above 80 (constraint 2) and runs in South Korea (constraint 3). (A) is the cheapest one that passes the test. But it runs abroad, and the contract doesn't allow that. (B) has the best score, but it costs more than twice as much. The gate tests each lesson later, so a pass is enough here. (C) is allowed and cheap, but its score is below 80. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
-**6. C.** Dreaming runs often, so cost matters once quality is shown. (A) a public benchmark isn't the founder's measure; the cheapest model that qualifies is the rule; (B) quality must be shown, but the cheapest that qualifies is the rule; (D) nothing requires the same model. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**6. C.** The records can show where each lesson came from, and the gate shows whether it works with the new model. After that, the lessons are kept in the startup's own tables. (A) is quick, but nobody could say later where a lesson came from or whether it is still true. (B) avoids the move, but the startup would go on renting its memory, and would pay two providers. (D) is right when the lessons are few or old. Here 300 lessons and their evidence would be thrown away. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** Lessons stay inside one company, whatever their score. (A) it mixed two companies' data, which is a leak; (B) a failed lesson and a leaking lesson can't be released; (C) L-12 passed and can go on as a candidate. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**7. A, D.** The worker has seen the ten cases, so they no longer test anything. And Kaste shouldn't judge its own lessons. (B) is right when the work or the rules have changed since the marking. These marks are a month old. (C) makes the judge more steady, but the author of a lesson would still judge it. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
 
-**8. C.** Observed procedures reach the KSoR only as drafts. (A) approved rules belong in the KSoR; (B) approved rules belong in the knowledge record, through the expert, not in the prompt; (D) only the expert approves. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**8. D.** Both contracts allow a general rule. It may cross only after a check that no detail of Dairy A is in it, an approval as shared, and a test at Dairy B. (A) is the rule for every lesson that nobody has approved as shared, and for contracts that don't allow it. Here they do. (B) asks the wrong dairy: the lesson comes from the work of Dairy A. (C) takes out a name, but nobody has checked the rest, and nobody has approved it. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**9. A.** Provenance makes lessons traceable. (B) that is impact, not origin; (C) usage isn't origin; (D) confidence isn't origin. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The jobs are good evidence, but only the expert can change an approved rule. Until that happens, the worker follows the rule that counts today. (A) would be right for a habit of one customer that no rule speaks about. A lesson in memory can't overrule an approved rule. (B) saves some days, but the expert may know why the date has to come first. (C) keeps the rule safe, but it throws away what 30 jobs have shown. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
-**10. B.** Record, dream, gate, then release. (A) there is nothing to gate before dreaming; (C) releasing before the gate skips it; (D) dreaming needs experience to read. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Key concepts](#key-concepts)
+**10. A.** The lesson breaks a case that worked, and it is one where a mistake is dangerous. A better average doesn't make up for that. (B) is right when the new mistake does no harm that the old ones didn't do. This one can make a guest very ill. (C) is a narrower lesson, and nobody has tested it. A new guest can also change the list. (D) changes the worker after the test, so nobody has tested what the homes would get. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [Learn first](#learn-first)
 
 </details>
 
@@ -239,7 +272,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `learning-rules.md` was committed before the first dream; the gate uses held-out cases, code checks first and a judge that isn't the author
 - [ ] Tenant isolation: a lesson learned from one customer never reaches another's memory or search results, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-43-done` and pushed

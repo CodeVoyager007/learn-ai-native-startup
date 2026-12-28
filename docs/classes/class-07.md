@@ -137,7 +137,7 @@ Plan about 14 to 16 hours, over two to six weeks of interviews. Short of time? S
 
 **1. Finish the work.** Step 11: instructions 5 and 6, then tag `step-11-done` and push; Step 12: instructions 1, 2, 3, 5, 6 and 7, then tag `step-12-done` and push. In short: Step 11's talk-through and commit, tagged; then the interviews themselves, at least ten real ones, each debriefed the same day with your `interview-debrief` skill; the second synthesis after ten, the problem updated, your decision, the talk-through and the commit, tagged `step-12-done`.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 11](https://panaversity.github.io/learn-ai-native-startup/practice/step-11.html) and [step 12](https://panaversity.github.io/learn-ai-native-startup/practice/step-12.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 7.

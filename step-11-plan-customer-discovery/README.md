@@ -1,5 +1,7 @@
 # Step 11: Plan Customer Discovery
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 11` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Interviews are the Idea stage's most valuable evidence, and the easiest to waste. In this step you plan them: whom to talk to, where to find them, whom to reach first, and what to ask. You write your interview guide by hand first, then have Claude audit it for questions that lead, ask about the future, are too broad or invite a polite answer. You draft outreach and follow-ups, set up an anonymized tracker, and write the consent script and privacy rules you will follow for every conversation.
 
 > 🚀 **For your venture:** "Would you use an AI bookkeeper?" gets a polite yes and tells you nothing. "Tell me about the last time you closed a month. What took longest?" gets a story, and the story is the evidence.
@@ -107,108 +109,119 @@ Rehearse an interview with me. You play a busy person from my target profile who
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 11` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-11.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder's interview guide includes: "Would you pay $50 a month for an AI that does your payroll?" What is wrong with the question? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 11` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** It asks about the future and pitches the product, so it invites a polite yes that predicts nothing
-- **B.** It names a price, so the answer depends more on the price than on the problem
-- **C.** It mentions AI, which makes many people nervous, so the word should be replaced with "software" throughout
-- **D.** It is a closed question, so the founder should ask for a 1-to-10 rating instead
+#### Case 1: Diesel in Kaduna
 
-**2.** Which question is the best opener for a discovery interview with a small-hotel manager about guest invoicing? *Choose one.*
+> Ifeoma believes that office buildings in Kaduna pay for diesel that never reaches their tanks. Ifeoma's riskiest assumption is: "Tankers often deliver less than the bill says."
+>
+> When a tanker comes, only the building's storekeeper is there. The storekeeper measures the tank before and after, and writes both numbers and the litres on the bill into a book. The book is the storekeeper's own. Nobody compares the numbers later, and a few missing litres can't be seen.
+>
+> Many owners believe that their storekeepers sell fuel. The storekeepers know this, and are afraid for their jobs. Every Monday, storekeepers from all over the city wait for an hour in the yard behind the fuel depot, with their books, until the office takes their orders. They speak Hausa. Ifeoma doesn't.
+>
+> **Constraints**
+>
+> 1. In the yard, phones, recorders and all other devices must be switched off, because of the fuel.
+> 2. Musa, the co-founder, speaks Hausa. Until last month, Musa drove a tanker for the city's largest supplier, and most storekeepers know Musa from that job.
 
-- **A.** "How do you feel about the way invoicing works at most hotels these days?"
-- **B.** "If an assistant handled all invoicing, how much time would you save each week?"
-- **C.** "Tell me about the last time an invoice to a guest went wrong. What happened?"
-- **D.** "Don't you find that invoicing takes much more time than it really should?"
+**1.** Which question to a storekeeper tests the assumption best? *Choose one.*
 
-**3.** A manager answers, "Oh, invoicing is fine, mostly." What is the best probe? *Choose one.*
+- **A.** "When did a tanker last bring you less than was on the bill?"
+- **B.** "Could you tell me the whole story of the last delivery?"
+- **C.** "How often do you think that a tanker brings too little?"
+- **D.** "Could we go through the last ten deliveries in your book?"
 
-- **A.** "OK. Let's move on to the next question, about staff schedules."
-- **B.** "When was the last time it wasn't fine? Walk me through it."
-- **C.** "Are you sure? Most managers I've spoken to say it is a real problem."
-- **D.** "Could you rate it from 1 to 10, so I can compare your answer with other managers?"
+**2.** How should Ifeoma find the first ten storekeepers? *Choose one.*
 
-**4.** Which TWO belong in a founder's consent script before an interview? *Choose two.*
+- **A.** Ask the owners to introduce them
+- **B.** Visit each building when a tanker comes
+- **C.** Go to the fuel depot on Monday
+- **D.** Send each one a short, polite email
 
-- **A.** Asking permission to take notes or record, before the conversation starts
-- **B.** A short pitch of the product, so the person knows why the founder is asking questions
-- **C.** A note that the founder may quote them by name in a later pitch deck
-- **D.** Saying how the notes will be anonymized and stored, and that the person can stop at any time
+**3.** Who should hold the talks on Monday? *Choose one.*
 
-**5.** A founder sets up an interview tracker in the company repository. Which row is acceptable? *Choose one.*
+- **A.** A paid interviewer, who sends Ifeoma a summary
+- **B.** Musa, with Ifeoma beside them to take the notes
+- **C.** Ifeoma, with a translation app that speaks Hausa
+- **D.** Ifeoma, with a paid interpreter beside them
 
-- **A.** "Owner of the bakery on 5th Street next to the station | 12 Mar | debrief done"
-- **B.** "Maria Lopez, Sunrise Bakery | maria@sunrise.example | 12 Mar | debrief done"
-- **C.** "I-07 | bakery owner, 2 outlets | 12 Mar | consented to notes | debrief done"
-- **D.** "B-07 | Sunrise Bakery, owner, 2 outlets | 12 Mar | consented | debrief done"
+**4.** How should the answers be kept? *Choose one.*
 
-**6.** A founder's target profile reads: "small business owners". What makes it more useful? *Choose one.*
+- **A.** In short notes on paper, completed right after each talk
+- **B.** In Ifeoma's memory, with a full write-up in the evening
+- **C.** In a form that each storekeeper fills in while waiting
+- **D.** In a recording of each talk, if the storekeeper agrees
 
-- **A.** Keeping it broad until after the interviews, then narrowing it to whoever liked the idea most
-- **B.** Naming the type of business, its size, the role of the person and where they can be found
-- **C.** Adding an age range and gender, so the founder can compare answers across groups
-- **D.** Adding "who are interested in AI", so that every interviewee will be open to the founder's idea
+**5.** The consent script already says who Ifeoma is and what the talk is about. Which sentence do these storekeepers need most in it? *Choose one.*
 
-**7.** A founder asks their coding agent to audit their interview guide. Which kinds of question should the audit flag? *Choose one.*
+- **A.** "I will send you a summary of all that I have learned."
+- **B.** "I am not selling anything, and this talk is free."
+- **C.** "I won't tell anyone at your building what you said."
+- **D.** "I will record our talk only if you say yes to it."
 
-- **A.** Questions about money: people won't discuss their spending with a stranger
-- **B.** Open questions without a 1-to-10 scale; numbered answers are easier to analyse
-- **C.** Questions longer than one sentence, which should be split so each asks only one thing
-- **D.** Questions that lead, look to the future, are too broad, or invite a socially desirable answer
+#### Single questions
 
-**8.** A founder's outreach message to busy clinic managers gets no replies. Which revision is most likely to work? *Choose one.*
+**6.** A founder plans software for driving schools. In an interview, a manager says, "Our invoicing is fine." Ten minutes earlier, the same manager said that the office was open until nine last Thursday, "to get the bills out". What should the founder ask next? *Choose one.*
 
-- **A.** A short note: who the founder is, why this manager, and a request for 20 minutes about one task
-- **B.** The same message with a large discount on the future product offered to anyone who agrees to talk
-- **C.** The same message sent to five times as many clinics, to reach enough replies
-- **D.** A longer message explaining the product's features in detail, so the manager sees its value first
+- **A.** "When was the last time that invoicing wasn't fine?"
+- **B.** "Would it help if the bills went out by themselves?"
+- **C.** "So does billing cost you a lot of evenings?"
+- **D.** "What happened in the office last Thursday?"
 
-**9.** Exhibit: three questions from a founder's interview guide.
+**7.** A founder will interview the night nurses of a care home. The home's director has agreed to it, and told the nurses to come. The founder takes notes by hand and records nothing. Short quotes will later stand in a public repo. Which TWO sentences does the consent script need here? *Choose two.*
 
-1. "What did you do the last time a supplier invoice was wrong?"
-2. "How much would you pay for software that fixes wrong invoices?"
-3. "How many wrong invoices did you get last month, roughly?"
+- **A.** "You can say no, although your director has agreed."
+- **B.** "I will record our talk only if you say yes to it."
+- **C.** "A short quote may be published, without your name or the home's."
+- **D.** "Your director will get a summary, so that things can improve."
 
-Which questions should stay? *Choose one.*
+**8.** A founder interviews people on an island that has only two ports, a large one and a small one. The tracker is in a public repo. INT-04 was with the harbour master of the small port. The founder wants to compare port staff with boat owners. Which row fits? *Choose one.*
 
-- **A.** Question 2 only: pricing is the most important thing a founder must learn as early as possible
-- **B.** All three; each one asks about a different part of the same problem
-- **C.** Questions 1 and 2: one asks about the past and one tests willingness to pay
-- **D.** Questions 1 and 3, which ask about the past; question 2 asks for a prediction and should go
+- **A.** INT-04, harbour master, small port, 12 March
+- **B.** INT-04, port staff, 12 March
+- **C.** INT-04, role in the private list, 12 March
+- **D.** INT-04, head of a port, 12 March
 
-**10.** Put these in the right order for planning customer discovery: (1) audit the guide for bias with the agent; (2) write the target profile; (3) write the interview guide by hand; (4) draft outreach and set up the anonymized tracker. *Choose one.*
+**9.** A founder sent a message to 40 clinic managers. It says in five lines who the founder is, why they chose this manager, and that they ask for 20 minutes about one task. After two weeks and two follow-ups, nobody has answered. A nurse in one of the clinics finds all three messages in the spam folder. What should the founder change first? *Choose one.*
 
-- **A.** 2, 1, 3, 4
-- **B.** 4, 2, 3, 1
-- **C.** 2, 3, 1, 4
-- **D.** 3, 2, 1, 4
+- **A.** The text, with three lines and not five
+- **B.** The channel, with a call to each
+- **C.** The request, with 10 minutes and not 20
+- **D.** The number, with 200 managers and not 40
+
+**10.** It is 5 p.m. A founder has a target profile and a first interview guide. In three days, nearly all the buyers meet at a yearly fair, and they fix their meetings there until 6 p.m. today. An audit of the guide takes the evening. There is time for one rehearsal. In which order should the founder work: (1) audit the guide with the agent; (2) rehearse an interview with the agent; (3) ask buyers for a meeting; (4) hold the interviews? *Choose one.*
+
+- **A.** 1, 2, 3, 4
+- **B.** 3, 2, 1, 4
+- **C.** 1, 3, 2, 4
+- **D.** 3, 1, 2, 4
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A.** People are poor at predicting what they will do and kind to whoever asks; ask about the past instead. (B) price matters, but the flaw is asking about a hypothetical future; (C) changing the word still leaves a hypothetical pitch; (D) a rating is still an opinion about a hypothetical. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**1. D.** A few missing litres can't be seen, so no storekeeper can tell a story about them. The book has the numbers, and the storekeeper may show it. (A) asks about the past, but it needs somebody who noticed. Nobody has compared the numbers. (B) is usually the best question of all. Here the story would be true, and the missing litres would not be in it. (C) asks for a guess, and a guess is no evidence. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**2. C.** A question about a specific past event gets a story, and the story is the evidence. (A) it asks for opinions about hotels in general, not this manager's past; (B) it asks for a prediction about a hypothetical product; (D) it leads the manager toward the answer the founder wants. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**2. C.** On Monday they are all in one place with time to talk, and no owner stands behind the request. (A) is a good way in most markets, as an introduction builds trust. Here a storekeeper would fear a question that comes from the owner. (B) finds each one at the busiest moment, and nobody has told Ifeoma when a tanker comes. (D) suits people who work at a desk and write emails in the same language. It would also be in a language that they don't speak. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
-**3. B.** A probe turns a vague answer into a specific story. (A) it abandons the chance to get a real story; (C) it leads, and pressures the person to agree; (D) a rating turns a vague answer into a vague number; a past story is the evidence. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**3. D.** Storekeepers won't speak openly about short deliveries to someone who drove for the supplier (constraint 2). With an interpreter, Ifeoma still hears each answer and can ask more. (A) knows the language, but Ifeoma would not hear the answers and could not ask a next question. (B) would be the natural choice, because the founders would do it alone and in Hausa. But most storekeepers know Musa as a supplier's driver. (C) is cheap and quick, but phones are off in the yard (constraint 1). *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**4. A, D.** Consent is asked before the conversation, for notes or recording. People should know what happens to what they say and that they can withdraw. (B) pitching before discovery biases the interview; (C) quoting someone by name needs separate, specific consent, and a consent script asks rather than tells. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**4. A.** A recording needs a device, and every device must be off in the yard (constraint 1). Short notes, completed at once, keep the words and the numbers. (B) mixes up several talks from the same hour, and loses the numbers from the books. (C) gives short answers with no story, and nobody can ask a next question. (D) keeps every word, and is a fine choice where devices are allowed. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
-**5. C.** An anonymized ID with a role and no identifying details keeps personal data out of the repository. (A) a precise location identifies the person as surely as a name; (B) a real name, company and email don't belong in the repository; (D) an ID doesn't help when the business name identifies the person. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**5. C.** They fear for their jobs, because owners suspect them. They have to know who will hear their answers before they can agree freely. (A) is kind, but it doesn't say who else will hear what this person said. (B) is good to say to a buyer who fears a sales talk. These storekeepers fear for their jobs. (D) belongs in most consent scripts. But nobody can record in the yard (constraint 1), so it answers no real worry. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**6. B.** A target profile is precise enough to find people and test the problem with them. (A) narrowing to whoever liked the idea rewrites the evidence; (C) demographics don't say which business or role has the problem, or where to find them; (D) choosing for interest in AI biases the sample toward yes. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**6. D.** The manager has already named one evening. A question about it gets the story, and nobody has to take back the word "fine". (A) is the best probe when there is no such clue yet. Here the easy answer is "never". (B) pitches an idea, and asks for a guess about the future. (C) puts the answer into the manager's mouth. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** These four kinds all produce answers that sound like evidence and aren't. (A) what people spend today is essential, and most will say when asked about real events; (B) scales invite opinions; stories about the past are the evidence; (C) length can matter, but the audit's main targets are bias and future-facing questions. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**7. A, C.** A director can't agree for the nurses, and people who were sent may not feel free. They also have to know where their words may appear. (B) belongs in a script when there is a recording. Here nothing is recorded. (D) may be meant well, but a nurse who hears it will be careful, and the interview doesn't need it. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**8. A.** Specific, brief requests that respect the person's time get replies. (B) a discount pitch attracts bargain-seekers and biases what they say; (C) volume doesn't fix a message that doesn't work; (D) pitching features in outreach turns discovery into sales. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**8. B.** It keeps the group that the founder wants to compare, and nobody can tell which person it was. (A) is a good row in a country with hundreds of ports. On this island, only one person fits it. (C) protects the person, but the tracker can no longer show port staff beside boat owners. (D) leaves out the size of the port, but the island has only two people in this role. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**9. D.** Past behaviour and recent counts are evidence; a hypothetical price is not. (A) price is learned from what people spend today, not a hypothetical; (B) question 2 still asks for a prediction; (C) question 2 asks for a prediction; what people pay is learned from what they spend today. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**9. B.** Nobody has read the message, so the silence says nothing about its words. Another channel reaches the same people. (A) is right for a long message that people open and leave. (C) helps when managers answer that they have no time. (D) helps when a few of the 40 had answered. Here it sends more messages to the same folder. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** Know who first, write the guide yourself, have it audited, then reach out with a tracker ready. (A) there is nothing to audit before the guide is written; (B) outreach before the guide is ready books interviews with nothing to ask; (D) a guide written before the profile doesn't know whom it is for. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**10. D.** Only the meetings can't wait until tomorrow. Then the guide is repaired, and the one rehearsal uses the repaired questions. (A) is the calm order when buyers can be reached at any time. Here all the meetings would be gone. (B) uses the only rehearsal on questions that will still change. (C) starts the audit first, and 6 p.m. passes before it ends. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -223,7 +236,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The guide was written by hand first, and the audit's findings and your changes are recorded
 - [ ] `discovery-tracker.csv` is anonymized, and your outreach list with real names is kept outside the repo
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-11-done` and pushed

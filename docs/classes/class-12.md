@@ -123,7 +123,7 @@ Plan about 20 to 22 hours. This is a heavy class: finish each build first, becau
 
 **1. Finish the work.** Step 19: instructions 4 to 7, then tag `step-19-done` and push; Step 20: instructions 4 to 8, then tag `step-20-done` and push. In short: Step 19: build the process, run one for real, the talk-through and the commit, tagged; step 20: guard every tool and process, the WhatsApp channel, try to break it yourself, the talk-through and the commit, tagged.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 19](https://panaversity.github.io/learn-ai-native-startup/practice/step-19.html) and [step 20](https://panaversity.github.io/learn-ai-native-startup/practice/step-20.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 12.

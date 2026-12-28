@@ -1,5 +1,7 @@
 # Step 34: Every Client, Every Release: Connector Evals and Cross-Client Tests
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 34` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your product now lives inside other companies' AI apps, and those apps change without asking you. A model update can stop choosing your tool; a client release can render your screen differently or drop an extension; your own change can break ChatGPT while Claude still works. In this step you make that visible before customers see it. You turn your tool-selection eval from step 21 into an automated eval set that calls your deployed connector through the Claude API's MCP connector, covering tools, screens and confirmations. You write a cross-client test plan for Claude on the web, Claude Desktop and ChatGPT, with what each supports today. And you make both a gate in CI, so no release reaches production unless the connector still works in every client you sell through.
 
 > 🚀 **For your venture:** every Monday, and before every release, Ledger Desk's eval set asks forty realistic questions through the connector ("what's open for October?", "approve the close", "can I expense my phone?") and checks the right tool, the right screen and the right confirmation. When a model update made the review screen appear for a simple status question, the eval caught it before any shop did.
@@ -140,118 +142,145 @@ Show me the three worst misses from the last eval run. For each, ask me whether 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 34` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-34.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A model update makes an AI app stop choosing the startup's tool for common requests. The startup changed nothing. How would it find out first? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 34` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** The AI app's release notes, which list every behaviour change
-- **B.** A scheduled eval set that runs against production every day
-- **C.** Customer complaints, which usually arrive within a day
-- **D.** The startup's unit tests, which run on every commit
+#### Case 1: The Thursday trucks
 
-**2.** Which TWO belong in a connector eval set? *Choose two.*
+> Mevazor, in Samarkand, prepares export papers for fruit growers. It is a connector inside Claude and ChatGPT. Of its 34 customers, 31 use ChatGPT, nearly always on a phone among the trees. The trucks leave on Thursday night, and their papers are made on that day.
+>
+> The eval set has 40 requests, and one run costs 5 dollars. Each run tests one model from each of the two apps. The set runs before each release, about four times a month. Thirteen of the 40 ask where a truck is, each time in slightly different words.
+>
+> The ministry publishes a list of plant-health codes four times a year. Between the lists, customs changes some codes every Monday, and reads them by phone to its registered agents. Rano, the founders' expert, is one of them, and writes the codes down with the date.
+>
+> In May, the growers asked for the checklist screen whenever they ask if a truck is ready to leave. The founders agreed, and it went live.
+>
+> **Constraints**
+>
+> 1. Evals may cost at most 45 dollars a month.
+> 2. When a tool stops working well in an AI app, the repair and its tests take a day.
 
-- **A.** Realistic requests with the expected tool and result
-- **B.** The founder's favourite example requests from the demo
-- **C.** Requests that test the speed of the database only
-- **D.** Requests that should trigger a confirmation before an action
+**1.** An AI app can change its model at any time. When should the set also run against the live product? *Choose one.*
 
-**3.** What is a client matrix? *Choose one.*
+- **A.** Every night of the week
+- **B.** Every Wednesday morning
+- **C.** Every Friday morning
+- **D.** Only before each release
 
-- **A.** Each MCP feature in the spec, with the date it was first released
-- **B.** Each customer, their plan, and which AI apps they have connected
-- **C.** Each AI app supported, what it supports today, and how it is tested
-- **D.** Each model the platform routes to, with its price and quality score
+**2.** A release moves the buttons on the checklist screen. Only 20 minutes are left for the test by hand. Where should the founders start? *Choose one.*
 
-**4.** A founder's change works in Claude but breaks the screen in ChatGPT. What stops it reaching production? *Choose one.*
+- **A.** In ChatGPT, on a laptop
+- **B.** In Claude Desktop, on a laptop
+- **C.** In Claude, in a browser
+- **D.** In ChatGPT, on a phone
 
-- **A.** Testing only in the founder's favourite AI app, which most customers use anyway
-- **B.** A note in the release asking ChatGPT users to wait for a fix
-- **C.** A canary release to 10 percent of Claude users first
-- **D.** A release gate in CI that runs the cross-client checks and blocks the deploy
+**3.** The first run after a release in May shows this miss.
 
-**5.** Exhibit: eval scores in CI.
+```text
+request    is truck 14 ready to leave?
+expected   get_truck_status, no screen      (written 12 April)
+got        get_truck_status, checklist screen
+```
 
-| Client | Last release | This change |
-| --- | --- | --- |
-| Claude | 96% | 95% |
-| ChatGPT | 94% | 81% |
+What should the founders change? *Choose one.*
 
-The gate blocks drops of more than 3 points. What happens? *Choose one.*
+- **A.** Nothing, since 39 of 40 is a good score
+- **B.** The code that opens the screen
+- **C.** The expected result in the eval set
+- **D.** The description of the checklist screen
 
-- **A.** The deploy proceeds: the average is still above 85 percent
-- **B.** The deploy proceeds: Claude, the main client, held steady
-- **C.** The deploy is blocked: ChatGPT dropped 13 points
-- **D.** The gate is changed to allow 15 points, so the deploy proceeds
+**4.** The business oracle needs this week's plant-health codes for ten kinds of fruit. Where should they come from? *Choose one.*
 
-**6.** How does the startup's eval set call the connector deployed on Cloudflare? *Choose one.*
+- **A.** From the last ten papers that customs accepted
+- **B.** From the ministry's list, with its date
+- **C.** From Rano, with the date of the call
+- **D.** From the product's own table of codes
 
-- **A.** Through a model API's MCP connector, as an AI app would
-- **B.** By sending requests to the connector's /mcp URL with a scripted HTTP client
-- **C.** By asking a person to click through each AI app every day
-- **D.** By calling the tool functions directly in a unit test
+**5.** The growers' messages show twelve new kinds of request. How should these get into the eval set? *Choose one.*
 
-**7.** What is a regression? *Choose one.*
+- **A.** They wait until somebody writes a new set
+- **B.** They are added, and every run then has 52 requests
+- **C.** They are added, and the set runs before releases only
+- **D.** They replace twelve requests that repeat each other
 
-- **A.** A bug that a release introduced in a brand-new feature
-- **B.** Something that used to work and no longer does
-- **C.** A slow drop in quality across every client over months
-- **D.** A statistical method for forecasting revenue
+#### Single questions
 
-**8.** An extension a screen depends on isn't supported in one AI app. What does the startup do? *Choose one.*
+**6.** A connector makes invoices and sends reminders to real people. Its eval set has 40 requests. The founder wrote them all, and most of them name the tool that they need. The set scores 98 percent, but customers complain that the wrong tool is used. Which TWO additions would teach the founder most? *Choose two.*
 
-- **A.** Mark that app as unsupported for the whole product, and stop testing it there
-- **B.** Remove the screen from every app, so that all customers get the same experience
-- **C.** Use that app's own private API to build the same screen just for that app
-- **D.** Provide a fallback, such as the text answer, and note it in the client matrix
+- **A.** Requests in the words that customers use, with made-up names
+- **B.** The founder's requests from the launch demo, which all pass
+- **C.** Requests that measure how fast the database answers
+- **D.** Requests to send a reminder, which must bring a confirmation first
 
-**9.** Why can't the startup rely on manual testing in each AI app? *Choose one.*
+**7.** A startup's client matrix says that a third AI app shows its approval screen. The founder took this from the app's announcement in spring. Now a customer reports that the screen stays empty in this app, while the text answer works. Two other customers use the same app. What should the founder do first? *Choose one.*
 
-- **A.** Manual testing is too slow to cover a fixed list of AI apps before each release
-- **B.** AI apps change without warning, so checks must run automatically and often
-- **C.** Manual testers see screens differently from the model, so they miss tool-choice errors
-- **D.** Manual tests can't check screens, only the text answers each app shows
+- **A.** Take the app out of the matrix, and tell the three customers who use it
+- **B.** Open the screen in that app by hand, and record what it shows, with the date
+- **C.** Write to the app's maker, and leave the matrix as it is until they answer
+- **D.** Build the screen again for this app, with the app's own private API
 
-**10.** Put these in order for a release: (1) deploy to production; (2) run the eval set and cross-client checks in CI; (3) merge the change; (4) the gate passes. *Choose one.*
+**8.** Exhibit: eval scores in CI. The gate stops a release if an AI app drops by more than 3 points. The new release repairs a wrong total that customers see on their invoices now. It also has new texts for all tool descriptions.
 
-- **A.** 3, 2, 4, 1
-- **B.** 1, 2, 4, 3
-- **C.** 3, 1, 2, 4
-- **D.** 2, 4, 1, 3
+| Client | Last release | Whole release | Repair alone |
+| --- | --- | --- | --- |
+| Claude | 96% | 95% | 96% |
+| ChatGPT | 94% | 81% | 94% |
 
-**11.** After an AI app updates its model, the eval for "show this month's unpaid invoices" fails: the model now calls `list_invoices` without its status filter. The startup changed nothing. What is the likeliest fix? *Choose one.*
+What should the founders do? *Choose one.*
 
-- **A.** Rewrite the eval's expected answer to accept the unfiltered call
-- **B.** Sharpen the tool's description and schema so the filter's purpose is clear
-- **C.** Add a new tool for unpaid invoices only, and leave the failing eval in place
-- **D.** Accept the change and close the eval; clients' models are outside the founder's control
+- **A.** Release everything, since a wrong total is worse than a lower score
+- **B.** Set the limit to 15 points for this release, and back to 3 after it
+- **C.** Hold everything until the new texts score well in ChatGPT too
+- **D.** Release the repair alone, and work on the new texts
+
+**9.** Customers of a florist's connector in Bogota got a wrong total when an order had three or more kinds of flowers. In each case the AI app picked the right tool, `price_order`, with the right input. The error was in the function that adds up the lines. It is repaired now. What stops this fault from coming back? *Choose one.*
+
+- **A.** Three new requests in the eval set that runs through a model
+- **B.** A test by hand in each AI app before each release
+- **C.** A test in code that gives the function three kinds of flowers
+- **D.** A higher target score for the eval set
+
+**10.** Boat owners use a harbour's connector in Porto to choose a free berth on a screen with a plan. One AI app doesn't show screens. There, the text answer lists all 300 free berths, one on each line. Eight customers use this app, and most of them give up. What should the startup change? *Choose one.*
+
+- **A.** The text answer: it gives the 300 berths in pages of 30
+- **B.** The text answer: it asks for length and date, and names three
+- **C.** The text answer: it adds price and size to each line
+- **D.** The screen for this app: it is built with the app's private API
+
+**11.** Every Monday, a startup's eval set runs against the live product with a made-up company. Last Monday 38 of 40 requests passed, and today 33. There was no release in between. In the five new misses, the model picked the right tool with the right input. All five start paid work, and the server refused it. Requests that only read still pass. What should the founder repair first? *Choose one.*
+
+- **A.** The descriptions of the five tools
+- **B.** The expected results of the five requests
+- **C.** The last release, which goes back one version
+- **D.** The account of the made-up company
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. B.** Scheduled evals catch changes the founder didn't make. (A) release notes rarely list such changes; (C) customers find it after the harm, if they report it; (D) nothing was committed, and unit tests don't call the model. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**1. B.** A Wednesday run finds a problem with a day left to repair it before Thursday's papers (constraint 2). Four or five runs cost 20 to 25 dollars, beside about 20 for the releases. (A) finds a change soonest, but it costs about 150 dollars a month (constraint 1). (C) finds a problem the morning after the trucks have left, and most of a week early for the next ones. (D) costs nothing more, but between two releases a changed model would go unseen until a grower needs papers. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
-**2. A, D.** They measure whether the model chooses and uses the tools right. Confirmations are part of the connector's behaviour. (B) favourites aren't a representative set; (C) database speed isn't a connector eval. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**2. D.** That is where nearly all customers will press these buttons, and a small display is where a moved button is most easily lost. (A) is the right app but not the right device. A screen can fit a laptop and still hide a button on a phone. (B) is on the plan too, but few customers would notice a problem there. (C) covers at most three customers. It comes later in the plan. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
-**3. C.** The matrix shows where the product works and how it is checked. (A) the matrix is about the apps the startup supports and tests; (B) that is a customer list, not a client matrix; (D) that is a routing table. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**3. C.** The product does what the growers asked for in May. The expected result was written in April and is now out of date, so the founders accept the change and correct the set. (A) leaves a false alarm in the set, and the next real miss is then easier to overlook. (B) would remove something that customers asked for and got. (D) is the usual repair when a screen appears where nobody wants it. Here the growers want it. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will learn](#what-you-will-learn)
 
-**4. D.** The gate blocks a release that fails in any client sold through. (A) other customers are left broken; (B) the customers are harmed first; (C) a canary in one client never shows the ChatGPT break; the gate runs every client before deploy. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**4. C.** Customs is the source of the weekly changes, and Rano hears them each Monday and notes the date. No printed list has them. (A) shows codes from earlier weeks, and the product itself wrote those papers. (B) is the usual primary source, and it would be right if the codes stood there. This list is up to three months old. (D) only proves that the product agrees with itself. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**5. C.** A regression in one client blocks the release. (A) averages hide a regression in one client; (B) every client sold through counts; (D) moving the threshold after the result defeats the gate. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**5. D.** Thirteen requests test one thing, and one of them is enough for it. The set stays at 40, and a run still costs 5 dollars. (A) leaves the growers' real requests untested for now, with no need. (B) is best when money allows it. A run would then cost 6.50, and eight runs a month cost 52 dollars (constraint 1). (C) fits the budget, but a model change between two releases would no longer be seen. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
 
-**6. A.** It tests the real connector with a real model. (B) a script picks the tools itself, skipping the model's choice the eval measures; (C) manual checks don't scale or run in CI; (D) that skips the model's choice. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**6. A, D.** The set must sound like customers, and it must cover the act that reaches real people. (B) adds more requests in the founder's own words. They pass already, as the present ones do. (C) is useful in a load test. It says nothing about which tool the model picks. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**7. B.** Release gates exist to catch them. (A) a regression used to work; a new feature's bug never did; (C) that is drift; a regression is a specific thing that broke; (D) a different meaning of the word. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**7. B.** The matrix must say what works today and how that was tested. This line was never tested. (A) gives up three customers for whom the text answer still works. (C) may take weeks, and until then the matrix promises something that nobody has seen. (D) is a second screen to look after, built before anybody knows what is wrong. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**8. D.** The matrix records support; fallbacks keep the product working. (A) one missing extension doesn't justify dropping the app; (B) a fallback serves the one app without hurting the others; (C) private APIs break portability. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The repair passes the gate, and customers get right totals today. The new texts caused the drop. (A) swaps one fault for another: in ChatGPT, 13 more requests in 100 would go wrong. (B) moves the limit after the result, so the gate protects nobody. (C) is right when the parts can't be separated. Here customers would go on getting wrong totals with no need. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**9. B.** Automated, scheduled checks keep up with changes. (A) speed matters, but the deeper reason is that apps change on their own; (C) tool choice can be watched by hand; the deeper reason is that apps change on their own; (D) they can check screens; apps changing is the reason. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The model did nothing wrong, so the test goes where the fault was. It runs in seconds at every change, and it checks the exact total. (A) is right when the model picks a wrong tool. Here it would cost model calls to test an addition. (B) can miss it, because a person has to think of three kinds each time. (D) makes the gate stricter about the choice of tools, and that was right. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Merge, run the checks, pass the gate, then deploy. (B) deploying first exposes customers before any check; (C) checks after deploy are too late; (D) the merged change is what the checks must test. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**10. B.** A fallback must let the customer finish the job, and nobody can choose from 300 lines. (A) makes each answer short, but the owner still reads ten pages. (C) helps to compare a few berths, but there are still 300 lines, and longer ones. (D) brings the plan back, but it is a second screen to look after, and only one app can use it. *Domain 4, Building Universal AI Applications (4.8 The Product as an MCP Connector).* Re-read: [Key concepts](#key-concepts)
 
-**11. B.** When the model's choice changes, the tool's description is the first suspect: fix it and rerun the evals. (A) changing the expected answer hides the regression; (C) a near-duplicate tool adds confusion and leaves the gate failing; (D) a failing eval needs a decision with reasons, and here the fix is in the founder's hands. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [What you will build](#what-you-will-build)
+**11. D.** The server lets this company read, and refuses its paid work. That points to what the account may do, for example a plan that has ended, and not to the tools. (A) is the usual first step after a drop, because an AI app may have changed its model. Here the right tools were picked. (B) would make a refusal the result that the test expects. (C) helps when a release caused the drop. There was none this week. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -269,7 +298,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `venture/product/docs/VERIFICATION.md` covers all four levels of [verification](../docs/agentic-app-verification.md) for the commit you tag: what ran, the result and the evidence for each, with your oracle (answers from your expert or a primary source, never from the product's code) in `verification/oracle.md`, browser screenshots in `verification/browser/`, what failed and what you changed, and what this does not prove
 - [ ] Tenant isolation: the eval set includes requests for another company's data, and every one is refused
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-34-done` and pushed

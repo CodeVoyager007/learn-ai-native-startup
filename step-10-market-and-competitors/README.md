@@ -1,5 +1,7 @@
 # Step 10: Market and Competitors
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 10` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Every problem worth solving already has someone solving it, even if that someone is a spreadsheet and a tired owner. In this step you map your competitors in four tiers, make the strongest case for why each one would win and you would not, mine their customers' public reviews for complaints, size your market from public data with every assumption stated, find who holds the budget, and check three trends that help or hurt you. Then you work back from the size of company you want to build to the revenue and customers it needs, and judge whether your market can carry it. Every number has a source.
 
 > 🚀 **For your venture:** Ledger Desk competes with bookkeeping software, local bookkeepers and accounting firms, the bank's own tools, and the owner who does it at midnight. Each one wins for some buyers, and you need to know which.
@@ -125,129 +127,169 @@ Play the best-funded competitor in my map. Tell me how you would beat my venture
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 10` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-10.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder sizes their market by saying "the global accounting market is $600 billion, and if we win 1 percent we make $6 billion". What is the main problem? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's, each at another startup's moment of decision. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 10` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** One percent is too ambitious; the founder should use 0.1 percent to be more conservative instead
-- **B.** It counts revenue, not profit; a market should be sized by what buyers could save
-- **C.** It uses a global figure; the founder should take the share for their own country instead
-- **D.** It is top-down: a share of a huge number with no count of buyers you can reach or what each spends
+#### Case 1: Safety reports for factories
 
-**2.** A founder sizes the serviceable market for a worker that prepares month-end reports for small restaurants. There are 12,000 restaurants in the founder's region; 40 percent have no in-house accountant; each would pay $150 a month. What is the annual serviceable market? *Choose one.*
+> Nusrat, in Dhaka, plans an AI Worker that writes the monthly safety report of small clothing factories. The foreign brands that buy the clothes ask for it. A registered inspector has to sign each report.
+>
+> The country has 1,200 small factories that need one. Nusrat can reach 300 of them through an association. Of 30 members that Nusrat called, 12 pay a consultant, and they pay 15,000 taka a month. The other 18 write the report themselves and pay nobody.
+>
+> Nusrat is not looking for investors. Nusrat wants a company that pays six people well, and that needs 6 million taka a year.
+>
+> **Constraints**
+>
+> 1. One inspector works with Nusrat and can sign 50 reports a month. A second one can't be found in the next few years.
+> 2. A factory's owner pays for the report. Each brand accepts reports only from the firms on its list, and its office in Dhaka keeps that list.
 
-- **A.** $1.8 million
-- **B.** $8.64 million
-- **C.** $21.6 million
-- **D.** $720,000
+**1.** The market section should open with what Nusrat can really win in the next three years. Which yearly revenue is that? *Choose one.*
 
-**3.** A founder researches competitors with an AI research tool and finds strong support for their idea in every source. What trap does the academy warn about? *Choose one.*
+- **A.** 9 million taka
+- **B.** 3.6 million taka
+- **C.** 21.6 million taka
+- **D.** 216 million taka
 
-- **A.** Loss of objectivity: a tool that can find anything finds support for anything, so ask for the case against
-- **B.** Scope creep: the founder is adding features because the research makes every one of them look needed
-- **C.** Competitor neglect: the founder has assumed that no other company is already working on the same problem
-- **D.** Price anchoring: the founder will set a price too low because competitors' prices seem low
+**2.** Which verdict should end the section on the road to scale? *Choose one.*
 
-**4.** Which TWO count as indirect competitors for a startup that schedules shifts for small cafés? *Choose two.*
+- **A.** This market is enough, and no second one is needed
+- **B.** This market is enough only if the price goes up a lot
+- **C.** This market comes first, and two countries come next
+- **D.** This market is too small, and Nusrat should choose another
 
-- **A.** A large hospital's rostering system, sold only to health services
-- **B.** A bank's business account, which cafés use to pay their staff
-- **C.** The owner's group chat with staff, where shifts are swapped by message
-- **D.** A printed weekly rota pinned up in the café's back room
+**3.** The owner of a first factory likes the offer and is ready to pay. What should Nusrat do next? *Choose one.*
 
-**5.** A founder mines public reviews of a competitor's bookkeeping app. What is the most useful thing to look for? *Choose one.*
+- **A.** Ask the accountant to set the money aside for a year
+- **B.** Ask the owner to sign for a first year at a fixed fee
+- **C.** Ask the safety officer to use one report as a test
+- **D.** Ask the brand's office to add the startup to its list
 
-- **A.** Repeated complaints about work the app leaves undone, in the buyers' own words
-- **B.** The app's star rating compared with other apps, to see which competitor is most popular
-- **C.** Reviewers' names and companies, to contact them directly with an offer to switch
-- **D.** Positive reviews only, to learn which features the founder must copy to compete
+#### Case 2: Service records in Ankara
 
-**6.** A founder maps competitors for a worker that serves small accounting firms. Two incumbents hold most firms' books. What should the map record about them, beyond their features? *Choose one.*
+> Kerem and Ece, in Ankara, plan an AI Worker for the managers of apartment buildings. It collects the technicians' notes on each boiler, and writes the monthly service record for the city. The startup has no technicians, and doesn't want any.
+>
+> They asked 40 managers. Thirty write the record themselves, in a spreadsheet. Six use Defter, a repair company with technicians, whose app also writes the record. It has just raised a lot of money.
+>
+> Zirve makes boilers, and 7 of 10 buildings in the city have only Zirve boilers. Their managers already have a service contract with Zirve. From March, Zirve will write the record and send it to the city as part of this contract, at no extra cost. It does this only for its own boilers.
+>
+> **Constraints**
+>
+> 1. The city takes one record for each building, with all its boilers in it.
+> 2. If the city rejects a record, the building's manager pays a fine.
 
-- **A.** Their market share and growth, to judge which one the startup should attack first
-- **B.** Whether each has a stable API with writes and an app marketplace the firms actually use
-- **C.** Their support quality: unhappy customers of an incumbent are the easiest to win
-- **D.** Their prices, so the startup can position its offer below the incumbents' plans
+**4.** The founders argue their competitors' cases. What is the strongest reason why a manager in Ankara would not buy from them next spring? *Choose one.*
 
-**7.** A founder makes the strongest case for each competitor winning instead of them. Why is this useful? *Choose one.*
+- **A.** Zirve gives the finished record with a contract they have
+- **B.** The spreadsheet costs nothing, and managers know it
+- **C.** Defter has the money to build a better app very soon
+- **D.** The city may bring its own form for service records
 
-- **A.** It makes the founder's pitch more credible; investors trust founders who know rivals
-- **B.** It prepares the founder to counter each competitor's pitch in sales calls with buyers
-- **C.** It shows which buyers each competitor will keep, so the founder aims at the ones they can win
-- **D.** It shows which features each competitor lacks, so the first version can fill those gaps
+**5.** Kerem groups the complaints in public reviews of Defter.
 
-**8.** Exhibit: a founder's trends.
+```text
+Technician arrived too late          48
+Boiler was cold for days             31
+City rejected the record             19
+Yearly price went up                 12
+```
 
-| Trend | Effect |
-| --- | --- |
-| New e-invoicing rule from next year | ? |
-| Owners' rising trust in AI tools | Tailwind |
-| A large bank launching free bookkeeping | ? |
+On which complaint should the founders build their offer? *Choose one.*
 
-For a startup that closes small businesses' books, how should the two unknown trends be marked? *Choose one.*
+- **A.** City rejected the record
+- **B.** Boiler was cold for days
+- **C.** Technician arrived too late
+- **D.** Yearly price went up
 
-- **A.** Both should stay unmarked until the founder has interviewed owners about each one
-- **B.** The e-invoicing rule is likely a tailwind (new work); the bank's free tool is a headwind (a free alternative)
-- **C.** The e-invoicing rule is a headwind (new compliance cost); the bank's tool a tailwind (owners go online)
-- **D.** Both are headwinds: new rules and a new free competitor each make the market harder to enter
+**6.** Which buildings should the founders aim at first? *Choose one.*
 
-**9.** A founder's market size rests on the assumption that each customer pays $200 a month. Interviews later show most pay $60 a month for help today. What should the founder do? *Choose one.*
+- **A.** Buildings whose managers use a spreadsheet
+- **B.** Buildings with the largest number of boilers
+- **C.** Buildings with boilers from several makers
+- **D.** Buildings whose boilers all come from Zirve
 
-- **A.** Resize the market with the evidence from interviews, state the new assumption, and reconsider the price
-- **B.** Average the two figures and use $130 a month, so that both the original assumption and the evidence are respected
-- **C.** Keep $200 but halve the number of reachable customers, so the total stays defensible
-- **D.** Keep $200; the product will be much better than what owners pay $60 for today
+#### Single questions
 
-**10.** Two incumbents hold most small firms' books, and both run busy marketplaces. Their APIs are read-only: a worker can read entries but not post them. The founder's worker must post entries.
-What does the competitor map suggest for the route? *Choose one.*
+**7.** A startup plans to sell a worker that makes the weekly shift plan for small cafés. Of 25 cafés asked, 14 swap shifts in a group chat, 9 pin a paper plan to the wall, and 2 pay an accountant to do it. A new app has raised a lot of money and is in the news, but no café has heard of it. The founder can study two competitors closely before the first sales talks. Which TWO? *Choose two.*
 
-- **A.** Piggyback first anyway, reading through the API and asking customers to type the entries
-- **B.** Build its own accounting system first, then invite firms to move their books across
-- **C.** Native first for the work that needs writes, and check again if the vendors open writes
-- **D.** Piggyback first, posting entries by driving the vendors' screens with a browser
+- **A.** The new app with the most money
+- **B.** The paper plan on the wall
+- **C.** The accountants who do it for a fee
+- **D.** The group chat with the staff
 
-**11.** A founder selling a scheduling worker to small clinics finds that the nurses love it, the practice manager would recommend it, and the owner-doctor signs every purchase over $100. Who is the budget holder? *Choose one.*
+**8.** A startup in Lublin will do the billing for driving schools, and has to write each bill into the school's own system. It wants to start inside one system. The founder's competitor map says this about the systems that the schools use.
 
-- **A.** The nurses, who would use it every day and feel the problem most
-- **B.** The practice manager, who would recommend it and run the rollout
-- **C.** The owner-doctor, who signs every purchase over $100 for the practice
-- **D.** Whoever replies first to the outreach, as the one most interested
+```text
+System     Schools   API              Marketplace
+System 1   55%       read only        yes
+System 2   28%       read and write   yes
+System 3   5%        read and write   yes
+System 4   12%       none             no
+```
 
-**12.** A founder aims for a $1 billion company. At a revenue multiple of 10, labelled as an assumption, it needs $100 million a year. At $2,000 per customer a year that is 50,000 customers, but the SAM holds 8,000. What does the road to scale call for? *Choose one.*
+With which system should the startup begin? *Choose one.*
 
-- **A.** Raising the price to $12,500 a year, which brings the customers it needs inside the SAM
-- **B.** Choosing a multiple of 50 instead, the figure that makes 8,000 customers enough for the target
-- **C.** An expansion path into further markets, or an honest verdict that one market can't carry it
-- **D.** Leaving the target valuation out of the plan, as valuations can't be predicted at this stage
+- **A.** System 1
+- **B.** System 2
+- **C.** System 3
+- **D.** System 4
+
+**9.** A startup in Tartu fills in the yearly tax form for artists. From next year, the state will fill in this form by itself for everyone who earns less than 30,000 euros. Of the artists on the founder's list, 85 percent earn less. What should change in the market section? *Choose one.*
+
+- **A.** Nothing, until the first year shows how many use it
+- **B.** The price: a lower one, so that all the artists stay
+- **C.** The trend: a tailwind, as digital data makes forms cheaper
+- **D.** The SAM: only artists above 30,000 euros
+
+**10.** A startup in Brno writes service plans for lifts, inside the systems that its buyers use. From May, the largest vendor takes 30 percent of each sale in its marketplace, and no longer 5. Its API stays open to everyone, and its rules allow direct sales. Eight of ten buyers came through a recommendation, and pay in the marketplace only because it is easy. What should the founders do? *Choose one.*
+
+- **A.** Stay in this system, and send these buyers an invoice directly
+- **B.** Leave this system, and work only in the other ones
+- **C.** Keep the marketplace, and raise the price for everyone
+- **D.** Build a system for lifts, and ask the buyers to move in
+
+**11.** A startup sells a worker that plans appointments for small clinics, for 80 dollars a month. In one clinic, the nurses love it. The practice manager may spend up to 100 dollars a month without asking anyone. The doctor who owns the clinic signs everything above that, and usually answers after some weeks. To whom should the founder send the offer? *Choose one.*
+
+- **A.** To the doctor, who owns the clinic and signs
+- **B.** To the nurses, who will use it every day
+- **C.** To the practice manager, who runs the place
+- **D.** To all three, so that nobody feels left out
+
+**12.** A founder in Ghent aims for a company worth 40 million euros. With a revenue multiple of 8, marked as an assumption, it needs 5 million a year. At 5,000 euros a customer, that is 1,000 customers. The SAM has 2,500. The strongest competitor has won 12 percent of it in ten years. What should the road to scale say? *Choose one.*
+
+- **A.** This market is enough, because its SAM has 2,500 customers
+- **B.** The multiple should be 20, so that 400 customers are enough
+- **C.** This market comes first, then the next ones, each counted
+- **D.** The goal needs only a small part of all companies in Europe
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all twelve</summary>
 
-**1. D.** Bottom-up sizing counts buyers you can reach times what each spends, with every assumption stated. (A) a smaller share of a top-down number is still a guess; (B) sizing uses what buyers spend; the flaw is the top-down method, not revenue versus savings; (C) a country's share of a top-down number is still a guess; count reachable buyers and what each spends. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**1. A.** About 120 members pay today, but signatures stop at 50 factories (constraint 1). 50 x 15,000 x 12 is 9 million. (B) takes 40 percent of the 50 reports. But 120 members pay today, so the inspector can fill the whole month. (C) counts the 120 members who pay today. It is what the association offers, but nobody could sign for 70 of them. (D) counts every small factory in the country. That is the total market, and not what Nusrat can win. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**2. B.** 12,000 × 0.4 = 4,800 restaurants, × $150 × 12 months = $8,640,000 a year. (A) this counts all 12,000 restaurants for one month and ignores the 40 percent filter; (C) this counts all 12,000 restaurants for a year without the 40 percent filter; (D) this is the monthly figure, 4,800 × $150, not the annual one. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**2. A.** Nusrat works back from 6 million taka a year. That is 34 factories, and the inspector can sign for 50. A good company in a small market is an honest answer. (B) asks for a price that nobody pays today, although the present price already reaches the goal. (C) is right when one market can't carry the goal. Here it would add work that the goal doesn't need. (D) would be true for a company that needs far more customers than one inspector can serve. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**3. A.** Ask the tool for the case for each competitor; evidence you went looking for is biased. (B) the research isn't about features here; (C) the problem here is biased research, not ignoring competitors; (D) pricing isn't what the research found; support for the idea is. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**3. D.** The owner holds the budget, but the brand can block the purchase. A report from a firm that isn't on the list has no value (constraint 2). (A) makes sure of the money, but the owner has already agreed to pay. The brand has not agreed to anything. (B) is a strong step when the owner decides alone. Here the owner would pay for reports that the brand refuses. (C) helps to win someone who influences the choice, but the officer can't get the report accepted. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**4. C, D.** Anything the buyer uses instead of you counts, including a chat thread. A paper rota is a current alternative that solves the problem today. (A) it doesn't serve cafés, so buyers don't choose between it and you; (B) paying staff isn't scheduling shifts; it isn't an alternative for this job. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**4. A.** From March, the managers of 7 in 10 buildings get the whole job done for nothing, by a company they already use. (B) is why most managers buy nothing today, and usually the strongest case. But a spreadsheet still leaves them the work. (C) may matter later, but only 6 of 40 managers use Defter today. (D) is possible, but nothing here points to it, and somebody would still have to fill in the form. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**5. A.** Recurring complaints show unmet needs and the words buyers use for them. (B) ratings rank apps but don't say what buyers still need; (C) reviewers didn't agree to be contacted, and privacy rules apply; (D) praise shows what works for them, not the gap the founder can fill. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**5. A.** The record is the only work in this list that the startup does, and a rejected one costs the manager a fine (constraint 2). (B) is a repair problem too, and a better record doesn't make the boiler warm. (C) is the most frequent complaint, and the best opening for another repair company. The startup sends no technicians. (D) can be answered with a lower price, but Zirve will soon ask nothing for the record. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**6. B.** The map feeds the entry route: incumbents can be a platform to ride, not only rivals. (A) share helps, but the route depends on whether their platforms can carry the worker; (C) support gaps can be an opening, but the map must show whether the incumbents can be a platform; (D) price alone doesn't decide the route. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**6. C.** The city wants one record for all the boilers in a building (constraint 1), and Zirve covers only its own. So these managers can't use Zirve's record. (A) are the largest group today, but most of them have only Zirve boilers and won't need help from March. (B) pay more for each record, but if all their boilers are Zirve's, they will get it for nothing. (D) are easy to find, but they are the ones whom Zirve will serve at no extra cost. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**7. C.** Knowing why each competitor wins shows where the founder's real opening is. (A) credibility is a side effect; the value is learning which buyers the founder can win; (B) criticizing competitors isn't the purpose; finding your opening is; (D) feature gaps aren't the point; knowing which buyers each competitor keeps is. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**7. B, D.** A competitor is whatever the buyer uses now, and 23 of these 25 cafés use a chat or a sheet of paper. The offer has to beat those two. (A) belongs on the map, and may matter later. In the first talks no owner will compare the offer with it. (C) shows that some owners pay, and that is good to know. But it is what only 2 of 25 do. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** A rule that creates work helps; a free alternative from a trusted brand hurts. (A) trends are judged from public facts now, then rechecked in interviews; (C) the rule creates work the startup can do; a free tool from a trusted bank competes for the same owners; (D) the new rule creates demand the startup can serve. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**8. B.** The work needs an API that can write, and a marketplace where schools look. System 2 has both, with the most schools among those that do. (A) has the most schools, but its API only lets a worker read, and the bills have to be written. (C) can do the work too, but it reaches one school in twenty. (D) has more schools than System 3, but without an API or a marketplace there is no way in. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Every assumption is stated so evidence can change it; the defended number is the one evidence supports. (B) averaging a guess with evidence still keeps the guess; (C) that changes the wrong number; the evidence was about price; (D) "much better" is untested; what buyers spend today anchors the price. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
+**9. D.** The state will do the same work for nothing, for 85 percent of the buyers. The part that the startup can still serve is the small group above 30,000 euros. (A) waits for a number that is nearly known. The rule, its date and the share of 85 percent are clear today. (B) helps against a dearer rival. Here the rival is free, and no price is lower than that. (C) may be true for the cost of a form, but 85 percent of the buyers won't need one. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
-**10. C.** API maturity includes writes; read-only APIs can't do the job. (A) customers retyping the worker's output defeats the product; (B) that is the pivot, a later option on evidence; native first for the work that needs writes is the entry route; (D) screen-driving is fragile and usually breaks the vendors' terms. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**10. A.** The vendor made the marketplace dearer, not the access. Most buyers don't come from there, so the startup can sell to them directly and still work inside the system. (B) is right when the vendor closes its API. Here the API stays open, so the work can go on as before. (C) fits a startup that finds most buyers there. Here eight of ten would pay more for nothing. (D) is the pivot. It costs far more than the fee, which most buyers can avoid with an invoice. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**11. C.** The budget holder is the person who signs. (A) users can champion a product, but they don't pay for it; (B) an influencer can recommend a purchase but can't sign it; (D) interest isn't the authority to buy. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
+**11. C.** The budget holder is the person who can say yes to this price. At 80 dollars, that is the practice manager. (A) is right above 100 dollars. Here it adds weeks to a decision that is already in the manager's hands. (B) can speak for the product, but can't buy it. (D) puts a sum that one person may spend in front of a doctor who needs weeks to answer. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [Key concepts](#key-concepts)
 
-**12. C.** When one market can't carry the target, the road to scale adds an expansion path, or says honestly that it can't. (A) a price the interviews don't support isn't evidence; (B) picking the multiple to fit the answer defeats labelling it an assumption; (D) the step asks for the calculation with its assumptions labelled, not for leaving it out. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
+**12. C.** 1,000 of 2,500 is 40 percent, and nobody has come near that. One market can't carry the goal, so the plan has to name and count the next ones. (A) would be fair for a goal of 100 or 200 customers. Here it needs 40 percent, and the strongest company has 12. (B) chooses the assumption that gives the wished answer. Nothing in the market has changed. (D) takes a share of a big number, and doesn't count a single buyer. *Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -264,7 +306,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every source is linked, and you opened and checked each one (say so in `NOTES.md`)
 - [ ] No reviewer's or other person's name is copied into the repo
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-10-done` and pushed

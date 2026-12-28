@@ -1,5 +1,7 @@
 # Step 31: Keep Personal Data in Its Place
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 31` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your customers' text is full of people: the owner's messages name staff, receipts carry phone numbers, bank lines carry account numbers and the names of the people who were paid. Step 30 listed every store and every copy. In this step you stop personal data reaching the places that don't need it: the model provider, logs and traces, AI Gateway's logs, eval sets and, from step 43, the worker's memory. You do it with **OpenAI Privacy Filter**, an open-weight model that finds personal data in text, run on your own infrastructure so the text never leaves it to be checked. You measure it on your own field's text before you trust it, decide yourself what each flow does with what it finds, and prove with tests that planted personal data never arrives where it shouldn't.
 
 > 🚀 **For your venture:** an owner sends Ledger Desk a WhatsApp message: "Paid Ayesha Khan 45,000 for October, her account 0123-4567-8901, call her on 555 0142 if the bank asks." The categorizing worker needs to know this is a salary payment. It doesn't need Ayesha's account number, phone number or full name to know that, and none of them should land in a log line or a provider's request log. The close worker, which posts the entry, does need the real payee, and gets it back from your own database, never from the model.
@@ -147,109 +149,139 @@ Play a privacy reviewer at an accounting practice that wants to resell my produc
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 31` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-31.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A clinic-scheduling startup wants to check patient messages for personal data before they reach its model provider. Its first plan sends each message to a hosted detection API run by another company. What is the main weakness of that plan? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 31` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Hosted detectors are tuned on general text and will miss the clinic's own kinds of names
-- **B.** Each check adds a network round trip, which slows every message the clinic sends
-- **C.** Checking the text makes another copy at another company, which is one more subprocessor
-- **D.** Per-call detection fees will cost more than the model call the check protects
+#### Case 1: Helpers and families
 
-**2.** A founder runs an open-weight privacy filter in a Container beside the Worker. Which TWO statements about it can the founder honestly put on the security page? *Choose two.*
+> Nha Yen, a startup in Hanoi, builds an AI product for agencies that find home helpers for families.
+>
+> Matching: a family writes a free message, and a model picks three helpers. Proposal: Model A writes to the family about them. Code first replaces the helpers' names, which come from the database, with placeholders. It puts the names back before the family reads the proposal. A family then has five days to answer. Contract: Model B writes the contract with names and ID numbers. Advert: a model writes a public advert from a form. A family fills it only by picking from lists: district, tasks, hours and pay.
+>
+> Urgent messages: Model B reads what helpers write, and marks the urgent ones for the agency's duty person.
+>
+> The founder has tested the privacy filter on made-up messages in English. The families write in Vietnamese, often without tone marks.
+>
+> **Constraints**
+>
+> 1. Model A's terms allow no personal data. Model B's terms allow it, but B costs five times as much.
+> 2. A helper in danger must reach the duty person within ten minutes. The duty person may read all messages.
 
-- **A.** Personal data is detected in our own infrastructure before text is sent to model providers
-- **B.** Names and contact details are removed from text before it reaches any of our providers
-- **C.** Because the filter runs on our own hardware, our logs hold no personal data
-- **D.** Our measured recall per type of personal data is published, with how we tested it
+**1.** These are the results of the founder's test of the privacy filter.
 
-**3.** Why does the reference stack run the privacy filter in a Cloudflare Container rather than inside the Worker? *Choose one.*
+```text
+                      precise    broad
+names found           171        199    of 200
+phone numbers found   198        200    of 200
+marked by mistake       6         31
+```
 
-- **A.** Containers start faster than Workers, so the check adds less delay to each request
-- **B.** The model's weights are far larger than the memory a Worker isolate gets
-- **C.** Workers run only JavaScript, and the filter's model needs a Python runtime
-- **D.** The model's open-weight licence forbids running it on serverless platforms
+What should the matching flow do with a family's message today? *Choose one.*
 
-**4.** A payroll startup measures a privacy filter on 300 made-up payslips. It finds names well in English text but misses a third of names written in Arabic script, which half its target customers use. What should it do first? *Choose one.*
+- **A.** Mask it at broad, and send it to Model A
+- **B.** Send it to Model B, without a mask
+- **C.** Mask it at precise, and send it to Model A
+- **D.** Refuse it, if the filter finds a name in it
 
-- **A.** Ship it; the filter's published multilingual benchmark scores are high
-- **B.** Send Arabic-script payslips unmasked, and note the gap on the security page
-- **C.** Raise the filter's sensitivity until Arabic names are caught, then ship to everyone
-- **D.** Record the gap, add a second check for those texts, and fail closed until it closes
+**2.** Model B stops for an hour. What should happen to the helpers' messages in that time? *Choose one.*
 
-**5.** Exhibit: one flow's evaluation at two operating points, on 400 made-up texts containing 250 real personal spans.
+- **A.** Show each one to the duty person, and use no model
+- **B.** Send each one to Model A, and tell it to ignore names
+- **C.** Hold each one, and let Model B read it an hour later
+- **D.** Mask each one, and let Model A read it in this hour
 
-| Setting | Personal spans found | Non-personal spans marked |
-| --- | --- | --- |
-| Precise | 215 | 5 |
-| Broad | 245 | 45 |
+**3.** The table with the placeholders and the helpers' real names holds personal data. When should a proposal's rows be deleted? *Choose one.*
 
-The flow sends text to a model whose terms do not allow personal data. Which setting fits, and what is its recall? *Choose one.*
+- **A.** When 30 days have passed, as for other records
+- **B.** When the agency stops using Nha Yen's product
+- **C.** When the proposal is ready to be sent
+- **D.** When the family has given its answer
 
-- **A.** Broad, 98 percent recall, accepting more business names masked by mistake
-- **B.** Precise, 86 percent recall, with fewer business names masked by mistake
-- **C.** Broad, 84 percent recall, counting the 290 spans it marks
-- **D.** Precise, 98 percent precision, the measure that matters most here
+**4.** Which way should the advert flow handle its text? *Choose one.*
 
-**6.** A bookkeeping worker categorizes bank lines on a model that may not see personal data, so payee names are masked. The close worker must post the entry with the real payee. How should the real name reach the entry? *Choose one.*
+- **A.** Mask it at the broad setting, then use Model A
+- **B.** Mask it at the precise setting, then use Model B
+- **C.** Pass it to Model B as it is, without the filter
+- **D.** Pass it to Model A as it is, without the filter
 
-- **A.** Have the first model return the real name alongside the category it chose
-- **B.** Pass the real name to the close worker's model, which is a different model
-- **C.** Restore it in code from a placeholder mapping in the company's own database
-- **D.** Keep the real name in the job's prompt history so the close worker can read it back
+**5.** A test plants made-up personal values in every flow, and then searches for them.
 
-**7.** The privacy filter container stops responding during a busy afternoon. A flow is marked "mask" before calling a model that may not see personal data. What should the flow do? *Choose one.*
+```text
+1  ID number   request to Model B, contract
+2  name        request to Model A, proposal
+3  phone       request to Model B, urgent messages
+4  name        agency's screen, finished contract
+```
 
-- **A.** Send the text unmasked, and log a warning for the founder to review later
-- **B.** Hold the work or route it to an allowed model, but never send it unmasked
-- **C.** Retry the container until it answers, sending unmasked after five failures
-- **D.** Send the text with an instruction telling the model to ignore personal data
+Which find shows a fault? *Choose one.*
 
-**8.** What is a canary value in a privacy test? *Choose one.*
+- **A.** Number 2
+- **B.** Number 1
+- **C.** Number 4
+- **D.** Number 3
 
-- **A.** A real customer value, hashed, that the test checks the filter masks every time
-- **B.** A sample of real inputs replayed after each release to check they are still masked
-- **C.** A first test that stops the whole suite early whenever the filter is down
-- **D.** A made-up personal value planted in input, then searched for in logs and outputs
+#### Single questions
 
-**9.** A founder adds a placeholder mapping table so masked names can be restored. Which TWO must follow before it holds customer data? *Choose two.*
+**6.** A startup in Lima writes notes for dentists from recorded calls. One company turns the calls into text. Next, a model that may not see names sorts the notes. The speech-to-text company also offers a service that masks names, and its contract covers names in both services. In a test, this service found as many names as a filter in the startup's own Container. The first dentist starts on Monday, and the startup's own filter needs three more weeks. What should the founder use? *Choose one.*
 
-- **A.** The table carries the company as its tenant key and joins the cross-tenant suite
-- **B.** The table is left out of backups so a restore can't bring masked names back
-- **C.** The table is shared across companies so the same person gets one placeholder
-- **D.** The deletion scripts erase its rows when a customer's data is deleted
+- **A.** The startup's own filter, so that no other company masks the text
+- **B.** A masking service of a third company, with a slightly better score
+- **C.** The masking service of the speech-to-text company
+- **D.** No mask, as this company has seen the names already
 
-**10.** Put these in order for adding a privacy filter to a product: (1) choose each flow's action and operating point; (2) list every flow and what it needs; (3) measure the filter on synthetic text in your field's shapes; (4) prove it with canary tests. *Choose one.*
+**7.** A startup's product has five data flows. In two of them, a privacy filter that the startup runs itself checks the text before a model reads it. It has been tested on 120 made-up texts, and it missed some names. The other three flows go to models whose terms allow personal data. Which TWO statements can the founder honestly put on the security page? *Choose two.*
 
-- **A.** 3, 2, 1, 4
-- **B.** 2, 3, 1, 4
-- **C.** 2, 1, 4, 3
-- **D.** 1, 2, 3, 4
+- **A.** In two flows, which we list here, our filter looks for personal data before a model reads the text
+- **B.** Names and contact details are removed from all text before it reaches any of our providers
+- **C.** Because we run the filter ourselves, our logs hold no personal data at all
+- **D.** We publish how many names our filter found in a test on made-up texts, and how many it missed
+
+**8.** A startup's product runs on Cloudflare Workers. It needs two checks for personal data: a small pattern that finds phone numbers, and an open-weight model whose files are close to a gigabyte. The contracts promise that no other company than those on today's list, Cloudflare and Neon, sees the text. Where should the checks run in production? *Choose one.*
+
+- **A.** Both in the Worker, so that one place checks each text
+- **B.** The pattern in the Worker, and the model with a hosted detection service
+- **C.** The pattern in the Worker, and the model in a Container beside it
+- **D.** The pattern in the Worker, and the model on the founder's computer
+
+**9.** A bookkeeping worker posts a payment through the governed door. The door's record says why it was posted. It is kept for seven years, and no record is ever changed. The model saw only a placeholder for the payee. The table of placeholders is deleted after three days. The payee's name and account number are in a table where they can be erased on request. How should the record name the payee? *Choose one.*
+
+- **A.** With the placeholder that the model saw
+- **B.** With the name and the account number
+- **C.** With the payee's ID in the company's table
+- **D.** With a note that the payee is private
+
+**10.** A startup in Hobart answers messages for vets, and masks names in them. Now owners can also send voice notes, which often hold street names. Nobody has tested the filter on such text. The founder has written a target: if the filter finds at least 99 of 100 street names, the notes are masked. If not, they go to a dearer model that may see them. Put these in order: (1) open voice notes to all vets; (2) plant made-up addresses, and search the logs for them; (3) choose what the flow does with a note; (4) measure the filter on made-up voice notes. *Choose one.*
+
+- **A.** 4, 3, 2, 1
+- **B.** 3, 4, 2, 1
+- **C.** 4, 2, 3, 1
+- **D.** 3, 2, 1, 4
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. C.** Sending text out to be checked creates the very copy the check was meant to prevent, at one more company. (A) any detector, hosted or not, must be measured on the startup's own text; that is a measuring task, not the plan's flaw; (B) a round trip adds little delay, and a fast check would still make the copy; (D) cost can be measured and budgeted, and a free check would still make the copy. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
+**1. B.** The test was in English, and the families write in Vietnamese. So the 199 says nothing about their names, and Model A's terms allow none (constraint 1). Model B may see them, until there is a test in Vietnamese. (A) is the cheaper way, and it can be right after a good test on messages like the families' own. This test had another language. (C) makes fewer mistakes with ordinary words, but it misses more names, even in English. (D) turns families away for writing a normal message, and still lets through the names that it misses. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [What you will build](#what-you-will-build)
 
-**2. A, D.** Both describe what is done and measured. (B) not every flow masks, and a filter misses some spans, so "removed" claims more than was measured; the filter's own makers say it is not an anonymization tool; (C) where the filter runs says nothing about what reaches the logs, which need their own controls and canary tests. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
+**2. A.** A person has to see an urgent message within ten minutes (constraint 2), and the duty person may read all of them. No text goes where it isn't allowed. (B) gives an instruction to a model that has already received the names. (C) is the usual safe answer when work can wait. A helper in danger can't. (D) looks like a good fallback, but nobody knows how many Vietnamese names the filter misses, and Model A may see none. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [What you will build](#what-you-will-build)
 
-**3. B.** Even the 4-bit weights are close to a gigabyte, and a Worker isolate has 128 MB. (A) Worker isolates start faster than containers; the reason is memory; (C) the language isn't the limit; the weights wouldn't fit in an isolate whatever ran them; (D) the Apache 2.0 licence allows it. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
+**3. C.** Code uses the rows for the last time when it puts the names back, and that happens before the family reads the proposal. The contract takes its names from the database. (A) keeps personal data for weeks after its last use. (B) keeps the rows for years, only because nobody chose a date. (D) is right when the names go back only after a yes. Here the rows would lie there for up to five days without a use. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**4. D.** A measured gap is recorded and covered, and the flow stays closed until it is. (A) a public benchmark isn't this startup's text; (B) disclosing the gap doesn't stop the copy the flow forbids; (C) a new threshold is untested until it is re-measured, and it masks many ordinary words; the gap still needs recording and a fail-closed path. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
+**4. D.** The form offers only lists, so no name, number or address can get into it. A filter or a dearer model would protect against something that can't happen. (A) is a good habit for text that people type. Here it could only mark a harmless word by mistake. (B) pays twice, for the filter and for Model B, and there is nothing to find. (C) is right for text that may hold personal data. This text holds none, and B costs five times as much. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**5. A.** 245 of 250 is 98 percent recall; when the destination may not see personal data, a miss costs more than a masked business name. (B) 215 of 250 is 86 percent recall, too many misses for this flow; (C) recall counts real spans found, 245 of 250, not spans marked; (D) precision is the wrong measure when misses are the risk. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**5. A.** Code should have replaced the name before the proposal went out, and Model A's terms allow no personal data (constraint 1). (B) looks the most serious, but the contract needs the ID number, and Model B's terms allow it. (C) is where the name belongs. A contract without the names is of no use to the agency. (D) is a helper's phone number at a model that may see it. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
 
-**6. C.** Code restores the value from the company's own records; the model never needs it. (A) the first model only saw the placeholder, and would have to see the name to return it; (B) it sends personal data to a model that may not see it, unless that model's terms allow it; (D) prompt history is sent to the model too, and it isn't a governed record. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [Key concepts](#key-concepts)
+**6. C.** This company has the same text already, and its contract covers names in both services. So nobody new sees it, and the test was good. (A) is right when a masking service would be one more company with the text. Here it brings a delay and no gain. (B) finds a few more names, but it gives every call to a new company. (D) forgets the model that sorts the notes, which may not see any names. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
 
-**7. B.** Fail closed: hold, route to an allowed model or refuse, as the founder chose. (A) it sends exactly what the flow forbids; (C) retrying is fine, but it still ends by sending what the flow forbids; (D) an instruction to a model doesn't stop the data reaching the provider. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Outline](#outline)
+**7. A, D.** Both say what is done and what was measured. (B) claims more than is true: three flows aren't filtered, and the filter missed names in the test. (C) doesn't follow from who runs the filter. Logs need their own controls, and a test that searches them. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
 
-**8. D.** A planted, unique, made-up value shows a leak wherever it is found. (A) real personal data never goes in tests, hashed or not; (B) that is a regression set, and real inputs don't belong in it; (C) that is a health check. *Domain 4, Building Universal AI Applications (4.14 Production Readiness and Release Gates).* Re-read: [Key concepts](#key-concepts)
+**8. C.** A Worker has 128 MB of memory, so the model doesn't fit there. A Container has room for it, and no new company sees the text. (A) is right for the pattern and for other small code. The model can't be loaded there. (B) is quick to set up, but it sends every text to a company that isn't on the list. (D) is fine for tests with made-up texts. In production, the check would stop when the computer is off. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Why this technology for a startup](#why-this-technology-for-a-startup-an-open-weight-privacy-filter)
 
-**9. A, D.** The mapping is customer data, so it needs a tenant wall and deletion like every store. (B) the table still needs backups; deletion reaches them through the retention schedule, not by skipping them; (C) sharing across companies is a cross-tenant leak. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
+**9. C.** The accountant can follow the ID to the payee, and the personal details stay in the one table where they can be erased. (A) means nothing after three days. (B) is easy to read, but it puts personal data for seven years where nobody can erase it. (D) protects the payee, but the accountant can't check whom the payment went to. *Domain 4, Building Universal AI Applications (4.6 The Three Governed Records).* Re-read: [What you will build](#what-you-will-build)
 
-**10. B.** List the flows, measure the filter, choose actions from the measurements, then prove them. (A) you can't measure what matters before you know the flows; (C) the canaries prove actions, so the measurement must come before the actions; (D) actions chosen before the flows are listed miss flows. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Outline](#outline)
+**10. A.** The choice depends on the measurement, the search proves the choice, and only then do real owners use it. (B) is right when the rules of the model already decide the action. Here the test result decides it. (C) tests a flow before anybody has said what it should do with an address. (D) opens the flow first, and real addresses are then part of the test. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Outline](#outline)
 
 </details>
 
@@ -268,7 +300,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Your security page and `NOTES.md` describe the filter as a measured layer, never as anonymization or a guarantee
 - [ ] Tenant isolation: the placeholder mapping carries the company, is in the cross-tenant suite, is erased by the deletion scripts, and is kept no longer than the retention you chose
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-31-done` and pushed

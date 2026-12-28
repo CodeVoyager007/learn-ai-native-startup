@@ -1,5 +1,7 @@
 # Step 49: The Financial Model
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 49` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A company needs a plan for its money as much as for its product. In this step you build a twelve-month financial model from your own numbers: a fleet of workers and its price, your fixed costs and the volume at which you break even, when building your own platform pays and when renting one is better, your runway, and the choice between bootstrapping and raising money, with what a round would cost you in ownership. You assemble the First Reference Worker from your own platform, with its limits stated. And you plan the three ways an AI-native firm earns, and when each pays.
 
 > 🚀 **For your venture:** at what number of shops does Ledger Desk cover its accountants, its hosting and its founders' pay? How many months of money are left at today's growth? Would an investor's money buy growth you can't get otherwise, or only a bigger bill?
@@ -125,128 +127,171 @@ Challenge our financial model as an investor who has seen many. Ask which assump
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 49` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-49.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup's fixed costs are $9,000 a month. Each accepted job contributes $6. How many jobs a month does it need to break even? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's, each at another startup's moment of decision. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 49` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** 900
-- **B.** 1,500
-- **C.** 6,000
-- **D.** 54,000
+#### Case 1: The coffee season
 
-**2.** A startup has $120,000 in the bank and loses $15,000 a month. What is its runway? *Choose one.*
+> Tigist and Abel run Buna Records in Addis Ababa. Their AI workers prepare the export records of coffee cooperatives. Each cooperative pays $500 a month. The model calls, hosting and other direct costs of its work come to $100.
+>
+> The company's fixed costs are $18,000 a month. They include one qualified reviewer, who can check the work for 40 cooperatives. So far, 30 cooperatives have signed.
+>
+> The workers run on a rented platform, which keeps its data in the United States. At today's size, a platform of their own would cost $300 a month more than the rent.
+>
+> **Constraints**
+>
+> 1. Every further reviewer costs $2,000 a month.
+> 2. The cooperatives export from January to June. In the other months they send no records and pay nothing, but the fixed costs stay.
+> 3. From next January, the buyers in Europe accept only records that are kept in the European Union, and nowhere else. All 30 cooperatives sell to these buyers.
 
-- **A.** 6 months
-- **B.** 8 months
-- **C.** 12 months
-- **D.** 15 months
+**1.** How many cooperatives does the company need to cover its costs in a month such as March? *Choose one.*
 
-**3.** When does building your own worker platform pay, rather than renting a hosted one? *Choose one.*
+- **A.** 36 cooperatives
+- **B.** 45 cooperatives
+- **C.** 50 cooperatives
+- **D.** 40 cooperatives
 
-- **A.** When the numbers show your own is cheaper at your volume, running costs included
-- **B.** Always: owning everything costs less than renting at any volume
-- **C.** As soon as the hosted platform's fees pass what the servers alone would cost
-- **D.** Never; a hosted platform is cheaper at every volume
+**2.** It is August. What should the founders do about the platform? *Choose one.*
 
-**4.** Which TWO should decide between bootstrapping and raising money? *Choose two.*
+- **A.** Move everything to their own one in Europe by January
+- **B.** Move only new cooperatives, and leave the 30 on the rent
+- **C.** Stay on the rented one, and add a daily copy in Europe
+- **D.** Stay on the rented one, as it costs less at this size
 
-- **A.** Whether a well-known investor has shown interest in the company
-- **B.** Whether raising would make the company look more credible to customers
-- **C.** Whether the company's own contribution can fund the growth it needs
-- **D.** What the founder gives up by raising, such as control and a target
+**3.** On 1 July, the company has $54,000 in the bank. How long will it last, if nothing else changes? *Choose one.*
 
-**5.** Exhibit: a twelve-month model.
+- **A.** Until the end of December
+- **B.** Until the middle of November
+- **C.** Until the end of March
+- **D.** Until the end of September
 
-| Month | Revenue | Costs | Cash at end |
-| --- | --- | --- | --- |
-| 1 | $4,000 | $14,000 | $90,000 |
-| 6 | $9,000 | $15,000 | $45,000 |
-| 12 | $16,000 | $16,000 | $20,000 |
+#### Case 2: A licence by September
 
-What does the model show? *Choose one.*
+> Chiara and Fausto run Molo Nove in Livorno, and own all of it. Its AI workers prepare claims for cargo that is damaged at sea. Today a licensed broker checks each claim, sends it, and keeps the whole fee of 60 euros.
+>
+> With its own licence, Molo Nove could do this itself. The licence needs a deposit of 300,000 euros by 30 September. The company can't add any money of its own by then, so an investor has to bring all of it.
+>
+> The financial model says that the claims will double in a year, as they did in the last 12 months. It also says that the check will take Molo Nove 20 minutes a claim. The founders have never done this check, and the broker doesn't talk about it. At 45 minutes, each claim would lose money.
+>
+> Six freight firms have used the product since last year, and ask for paid courses for their staff.
+>
+> **Constraints**
+>
+> 1. Without the licence, Molo Nove may not earn anything from claims, in any form.
+> 2. The two founders must keep at least 75 percent of the company, or they lose a grant from the region.
 
-- **A.** Cash runs out between months 6 and 12, before break-even
-- **B.** The company must raise money before month 12 to survive
-- **C.** Break-even around month 6, when revenue first passes $9,000
-- **D.** Break-even around month 12, with about $20,000 of cash left
+**4.** Four investors have made an offer. The option pool is a share of the company after the round.
 
-**6.** A founder's financial model shows marketplace fees rising to 30 percent of revenue next year. How should the model inform the PPP strategy? *Choose one.*
+```text
+Investor   Money     Pre-money valuation   New option pool
+Arno       300,000     900,000             none
+Brenta     500,000   2,000,000             10 percent
+Cecina     300,000   1,200,000             10 percent
+Dora       200,000   1,800,000             none
+```
 
-- **A.** Raise prices for marketplace customers only, so the fees are passed on
-- **B.** Leave fees out of the model: they are the marketplace's cost, not the startup's
-- **C.** Model a direct channel's cost against the fees, and set where the pivot pays
-- **D.** Pivot immediately; any marketplace fee above 20 percent of revenue is too high
+Which offer should the founders take further? *Choose one.*
 
-**7.** The founder assembles a First Reference Worker. What must the founder include with it? *Choose one.*
+- **A.** Brenta's offer
+- **B.** Dora's offer
+- **C.** Cecina's offer
+- **D.** Arno's offer
 
-- **A.** Its limits, stated honestly beside what it does
-- **B.** A demo recorded on its best day, edited to show only successes
-- **C.** A guarantee of the results customers will see with it
-- **D.** Benchmark scores against the leading general-purpose model
+**5.** The founders now build the slow scenario. Which figure should they make worse first? *Choose one.*
 
-**8.** A founder's financial model assumes customers stay three years on average. Which evidence should that assumption rest on? *Choose one.*
+- **A.** The size of the deposit
+- **B.** The fee for every claim
+- **C.** The time of each check
+- **D.** The growth in the claims
 
-- **A.** The industry's average customer life, taken from a report about software firms
-- **B.** Retention so far, and the switching costs found in the integration audit
-- **C.** The pipeline's size: more deals mean customers stay longer
-- **D.** The length of the longest contract signed so far
+**6.** Which income should the plan count on for the summer? *Choose one.*
 
-**9.** A founder's model assumes revenue doubles every month for a year. What should they do? *Choose one.*
+- **A.** A monthly plan for steady customers
+- **B.** Courses for the freight firms' staff
+- **C.** A share of what the broker is paid
+- **D.** A price for each accepted claim
 
-- **A.** Base growth on the measured channel, and show a slower case
-- **B.** Keep it; ambitious models attract more investors' interest
-- **C.** Keep it, but start the doubling only after the next funding round
-- **D.** Keep it, but add a footnote that it is a stretch goal
+#### Single questions
 
-**10.** Put these in order: (1) choose bootstrapping or raising; (2) price the fleet and list fixed costs; (3) work out break-even and runway; (4) decide build or rent from the numbers. *Choose one.*
+**7.** A startup in Kigali earns $2,000 a month after all its costs. From July, 300 tanneries must hand in a new report. They will choose a supplier in July, and will sign for three years. To serve them, the startup has to train reviewers before July, for $60,000. It is January. Which TWO facts speak most for raising money? *Choose two.*
 
-- **A.** 2, 4, 1, 3
-- **B.** 1, 2, 3, 4
-- **C.** 2, 3, 4, 1
-- **D.** 3, 2, 4, 1
+- **A.** A well-known investor has asked for a second meeting
+- **B.** Its own profit can't pay for the training in time
+- **C.** The tanneries choose once, and then stay for three years
+- **D.** Its largest rival has raised money this winter
 
-**11.** A founder owns 100 percent of the company, sells 20 percent in a first round, then 25 percent in a second round. What share does the founder own after both? *Choose one.*
+**8.** A startup in Valparaiso has $30,000 on 1 March. Its costs are $20,000 a month. Customers pay each bill two months after the startup has sent it.
+
+| Month | Bills sent |
+| --- | --- |
+| January | $10,000 |
+| February | $10,000 |
+| March and later | $25,000 a month |
+
+What is the lowest cash at the end of any month from March to June? *Choose one.*
+
+- **A.** $10,000, at the end of April
+- **B.** $20,000, at the end of March
+- **C.** $35,000, at the end of March
+- **D.** Minus $10,000, at the end of April
+
+**9.** A startup in Malmo sells to dentists through a vendor's marketplace, for $200 a month. From January, the fee rises from 15 to 30 percent. A sales channel of its own would cost $3,000 a month, and the same customers would then pay no fee. Today the startup has 30 customers. From how many customers does its own channel pay, after January? *Choose one.*
+
+- **A.** From 15 customers
+- **B.** From 100 customers
+- **C.** From 50 customers
+- **D.** From 30 customers
+
+**10.** A startup in Plovdiv has put together its reference worker. It handles loans of paintings between museums, has passed all its crash tests, and shows its monthly cost. It has worked only with made-up loans. A museum has seen it, and wants to use it for 20 real loans from next Monday. What should the founder offer? *Choose one.*
+
+- **A.** The 20 loans, as the crash tests have all passed
+- **B.** One real loan on Monday, and the others later
+- **C.** Twenty more made-up loans, chosen by the museum
+- **D.** A pilot, after a security review for real data
+
+**11.** A startup in Trieste is 15 months old and has won 30 customers, all on yearly contracts. For ten of them, the first year has ended, and nine have renewed. Of all 30, 26 have built their own reports on the product. The number will be marked as an assumption. How long should a customer stay in the expected case of the financial model? *Choose one.*
+
+- **A.** Ten years, as only one in ten leaves each year
+- **B.** Three years, as the renewals are good but few
+- **C.** One year, as this is what the contracts promise
+- **D.** Seven years, as at a large and older rival
+
+**12.** A founder owns 100 percent of a company. In a first round, the company issues new shares, and the investors own 20 percent of it afterwards. In a second round, new investors get new shares and own 25 percent afterwards. The founder sells no shares. What share does the founder own after both rounds? *Choose one.*
 
 - **A.** 55 percent
 - **B.** 60 percent
 - **C.** 64 percent
 - **D.** 75 percent
 
-**12.** A new AI-native firm plans its first year's income. In which order do its three earning routes usually start to pay? *Choose one.*
-
-- **A.** Recurring revenue first, then services, then training and enablement
-- **B.** Training first, then recurring revenue, then services once trust is built
-- **C.** Services first, then recurring revenue, then training and enablement
-- **D.** All three together from the first month, if the pricing is set up well
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all twelve</summary>
 
-**1. B.** $9,000 / $6 = 1,500 jobs. (A) it divides by $10 rather than $6; (C) it multiplies the wrong figures; (D) it multiplies $9,000 by $6. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**1. C.** Each cooperative leaves $400. More than 40 of them need a second reviewer, so the fixed costs are $20,000, and $20,000 / $400 = 50. (A) divides $18,000 by the price. It forgets both the direct costs and the second reviewer. (B) divides $18,000 by $400. But 45 cooperatives are more than one reviewer can check. (D) divides $20,000 by the price of $500, and forgets the $100 that each one costs. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
-**2. B.** $120,000 / $15,000 = 8 months. (A) it assumes $20,000 a month; (C) it assumes $10,000 a month; (D) it confuses the monthly loss with months. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**2. A.** From January, the records of all 30 cooperatives must be kept in the European Union only (constraint 3). The rented platform can't do that, so the higher cost is the price of staying in business. (B) lowers the risk of a move. But the 30 cooperatives sell to the same buyers. (C) leaves the first copy in the United States, and the buyers accept no copy outside the Union. (D) is the usual answer for a few dozen workers, when only the cost decides. In January, the buyers would refuse the records. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
-**3. A.** Build or rent is decided by numbers. (B) running costs can make your own dearer; (C) the cost of running it must be counted too; (D) at high volume your own can pay. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**3. D.** From July to December nobody pays, and the fixed costs go on (constraint 2). $54,000 / $18,000 = 3 months. (A) is how long the money has to last, until the cooperatives pay again. It ends three months earlier. (B) divides $54,000 by $12,000. That is what 30 cooperatives bring in a month of the season, and not what is spent. (C) takes a loss of $6,000 a month, as in the season. Then 30 cooperatives bring $12,000 of the $18,000. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
-**4. C, D.** The numbers show whether outside money is needed. Raising has costs beyond money. (A) interest isn't a reason; the company's numbers and the trade-offs decide; (B) customers buy results; funding doesn't decide that. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**4. D.** Arno gets 300,000 / 1,200,000 = 25 percent, so the founders keep 75. It is the only offer that pays the deposit and keeps the grant. (A) has the highest valuation and the most money. The founders keep only 70 percent. (B) leaves the founders 90 percent, but it is 100,000 euros short of the deposit. (C) takes 20 percent for the investor and 10 for the pool. The founders keep 70. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**5. D.** Revenue meets costs at month 12. (A) cash is $20,000 at month 12; it doesn't run out; (B) the model ends month 12 at break-even with $20,000 left; no raise is needed on these numbers; (C) costs are $15,000 at month 6; break-even comes at month 12. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**5. C.** Nobody has measured the check, and at 45 minutes each claim loses money. The whole plan rests on this guess. (A) is fixed for the licence, so a scenario doesn't change it. (B) is known, as the broker is paid 60 euros today. (D) is the usual first choice for a slow case. Here it comes from a year of real sales, so it is the safer number. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**6. C.** Pivot triggers are measures with thresholds, and the model supplies the numbers. (A) it hides the dependence instead of measuring it; (B) fees come out of the startup's revenue and belong in the model; (D) there are no universal thresholds. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
+**6. B.** Until the licence comes, nothing may be earned from claims (constraint 1). The six firms have worked with the product since last year and ask for courses. (A) grows well as customers stay, but it would still be money for claims. (C) looks like a way around the licence. Constraint 1 forbids it in any form. (D) usually pays soonest, as services do. Here it has to wait for the licence. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [The three earning routes](#the-three-earning-routes)
 
-**7. A.** A reference worker is shown with what it can't do. (B) it is shown as it is, limits included; (C) it can't promise results; it is shown with its limits; (D) benchmarks aren't what customers rely on; its limits must be stated. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**7. B, C.** Until July the startup earns about $12,000, and it needs $60,000. And it can't grow slowly into this market, because the tanneries won't choose again for three years. (A) makes a round easier. But it doesn't show that the money would buy something that the startup needs. (D) may be a reason to look at the market again. What the rival does with the money isn't known. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**8. B.** The moat is what makes long customer lives believable. (A) another industry's average says nothing about this startup's moat; (C) the pipeline says nothing about how long customers stay; (D) one contract isn't how long customers stay on average. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+**8. A.** March ends with 30,000 + 10,000 - 20,000 = $20,000, and April with 20,000 + 10,000 - 20,000 = $10,000. From May, $25,000 comes in each month, so the cash grows again. (B) is right for March, but April brings only the $10,000 from February, and costs $20,000 again. (C) counts March's own bill as paid in March, and not January's. The bill of March is paid in May. (D) takes away the costs of two months, but forgets the bills of January and February. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**9. A.** Assumptions come from evidence, with sensitivity. (B) it isn't supported by evidence; (C) shifting the start doesn't make the growth rate evidence-based; (D) a footnote doesn't fix an unsupported number. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The fee is 30 percent of $200, which is $60 for each customer. $3,000 / $60 = 50, so this is a trigger that the founder can write down and watch. (A) divides $3,000 by the whole price of $200. Only the fee is saved. (B) counts only the rise of 15 percent. The own channel saves the whole fee of 30 percent. (D) takes today's number, as if any large rise were a reason to leave. At 30 customers, the fee is $1,800 and the channel costs $3,000. *Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Costs and prices, then break-even and runway, then build or rent, then the funding choice. (A) funding before runway is known decides blind; (B) choosing funding before the numbers decides blind; (D) break-even needs the costs first. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**10. D.** The reference worker proves that its parts work together on made-up data. Before real data goes in, it needs a security review, and the museum should hear this limit now. (A) takes the tests for more than they are. They show that the parts work together, and not that real loans are safe with it. (B) is a small step, which is often wise. But the first real loan already brings real names and values into a worker that nobody has reviewed for them. (C) is right when the museum doubts that the worker can do the job. This one is ready, and made-up loans can't show whether its real data is safe. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Learn first](#learn-first)
 
-**11. B.** Each round dilutes what is left: 100 × 0.8 × 0.75 = 60 percent. (A) subtracting both percentages ignores that the second round dilutes the first investors too; (C) it applies the 20 percent round twice; (D) it counts only the second round. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
+**11. B.** The renewals and the customers' own reports show that most stay for more than a year. But nobody has been there for three years yet, so a much higher number would only be a hope. (A) is the right sum for many years of data. Here it rests on ten renewals in the first year, so one more loss would halve it. (C) is safe, but nine of ten customers have already stayed longer. It fits the slow case better. (D) rests on another firm's customers, who may stay for other reasons. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [What you will build](#what-you-will-build)
 
-**12. C.** Services pay soonest, recurring revenue builds as customers stay, and training follows deployments. (A) recurring revenue needs customers who have stayed; (B) training needs deployments to teach from; (D) they pay at different times, whatever the pricing. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [The three earning routes](#the-three-earning-routes)
+**12. B.** Each round dilutes what is left: 100 × 0.8 × 0.75 = 60 percent. (A) subtracting both percentages ignores that the second round dilutes the first investors too; (C) it applies the 20 percent round twice; (D) it counts only the second round. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -263,7 +308,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `raising.md` with the milestone money would buy, cap tables before and after one round and two more, and the signs you shouldn't raise, from labelled assumptions
 - [ ] `reference-worker.md` states the reference worker's limits plainly
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-49-done` and pushed

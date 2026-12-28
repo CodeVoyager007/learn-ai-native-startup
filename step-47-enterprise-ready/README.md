@@ -1,5 +1,7 @@
 # Step 47: Enterprise Ready
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 47` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Larger customers buy differently. Before a multi-year contract, their procurement, security and legal teams ask for things a small customer never does. In this step you find out what three target accounts would ask for, and build it: a gap analysis, product documentation a customer's team can use, a support playbook with response times, service levels backed by your step 35 measurements, single sign-on through Better Auth, and a sandbox tenant and demo environment that sells while you are busy.
 
 > 🚀 **For your venture:** an accounting firm with forty small-business clients wants to run all of them on Ledger Desk. It asks for single sign-on for its staff, a 99.5 percent service level on closes, a named support contact, documentation for its team, and a sandbox to try it with made-up clients first.
@@ -113,110 +115,132 @@ Run a mock procurement call with me: be the buyer's security lead, then their la
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 47` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-47.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup hopes to sign a multi-year contract with a large distributor. What should the founder do first? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 47` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Find what the buyer's procurement, security and legal teams will ask, and compare with what it has
-- **B.** Build every enterprise feature competitors list on their sites before talking to the buyer
-- **C.** Ask the buyer's sales contact to skip procurement; the startup is small and moves quickly
-- **D.** Offer a large discount so that procurement is less likely to ask detailed questions about security
+#### Case 1: Nine hundred lifts
 
-**2.** An enterprise buyer asks for single sign-on through their identity provider. Where does it fit in the academy's stack? *Choose one.*
+> Ginevra's startup Filo Sicuro, in Genoa, runs an AI worker that prepares safety files for lifts. It follows each repair until an engineer signs the file. That takes about eight working days.
+>
+> Levante Case, a property group with 900 lifts, has opened a tender. Offers close on 30 November, and the service starts on 1 March. An offer must state support times, and a service level for files ready by 8 a.m. Levante's staff sign in through its identity provider. Forty small firms repair the lifts, and none of them is in that system.
+>
+> In the last two quarters, Filo Sicuro reached 99.8, 99.7 and 99.1 percent, then 99.8, 99.9 and 99.8. Each month had the same number of files.
+>
+> **Constraints**
+>
+> 1. Levante refuses offers below 99.5 percent. The supplier chooses whether the level counts by month or by quarter.
+> 2. No real data may enter the product before the contract is signed.
+> 3. In December, Levante's team tries each product alone, and follows some files from start to signature.
+> 4. Levante sets its own backup schedule, and pays extra for it.
 
-- **A.** Magic links sent to each staff member's work email address
-- **B.** A connector to the customer's identity provider, built from scratch for them
-- **C.** The sign-in library's single sign-on plugin, linked to the customer's company
-- **D.** A separate sign-in system built just for this customer, beside the existing one
+**1.** Which service level should Ginevra put in the offer? *Choose one.*
 
-**3.** Which TWO make a service level agreement credible to a large buyer? *Choose two.*
+- **A.** 99.9 percent, counted by the quarter
+- **B.** 99.0 percent, counted by the month
+- **C.** 99.5 percent, counted by the quarter
+- **D.** 99.5 percent, counted by the month
 
-- **A.** Targets copied from the largest competitor's contract
-- **B.** Targets backed by the startup's measured service levels from production
-- **C.** A promise of 100 percent uptime, to show confidence in the product
-- **D.** A stated remedy, such as a credit, if a target is missed
+**2.** A technician from a repair firm must add photos to a file. How should this person sign in? *Choose one.*
 
-**4.** A founder is too busy to run demos for every prospect. What does the academy suggest? *Choose one.*
+- **A.** Through single sign-on with the repair firm's own provider
+- **B.** With one account for each repair firm, under a long password
+- **C.** Through Levante's identity provider, as its own staff do
+- **D.** With an account of their own, invited into Levante's company
 
-- **A.** A sandbox tenant with made-up data that prospects can try by themselves
-- **B.** A copy of a real customer's account, with the names changed by the coding agent
-- **C.** A recorded demo video, sent to every prospect in place of any hands-on trial
-- **D.** A shared demo account on the production system, with real customers' data hidden
+**3.** What should Levante's team use in December? *Choose one.*
 
-**5.** Exhibit: a gap analysis for three target accounts.
+- **A.** The shared sandbox, which is reset every night
+- **B.** A sandbox of its own, reset after the trial
+- **C.** The demo environment, with Ginevra as the guide
+- **D.** A production company, with ten of its lifts
 
-| Requirement | Account 1 | Account 2 | Account 3 | Have it? |
-| --- | --- | --- | --- | --- |
-| Single sign-on | Yes | Yes | Yes | No |
-| Data kept in one region | No | Yes | No | No |
-| On-premises install | No | No | Yes | No |
+**4.** Levante chooses Filo Sicuro and signs. Where should its records be kept? *Choose one.*
 
-What should the founder build first? *Choose one.*
+- **A.** In Levante's own cloud, run by Levante's own staff
+- **B.** In the shared tables, under row-level security
+- **C.** In the shared tables, with longer backups for everyone
+- **D.** In a separate database, with the same migrations
 
-- **A.** Data kept in one region: it is a legal requirement for every business
-- **B.** Single sign-on, which all three target accounts require
-- **C.** On-premises install; the hardest feature impresses buyers most
-- **D.** All three at once, so that no account is kept waiting for anything it needs
+**5.** It is 16 November, and Ginevra can finish one more piece of work this month. Which one should it be? *Choose one.*
 
-**6.** Why does the academy ask for product documentation a customer's team can use? *Choose one.*
+- **A.** The support playbook, with a time for each severity
+- **B.** A status page, where a customer can see each incident
+- **C.** The guide for new users, with roles and permissions
+- **D.** Single sign-on for the staff of the property group
 
-- **A.** So procurement can tick a box, whether or not anyone reads it
-- **B.** So the support team can link to answers instead of writing them
-- **C.** So the documentation site ranks in search and brings in leads
-- **D.** So their staff can set up and use the product without the founder
+#### Single questions
 
-**7.** A support playbook sets response times. Which is most important to get right? *Choose one.*
+**6.** A startup in Gdansk prepares loading reports for a port, ready by 6 a.m. In eight months, seven reports were late. Each time, the port's own data had arrived after 5 a.m., and a report needs one hour. The port now wants a service level agreement. Which TWO points should it contain? *Choose two.*
 
-- **A.** The fastest possible times for every request, so the startup looks responsive
-- **B.** The same time for every kind of request, so the playbook is simple to read and follow
-- **C.** Times it can actually meet with the people and workers it has, by severity
-- **D.** Times set by the customer, whatever the startup can deliver
+- **A.** The level that a rival of the startup promised last year
+- **B.** The time by which the port's data has to be there
+- **C.** A promise of 100 percent, as the startup was never late itself
+- **D.** What the port gets back when the level is missed
 
-**8.** An enterprise buyer asks for a list of every company that will process their data. What should the founder send? *Choose one.*
+**7.** A startup in Oaxaca has two people for support, from 9 a.m. to 5 p.m. A buyer runs night markets. It signs only if a person answers within four hours when the product is down, also at night. It pays $2,000 a month. A partner firm in another time zone offers a trained person for the nights, at $300 a month. What should the support playbook promise this buyer? *Choose one.*
 
-- **A.** A statement that the startup processes all data itself, with no others
-- **B.** The cloud host and database only: model calls store no data
-- **C.** A link to the security page, which says data is handled carefully
-- **D.** The subprocessor list, including the model providers, kept current
+- **A.** Four hours, as soon as the partner firm has signed
+- **B.** Four hours from today, as nights with problems are rare
+- **C.** The next morning, which two people can always keep
+- **D.** Four hours, with the AI Worker as the one who answers
 
-**9.** A large buyer's contract would need features that only that buyer wants, taking three months. Which consideration is about the moat? *Choose one.*
+**8.** A startup in Kampala turns doctors' voice notes into letters for clinics. Its contracts list every company that handles the data. They say that customers hear of a new one 30 days before it starts, and may object. The founder has found a new speech service. It costs half as much, and it has passed the startup's own security check. What should the founder do? *Choose one.*
 
-- **A.** Whether the work deepens what many customers rely on, or is a one-off
-- **B.** Whether the buyer's logo will impress smaller prospects in the segment
-- **C.** Whether the contract pays enough to cover three months of work
-- **D.** Whether the buyer will give a public reference at the end of it
+- **A.** Change now, and send out the new list on the same day
+- **B.** Change now, but take the patients' names out of the notes first
+- **C.** Change when every clinic has signed a new contract
+- **D.** Tell all the clinics now, and change after 30 days
 
-**10.** Put these in order: (1) build the gaps that matter most; (2) find what three target accounts would ask for; (3) write the gap analysis; (4) set up the sandbox tenant and demo environment. *Choose one.*
+**9.** Thirty-one of a startup's 40 customers copy its totals by hand into the accounting system Vela each month. A large buyer would sign for any one of its four wishes, and each takes a month to build. The founder wants the one that makes the product hardest to leave. Which wish should come first? *Choose one.*
 
-- **A.** 3, 2, 1, 4
-- **B.** 2, 3, 1, 4
-- **C.** 1, 2, 3, 4
-- **D.** 4, 1, 2, 3
+- **A.** A report in the format of the buyer's head office
+- **B.** A page in the buyer's own colours, with its logo
+- **C.** An export of the monthly totals into Vela
+- **D.** A second language for the buyer's branch abroad
+
+**10.** A founder in Cluj has asked three target accounts what they need before they can sign. The team can do one thing at a time.
+
+| Gap | Who asks for it | Without it, they | Weeks to build |
+| --- | --- | --- | --- |
+| Single sign-on | Arda | can't sign | 4 |
+| A status page | All three | would be sorry | 2 |
+| Proof of deletion | Brenn | can't sign | 3 |
+| An outside audit | Corvo | can't sign | 26 |
+
+Arda decides in 5 weeks, Brenn in 12 and Corvo in 40.
+
+What should the team start with? *Choose one.*
+
+- **A.** The status page
+- **B.** Single sign-on
+- **C.** The proof of deletion
+- **D.** The outside audit
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A.** A gap analysis comes before building for enterprise. (B) competitors' lists aren't this buyer's requirements; (C) procurement can't be skipped for a contract like this; (D) discounts don't remove procurement's checks. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**1. C.** The quarters reached about 99.5 and 99.8 percent, so the measurements support this promise. It also meets the limit in constraint 1. (A) looks strong, but neither quarter reached it. (B) is a level that every month has reached, and a careful promise elsewhere. Levante would refuse the offer. (D) was missed in one month of six, when the result was 99.1. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**2. C.** SSO plugs into the same sign-in and company model. (A) email links don't use the buyer's identity provider, which is what single sign-on means; (B) a one-off build splits identity; the plugin links the provider to the same company model; (D) a second sign-in system splits identity and doubles the risk. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**2. D.** The technicians aren't in Levante's identity provider. An invited account with a small role still ties each person to Levante's company only. (A) means up to forty connections, for small firms that have no team to run one. (B) hides which person added a photo, and it stays open when somebody leaves the firm. (C) is the best way for Levante's staff. It can't admit people whom the provider doesn't know. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Why this technology for a startup: single sign-on](#why-this-technology-for-a-startup-single-sign-on)
 
-**3. B, D.** A promise backed by measurement is one you can keep. A contract SLA says what happens when it is missed. (A) copied targets may be impossible to meet; (C) no service can promise that, and buyers know it. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**3. B.** A file takes about eight working days, so the trial must keep its made-up data for longer than a night. No real data is needed. (A) is right for prospects who look around for an hour. Here every file would disappear on its first evening. (C) works for a first meeting. The team wants to try the product alone (constraint 3). (D) would show the real work, but real data may not enter before the contract (constraint 2). *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**4. A.** It sells while the founder is busy, with no real data at risk. (B) renaming doesn't anonymize a real customer's data; (C) a video can't show how the product handles their questions; (D) real data in a demo is a leak waiting to happen. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**4. D.** A backup schedule of its own is a reason that can be written into a contract, and Levante pays for it (constraint 4). A database per company is there for such a customer. (A) takes the product's data out of the startup's hands. Levante asked for a schedule, not for the work of running it. (B) is the right start for every company, and it keeps the data apart. But one company in it can't have its own backup schedule. (C) makes all the customers follow one buyer's wish, and it changes for all of them when Levante changes its mind. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Step 30, Why this technology for a startup: tenant keys in every store](../step-30-tenant-walls-and-deletion/#why-this-technology-for-a-startup-tenant-keys-in-every-store)
 
-**5. B.** The gap every target shares comes first. (A) only one account asked; legal needs vary; (C) only one account needs it, and it is costly; (D) building everything at once delays the shared need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**5. A.** The offer has to state support times when it closes on 30 November. The other pieces are needed later, when the service starts. (B) builds trust with customers, but nothing in the tender depends on it. (C) helps Levante's team from the first day of the service. The offer doesn't ask for it. (D) is often what a large buyer checks first. Levante's staff need it on 1 March, so there is time after the offer. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**6. D.** Documentation scales support and passes procurement. (A) it must be usable; staff set up and use the product with it; (B) that helps support, but the aim is the customer's staff working without the founder; (C) marketing is a side effect; it is for the customer's team. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** Without a time for the port's data, the startup would pay for delays that the port causes. And an agreement has to say what follows when the startup itself misses the level. (A) shows what the port may expect. But a promise has to rest on what this startup has measured. (C) sounds strong. But eight good months don't rule out a bad night of its own, and one would break the promise. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
 
-**7. C.** A promise the company can't keep loses trust. (A) impossible promises are broken promises; (B) a password reset and an outage need different times; (D) targets must be agreed and achievable. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**7. A.** With the partner firm, a person is awake at night, so the promise can be kept. The contract pays far more than this costs. (B) is a promise that nobody can keep in the first bad night. How rare it is doesn't help on that night. (C) is the careful answer when there is no one else. Here it loses the buyer, although help costs $300. (D) is right for simple questions about the product. The buyer asked for a person. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
-**8. D.** Buyers need to know everyone who touches their data. (A) false if model providers or hosts process it; (B) model providers process the data in each call; they are subprocessors; (C) a general statement isn't the list the buyer asked for. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The contracts promise a notice of 30 days, and the clinics need this time to object. The new service may be good, but the promise doesn't depend on that. If a clinic objects, its data stays with the old service until this is settled. (A) is honest, but the clinics would learn of it too late to object. (B) lowers the risk, but the new company would still handle the clinics' data without the notice. (C) does more than the contracts ask for. One clinic that forgets to sign would stop the change for all. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Work that grows shared edge cases and integrations adds to the moat; one-offs don't. (B) that is marketing, not the moat; (C) that is economics, not the moat; (D) a reference is sales evidence, not a moat. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The export helps this buyer, and 31 present customers would build their monthly work on it too. Leaving would then cost all of them something. (A) would tie this one buyer closely to the product, but nobody else reads that format. (B) helps to win over the buyer's staff, but a rival can copy it in days. (D) opens a new market when many customers need the language. Here one branch does. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
-**10. B.** Ask, analyse, build, then let the sandbox sell. (A) the analysis needs the buyers' requirements first; (C) building before finding out builds the wrong things; (D) the sandbox and builds come before knowing what buyers need. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [Key concepts](#key-concepts)
+**10. B.** Arda can't sign without it, and decides in five weeks. The work takes four, so it has to start now. All the others can still be ready in time. (A) is what all three ask for, and it is quick. But no account needs it to sign, and two weeks would make the sign-on too late for Arda. (C) stops a signature as well, but Brenn decides in 12 weeks. There is time for it after the sign-on. (D) takes longest, which is often a reason to start early. Corvo decides in 40 weeks, so 14 weeks are left before it has to begin. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -233,7 +257,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A sandbox tenant and a demo environment
 - [ ] Tenant isolation: a user from one company's identity provider can only ever join that company, and the sandbox can't reach any real customer's data, with tests
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-47-done` and pushed

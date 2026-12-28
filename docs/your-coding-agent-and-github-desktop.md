@@ -51,8 +51,8 @@ Parts II to IV are cloned into the same parent folder, and Parts II and III read
 | --- | --- | --- |
 | 1 | **Sync your fork:** on github.com, **Sync fork → Update branch**; then **Fetch origin** and **Pull origin** | GitHub, then GitHub Desktop |
 | 2 | **Check you start clean:** the **Changes** list is empty. If not, commit or discard first | GitHub Desktop |
-| 3 | **Read the step's README** and its Learn first | GitHub or your editor |
-| 4 | **Start a new session** for the step (**+ New**), named after the step, with the project folder set to your clone | Code tab |
+| 3 | **Start a new session** for the step (**+ New**), named after the step, with the project folder set to your clone | Code tab |
+| 4 | **Type `Teach me step 05` (with your step's number).** Claude reads the step's page for you, starts the lesson and points you to the book pages you need | Code tab |
 | 5 | **Plan first:** paste the step's first prompt (or your own, from the brief) in **Plan** mode, and read the plan before you agree | Code tab |
 | 6 | **Build in small pieces:** one piece of work at a time, each with its tests; approve each command only when you understand it | Code tab |
 | 7 | **Read the diff:** Claude's **Changes** view while you work; GitHub Desktop's **Changes** list before every commit | Both |

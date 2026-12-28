@@ -1,5 +1,7 @@
 # Step 22: Your First MCP App: Approve in the Chat
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 22` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your connector can answer in words. Now it gets a screen. MCP Apps let a tool return its own interactive screen, which Claude and ChatGPT render inside the conversation from your server through one standard API. In this step, still in the MVP, you build the one screen your first users will touch most: the review screen, where a customer accepts or corrects the worker's work and approves it. Every screen has a text answer behind it for apps that show none, every click is a tool call checked on your server as the signed-in person, customer data is never run as page code, the screen follows the host's theme, and its payload stays small.
 
 > 🚀 **For your venture:** the owner asks Claude "What do you need from me for October?" and a screen appears in the chat with the month's open questions, each with the worker's suggested answer to accept or change. Their accountant opens the same close in ChatGPT and approves it. Neither left their AI app, and neither learned a new website.
@@ -129,110 +131,129 @@ Use our review screen as a busy customer would, and tell me where you would hesi
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-22.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup's tool returns an interactive review screen built with `@modelcontextprotocol/ext-apps`. Some AI apps can't show screens. What must the tool also return? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** A short note asking the user to open the connector in an app that shows screens
-- **B.** A complete text answer, so apps and people that use text get the same result
-- **C.** A link to the same screen in the startup's own web app, with the user signed in
-- **D.** A summary line such as "review ready", leaving the details for apps with screens
+#### Case 1: Forty labels every quarter
 
-**2.** A screen's "Approve" button calls a hidden tool that only the screen uses. What should the hidden tool do on every call? *Choose one.*
+> Cap Rapi, a startup in Melaka, Malaysia, helps food makers order their labels. A food maker's buyers work with its connector in Claude and in ChatGPT.
+>
+> Once a quarter, a buyer goes through a list of the company's 40 labels. For each one, the worker suggests how many to order, and the buyer accepts or changes it on a review screen. This takes a few days, at the office in ChatGPT and at home in Claude. Buyers also say changes in the chat, such as "fifty boxes for number twelve".
+>
+> Two buyers check each list, one after the other. The second one must not see what the first one changed, so that both find mistakes. Then a manager compares both and approves the order. The manager works with email and a browser, and has no AI app.
+>
+> **Constraints**
+>
+> 1. Each buyer must see every line, also the lines that stay the same.
+> 2. The screen may get 60 KB of data at a time. A line has 0.5 KB, and a label's picture has 30 KB.
+> 3. Buyers have no right to approve an order. The manager learns that a list is finished only when a buyer says so.
 
-- **A.** Ask the model whether the approval looks reasonable before acting on it
-- **B.** Trust the call; only the screen can call a tool that the model itself can't see
-- **C.** Log the approval and act: the screen already showed the details
-- **D.** Check the signed-in person's role and company on the server, like any tool
+**1.** Where should the manager approve the order? *Choose one.*
 
-**3.** A review screen shows a supplier's name taken from an invoice. One supplier's name contains HTML and script. What must the screen do? *Choose one.*
+- **A.** On the review screen, from a signed link and a sign-in
+- **B.** In a reply to an email that shows the whole order
+- **C.** On the review screen in the chat, as the buyers do
+- **D.** In a new web app, with its own pages for managers
+
+**2.** Where should a half-finished check of the list be kept? *Choose one.*
+
+- **A.** On the server, in one draft for each buyer
+- **B.** In the chat, as a message with all the changes
+- **C.** On the server, in one draft for each order
+- **D.** In the screen itself, until all lines are done
+
+**3.** The server gets a tool that changes the number on one line. Who should be offered this tool? *Choose one.*
+
+- **A.** Neither, until the list is sent
+- **B.** The model only, not the screen
+- **C.** The screen only, not the model
+- **D.** Both the model and the screen
+
+**4.** What should the review screen get when it opens? *Choose one.*
+
+- **A.** The lines with a new number, and the rest on request
+- **B.** The first 10 lines with pictures, then the next 10
+- **C.** All 40 lines, each of them with its small picture
+- **D.** All 40 lines, and a picture when a line is opened
+
+**5.** The second buyer has checked the last line. What should the screen offer at the end? *Choose one.*
+
+- **A.** A button that hands the list to the manager
+- **B.** No button, as the buyer's part is over
+- **C.** An approve button that the server refuses
+- **D.** A grey approve button, with the reason
+
+#### Single questions
+
+**6.** A review screen has the button "Next 20 lines". Its tool `next_lines` is hidden from the model. A tester calls the tool from a script, with their own valid sign-in, and gets lines of their own company. As a viewer, they may read these lines. The tool refuses lines of other companies. What should the team do? *Choose one.*
+
+- **A.** Refuse each call that doesn't come from the screen
+- **B.** Leave the tool as it is, and note the test
+- **C.** Show the tool to the model, as it isn't secret
+- **D.** Give the tool a long name that nobody can guess
+
+**7.** A review screen shows a supplier's name taken from an invoice. One supplier's name contains HTML and script. Others have real names such as `Bolts <10 mm>`. What must the screen do? *Choose one.*
 
 - **A.** Strip anything inside angle brackets from the name before it is shown
 - **B.** Ask the model to rewrite the name in plain words before showing it
 - **C.** Show customer data as text, and never run it as code in the page
 - **D.** Show the name only after the reviewer clicks to reveal it
 
-**4.** A screen is built with `@modelcontextprotocol/ext-apps`. Which TWO describe how an MCP App screen runs? *Choose two.*
+**8.** A price screen runs in the sandbox of the AI app, in Claude and in ChatGPT. It must show the customer's logo, which has 4 KB, and get new prices when the buyer clicks "Refresh". The logos and the prices are on the startup's server. Which TWO ways work in both apps? *Choose two.*
 
-- **A.** In a sandbox the AI app provides, inside the conversation
-- **B.** It runs on the startup's own server, and the AI app shows it as an image
-- **C.** It reaches the server only through the host, as the signed-in person
-- **D.** It can read the rest of the conversation and the user's other chats
+- **A.** The screen signs in to the startup's server by itself
+- **B.** The tool sends the logo together with the screen's data
+- **C.** The screen reads new prices from the other messages in the chat
+- **D.** The screen calls a price tool through the AI app
 
-**5.** A founder's MCP App review screen receives the whole month's 3,000 transactions as data. What should change? *Choose one.*
+**9.** A shop owner approves orders on a review screen. Of 30 owners, 22 use an AI app that shows screens, and 8 use one that shows only text. Exhibit: the last test before Monday's release.
 
-- **A.** Move the data into the text answer, so the screen gets nothing at all
-- **B.** Send a small payload, such as the items to review, and fetch more on request
-- **C.** Compress the 3,000 transactions, so the same data takes up much less space
-- **D.** Split the 3,000 into pages of 500, all sent to the screen at once
+| Check | Screen | Text answer |
+| --- | --- | --- |
+| All 12 order lines are there | Yes | Yes |
+| The reason for each suggested number | Yes | No |
+| The owner can approve | Yes | Yes |
+| Dark theme followed | No | Does not apply |
 
-**6.** A screen looks fine in one AI app's light theme but unreadable in another's dark theme. What should the screen do? *Choose one.*
+There is time for one repair. Which one? *Choose one.*
 
-- **A.** Follow the host's theme, so colours work in light and dark
-- **B.** Pick colours with good contrast in light mode, and reuse them in dark mode
-- **C.** Force a white background everywhere, so it always looks the same
-- **D.** Use only black and white, which work in every theme by default
+- **A.** The dark theme, as most of the owners see the screen
+- **B.** Approval by text, which should be removed for now
+- **C.** The way to the screen, with a link for the 8 owners
+- **D.** The reasons, which the text answer should give too
 
-**7.** Why might a founder build the review screen as an MCP App rather than a link to their own web app? *Choose one.*
+**10.** A connector for parcels has screens for most of its tools. The founder now plans one for `get_parcel`. People ask it, "Has parcel 812 left?", mostly on a phone, and need only yes or no and a date. What should the tool give back? *Choose one.*
 
-- **A.** MCP Apps can show more data at once than a web page can
-- **B.** MCP Apps can call the server directly, without the host in between
-- **C.** MCP Apps are listed in the AI apps' directories, which bring new customers
-- **D.** The review happens where customers already are, without leaving the chat
-
-**8.** Exhibit: a screen test log.
-
-| Check | Claude | ChatGPT | Text-only app |
-| --- | --- | --- | --- |
-| Screen renders | Yes | Yes | n/a |
-| Approve checked on server | Yes | Yes | Yes |
-| Text answer complete | Yes | Yes | No |
-
-What must be fixed? *Choose one.*
-
-- **A.** The text answer, which is incomplete where no screen is shown
-- **B.** The screen in the text-only app, which should render like the others
-- **C.** The ChatGPT screen, which should be tested in dark mode as well
-- **D.** Nothing yet; text-only apps are rare, so the fix can wait for a later release
-
-**9.** A founder wants the same screen to work in Claude and ChatGPT. What should the screen use? *Choose one.*
-
-- **A.** The standard API, plus ChatGPT's own calls wherever they work better
-- **B.** Each app's own private API, with a separate build for each AI app
-- **C.** Whichever app's API has the most features, and accept the other may break
-- **D.** The standard MCP Apps API only, with no client-specific calls
-
-**10.** Put these in order for an approve click on an MCP App screen: (1) the server checks the person's role and company; (2) the person clicks Approve; (3) the host passes the call to the server; (4) the action runs and the screen updates. *Choose one.*
-
-- **A.** 3, 2, 1, 4
-- **B.** 2, 1, 3, 4
-- **C.** 2, 3, 1, 4
-- **D.** 2, 3, 4, 1
+- **A.** A small screen with the status, the date and a picture
+- **B.** A link to the parcel's page on the startup's own site
+- **C.** A screen with all open parcels, with number 812 marked
+- **D.** A sentence with the answer and the date, and no screen
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Every screen has a text answer behind it. (A) a note isn't the result; every screen has a complete text answer behind it; (C) a link pulls the customer out of their app, and the result belongs in the answer; (D) a summary isn't the same result; people using text need the full answer. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**1. A.** The manager has only email and a browser. The same screen can also open from a signed link and show both drafts. The sign-in proves who the manager is, and the server checks the role. (B) reaches the manager, but an email reply doesn't prove who approved, or what exactly. (C) is the best place for people who work in Claude or ChatGPT. The manager has neither. (D) would work, but it is a second product to build and to test. The parts of the review screen exist already. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
 
-**2. D.** Hidden from the model doesn't mean trusted; every call is checked. (A) the model isn't the authority on approvals; (B) anything that can call the server can call the tool; (C) showing details isn't checking rights. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**2. A.** A buyer goes on in another AI app, so the draft must be on the server. The two buyers must not see each other's changes, so each has their own. (B) stays in one AI app, and the buyer goes on in the other one at home. (C) is right when people fill in one list together. Here the second buyer would see what the first one changed. (D) is lost when the buyer closes the chat, and the work takes days. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
 
-**3. C.** Customer data is never run as code in the screen. (A) stripping misses other forms of code and mangles real names; show data as text; (B) a model rewrite is not a reliable defence; (D) hiding it until a click still runs the code once it is shown. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
+**3. D.** Buyers click on the screen, and they also say changes in the chat. For a spoken change, the model has to be able to call the tool. (A) would save changes only at the end, but a check takes days and moves between two AI apps. (B) leaves the controls on the screen without a tool to call. (C) keeps the model's list of tools short, and it is right for a tool that only a button needs. Here a change in words would have no tool. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**4. A, C.** The host renders the screen in an isolated frame. The sandbox can't call the server directly; calls go through the host. (B) the host renders a live page in a sandbox; it isn't a server-side image; (D) the sandbox can't see the rest of the conversation. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**4. D.** Every line must be seen (constraint 1), and 40 lines have 20 KB. One picture more makes 50 KB, which is still inside the limit (constraint 2). (A) is the usual way to keep a screen small. Here a buyer could finish without ever seeing the lines that stay the same. (B) has 305 KB for each ten lines, about five times the limit. (C) has 20 KB of lines and 1,200 KB of pictures, far over the limit. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
 
-**5. B.** A payload budget keeps screens fast and within limits. (A) the screen needs the data it shows; (C) compression helps a little, but the screen still loads everything; (D) pages sent at once are still 3,000 rows in one payload. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**5. A.** A buyer can't approve, but the manager hears about the list only from a buyer (constraint 3). So the screen must offer the hand-over. (B) is enough when the manager is told in another way. Here the finished list would lie there, and nobody would know. (C) invites a click that must fail. The server's check is needed, but it is no reason to show the button. (D) explains the rule, but the order still doesn't move on. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will build](#what-you-will-build)
 
-**6. A.** Screens respect host theming. (B) light-mode colours can fail in dark mode; follow the host's theme; (C) it clashes with dark themes and can still be unreadable; (D) black text on a dark background is unreadable. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**6. B.** Hiding a tool only keeps it out of the model's list. The server checked the person, the company and the role, and gave the tester what they may read. (A) tries to protect lines that this person can see anyway, and a script can copy what a screen sends. (C) makes the model's list longer, though only a button needs this tool. (D) hides the tool a little better, but a name is no check. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** MCP Apps put the key moments inside Claude and ChatGPT. (A) screens have a payload budget; the reason is where the customer works; (B) calls go through the host; the reason is that review happens in the chat; (C) listing is a channel, but the reason here is reviewing where the customer already works. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**7. C.** Customer data is never run as code in the screen. (A) stripping misses other forms of code and mangles real names; show data as text; (B) a model rewrite is not a reliable defence; (D) hiding it until a click still runs the code once it is shown. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats).* Re-read: [Key concepts](#key-concepts)
 
-**8. A.** Text-only apps depend on the text answer. (B) text-only apps don't render screens; (C) theming matters, but the log's only failure is the incomplete text answer; (D) customers in that app get an incomplete answer now. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**8. B, D.** A small logo fits into the data that the tool sends. For new prices, the screen asks the AI app, which calls the tool as the signed-in person. (A) needs a direct way out of the sandbox, and a second sign-in beside the one that the person has. (C) can't work, as the sandbox doesn't show the screen the rest of the chat. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Standard APIs keep the screen portable. (A) client-specific calls break in the other app unless there is a standard fallback; (B) separate builds break the one core; (C) it gives up customers in the other app. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**9. D.** Eight owners could approve numbers without seeing why the worker suggests them. The text must be enough for the same decision. (A) reaches more owners, but a light screen still shows them everything. (B) is right if the text can't be repaired before Monday. There is time for one repair, and this one removes the need. (C) sends these owners out of their AI app for one missing column. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Click, the host relays it, the server checks, then it acts. (A) the host has nothing to pass before the click; (B) the server can't check before the host passes the call; (D) acting before the check is the failure the check prevents. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [Key concepts](#key-concepts)
+**10. D.** One sentence answers the whole question, and it works in every app. (A) looks like the other tools, but it is slower to load and says nothing more. (B) is useful for a long history, and here it takes people out of the chat for one word. (C) is right when somebody compares many parcels. Here they asked about one. *Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI).* Re-read: [What you will learn](#what-you-will-learn)
 
 </details>
 
@@ -249,7 +270,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Customer data is never run as page code, and the payload stays within budget, with tests
 - [ ] Tenant isolation: a user of one company can't load another company's screen data, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-22-done` and pushed

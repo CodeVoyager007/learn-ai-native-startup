@@ -1,5 +1,7 @@
 # Step 14: The Prototype as a Prop
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 14` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A prototype in the Idea stage is a prop for a conversation, not proof that you have a business. In this step you build only the single interaction your solution depends on, with Claude Code (or Codex) and nothing more: a Claude artifact, a small page, or a script run on sample files. You show it to five people from your target profile and write down what each one did with it, not what they said about it. Then you change your solution concept based on what you saw.
 
 > 🚀 **For your venture:** for Ledger Desk, the core interaction might be "the owner gets three questions about unclear transactions on their phone, answers them in a minute, and sees the month close". Watching five owners answer those questions tells you more than any survey.
@@ -101,110 +103,129 @@ Before my sessions, ask me what I expect each person to do with the prop, and wr
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 14` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-14.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder plans a prototype for a worker that drafts insurance appeals. Which prototype fits the Idea stage? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 14` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** A slide deck describing every feature, shown at a conference to as many people as possible
-- **B.** The single interaction the solution depends on, with made-up data, shown to five people
-- **C.** A full product with sign-in and a database, so that people see exactly what they will buy
-- **D.** A landing page with a sign-up button, so the founder can count people who want it
+#### Case 1: Between two lots
 
-**2.** While testing a prototype, a clinic manager says "this is brilliant" but never uploads a file, and a second manager says nothing and tries to paste a real referral letter. What should the founder record as the stronger signal? *Choose one.*
+> Yanti and Bayu plan an AI Worker for fish traders in Makassar, who buy for small restaurants at the morning auction. After each purchase, the trader speaks a voice note. The worker makes a list from the notes, which is printed at the gate. The market's helpers load the trucks from it at once.
+>
+> Today a relative types the list from such notes. The AI wrote 58 of 60 test notes correctly, with loud market noise. A new lot is sold every minute, so the founders want to see if a trader can correct a wrong line in that time. Each trader buys only three or four kinds of fish, and knows little about the others. Traders keep their prices and their customers' names secret.
+>
+> **Constraints**
+>
+> 1. Traders' hands are wet, so the phone stays in a dark plastic bag. It can play and hear sound, but nobody can see or touch its screen.
+> 2. Outsiders may enter the hall only after 7 a.m., when the selling has ended.
+> 3. A helper loads for several traders at once, and has no phone.
+> 4. Traders pay the fishermen on Saturdays, and write the payment slips only then. The five sessions run from Monday to Wednesday.
 
-- **A.** Neither yet; the founder should ask both managers in a follow-up which they preferred
-- **B.** The first manager's praise: it was clearly stated and enthusiastic
-- **C.** The second manager's attempt to use it on a real referral letter, without being asked
-- **D.** Both equally; each shows interest in the product in a different way
+**1.** The founders prepare the purchases for the five sessions. What should they use? *Choose one.*
 
-**3.** A founder wants to use a real customer's documents in the prototype to make it realistic. What should they use instead? *Choose one.*
+- **A.** Invented purchases of the fish that this trader usually buys
+- **B.** The same invented purchases for all five, to compare them well
+- **C.** Invented purchases with a mistake in nearly every line
+- **D.** This trader's own purchases of the day before, with prices
 
-- **A.** Synthetic documents made to look like the real ones, with made-up names and details
-- **B.** Real documents with names and addresses blacked out by hand before the session
-- **C.** Real documents from a public court case, which anyone is allowed to read online
-- **D.** Real documents, shown only on the founder's screen and never shared or stored
+**2.** What form should the prototype take? *Choose one.*
 
-**4.** Which TWO are signs a founder has gone too far with the prototype? *Choose two.*
+- **A.** Recorded lines on a phone, with a founder in the app's role
+- **B.** A Claude artifact that writes each spoken line on the screen
+- **C.** A small page on a phone, with one large button beside each line
+- **D.** A script on Bayu's laptop that turns sample recordings into a list
 
-- **A.** It was built in an afternoon with the coding agent
-- **B.** It shows one interaction with made-up data
-- **C.** It has sign-in and a database
-- **D.** It has a second screen nobody asked to see
+**3.** Where should the sessions take place? *Choose one.*
 
-**5.** After five prototype sessions, three people used the core interaction without help, and two got stuck at the same point. What should the founder do? *Choose one.*
+- **A.** In a video call, so that the founders can watch it all again
+- **B.** In the empty hall, while Bayu calls a new lot every minute
+- **C.** In the trader's kitchen in the afternoon, with time to think
+- **D.** In the hall during the selling, with Yanti beside the trader
 
-- **A.** Find five new people who are more familiar with technology and test the same prototype again
-- **B.** Change the solution concept where people got stuck, and record what each person did
-- **C.** Add a help video, so that people who get stuck can learn how to use the prototype
-- **D.** Start building the MVP: three of five succeeding shows the concept is finished
+**4.** In each session, one spoken line was wrong. A friend stood in as a market helper. The founders noted:
 
-**6.** Exhibit: a founder's prototype log.
+```text
+T1  shouted the right number to the helper
+T2  shouted the right number to the helper
+T3  did not notice, and watched the next lot
+T4  shouted the right number to the helper
+T5  told the phone the right number
+```
 
-| Person | Said | Did |
-| --- | --- | --- |
-| P1 | "Love it" | Closed it after 30 seconds |
-| P2 | "Not sure" | Asked to try it on last month's file |
-| P3 | "Nice idea" | Asked about price |
+Which change to the concept should they make? *Choose one.*
 
-Which reading is best? *Choose one.*
+- **A.** The phone in the bag takes the number that a trader shouts
+- **B.** The phone waits for a yes or no before it reads the next line
+- **C.** The helper types in the number that a trader shouts
+- **D.** The phone reads the list once more after the auction
 
-- **A.** P2's request to try real work and P3's price question outrank P1's praise
-- **B.** None of the three counts; a prototype session can't produce real evidence
-- **C.** P3 is a negative signal: asking the price so early suggests they expect it to cost too much
-- **D.** P1 is the strongest signal: they said out loud that they loved the product
+**5.** The concept also promises payment slips. In five sessions, no trader looked for one or asked about it. What should happen to this part? *Choose one.*
 
-**7.** Why is code written for the prototype risky to carry into the MVP? *Choose one.*
+- **A.** It goes into the prototype for the next sessions, so that traders see it
+- **B.** It stays an open point until traders are watched on a Saturday
+- **C.** It stays, as each trader has to pay the fishermen somehow
+- **D.** It leaves the concept, as nobody did anything with it
 
-- **A.** Prototype code has no tests, so tests would have to be written for it before reuse
-- **B.** Prototype code was written by the coding agent, so the founder may not understand it well
-- **C.** Prototype code is shaped as a chat artifact, which can't be deployed as a product
-- **D.** It was written fast, before the evidence, with made-up data, so it becomes debt the MVP carries
+#### Single questions
 
-**8.** A founder's core interaction is "upload a receipt photo, see the expense recorded with its category". What is the least the prototype needs? *Choose one.*
+**6.** Two clinic managers try a prototype that sorts referral letters. The first says that it is brilliant, and asks about the price. The second says nothing, opens the clinic's own mailbox, and is about to paste a patient's letter into the prototype. What should the founder do at this moment? *Choose one.*
 
-- **A.** A mobile app published in the app stores, so people can use it on their phones
-- **B.** A complete set of expense categories approved by an accountant for every industry
-- **C.** A page or artifact that takes a photo and shows a believable categorized result
-- **D.** A working connection to a real accounting system, so results are truly recorded
+- **A.** Let it happen, as real use is the strongest signal
+- **B.** Offer a made-up letter, and note what the manager tried to do
+- **C.** Stop it, and leave the attempt out of the session's notes
+- **D.** Let it happen, if the letter is deleted right after the session
 
-**9.** Put these in order: (1) change the solution concept; (2) build one core interaction with made-up data; (3) show it to five people and record what each did; (4) name the core interaction your solution depends on. *Choose one.*
+**7.** A founder tests a prototype at the front desk of a dental practice while it is open. They want to measure to the second where the receptionist hesitates, and the receptionist agrees to a video. Patients come to the desk all the time. What should the founder record? *Choose one.*
 
-- **A.** 4, 2, 3, 1
-- **B.** 4, 2, 1, 3
-- **C.** 2, 4, 3, 1
-- **D.** 4, 3, 2, 1
+- **A.** The whole desk with sound, as the receptionist has agreed
+- **B.** Nothing, and write the session down from memory afterwards
+- **C.** The whole desk, after asking each patient at the desk
+- **D.** Only the prototype's screen and the hands, without sound
 
-**10.** A founder's prototype session was a long demo by the founder, after which each person gave feedback. What should change next time? *Choose one.*
+**8.** A founder plans a bank helper for older people who live alone. In interviews, six of eight had given up their bank's app at the sign-in. The helper shows one bill, and does nothing until the person has decided. Tomorrow there are five sessions. Which TWO parts belong in the prototype? *Choose two.*
 
-- **A.** Ask each person to score the demo out of ten, so that the feedback becomes measurable
-- **B.** Have each person try the prop on a task with little help, and record what they do
-- **C.** Make the demo shorter, leaving more time at the end of the session for opinions
-- **D.** Show the demo to a larger group at once, so that many people can give feedback together
+- **A.** A sign-in, with a made-up account for the session
+- **B.** A database, so that a bill is still there the next day
+- **C.** A list of last month's bills, to make the page look real
+- **D.** One made-up bill that waits for a yes or a no
+
+**9.** A founder's prototype for bakeries took two afternoons. The code is built around a form with made-up orders. In the five sessions, nobody finished the form, and four bakers spoke their orders to the founder. The MVP starts on Monday. What should happen to the code? *Choose one.*
+
+- **A.** The founder adds tests to it, and builds the MVP on top of it
+- **B.** The founder keeps the form, and replaces only the made-up orders
+- **C.** The founder leaves it, and builds the MVP from the changed concept
+- **D.** The founder ships it now, and rewrites it when bakeries begin to pay
+
+**10.** A founder has five sessions with beekeepers. In the first two, both stopped at the first button, because its label has the wrong word. So nobody has reached the one interaction that the founder wants to test. In which order should the founder go on: (1) correct the label; (2) hold the other three sessions; (3) change the solution concept; (4) write down what the first two did? *Choose one.*
+
+- **A.** 4, 2, 1, 3
+- **B.** 1, 2, 4, 3
+- **C.** 4, 1, 2, 3
+- **D.** 4, 1, 3, 2
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** A prop provokes behaviour in a conversation; one core interaction is enough. (A) slides record opinions, not behaviour with the core interaction; (C) that is building the product, before the evidence says it is worth building; (D) sign-ups measure interest, not whether the core interaction works. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**1. A.** A trader knows only a few kinds of fish well, and can notice a mistake only there. Made-up data has to look like that trader's real work. (B) makes the five sessions easy to compare. But a trader who never buys a kind of fish can't hear that its line is wrong. (C) shows a product that nobody would use, and hides how a trader reacts to a rare mistake. (D) is as real as it gets, but it shows prices and restaurants that traders keep secret. Made-up purchases of the same fish can be checked just as well. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**2. C.** Behaviour over opinion: what someone did is stronger evidence than what they said. (A) asking for a preference collects opinion; what the second manager did is already evidence; (B) praise is a compliment, not evidence of use; (D) doing and saying aren't equal evidence. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**2. A.** In the bag, only sound works (constraint 1). Prepared recordings and a person who reacts are enough to see what a trader does. (B) shows a screen that the trader can't see, and tests a part that already works. (C) is the usual prototype for a phone, and quick to build. In the bag, nobody can see the page or press a button. (D) runs on Bayu's desk. The trader has nothing to react to. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**3. A.** Made-up data that looks real avoids exposing anyone's information in an Idea-stage prop. (B) hand-redaction misses details and still exposes the customer's data; (C) public doesn't mean free to reuse, and it still involves real people; (D) showing them still exposes the customer's data to everyone in the session. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**3. B.** Outsiders can't enter while fish is sold (constraint 2). Bayu's calls bring back the thing that makes a correction hard, the next lot. (A) can be watched twice, but it shows a trader at a desk, without wet hands or a next lot. (C) is friendly and calm, but the hurry is what the founders have to test. (D) would show the real work, and it is the first choice when it is allowed. The market doesn't allow it. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
-**4. C, D.** Sign-in and a database are product work; the prop needs neither. Extra screens spend time not spent learning whether the core interaction works. (A) fast is fine; the risk is building beyond the core interaction; (B) that is exactly what a prop should be. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**4. A.** Traders correct a line by shouting, so the product should use that. The phone in the bag can hear it (constraint 1). (B) adds an answer that no trader gave, for every line, in an auction with a lot each minute. (C) follows what traders did, but a real helper has no phone, and loads for several traders at once (constraint 3). (D) comes after the trucks have left. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**5. B.** The point of the prop is to learn and change the concept from behaviour. (A) choosing easier testers hides the problem; (C) a video papers over a confusing core interaction; (D) the two who got stuck at the same point show something to fix. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**5. B.** No session took place on a day when slips are written (constraint 4). So the silence shows nothing about them, for or against. (A) adds a second interaction, and on a Tuesday traders still have no slips to write. (C) shows that slips are needed, but not that traders want them from this product. (D) is the right reading when people could have used something and didn't. These traders had no slips to write. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**6. A.** Actions and questions that cost the person something outrank compliments. (B) sessions with a prop produce behaviour, which is the evidence it exists to gather; (C) a price question usually shows interest in buying; (D) praise followed by leaving is a weak signal at best. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**6. B.** The attempt is strong evidence, because the manager acted without being asked. But a patient's letter must not go into a prototype, so a made-up one takes its place. (A) is right about the signal, but the patient never agreed to this. (C) protects the patient, and throws away the best evidence of the day. (D) comes too late, because the prototype and its AI have already received the letter. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**7. D.** Prop code isn't built to the MVP's standards and drags shortcuts into the product. (A) missing tests are one symptom; the deeper problem is code built fast, before the evidence, on made-up data; (B) MVP code is written with the agent too; the risk is that the prop was built to be thrown away; (C) its format isn't the issue; it was built before the evidence, to be thrown away. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**7. D.** This shows every second of hesitation. The prototype holds made-up data, so no patient can be seen or heard. (A) is fine in an empty room. Here the receptionist can't agree for the patients. (B) is the safest choice when no exact times are needed. This founder needs seconds. (C) asks people who came for a treatment, and one no would end the recording. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**8. C.** The prop needs only the core exchange to look real enough to provoke behaviour. (A) publishing an app is far more than the prop needs; (B) the prop can use a few made-up categories; (D) real recording is MVP work and needs permission and security. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**8. A, D.** These two parts are the core interaction. A sign-in is usually too much for a prototype, but here most people have failed at one before. (B) is needed when a customer comes back. Each of these sessions ends after one visit. (C) makes the page fuller, but the founder learns nothing from it about the sign-in or the yes. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
 
-**9. A.** Name the interaction, build only that, watch five people use it, then change the concept from what they did. (B) changing the concept before the sessions ignores the evidence they would give; (C) building before naming the core interaction risks building the wrong thing; (D) people can't use a prototype that hasn't been built yet. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**9. C.** The sessions showed that the form is the wrong interaction, and the code is built around it. What the founder keeps is the lesson, not the code. (A) can be right for a part that worked and that the MVP needs. Here the tests would protect a form that nobody finished. (B) makes the wrong interaction look real. (D) gives bakers what they have already failed to use, and the quick code becomes a debt. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
-**10. B.** Behaviour, not opinion, is the evidence a prop exists to gather. (A) a score of a demo is still opinion; (C) more opinion time still gathers opinions; (D) groups produce polite consensus, not individual behaviour. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The notes come first, while the founder remembers. The label is a small fault that hides the test, so it goes before the next session. The concept changes when people have used the interaction. (A) keeps all five sessions alike, which is good when people reach the interaction. Here three more would stop at the button. (B) leaves the notes until the first sessions are forgotten. (D) changes the concept before anyone has tried it. *Domain 2, Idea Validation and Customer Discovery (2.4 Customer Discovery and Prototypes).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -221,7 +242,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Every session is real and began with consent: you can show a grader one session's consent and raw notes privately if asked (invented sessions fail the step)
 - [ ] At least one change to the solution concept came from watching people use the prop
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-14-done` and pushed

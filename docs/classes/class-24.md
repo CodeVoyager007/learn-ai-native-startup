@@ -151,7 +151,7 @@ Plan about 12 to 14 hours, over four to six weeks of channel experiments. Short 
 
 **1. Finish the work.** Step 40: instructions 3 to 7, then tag `step-40-done` and push; Step 41: instructions 4, 6 and 7, then tag `step-41-done` and push. In short: Step 40: check the paid path, prepare the listing packages, one customer end to end, the talk-through and the commit, tagged; step 41: outreach on a schedule over four to six weeks, the funnel and CAC, the talk-through and the commit, tagged when the experiments are read.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 40](https://panaversity.github.io/learn-ai-native-startup/practice/step-40.html) and [step 41](https://panaversity.github.io/learn-ai-native-startup/practice/step-41.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 24.

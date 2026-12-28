@@ -1,5 +1,7 @@
 # Step 16: Choose the Foundation
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 16` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The MVP stage starts with a choice you will live with for years: what your AI Workers run on. Part IV of the book weighs the foundations. Claude Managed Agents rents you a complete hosted harness. The open stack (Pi Durable in Cloudflare Durable Objects, with Workflows and Neon) is cheaper per job and lets you use any model, but you run more of it yourself, and the OpenAI Agents SDK is the fair open alternative. In this step you do Part IV's one-time setup, then build one small worker for your venture with one read-only tool on the two open harnesses (Pi Durable and the OpenAI Agents SDK), price the same job on Claude Managed Agents from its published rates, kill each one mid-run, move one to an economy model and score it, and write a foundation memo priced with your own numbers from step 13.
 
 > 🚀 **For your venture:** a bookkeeping firm closes many small months, so a cent saved per transaction is a real margin. For Ledger Desk the open stack is the book's default, but the memo, not the book, decides: if your numbers say rent, rent.
@@ -140,119 +142,141 @@ Argue for the foundation my memo didn't choose, as well as you can, with our own
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 16` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-16.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup must choose what its AI Workers run on. Its jobs are long, wait days for people, and the founder wants to be free to use any model. Which foundation fits these needs best? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 16` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** A plain agent loop inside each web request: requests are simple to build and easy to test
-- **B.** A queue of jobs on one server, with each job's state held in the server's memory
-- **C.** An open harness whose every turn is saved in durable storage, run on the startup's own cloud account
-- **D.** A hosted harness tied to one model vendor; it needs the least work from the founder to run
+#### Case 1: Safety binders for fishing boats
 
-**2.** A founder's foundation memo compares two options on features alone. What does the academy expect the memo to include? *Choose one.*
+> Noor is starting a company in Lunenburg, on Canada's east coast. Every fishing boat there needs a safety binder. Noor's AI Worker reads photos of a boat's handwritten logs, finds what is missing, asks the skipper about it, and fills in the binder. The skipper then signs it and sends it to the authority. The worker's questions stand on a page for the skipper, where the same question never appears twice. The worker changes no other system.
+>
+> Two harbours have agreed to a pilot, with 90 binders a month in all. The worker is busy with a binder for 20 minutes, and waits about two days for the skipper. Nearly all of its tokens go to reading the photos. Plain code compares them with a short list of rules. With other companies' economy models, the whole month would cost $9 less.
+>
+> **Constraints**
+>
+> 1. Noor works alone, and is out on the boats four days a week. Nobody else can repair a server or a run that failed.
+> 2. In the harbours' contract, Anthropic is the only company whose models may read the logs.
+> 3. In Noor's price list, Claude Managed Agents costs $0.08 for each hour in which a session works, plus tokens. Waiting is free.
 
-- **A.** A list of every feature each option offers, scored from one to five against the other
-- **B.** Each option's cost per job and what a crash does, from the founder's own runs
-- **C.** The view of a respected engineer who has run both options in production for years
-- **D.** Each option's licence terms and pricing page, copied in full so nothing is missed
+**1.** Which foundation should Noor's memo choose? *Choose one.*
 
-**3.** A founder's memo chooses a hosted managed-agent service for production, while the academy's steps teach an open reference stack. What does the academy allow? *Choose one.*
+- **A.** Pi Durable, with another company's economy model
+- **B.** Pi Durable, with a Claude model for all work
+- **C.** The OpenAI Agents SDK, with own checkpoints
+- **D.** Claude Managed Agents, with a Claude model
 
-- **A.** Nothing: the product must run on the reference stack in production, so all are graded equally
-- **B.** Using the service only for the demo, while the graded product stays on the reference stack
-- **C.** Using the service, with the step's tests replaced by the vendor's own test reports
-- **D.** Building on the chosen service with each step's tests, since grading checks behaviour, not the library
+**2.** The memo needs the price of session runtime on Claude Managed Agents for one month of the pilot. How much is it? *Choose one.*
 
-**4.** A founder kills a Pi Durable worker, running in a Cloudflare Durable Object, mid-run during a test. Which result shows the foundation is durable? *Choose one.*
+- **A.** $57.60
+- **B.** $348.00
+- **C.** $2.40
+- **D.** $7.20
 
-- **A.** After restart, the worker continues from its last saved turn without repeating a side effect it already made
-- **B.** After the restart, the worker starts the job again from the beginning and finishes it correctly
-- **C.** After restart, the worker continues from its last saved turn and repeats the last tool call to be sure
-- **D.** After restart, the logs show exactly where it stopped, so the founder can resume it by hand
+**3.** Noor's golden set holds the hardest log photos of the last two years. On it, a smaller Claude model does as well as the large one, and each good binder costs less. When may the smaller model read the harbours' logs? *Choose one.*
 
-**5.** A founder moves one Pi Durable worker to a cheaper "economy" model through its model setting, to save money. Which TWO steps make the move safe? *Choose two.*
+- **A.** Once it has passed a second set, with easier photos too
+- **B.** Once the harbours have agreed in writing to the change
+- **C.** From now on, but only for the binders with few photos
+- **D.** From now on, as quality and cost have both been tested
 
-- **A.** Switch every worker to the economy model at once, to get all the savings now
-- **B.** Score the economy model on the same golden set before switching
-- **C.** Compare cost per successful job, not just price per token
-- **D.** Compare the economy model's public benchmark score with the bigger model's
+**4.** In the kill test, the version on the OpenAI Agents SDK stopped while it read the photos. It lost the run and began again. How should the memo weigh this? *Choose one.*
 
-**6.** A founder's `CLAUDE.md` pins `@earendil-works/pi-durable` to the 1.8.x range. Why? *Choose one.*
+- **A.** As a reason to drop it, because no run of a worker may be lost
+- **B.** As a small cost, because a second run repeats nothing for anybody outside
+- **C.** As a tie, because a stopped run is lost on any other harness too
+- **D.** As a danger, until every action carries a key that was saved first
 
-- **A.** So an update can't change the worker's behaviour without the founder knowing
-- **B.** So every machine that installs the project gets exactly the same build of it
-- **C.** So the host caches the library between requests and the worker starts faster
-- **D.** So the version matches the one in the academy's step, which the grader requires
+**5.** To compare harnesses, Noor will build one small worker with a single tool, on made-up data. What should this worker do? *Choose one.*
 
-**7.** Exhibit: a founder's priced comparison for 1,000 jobs a month.
+- **A.** Read a boat's log photos, and answer what was logged
+- **B.** Read a skipper's name, and send a reminder about a gap
+- **C.** Read the list of rules, and answer questions about it
+- **D.** Read typed log entries, and say which ones are missing
 
-| Foundation | Model and runtime | Session or hosting fees | Survives a crash |
+#### Single questions
+
+**6.** A startup's worker answers questions about machine manuals. An answer takes eight seconds, uses models of three providers, and changes nothing. If one is lost, the user asks again. The first customer forbids software that its makers call experimental. Which foundation fits this worker? *Choose one.*
+
+- **A.** Pi Durable, with every turn saved
+- **B.** The OpenAI Agents SDK, as it comes
+- **C.** Claude Managed Agents, with a session for each question
+- **D.** The OpenAI Agents SDK, with a checkpoint before each step
+
+**7.** A founder tests if a worker survives a crash. The worker reads an order with its one tool, and then answers. The test kills it one second after the start, before the tool has returned anything. After the restart, the answer is right, on both foundations. What should the founder do? *Choose one.*
+
+- **A.** Write in the memo that both foundations are durable
+- **B.** Kill it ten more times at the same moment, to be sure
+- **C.** Kill it with a longer question, one second after the start
+- **D.** Kill it after the tool's result, and count the tool's calls
+
+**8.** Exhibit: a founder's golden set of 40 delivery notes. A wrong answer costs far more than a model call.
+
+| Model | 30 typed notes | 10 handwritten notes | Cost of a note |
 | --- | --- | --- | --- |
-| Open stack | $60 | $5 | Yes |
-| Hosted managed agents | $60 | $90 | Yes |
-| Plain loop in a request | $60 | $0 | No |
+| Large model | 29 right | 9 right | $0.10 |
+| Economy model | 29 right | 5 right | $0.02 |
 
-What does the comparison support? *Choose one.*
+Which TWO decisions does this table support? *Choose two.*
 
-- **A.** The plain loop for now, adding durability once the startup has paying customers
-- **B.** The open stack: it is cheapest and the fees are the only cost that differs
-- **C.** The hosted option; higher fees buy a more reliable service in every case that matters
-- **D.** The open stack is cheapest of the options that survive a crash; hosted buys less work, at a cost
+- **A.** Move all notes, as the two totals are close
+- **B.** Use the economy model for the typed notes
+- **C.** Wait until the economy model reaches the same total
+- **D.** Keep the large model for the handwritten notes
 
-**8.** A founder asks their co-founder (the coding agent) to choose the foundation for them. What does the academy expect instead? *Choose one.*
+**9.** A founder's workers run well on a pinned version of a young harness. A new version starts runs faster. Its notes say that it changes the saved data to a new form when it first opens it, and that there is no way back. Three customers' runs are waiting for approvals. What should the founder do? *Choose one.*
 
-- **A.** The founder lets two coding agents vote, and takes whichever option wins
-- **B.** The founder chooses first and says why; the co-founder argues for another option
-- **C.** The founder copies the choice of a well-known startup in the same market
-- **D.** The co-founder chooses: it knows far more about harnesses than the founder does yet
+- **A.** Stay on the pinned version, and stop reading the notes
+- **B.** Upgrade now, and go back if a customer's run fails
+- **C.** Upgrade a test copy first, with runs that wait in it
+- **D.** Open the pin, so that every new version comes in at once
 
-**9.** A founder runs workers on Pi Durable in Durable Objects, and plans a control plane for later. What is the difference between a foundation and the platform that manages workers? *Choose one.*
+**10.** Exhibit: a founder's prices for a worker with 1,000 jobs a month. The care is paid work, and it stays the same with more jobs.
 
-- **A.** The foundation is the cloud account; the platform is the code deployed to it
-- **B.** The foundation is for development and tests; the platform runs in production for customers
-- **C.** The foundation is what each worker runs on; the platform registers, routes and governs many
-- **D.** The foundation is the model the workers use; the platform is the code that calls it
+| Foundation | Bill for 1,000 jobs | Care, a month |
+| --- | --- | --- |
+| Open stack | $65 | $150 |
+| Hosted agents | $150 | $0 |
 
-**10.** Put these in order for choosing a foundation: (1) write a priced memo with the choice and why; (2) build one small worker on two harnesses; (3) kill each mid-run and record what happens; (4) price each option with your cost model's numbers. *Choose one.*
+Both survive a crash. The founder expects more jobs each month. What should the memo say? *Choose one.*
 
-- **A.** 2, 3, 4, 1
-- **B.** 4, 1, 2, 3
-- **C.** 2, 4, 1, 3
-- **D.** 1, 2, 3, 4
+- **A.** Open stack now, as a job costs less than half
+- **B.** Hosted now, and the open stack from about 1,200 jobs
+- **C.** Hosted now, and the open stack from about 1,800 jobs
+- **D.** Hosted now, and the open stack from about 2,300 jobs
 
-**11.** A founder builds the same small worker on Pi Durable and on the OpenAI Agents SDK to compare them. Which setup makes the comparison fair? *Choose one.*
+**11.** A founder compares two foundations with the same 20 cases. On Monday, the version on Pi Durable cost $0.04 a job. On Friday, the version on the OpenAI Agents SDK cost $0.03. In between, the founder had made the prompt shorter, and the product will keep the short one. What should happen before the memo is written? *Choose one.*
 
-- **A.** Each version gets the prompt and tools its framework's examples recommend, to show each at its best
-- **B.** The version the founder finishes first is measured, and the other is estimated from its documentation
-- **C.** Each runs on the cheapest model its framework supports, so the cost comparison reflects real budgets
-- **D.** One spec, one read-only tool and the same cases for both, each crashed and priced the same way
+- **A.** Run the Pi version again, with the short prompt
+- **B.** Run the SDK version again, with the long prompt
+- **C.** Run the SDK version on 100 cases more
+- **D.** Write both numbers down, each with its date
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all eleven</summary>
 
-**1. C.** Durability, waiting cheaply and any model are what the open stack offers, at the price of running more yourself. (A) a request dies with its connection, so days-long work and crash recovery fail; (B) state in memory is lost when the server restarts, so days-long jobs fail; (D) it saves effort but gives up the free choice of model the founder wants. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**1. D.** The hosted harness leaves Noor almost nothing to run (constraint 1). With 90 binders a month, the open stack saves too little to pay for an operator. (A) has the lowest bill, and it wins with many workers and a team to run them. Here it saves $9, and the contract forbids those models. (B) keeps to the contract, but Noor would have to run and repair it from a boat. (C) gives the most freedom, and also the most code for Noor to keep working. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Why this technology for a startup: a harness and a durable home for it](#why-this-technology-for-a-startup-a-harness-and-a-durable-home-for-it)
 
-**2. B.** The memo is priced with the founder's own numbers and tested with a crash. (A) the memo already compares features; it needs the founder's own cost per job and crash results; (C) experience helps, but this company's jobs need its own numbers and crash test; (D) terms matter, but the founder's own cost per job and crash runs are what the memo needs. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**2. C.** 90 binders × 20 minutes = 30 hours of work, and 30 × $0.08 = $2.40. The two days of waiting cost nothing (constraint 3). (A) keeps one session at work day and night, for 720 hours. (B) also pays for the waiting: 90 × 48 hours and 20 minutes = 4,350 hours. (D) counts a full hour for each binder, and not 20 minutes. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
 
-**3. D.** The reference stack is a default; a reasoned production choice passes if the tests do. (A) grading checks behaviour and reasoning, not the library; (B) the founder may build the product on the chosen foundation; (C) the vendor's reports don't test this product; the step's tests still prove its behaviour. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**3. D.** The set has the hardest photos, and the smaller model did as well on them. It also comes from Anthropic, whose models may read the logs (constraint 2). (A) asks for more proof, but easier photos can't show more than the hardest ones did. (B) is needed for a model from any other company. The contract already covers this one. (C) is careful, but the test shows no weakness that more photos would bring out. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**4. A.** Durable means saved as it goes, so a crash loses no work and repeats nothing. (B) starting over can repeat side effects already made; (C) repeating a call that already ran can repeat its side effect, such as a payment; (D) logs help, but a durable foundation resumes by itself from saved state. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**4. B.** The worker only reads, asks and fills in a binder, and a repeated question appears once. So a new run costs some minutes and tokens. (A) is a good rule for work that acts on other systems. This worker changes none. (C) isn't true. Pi Durable saves each step, so its run goes on from the last one. (D) is the cure for a worker that pays, posts or sends. Here a repeated run leaves no trace outside. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Why this technology for a startup: a harness and a durable home for it](#why-this-technology-for-a-startup-a-harness-and-a-durable-home-for-it)
 
-**5. B, C.** The same set shows whether quality holds on this work. A cheaper model that fails more can cost more per job done right. (A) one worker on trial first limits the damage if quality drops; (D) a public benchmark isn't this company's work; the golden set is. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
+**5. A.** Reading photos uses nearly all of the tokens, so only this worker shows what a real binder costs on each harness. (B) has an effect outside. The first comparison needs a tool that only reads. (C) is the easiest one to build and to check. But in the product plain code uses those rules, so its cost says little. (D) leaves out the photos, and with them nearly the whole bill. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
 
-**6. A.** A version pin keeps updates deliberate, which matters for experimental libraries. (B) the lockfile keeps installs identical; the pin limits which updates are allowed at all; (C) pinning doesn't change caching or start time; (D) graders check behaviour, not exact versions; the pin keeps updates deliberate. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**6. B.** The SDK is mature and can call several providers, and a lost answer of eight seconds does no harm. (A) is the choice for long jobs that must not lose work. Pi Durable is still experimental, and this customer forbids that. (C) leaves the least to run, but it runs only Claude models. (D) is right for a job that acts or takes hours. Here it is code to keep working for no gain. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**7. D.** The plain loop fails the crash test; between the durable two, the trade is cost against effort. (A) a crash after a side effect can repeat it from the first job; durability is a requirement, not a later upgrade; (B) it is the cheapest durable option, but the founder's operating time is a cost too, and hosted buys less of it; (C) reliability here is equal; the fee buys less operating work. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**7. D.** At the start nothing has been saved yet, so any worker can simply begin again. The difference shows when a result already exists: a durable worker doesn't need the tool a second time. (A) trusts a test that a worker without durability also passes. (B) is useful when a result changes from run to run. This one has a reason that repeats. (C) changes the question, but there is still nothing to lose at that moment. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** Founders make design calls; the AI challenges but never picks. (A) it hands the decision to AIs instead of the founder; (C) another company's context isn't this company's evidence; (D) knowing more doesn't make it the founder's decision. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**8. B, D.** On typed notes the economy model is as good, at a fifth of the cost. On handwriting it gets half of the notes wrong, and that costs more than it saves. (A) looks at 38 and 34 of 40, and hides that nearly all of the new mistakes are in one kind of note. (C) is right when the mistakes are spread over all notes. Here it would pay too much for the typed ones. *Domain 4, Building Universal AI Applications (4.12 Running Workers as a Platform with AI Gateway).* Re-read: [Key concepts](#key-concepts)
 
-**9. C.** The foundation runs one worker; the platform's control plane manages many. (A) both are code the founder deploys; the foundation runs one worker, the platform manages many; (B) both run in production; they do different jobs; (D) the harness runs the loop; the model is one part. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**9. C.** A test copy shows if waiting runs survive the change, and no customer's run is at risk. (A) is calm for now, but the founder would miss the fixes that they need one day. (B) is a good plan when a version can be undone. This one can't. (D) lets the next change of this kind reach customers without anyone deciding. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**10. A.** Build on both, crash each, price each with your numbers, then decide in the memo. (B) pricing and deciding before building anything has no runs behind it; (C) deciding before the crash test skips the evidence durability needs; (D) writing the choice first turns the tests into a formality. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [Key concepts](#key-concepts)
+**10. C.** Today the open stack costs $65 + $150 = $215, against $150. Each job saves $0.150 - $0.065 = $0.085, and $150 / $0.085 is about 1,765 jobs. (A) forgets the care, which has to be paid from the first job. (B) comes too early: 1,200 jobs cost $180 hosted, and $78 + $150 = $228 on the open stack. (D) divides $150 by $0.065, and forgets that hosted jobs cost money too. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
 
-**11. D.** The same work, the same failures and the same costing mean the numbers differ only by foundation. (A) different prompts and tools compare the authors, not the foundations; (B) an estimate from documentation isn't a measurement; (C) different models make the cost difference the models', not the foundations'. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
+**11. A.** Then both numbers come from the prompt that the product will use, and only the foundation differs. (B) is just as fair, but it compares a prompt that the product no longer has. (C) makes one number surer, and the two still come from different prompts. (D) is honest about the days, but a reader would still take the cent for a difference between foundations. *Domain 4, Building Universal AI Applications (4.3 Foundation, Architecture and Scope on the Reference Stack).* Re-read: [What you will build](#what-you-will-build)
 
 </details>
 
@@ -268,7 +292,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Both workers were killed mid-run in a test, and `NOTES.md` records what each did
 - [ ] `foundation-memo.md` is priced with your step 13 numbers and says what would change your choice (choosing Claude Managed Agents is allowed if the numbers say so)
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-16-done` and pushed

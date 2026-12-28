@@ -135,7 +135,7 @@ Plan about 7 to 9 hours, plus two sessions with your partner or expert. Short of
 
 **1. Finish the work.** Step 7: instructions 6 to 8, then tag `step-07-done` and push; Step 8: instructions 3 to 6, then tag `step-08-done` and push. In short: Step 07's rewritten `venture/CLAUDE.md`, the talk-through and the commit, tagged; step 08: the session with your expert to capture and approve the twenty rules in the KSoR, the review contract, the talk-through and the commit, tagged.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
+**2. Practice questions,** on their own pages: [step 7](https://panaversity.github.io/learn-ai-native-startup/practice/step-07.html) and [step 8](https://panaversity.github.io/learn-ai-native-startup/practice/step-08.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers. Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 5.

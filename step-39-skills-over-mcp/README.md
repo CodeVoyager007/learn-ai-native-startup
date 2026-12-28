@@ -1,5 +1,7 @@
 # Step 39: Skills over MCP
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 39` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 In step 4 you wrote Agent Skills for yourself. Now your product ships skills to your customers, through your connector. Skills over MCP is an MCP extension that lets a server offer skills to the AI app that connects to it, so a customer's own Claude or ChatGPT does the work your firm's way. In this step you serve two kinds: a shared skill for every customer (how your firm does the work) and per-company skills for each customer's own rules, served only to that company, with private caching, versions and your approval before a skill reaches anyone. And each customer's administrator decides which of their employees may connect.
 
 > 🚀 **For your venture:** every Ledger Desk customer gets the shared skill "how Ledger Desk prepares a month for close". Each shop also gets its own skill, with its chart of accounts, its approval limit and its owner's rules ("fuel is always the van, never personal"). One shop's rules never reach another shop.
@@ -124,79 +126,97 @@ Ask me which part of our expert's method is our real advantage, and whether ship
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 39` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-39.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** What does Skills over MCP let a startup do? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 39` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Replace the customer's AI app with the startup's own branded app
-- **B.** Serve skills through its connector, so the AI app works the firm's way
-- **C.** Share one customer's custom skills with every other customer
-- **D.** Fine-tune the customer's own model on the startup's rules and its examples
+#### Case 1: New cooks every week
 
-**2.** A per-company skill, served over MCP, holds one customer's own rules. Which TWO protections apply? *Choose two.*
+> Sufra Ready, in Dammam, helps restaurant groups pass food safety inspections. Its connector serves skills to the cooks' AI app, on each kitchen's tablet. Rawan builds it. Faris, a former inspector, approves the shared skill. A free public handbook has the steps for finding kitchen risks. Groups pay for the finished inspection file.
+>
+> A new customer, Nawras Kitchens, has 14 kitchens. Its cooks come from an agency, use the agency's email addresses, and change almost every week. Nawras gives each one the role "cook" on the first day and removes it on the last. It wants its entries in Urdu, signed by the head chef. It sets its own fridge check times once a year, on a visit day. All groups clean their ice machines the same way.
+>
+> **Constraints**
+>
+> 1. The AI app stops using a changed skill until a manager approves it on the tablet. Managers visit each kitchen only on the first Sunday of the month.
+> 2. Sufra Ready pays for each model call on its server. The AI app's reasoning is on the customer's plan.
+> 3. An inspector must see who made each entry, and that a manager approved the fridge check times on that kitchen's tablet.
+> 4. Cooks may not see the prices that Nawras pays.
 
-- **A.** It is served only to that company
-- **B.** It is listed in the connector's public skill catalogue under Acme's name
-- **C.** Results that depend on the caller are cached privately
-- **D.** It can be edited by the customer's AI app directly
+**1.** The cooks should be able to check their own kitchen for risks. Where should the method for this go? *Choose one.*
 
-**3.** A new version of a shared skill served over MCP is ready. What must happen before customers get it? *Choose one.*
+- **A.** Into the shared skill, as steps for the AI app
+- **B.** Into a separate skill for each group, with its name
+- **C.** Behind a server tool that returns only the risks
+- **D.** Into the description of every tool of the connector
 
-- **A.** It is sent to a few customers first without telling them
-- **B.** It passes the skill's own examples, run automatically in CI
-- **C.** Nothing; new versions should reach customers at once
-- **D.** A person approves the version before it is served
+**2.** Where should the fridge check times of Nawras be kept? *Choose one.*
 
-**4.** A customer's administrator wants to control which employees may connect the startup's connector. Who decides? *Choose one.*
+- **A.** In its company settings, where a tool reads them
+- **B.** In the description of the tool that logs a check
+- **C.** In the shared skill, with the times of each group
+- **D.** In a skill of its own, which only Nawras gets
 
-- **A.** The startup's founder, for every customer
-- **B.** Each employee, individually, with no oversight at all
-- **C.** The customer's administrator, for their company
-- **D.** The AI app, based on each employee's usage
+**3.** On Monday the 10th, Faris approves three clearer sentences for the shared skill. The old text isn't wrong. When should Rawan release them? *Choose one.*
 
-**5.** Exhibit: a skill list response.
+- **A.** First to Nawras this week, and later to all the others
+- **B.** Together, on the day before the managers' next visit
+- **C.** Together, on the same day, with a new version number
+- **D.** One by one, on each of the next three Sunday mornings
 
-| Skill | Scope | Cache |
+**4.** The owner of Nawras must set the rule for who may connect. Which rule should Rawan suggest? *Choose one.*
+
+- **A.** Each cook whom the owner has added by name
+- **B.** One account for the tablet in each kitchen
+- **C.** Everyone with a Nawras email address
+- **D.** Everyone who has the role "cook" at Nawras
+
+**5.** Rawan writes the first skill that only Nawras will get. Which two lines belong in it? *Choose two.*
+
+- **A.** That each entry is written in Urdu
+- **B.** How the ice machines are cleaned
+- **C.** That the head chef signs the entries
+- **D.** The prices agreed with suppliers
+
+#### Single questions
+
+**6.** Exhibit: what a startup's server marks for caches. A public result may be given to any caller.
+
+| Result | Depends on | Cache |
 | --- | --- | --- |
-| firm-close-method | shared | public |
-| acme-expense-rules | Acme only | public |
+| List of the skills that a caller can use | The caller's company | Public |
+| Shared skill, close-the-month | Nothing | Private |
+| Acme's skill, expense rules | The caller's company | Private |
 
-What must be fixed? *Choose one.*
+What must be repaired before the release? *Choose one.*
 
-- **A.** Acme's skill must be cached privately
-- **B.** Nothing: the scope column protects Acme
-- **C.** The shared skill must be cached privately
-- **D.** Acme's skill must become shared
+- **A.** The list of skills, which must be private
+- **B.** The shared skill, which must be public
+- **C.** Acme's skill, which must not be cached at all
+- **D.** All is in order, since Acme's skill is private
 
-**6.** Why ship the expert's method as a skill rather than only as server-side worker logic? *Choose one.*
+**7.** A startup serves the skill "taxi-and-travel-rules" to one customer. The customer's owner has approved it, and the AI app lists it. When staff ask "can I claim this ride?", the app answers from general knowledge and never loads the skill. Its description says "Travel rules, version 3". What should the startup change first? *Choose one.*
 
-- **A.** Skills are hidden from customers' view, which protects the expert's method
-- **B.** Skills are cheaper to run than server-side logic
-- **C.** Server-side logic can't use the customer's own documents
-- **D.** The customer's own AI app can then do the work the firm's way
+- **A.** The skill's text, so that it is shorter and loads faster
+- **B.** The description, so that it says for which questions it is useful
+- **C.** The tool descriptions, so that each one holds the travel rules
+- **D.** The scope, so that all customers get the skill
 
-**7.** Skills over MCP is still rolling out in some AI apps. What should the founder do? *Choose one.*
+**8.** A startup in Cork takes bookings for vets through AI apps. Its skill tells the app to ask for the animal's weight before it books. Of 30 vets, 28 use an app that can't load skills yet, and their bookings often come without a weight. The founder can't say when this app will support skills. What should the founder do now? *Choose one.*
 
-- **A.** Wait until every AI app supports it before building any skills at all
-- **B.** Note the status in the client matrix and keep a fallback where it is missing
-- **C.** Use each app's own private API for skills until the open extension arrives there
-- **D.** Put each skill's text in the tool descriptions for every app instead
+- **A.** Wait with the rule until this app can load skills
+- **B.** Put the full text of the skill into each tool's description
+- **C.** Make the weight a required field, described as "ask the owner"
+- **D.** Build the skill once more with this app's private API
 
-**8.** A skill names the knowledge record document and version it encodes. Why? *Choose one.*
+**9.** A startup serves 14 skills, all made from its expert's approved rules. The expert corrects rule 9 in the knowledge record, and the correction is approved. Nobody can say which of the 14 skills contain rule 9, so all of them must be read again. What should each skill carry from now on? *Choose one.*
 
-- **A.** So the skill loads the whole knowledge record on each call to stay current
-- **B.** So the customer can see which rules apply, and edit the skill to suit their own firm
-- **C.** So it traces to the approved rules it came from, and is updated when they change
-- **D.** So the AI app ranks it higher when choosing which skill to load
+- **A.** The date on which it was last changed
+- **B.** The name of the expert who approved it
+- **C.** The whole knowledge record, so that it is complete
+- **D.** The documents and versions that it was made from
 
-**9.** A customer's employee is removed from the company's Better Auth organization. What should happen to their access to per-company skills? *Choose one.*
-
-- **A.** It ends only if the founder deletes the skills
-- **B.** It ends, because access is re-checked on every call
-- **C.** It continues until their token expires next year
-- **D.** It continues; skills hold no sensitive data
-
-**10.** Put these in order for a per-company skill: (1) a person approves the version; (2) the expert writes or approves the rules; (3) serve it only to that company, cached privately; (4) package the rules as a skill. *Choose one.*
+**10.** Put these in order for a per-company skill: (1) the company's owner approves the version; (2) the company's owner says which rules are its own; (3) serve it only to that company, cached privately; (4) package the rules as a skill. *Choose one.*
 
 - **A.** 2, 4, 1, 3
 - **B.** 4, 2, 1, 3
@@ -208,25 +228,25 @@ What must be fixed? *Choose one.*
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** The server ships skills to connected AI apps. (A) the customer keeps their AI app; (C) per-company skills stay with that company; (D) skills are instructions, not training. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**1. A.** Anyone can read the method in the handbook, so there is nothing to hide. In the skill, the customer's own AI app follows the steps, and Sufra Ready pays for no model call (constraint 2). (B) makes many copies of steps that are the same for everyone, and each copy needs its own approval. (C) is right for a method that is the startup's own secret, because a loaded skill can be read. This method is public, and each check would cost Sufra Ready a model call. (D) puts long steps into every request. A skill is loaded only when a task needs it. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Why this technology for a startup: Skills over MCP](#why-this-technology-for-a-startup-skills-over-mcp)
 
-**2. A, C.** Per-company skills stay inside their company. Private caching stops a shared cache handing it to someone else. (B) a public listing exposes it; it is private to Acme; (D) approval controls changes. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**2. D.** The manager approves each version of a skill on the kitchen's tablet, and that is what an inspector must see (constraint 3). The times change on a visit day, so the kitchens aren't left without the skill. (A) is right for times that change every week, because no skill changes then. But a change in the settings needs no approval on the tablet, so the inspector would find none. (B) is the same for every group, so it can't hold the times of one. (C) shows each group's times to all the others, and every change stops the skill for all of them. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**3. D.** Skill approval comes before release. (A) changes to what customers rely on are approved first; (B) tests help, but a person approves what customers will rely on; (C) unapproved changes can break customers' work. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**3. B.** Each release leaves the cooks without the skill until a manager approves it (constraint 1). One release just before the visit costs them a day, and not about four weeks. (A) is a careful way to try a risky change. These are only clearer sentences, and Nawras would lose its skill. (C) is good practice where people can approve at once. Here it takes a working skill away for weeks. (D) keeps each change small, but the first release already stops the skill until next month. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Learn first](#learn-first)
 
-**4. C.** Each customer decides who in their company may connect. (A) the customer controls its own staff; (B) that removes the customer's control; (D) the administrator decides. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**4. D.** Nawras already gives and removes the role on the right days, so access starts and ends with the work. Each cook still signs in as a person, as the inspector needs (constraint 3). (A) is stricter, and it suits a small team that stays. Here the owner would have to change the list for 14 kitchens almost every week. (B) is easy on a shared tablet, but nobody could see which person made an entry. (C) shuts out the cooks, who use the agency's addresses. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [What you will build](#what-you-will-build)
 
-**5. A.** A per-company result cached publicly can reach another company. (B) the cache can bypass the scope; (C) a shared skill can be cached publicly; (D) it is Acme's own rules. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**5. A, C.** Both are Nawras's own way of working, they don't change often, and every cook has to know them. (B) is useful to cooks, but it is the same for all groups. It belongs in the shared skill, where one copy serves everyone. (D) would help to check a delivery, and they are Nawras's own. But a cook can read a loaded skill, and may not see such prices (constraint 4). *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**6. D.** Skills reach the customer's AI app. (A) skills are read by the customer's AI app; (B) cost isn't the reason; (C) it can, through tools; the reason is that the customer's AI app does the work the firm's way. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**6. A.** The list is different for each company. A public copy can show another company which skills Acme has. (B) would save some time, but a private copy of a shared skill does no harm. (C) goes further than needed. A private copy is given only to the caller for whom it was made. (D) looks at the skill's text and forgets that the list tells something too. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**7. B.** Support varies; record and plan for it. (A) waiting forfeits the apps that support it now; (C) private APIs break portability; (D) descriptions aren't skills, and they bloat every call. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**7. B.** The app loads a skill only when a task seems to need it, and it decides that from the description. This one names no kind of question. (A) helps when a skill is loaded and then not followed. This one is never loaded. (C) puts the rules into every request, needed or not. (D) gives one customer's rules to others, and the app still wouldn't know when to use them. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Why this technology for a startup: Skills over MCP](#why-this-technology-for-a-startup-skills-over-mcp)
 
-**8. C.** Skills link to the KSoR version. (A) the skill encodes a version; it doesn't load the record; (B) customers don't edit the firm's rules; (D) that isn't how skills are chosen. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**8. C.** The tool is there in every app. It makes no booking without a weight, and the description tells the app to ask and not to guess. The skill stays for the apps that can load it. (A) leaves 28 vets with incomplete bookings for an unknown time. (B) reaches the app, but the whole text is then sent with every request, for one missing field. (D) helps in this app only, and it must be built again when the app changes. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**9. B.** Membership is checked each call. (A) the access check ends it; (C) removal should take effect on the next call; (D) per-company skills hold the company's rules. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**9. D.** Then a search for the corrected document finds the skills that need a new version. (A) shows how old a skill is, but not whether rule 9 is in it. (B) tells whom to ask, and it is the same name on all 14. (C) makes every skill long, and each correction would then change all of them. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Rules, packaging, approval, then serving it privately. (B) packaging rules not yet approved by the expert; (C) serving before approval; (D) serving something that doesn't exist yet. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
+**10. A.** Rules, packaging, approval, then serving it privately. (B) packaging rules that the owner hasn't given yet; (C) serving before approval; (D) serving something that doesn't exist yet. *Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -243,7 +263,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `NOTES.md` records which AI apps you tested and what each supported (`skills.png`)
 - [ ] Tenant isolation: one company's skill is never listed or served to another, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-39-done` and pushed

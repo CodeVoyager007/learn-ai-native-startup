@@ -1,5 +1,7 @@
 # Step 51: Capstone, Demo Day
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 51` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 This is the end of the academy and the Scale stage's exit test. You build nothing new. You present the company and its Universal AI Application: the same product doing a real customer's work as a standalone AI Worker and inside Claude and ChatGPT, on a core you own. You present a live demo of a real customer's job, the evidence trail from your first problem statement to now, your contribution statement and price, the trend of your verified autonomy rate, your moat, the result of your week away, and what you would do in the next ninety days. You record a ten-minute defence and, where possible, present at a live Demo Day. Show what one human and AI built together, the path toward a [one-person unicorn](../docs/one-person-unicorn.md), honestly: the judges grade your skills and evidence, never a valuation.
 
 > 🚀 **For your venture:** you open Claude, and as a real customer (with their permission) or a sandbox copy of one, ask Ledger Desk where October's close stands. A screen shows it, the accountant approves, the reports arrive. Then you show how you got here, what it earns, and why customers would stay if someone copied it tomorrow.
@@ -121,110 +123,132 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 51` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-51.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** At Demo Day a founder shows the same customer job done by the standalone worker and inside two AI apps, on one core. Which test of a Universal AI Application does this show most directly? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 51` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** You own it: logic, knowledge, data and customers live on the founder's accounts
-- **B.** One core: both faces call the same tools, rules and database
-- **C.** Works on its own: the worker does the job with no AI app open
-- **D.** Safe in every channel: one sign-in and one tenant wall for every door
+#### Case 1: Two days before Demo Day
 
-**2.** A founder's Demo Day demo is smooth, but it hides a retention number that fell. What does the academy say? *Choose one.*
+> Yenny's startup Ruta Clara, in Cali, has an AI worker that prepares the safety file each school bus needs. Demo Day is Wednesday 2 December.
+>
+> Nora, a road-safety expert, used to check every file, for $6 each. In June, Yenny, who has the same licence, took over all these checks, and gets nothing for them. The statement shows a contribution of $9 a file in May, and $15 since June.
+>
+> Yenny was away for five working days in the July school holidays. No files were due that week, and the log shows no stalls.
+>
+> On Monday, a rehearsal found a fault. The connector, which no customer uses yet, has its own old copy of a city rule. The standalone worker uses the rule in the core. The same bus gets two answers.
+>
+> Of the 31 customers, 26 have contracts that end on 31 January.
+>
+> **Constraints**
+>
+> 1. Only Nora may release a change to a rule, or to where a rule is read from. She is back on Friday.
+> 2. Each file lists the children on the bus. Their parents have agreed to its use by the city, and to nothing else.
+> 3. From June, the city of Bogotá will ask for the same files.
 
-- **A.** Replace it with a projected number for next quarter
-- **B.** Mention it only if a judge asks about retention directly
-- **C.** Lead with the evidence, including what went wrong and what changed
-- **D.** Hide it; Demo Day is about showing the best of the company
+**1.** A customer writes that its newest file may be shown on Demo Day. What should the live demo use? *Choose one.*
 
-**3.** Which TWO belong in the evidence trail at Demo Day? *Choose two.*
+- **A.** A sandbox copy of the job, with made-up people
+- **B.** The customer's file, as the written consent allows
+- **C.** The customer's file, with every name covered
+- **D.** A recording of that file, made on a good day
 
-- **A.** The first problem statement and what was learned since
-- **B.** Only the successes, so the time is used well
-- **C.** A valuation estimate for the company
-- **D.** What was changed because of evidence, and why
+**2.** What should Yenny do about the two answers before Wednesday? *Choose one.*
 
-**4.** A founder must answer the academy's three questions for their company. Which three? *Choose one.*
+- **A.** Let the connector read the core's rule, and test it tonight
+- **B.** Put the new rule into the connector, so that both agree
+- **C.** Name the test that isn't passed, with a date for the fix
+- **D.** Demo the standalone worker only, as its answer is right
 
-- **A.** What to charge, who to hire, and when to raise
-- **B.** How big the market is, who the competitors are, and what the right price is
-- **C.** What to build, how to build it, and how to enter a market incumbents own
-- **D.** Which model, which cloud, and which database
+**3.** What should the Scale gate say about the company running without Yenny? *Choose one.*
 
-**5.** What does the Scale gate test? *Choose one.*
+- **A.** Not shown yet, as a company needs a month to prove it
+- **B.** Passed, with a note that no fixes had to be made
+- **C.** Not shown yet, as the week away came in the holidays
+- **D.** Passed, as Yenny was away and nothing at all stalled
 
-- **A.** The company has raised a funding round from outside investors on good terms
-- **B.** It runs without its founder, the moat holds, and it earns more than it costs
-- **C.** That the company has more than 100 paying customers
-- **D.** The company has reached a valuation that investors confirm in writing
+**4.** What should Yenny tell the judges about the contribution of each file? *Choose one.*
 
-**6.** Exhibit: Demo Day numbers.
+- **A.** It is $15 today, and grows as the worker learns
+- **B.** It is still about $9, if the checks are paid for
+- **C.** It is about $12, as an average of May and today
+- **D.** It has grown from $9 to $15 since the month of May
 
-| Measure | Month 1 | Month 6 |
+**5.** What should come first in the plan for the next ninety days? *Choose one.*
+
+- **A.** Testing a second channel against the first one
+- **B.** Adding harder cases to the suite for the moat
+- **C.** Renewing the contracts of today's customers
+- **D.** Winning a first group of customers in Bogotá
+
+#### Single questions
+
+**6.** A startup's worker prepares quotes for printers every night, on the founder's own accounts. By day, customers do the same job in Claude and in ChatGPT, through the same tools and the same database. The tenant tests pass at every door. A manager must approve each quote. This works in both AI apps, but nowhere else. Which test of a Universal AI Application isn't passed yet? *Choose one.*
+
+- **A.** Works where customers work, as the nightly quotes are made outside the chat
+- **B.** You own it, as the two AI apps belong to other companies
+- **C.** Works on its own, as no quote can be approved without an AI app
+- **D.** One core, as the job is done in two different ways
+
+**7.** A founder in Krakow has one page for the evidence trail on Demo Day. The startup plans visits to a hospital's patients. The notes hold many events from the last year. Which TWO belong on the page? *Choose two.*
+
+- **A.** Nine of twelve nurses didn't want an app, so the product moved to text messages
+- **B.** The first test run without an error came after three weeks of repairs
+- **C.** A newspaper wrote about the startup, and 200 people joined a list
+- **D.** The pilot in May missed its target, and the founder left that segment
+
+**8.** A founder in Trondheim has three priorities for the next ninety days, and each takes 15 of the founder's hours a week. The founder has 30. Twelve contracts end in week 6, and only the founder can renew them. The only reviewer leaves in week 8, and a new one must be found. A new plugin should open a second market. What should the founder change in the plan? *Choose one.*
+
+- **A.** Give each priority ten hours a week, and start all three
+- **B.** Look for the reviewer when the contracts are renewed
+- **C.** Work 45 hours a week until the renewals are done
+- **D.** Start the plugin when the contracts are renewed
+
+**9.** It is the evening before Demo Day. All tests of a startup's Universal AI Application passed ten days ago. Since then, the team has changed one thing: customers can now approve a job through a link in an email. The worker, its rules and its tools in the AI apps are the same. There is time to run one test again. Which one should it be? *Choose one.*
+
+- **A.** The tenant tests, with one company's link opened by another company
+- **B.** The golden set, with the worker's answers compared with the expert's
+- **C.** The edge cases, with the worker switched to its second model
+- **D.** The core job, done from start to end in both of the AI apps
+
+**10.** A startup in Bristol helps small theatres with their licences. The founder writes the line about traction for Demo Day.
+
+| Month | Paying customers | Revenue |
 | --- | --- | --- |
-| Verified autonomy rate | 55% | 78% |
-| Contribution I per customer | $210 | $430 |
-| Customers | 3 | 11 |
+| September | 8 | $4,000 |
+| October | 11 | $4,400 |
+| November | 9 | $4,500 |
 
-Which claim does the evidence support? *Choose one.*
+Which line should it be? *Choose one.*
 
-- **A.** The company will reach 100 customers within a year at this growth rate
-- **B.** The worker no longer needs human review: its autonomy reached 78 percent
-- **C.** The company is profitable; contribution per customer has doubled
-- **D.** Fewer corrections are needed, and each customer contributes about twice as much
-
-**7.** How is the one-person unicorn presented at Demo Day? *Choose one.*
-
-- **A.** As a direction, shown honestly; judges grade skills and evidence
-- **B.** As the goal every founder must reach to pass the gate
-- **C.** As something to leave out: it isn't realistic
-- **D.** As proof that the company will one day be worth $1 billion or more
-
-**8.** A founder's next-ninety-days plan lists twenty projects. What would make it stronger? *Choose one.*
-
-- **A.** The full list of twenty, ordered by which is quickest to finish
-- **B.** A few priorities tied to the evidence, each with a measure
-- **C.** The coding agent's list of what it could build next, ranked by effort
-- **D.** A single project, with the other nineteen dropped for good
-
-**9.** Why is a Universal AI Application described as one product, not two? *Choose one.*
-
-- **A.** Because AI apps and standalone workers are the same thing by another name
-- **B.** Because both faces are sold under one price plan
-- **C.** Both faces share one core and deployment, so the second costs far less
-- **D.** Because each customer only ever uses one of the two faces, never both of them
-
-**10.** Put these in order for Demo Day: (1) the live demo of a real customer's job; (2) the three questions answered with evidence; (3) the next ninety days; (4) the evidence trail and the numbers. *Choose one.*
-
-- **A.** 4, 3, 2, 1
-- **B.** 1, 3, 2, 4
-- **C.** 3, 4, 1, 2
-- **D.** 2, 1, 4, 3
+- **A.** "Our revenue has grown every month since September, and it is now $4,500."
+- **B.** "Nine customers pay us now, two fewer than in October, and revenue is $4,500."
+- **C.** "We have had 28 paying customers in three months, and revenue still grows."
+- **D.** "Up to eleven customers have paid us in one month, and revenue is $4,500."
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** The same job through both faces shows the shared core. (A) ownership is shown with accounts and data, not two faces; (C) that is one face only; (D) safety is shown with tenant tests across channels. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+**1. A.** The file holds children's details, and their parents agreed only to its use by the city (constraint 2). The customer can't agree in their place. (B) is the strongest demo when the data belongs to the customer alone. Here the children's details are in it. (C) hides the names, but it still uses the children's file for something the parents didn't agree to. (D) shows the same children's details, and the demo isn't even live. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [What you will build](#what-you-will-build)
 
-**2. C.** Honesty about the trail is more credible than a polished demo. (A) projections aren't evidence; (B) leading with evidence is the expectation; (D) a hidden weak number won't survive the first question. *Domain 5, Trust: Security, Compliance and Honest Evidence (5.3 Real People, Privacy and Honest Evidence).* Re-read: [Key concepts](#key-concepts)
+**2. C.** The fix needs Nora, who is back on Friday (constraint 1). No customer gets the old rule, so waiting harms nobody. But the product has no single core for this rule yet, and the page on the five tests must say so. (A) is the right repair, and it takes one evening. But nobody may release it before Friday. (B) needs Nora too, and it keeps two copies that will differ again. (D) leaves out the face that has the fault, and nobody would hear of it. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [What you will build](#what-you-will-build)
 
-**3. A, D.** The trail runs from the first belief to today. Changes show learning. (B) the trail includes what changed and why; (C) judges grade evidence, not valuation. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**3. C.** No files were due that week, so there was nothing that could stall. In a normal week, the checks would have waited for Yenny. The test has to be done again in a week with work. (A) has the right result for the wrong reason. A real week is enough, if there is work in it. (B) adds an honest line, but it still counts a week without work as proof. (D) would be right for a normal week of work. An empty week shows nothing. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [The Scale gate](#the-scale-gate)
 
-**4. C.** The three questions frame the whole academy. (A) these are later decisions; (B) these are idea-stage questions; (D) these are stack choices. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+**4. B.** Every file is still checked, only now nobody is paid for it. With the $6 for the check, the contribution is $15 - $6 = $9, as before. (A) adds a forecast to a number that leaves out a cost. (C) mixes two numbers that count the same work in different ways. (D) is what the statement shows, and it would be true if the checks had ended. Yenny does them for nothing. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Step 36, Why this technology for a startup: a contribution statement from usage rows](../step-36-know-your-numbers/#why-this-technology-for-a-startup-a-contribution-statement-from-usage-rows)
 
-**5. B.** All three parts of the Scale exit test. (A) raising isn't the test; (C) a count isn't the test; (D) valuation is never graded. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**5. C.** The contracts of 26 of 31 customers end within these ninety days. Without them there is little left to grow from. (A) helps a company that keeps its customers. Most of these could leave in January. (B) makes the product harder to copy in the long run, but nothing about it is due by January. (D) is a real chance, as Bogotá will need the files from June. It has more time than the renewals. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [What you will build](#what-you-will-build)
 
-**6. D.** The numbers show both trends. (A) the evidence doesn't project customers; (B) 22 percent still needs review; (C) contribution isn't profit after fixed costs. *Domain 7, Unit Economics, Pricing and Growth (7.2 Unit Economics).* Re-read: [Key concepts](#key-concepts)
+**6. C.** The worker prepares the quotes alone, but each one stops until somebody opens an AI app. An approval by a signed link, by email or on the site would close the gap. (A) would fail if customers couldn't do the job in both AI apps, but they can. (B) would fail if the rules, data or customers were kept on another company's account. Here they are the founder's. (D) would fail if the two faces had their own rules or data, but they use the same tools and database. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [What you will build](#what-you-will-build)
 
-**7. A.** It is a direction, not a promise or a grade. (B) it is a direction, not a pass mark; (C) it is shown honestly, as a direction; (D) nothing proves a future valuation. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**7. A, D.** Both show what the founder believed, what the evidence said and what was changed. The missed target belongs there as much as a success would. (B) cost much work, and it says something about the code. But no belief about customers or the market changed. (C) looks like a success, but nobody did anything different because of it, and a place on a list costs nothing. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** Focused plans backed by evidence are credible. (A) ease isn't priority; a few priorities tied to evidence, each with a measure; (C) the founder decides priorities; (D) one may be too few; the point is a few priorities tied to evidence, with measures. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [Key concepts](#key-concepts)
+**8. D.** The renewals and the reviewer have dates that the founder can't move. The plugin has none, so it can wait six weeks. (A) looks fair, but two of the three have a fixed date, and both would get too little time. (B) leaves two weeks to find and train a person. After week 8, nobody would check the work. (C) is what many founders would do. But it breaks the limit of 30 hours for a plugin that has no date. *Domain 8, Scaling a Company That Runs Without Its Founder (8.1 The Founder Bottleneck and Operations on Workers).* Re-read: [What you will build](#what-you-will-build)
 
-**9. C.** One core is what makes it one product. (A) they are two faces, not one thing; (B) pricing isn't the reason; the shared core and deployment are; (D) customers may use both. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [Key concepts](#key-concepts)
+**9. A.** The email link is a new door, and no test has seen it. A leak there would show one customer's job to another. (B) is right after a change to the worker, its rules or its model, but none of them changed. (C) shows whether the startup depends on one model provider, and a new link doesn't change that. (D) is the part that the audience will see, but nothing in it is different from ten days ago. *Domain 4, Building Universal AI Applications (4.1 The Universal AI Application).* Re-read: [What you will build](#what-you-will-build)
 
-**10. D.** The three questions open Demo Day, then the demo, the evidence and the plan. (A) the questions frame everything after them; (B) the plan before the evidence asks for trust first; (C) ending with the framing loses it. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [Key concepts](#key-concepts)
+**10. B.** It gives today's number and says that there are two fewer than in October. A judge who finds this alone would doubt the other numbers too. (A) is true in every word, and it is what many founders would write. But the audience wouldn't learn that the number of customers has fallen. (C) adds the three months together, so a customer who paid in all three is counted three times. (D) shows the best month as if it were today. There are two fewer now. *Domain 7, Unit Economics, Pricing and Growth (7.4 The Financial Model and the Company Story).* Re-read: [The trap to avoid](#the-trap-to-avoid)
 
 </details>
 
@@ -245,7 +269,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant suite passes on the tagged commit, and the demo shows only the consenting customer's data or the sandbox
 - [ ] Defence 7 (the Demo Day recording, up to ten minutes) linked at the top of `NOTES.md`
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** this step's main decision is in `venture/docs/decision-log.md`, with the options you weighed and who decided it; the step's main decision is yours, made before your AI argued the other side
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-51-done` and pushed

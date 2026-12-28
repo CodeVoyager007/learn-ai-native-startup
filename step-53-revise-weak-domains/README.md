@@ -1,5 +1,7 @@
 # Step 53: Revise Your Weak Domains
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 53` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The second exam-preparation step. Step 52 measured where you start; this step moves the domains that held you back. You revise by objective, not by re-reading everything: for each objective in your plan you diagnose a made-up startup's hidden flaw without AI, find a fault your co-founder planted in a throwaway copy of your own product, explain the objective to a skeptical examiner, and build one missing piece of evidence for real. Then you drill your pace and measure what moved. Step 54 takes you to the two full mock exams.
 
 > 🚀 **For your venture:** your weakest domain might be one you built well but never had to explain, such as why Ledger Desk reconciles an unknown bank outcome instead of retrying. Finding that fault on a `drill/` branch of your own product, from its logs alone, is the fastest way to make the rule yours.

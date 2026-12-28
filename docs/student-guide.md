@@ -2,6 +2,9 @@
 
 This guide is for students who take [The AI-Native Founders Academy: Build a Universal AI Application, Become an FDE or a One-Person Unicorn](../README.md) in a class with an instructor. It explains how the academy and the classes work, then lists all 31 classes: what you will be able to do, what you build, what happens in class and at home, and what to read before the next class. It is written for two kinds of student: would-be **founders** of an AI-native startup, and **Forward Deployed Engineers (FDEs)** who want to solve client problems the way a founder does. You learn by building a company: in every class you add something real to one startup, decide one thing yourself, and prove it with evidence a grader can trace, from real conversations, real runs or real numbers.
 
+> [!IMPORTANT]
+> **🧑‍🏫 The AI teaches this academy. You don't read it like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`: your agent starts teaching by itself, from Step 00. It reads the step pages, gives you directions, asks you questions and checks your work ([how to use this academy](../README.md#how-to-use-this-academy-the-ai-teaches-you)). In class your instructor teaches beside it. At home, your agent is your teacher.
+
 ## Start here: at the start of the semester
 
 You don't need to read this whole guide now. Do these six things before class 1, then work week by week from [Your class, week by week](classes/README.md).
@@ -134,7 +137,7 @@ Build with AI. Think independently of AI. Prove value with real evidence. Togeth
 
 You won't learn to get a business plan out of an AI. You learn to **find a real problem, test it with real people, build the product with AI under your own decisions, price it from its real costs, and run the company so it works without you.** That is what customers, partners and investors judge, and it is exactly what the exam's scenarios test.
 
-The exam practice is still extensive. Every step from 1 to 51 ends with **ten to twelve practice questions** in the PCSF-F style, 540 in all, each with an explanation of why every wrong choice is wrong. Class 31 adds the exam's objectives mapped to your own evidence, revision by domain, and the academy's two 105-question mocks on Domains 1 to 8 (the full 125-question mocks come in Part II). You prepare for the exam by building the company, and the questions show you whether you can explain what you did.
+The exam practice is still extensive. Every step from 1 to 51 ends with **ten or more practice questions** in the PCSF-F style, 542 in all, about half of them on shared cases, each with an explanation of why every wrong choice is wrong. Class 31 adds the exam's objectives mapped to your own evidence, revision by domain, and the academy's two 105-question mocks on Domains 1 to 8 (the full 125-question mocks come in Part II). You prepare for the exam by building the company, and the questions show you whether you can explain what you did.
 
 **Which exam?** **PCSF-F** (Panaversity Certified Startup Founders Fundamentals) is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It is **125 questions in 210 minutes**, across nine domains, and passes at **90 of 125 (72 percent)**. Domain 4, *Building Universal AI Applications*, is the largest part (52 questions). Domain 9, *Ambient Workers and Model Independence* (20 questions), is taught in the academy's [Part II](https://github.com/panaversity/learn-ambient-ai-workers), so build Part II before you book. The [PCSF-F exam guide](pcsf-f-exam-guide.md) has the details. The practice questions and mocks were written by Claude and checked against the academy and the book; an exam expert hasn't reviewed their keys yet.
 
@@ -214,7 +217,7 @@ In this academy you turn it into a company. You choose one vertical and decide w
 
 A bootcamp teaches a skill by doing real work, step by step, instead of listening to lectures. This academy goes one further: it makes you **build a company**, one venture carried from an idea to a business that runs without you, with a gate at every stage that you pass only with real evidence. Here is how it works:
 
-- **Steps, not lectures.** It has 55 steps: Step 00 (a readiness check, not graded), the **Founder's Toolkit** (steps 1 to 6), the four stages of Anthropic's [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea** (7 to 15), **MVP** (16 to 27), **Launch** (28 to 42) and **Scale** (43 to 51, ending in Demo Day), and three exam-preparation steps (52 to 54). Each step is one folder in the academy's GitHub repository, with what to read, what to build, the prompts to give your AI, ten to twelve practice questions and a submission checklist.
+- **Steps, not lectures.** It has 55 steps: Step 00 (a readiness check, not graded), the **Founder's Toolkit** (steps 1 to 6), the four stages of Anthropic's [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea** (7 to 15), **MVP** (16 to 27), **Launch** (28 to 42) and **Scale** (43 to 51, ending in Demo Day), and three exam-preparation steps (52 to 54). Each step is one folder in the academy's GitHub repository, with what to read, what to build, the prompts to give your AI, ten or more practice questions and a submission checklist.
 - **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows from step 1 to step 51, and each `step-NN-done` tag is the snapshot the grader checks out.
 - **Your own copy.** You make your own copy of the academy on GitHub, called a *fork*, and commit your work to it. There is no starter or solution code: you write everything with Claude Code (or Codex). The fork becomes the portfolio of your company.
 - **A book and a playbook beside it.** The playbook is the strategy: its four stages are your four stages, and its exit tests are your gates. Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/) is the technology, and its Part III chapters 12 to 20 teach MCP and skills. They explain; the academy is where you build.
@@ -325,9 +328,9 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 **Then, for every step:**
 
 1. **Sync.** On your fork's GitHub page click **Sync fork → Update branch**, then **Fetch origin** and **Pull origin** in GitHub Desktop.
-2. **Read the step's README** and start a new session for the step. Write your "Done when" sentence at the top of the step's `NOTES.md`.
+2. **Start a new session for the step and type `Teach me step 05` (with your step's number).** Your AI reads the page for you and starts the lesson. Write your "Done when" sentence at the top of the step's `NOTES.md`.
 3. **Make the main decision yourself.** Close every AI app and write at least two options and your choice in `venture/docs/decision-log.md`. Where the decision comes *first*, commit it in GitHub Desktop before you ask your AI to plan; where it comes *after* the evidence, write it before you talk it through with your co-founder.
-4. **Build it, prompt by prompt.** Paste the step's prompts in order, and read what your AI proposes before you approve it.
+4. **Build it, prompt by prompt, with your AI as your teacher.** It explains each prompt before it runs it, and asks you questions. You can also paste a prompt yourself. Read what it proposes before you approve it.
 5. **Do the work only you can do.** Talk to real people, decide, sign off. A step that needs real conversations can't be finished by AI alone.
 6. **Talk it through with your co-founder.** Argue the step's main decision with your AI, one question at a time. If its challenge changes your mind, add a new dated row to the decision log.
 7. **Check it yourself.** Run the step's tests, go through its **Submission checklist**, and from step 20 run the cross-tenant tests. Your AI saying "it works" or "it's ready" is not a check.
@@ -343,13 +346,13 @@ Your work stays in your own fork. A founding pair opens pull requests only insid
 - **In class, you build.** You plan the step with your AI, read the plan, build or draft, and run the step's tests. The instructor shows how to check, never the answer.
 - **Peer check: a classmate checks your work as a skeptic.** You swap seats and look for a claim without its evidence file, a request made as another company, a side effect that could run twice, a real name in a note. Tell each other what you found before you commit.
 - **Every class ends with a check and a progress commit.** Before the class ends, check, commit and push the work done in class in GitHub Desktop where you can. If you need more time, agree a completion plan with your instructor. That commit shows where you are; it doesn't finish the step. You tag `step-NN-done` later, when the step's checklist, tests and evidence are complete, often at home.
-- **The rest is done at home:** what the class didn't finish, the real-world work (interviews, sessions, the pilot, the channel), the step's practice questions (each answered on your own first, then checked with the answers or the practice-questions skill; no class time goes to them), the reflection in `NOTES.md`, a check of each step with the work-checker skill, and the reading for the next class.
+- **The rest is done at home:** what the class didn't finish, the real-world work (interviews, sessions, the pilot, the channel), the step's practice questions (each answered on your own first, then checked on the step's practice page or with the practice-questions skill; no class time goes to them), the reflection in `NOTES.md`, a check of each step with the work-checker skill, and the reading for the next class.
 - **Help fades as your skill grows.** In classes 1 to 4 the instructor runs the first prompt of each step and reviews the plan with you. In classes 5 to 15 you run the prompts and the instructor reviews your plans and your evidence. From class 16 you adapt the prompts to your own venture, and in classes 30 and 31 you work on your own, from a brief.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write the main decision with every AI app closed, plan and build with your AI, check the evidence, and let a classmate check it as a skeptic; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step and the work with real people, answer the practice questions on your own first, then with the skill, check the step with the work-checker skill, and write the reflection. Four stage gates pass on honest evidence: Idea at step 15, MVP at step 27, Launch at step 42 and Scale at step 51." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write the main decision with every AI app closed, plan and build with your AI, check the evidence, and let a classmate check it as a skeptic; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step and the work with real people, answer the practice questions on your own first, check the step with the work-checker skill, and write the reflection. Four stage gates pass on honest evidence: Idea at step 15, MVP at step 27, Launch at step 42 and Scale at step 51." width="100%">
 </picture>
 
 **Work in each class.** The class length is left open, but the total work is not. These are the academy's own estimates, including the reading, in class and at home together, plus the time real people take. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
@@ -467,7 +470,7 @@ Most classes take the **normal track**: the 31 classes in this guide. If you arr
 **The rules that keep it honest:**
 
 - **Same gates.** A fast-track step is graded exactly like a normal one, with the three things the score can't buy, the stage gates, the defences and the automatic-fail list.
-- **The 80 percent rule.** After each step, answer its practice questions on your own first, before you see each answer. Each step needs 80 percent or better (8 of 10, 9 of 11 or 10 of 12); if you score lower, re-read the sections your misses point to and retake before the next fast class.
+- **The 80 percent rule.** After each step, answer its practice questions on your own first, before you see each answer. Each step needs 80 percent or better (8 of 10, 9 of 11, 10 of 12 or 12 of 14); if you score lower, re-read the sections your misses point to and retake before the next fast class.
 - **Nothing moves on unpushed.** A fast class starts only from your last step tagged and pushed, with its tests passing.
 - **People set the pace, not the track.** Interviews, sessions and the pilot take as long as they take. Don't squeeze them into a week to keep up: the gate will show it.
 - **Moving back is normal.** If a step is returned incomplete, or you score under 8 on two steps in a row, you move to the normal track at the next milestone. That is a pace decision, not a penalty: your steps and grades stay, and you join the class that comes next.
@@ -567,19 +570,21 @@ Real users still cost something once you launch, on any route: the free route co
 
 PCSF-F is 125 questions in 210 minutes: about 1 minute 41 seconds a question. Most are short **scenarios** about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Every wrong choice sounds reasonable, so the skill being tested is judgment: picking the best answer for that situation, not recalling a definition.
 
-An example, from step 7's practice questions:
+Several questions can also share one longer case. So about half of the academy's practice questions, and about half of each mock, are on shared cases: a fact in the case decides which answer is best. [How to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/) is in the book.
 
-> A founder has evidence that two groups need their product: large retail chains and independent shops with one to three outlets. They can reach many independent shop owners through a trade association they belong to. Which beachhead fits the academy's definition best? *Choose one.*
+An example of a question that stands alone, from step 7's practice questions:
+
+> A founder in Gdynia wants to check the papers of ships' crews. The work comes back every week, and an expert is on the team. The rules come from an agreement on ships' crews that nine countries have signed. But only three shipping companies in the country have such crews, and the founder knows all three. How should the vertical change? *Choose one.*
 >
-> - **A.** Independent shops with one to three outlets, reached through the trade association the founder can use
-> - **B.** Whichever group replies first to a mass email campaign sent to both groups in the same week
-> - **C.** Large retail chains, because each pays far more per contract than any small shop and needs fewer sales
-> - **D.** Both groups at once, so the company learns from each kind of customer in parallel and keeps options open
+> - **A.** All the office work of these three companies
+> - **B.** The same work, for all companies with staff abroad
+> - **C.** The same work for the same three buyers, at three times the price
+> - **D.** The same work, for shipping companies in all nine countries
 
 <details>
 <summary>Answer</summary>
 
-**A**. A beachhead is the narrowest group you can reach, serve and win first. (B) replies to one email are a weak basis for choosing where to win first; (C) bigger contracts mean longer sales and more requirements, and the founder can't reach them yet; (D) two beachheads split the founder's time and evidence. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).*
+**D**. The work passes the tests, and only the number of buyers fails. In the nine countries the rules are the same, so there are more buyers and nothing else changes. (A) gives more work for each buyer, but there are still only three, and it is no longer one body of work. (B) brings many buyers, but the agreement is about ships' crews. Papers for other staff would be a new body of work with other rules. (C) may bring the money, but a founder who can meet only three buyers can't learn if it is worth it. *Domain 2, Idea Validation and Customer Discovery (2.1 Vertical, Beachhead and Business Model).* Re-read: [What you will build](../step-07-choose-your-vertical/#what-you-will-build)
 
 </details>
 
@@ -597,11 +602,11 @@ The exam spreads its 125 questions over the guide's nine domains. The academy's 
 | 8. Scaling a Company That Runs Without Its Founder | 4 |
 | 9. Ambient Workers and Model Independence (from Part II) | 20 |
 
-**Every step has practice questions: do them at home.** Steps 1 to 51 each end with ten to twelve questions in this style, 540 in all. After finishing a step, answer them on your own first, in under two minutes each, before you see an answer: either on your own and then the answers at the end of the section, or with the [practice-questions skill](practice-questions.md), which shows one question at a time, gives the verdict only after you answer, explains it and writes the `Practice:` lines for your `NOTES.md`. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which section to re-read for a miss. Record your score, and the domain of each miss and the section you re-read, in `NOTES.md`: the grader checks that record, never the score itself, and class 31 gathers them by domain.
+**Every step has practice questions: do them at home.** Steps 1 to 51 each end with ten or more questions in this style, 542 in all. After finishing a step, answer them on your own first, in under two minutes each, before you see an answer: either on [the step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/), where a case stays on the screen beside its questions and which gives you the `Practice:` lines at the end, or with the [practice-questions skill](practice-questions.md), which shows one question at a time, gives the verdict only after you answer, explains it and writes the `Practice:` lines for your `NOTES.md`. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which section to re-read for a miss. Record your score, and the domain of each miss and the section you re-read, in `NOTES.md`: the grader checks that record, never the score itself, and class 31 gathers them by domain.
 
 **No class time goes to practice questions:** they are home work. The timed sittings come in class 31: a diagnostic, then the academy's two Part I mocks, **Mock A** and **Mock B** (105 questions in 180 minutes, Domains 1 to 8), on different days, and a readiness gate set in advance: Mock A at 75 percent or better (79 of 105), then Mock B at 80 percent or better (84 of 105) with no domain below 70 percent. The final gate before you book comes in Part II, on two full 125-question mocks.
 
-**One rule:** never paste a mock or practice question into an AI chat yourself, and never copy one into your fork. The academy's practice-questions skill is the one exception: it shows each question word for word, runs Mock A and Mock B only as timed sittings with no help until the end, and never runs step 52's diagnostics or the exam guide's sample questions. The point is to find out what you know.
+**One rule:** never paste a mock or practice question into an AI chat yourself, and never copy one into your fork. The practice pages are made for the questions, and no AI sees them there. The academy's practice-questions skill is the one exception: it shows each question word for word, runs Mock A and Mock B only as timed sittings with no help until the end, and never runs step 52's diagnostics or the exam guide's sample questions. The point is to find out what you know.
 
 # Part 2: The 31 classes
 
