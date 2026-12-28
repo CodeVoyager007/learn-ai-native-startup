@@ -24,7 +24,7 @@ It looks in two places and always says which one it quotes:
 **"Who may approve?" is answered from the roles in the app** (`src/search/approvers.ts`, `migrations/0011_approvers.sql`). Code adds: "Approvers in this shop: owner …. Nobody else can approve. Being family doesn't count."
 
 - **On WhatsApp** it is added after the AI has finished, so Google never sees a name.
-- **In Claude and ChatGPT** the names go to that person's own AI app, as data. Everyone in the shop may ask, viewers too.
+- **In Claude and ChatGPT** the names go to that person's own AI app, as data. Everyone in the shop may ask, viewers too. The page where a person connects an AI app says that it can read the shop's documents and these names.
 
 **Old and new documents** (founder, 28 December 2026; `src/search/in-force.ts`, `migrations/0012_document_dates.sql`). When the owner adds a document, the page asks "Does this replace an older one?" and "From what date does it apply?"
 

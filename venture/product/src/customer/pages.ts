@@ -47,7 +47,7 @@ async function connect(){
   main.replaceChildren(box("Connect an AI app?",
     el("p",{textContent:"An app that calls itself “"+(app.client_name||"no name")+"” wants to connect. It will send you back to "+host+"."}),
     el("p",{textContent:"You are signed in as "+me.name+", "+me.role+" of "+me.company+"."}),
-    list([me.role==="viewer"?"It can read your expiring stock and its value.":"It can read your expiring stock, its value, and what is waiting for approval.","It can make return drafts.","It cannot approve anything. You do that on our own page."]),
+    list([me.role==="viewer"?"It can read your expiring stock and its value.":"It can read your expiring stock, its value, and what is waiting for approval.","It can search your shop's documents and show the lines it finds.","It can see the names of the people who may approve in your shop.","It can make return drafts.","It cannot approve anything. You do that on our own page."]),
     el("p",{textContent:"What it reads goes to that AI app's company. Say no if you did not start this."}),
     button("Allow",()=>answer(true)),button("No",()=>answer(false))));
 }

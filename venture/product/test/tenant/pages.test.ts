@@ -17,3 +17,8 @@ it("adds the bill screen to the approval page only, as a second script a browser
   expect(await appPage().text()).not.toContain(SIGNED_PAGE_SCRIPT);
   expect(() => new Function(SIGNED_PAGE_SCRIPT)).not.toThrow();
 });
+
+it("tells the person who connects an AI app that it can read the shop's documents and the approvers' names", async () => {
+  const page = await appPage().text();
+  for (const line of ["It can search your shop's documents", "names of the people who may approve", "It cannot approve anything"]) expect(page).toContain(line);
+});

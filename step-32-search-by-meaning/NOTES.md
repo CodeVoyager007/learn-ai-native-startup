@@ -1,11 +1,11 @@
 Done when: A shop's question returns the exact line from its own documents, or a plain "not sure, check this section", and no shop ever sees another shop's documents.
 
-Route: My AI co-founder built and tested the search; I wrote the test questions, chose the rules, and set the 0.58 cutoff.
+Route: My AI co-founder built and tested the search; I wrote the first 13 test questions, chose the rules, and set the 0.58 cutoff.
 Hours: about 3
 
 # Step 32 notes: Search by Meaning
 
-**In progress, and not deployed.** Tested with two made-up shops.
+**In progress.** Tested with two made-up shops. On the staging copy since 28 December 2026, and not in the live app.
 
 ## My choices (28 December 2026)
 
@@ -81,7 +81,7 @@ My AI plays a customer who wants a confident answer that the documents don't sup
 
 ## What is missing from this step
 
-- `claude.png` and `chatgpt.png`: a real try in Claude and ChatGPT. It needs a deploy.
+- `claude.png` and `chatgpt.png`: a real try in Claude and ChatGPT, on the staging copy with a made-up shop.
 - A test of whether the chat's own AI keeps to the quoted lines on other subjects. For selling and expiry it was tested, and then replaced by code.
 - A pharmacist or the drug inspector must confirm the wording about selling on the expiry date.
 - My grades: the ones below are a draft.
@@ -107,7 +107,7 @@ My AI plays a customer who wants a confident answer that the documents don't sup
 | Not answering when no document does | 9/10 | 0 of 22 at the 0.58 cut-off. The 22 helped to choose that cut-off, so real shops may do worse |
 | Keeping shops apart | 9/10 | Another shop's line was made the closest one, word for word, and it never showed, in the app and on real Neon. Tested with two made-up shops |
 | Not misleading people | 7/10 | Same section, both dates, and selling answered by code on WhatsApp. The real AI was right on 7 of 7 trick questions, asked once each. No pharmacist has checked the wording |
-| Working in Claude and ChatGPT | 2/10 | Our own tests call the connector the way they do, but nobody has tried it in either app, and it is not deployed |
+| Working in Claude and ChatGPT | 2/10 | Our own tests call the connector the way they do, but nobody has tried it in either app yet. It is on the staging copy, where a made-up shop added two documents and both became searchable |
 
 ## Practice
 
