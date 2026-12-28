@@ -11,6 +11,42 @@
 >
 > Fork this repo, clone your fork, open the folder in **Claude Code** or **OpenCode**, and say **hi**. The agent starts teaching by itself, from Step 00. It reads the files, tells you what to do next, explains it, asks you questions and checks your work. You follow its directions, answer its questions and make the decisions. **[How to use this academy](#how-to-use-this-academy-the-ai-teaches-you)** shows you how.
 
+## How to use this academy: the AI teaches you
+
+**You are not expected to read this repo line by line.** The step pages are written for your AI agent as much as for you. The agent reads them and teaches you, and you learn by talking with it and doing the work.
+
+**Start in four moves:**
+
+1. **Fork** this repo to your own GitHub account.
+2. **Clone** your fork to your computer with GitHub Desktop.
+3. **Open the folder** in Claude Code (the **Code** tab of Claude Desktop) or in OpenCode. Open the whole `learn-ai-native-startup` folder, not one step's folder.
+4. **Say `hi`.** That's all. The app needs one message from you to wake the agent, and any words will do. **The agent then starts Step 00 by itself.** You don't have to choose anything or know what to ask.
+
+Next time, open a new session and say `hi` again. The agent finds the step you are on and carries on from there. You can stop at any time, even in the middle of a step: the agent keeps your place in a small file, `LESSON-PROGRESS.md`. Commit it with your work, and your place comes with you to another computer. To go to a step of your choice, type `Teach me step 05`.
+
+| ❌ Not like this | ✅ Like this |
+| --- | --- |
+| Read every page from top to bottom, then try to begin | Open the folder, say `hi`, and let the agent begin |
+| Copy prompts one after another without knowing why | Let the agent explain each piece, ask "why?", and then tell it to go ahead |
+| Get stuck and search through the files | Tell the agent: "Explain that more simply", "Show me an example" or "I'm lost" |
+| Say yes to everything and let the AI do the work | Answer its questions in your own words, and check what it made |
+
+**What it sounds like** (an example, yours will be different):
+
+> **You:** Hi
+>
+> **Agent:** You finished step 08, so today is **step 09: a problem you can test**. By the end you will have one sentence about your customer that real people can prove wrong. So, before I suggest anything: who has this problem, and how do they deal with it today?
+>
+> **You:** Small shops. They do their books by hand.
+>
+> **Agent:** "Small shops" is wide. Which shop did you last see do it, and what did a mistake cost them?
+
+**Your co-founder teaches by asking.** The agent does not lecture you. It asks, you answer in your own words, and it gives you a hint when you are wrong. From step 02, every step ends with a conversation called **Talk it through with your co-founder**, before you commit.
+
+**What stays yours.** You make the decisions, you explain your work in your own words, and you commit and push it in GitHub Desktop. The agent never does these for you. When you need a page of the book, the agent tells you which one: the book is for reading, and the academy is for doing.
+
+## What you will build
+
 > [!IMPORTANT]
 > **The main focus: building a Universal AI Application.** This is not merely a program for building an AI-native startup. It teaches founders how to build companies that can participate in the emerging ecosystem of universal AI applications while retaining ownership of their business logic, knowledge, infrastructure and customer relationships. A **[Universal AI Application](#what-is-a-universal-ai-application)** is a product whose capabilities work wherever its customers work with AI: inside AI apps such as Claude and ChatGPT, and on its own. **The promise:** you build one product, a shared core you own with [two faces](#the-architecture-one-product-two-faces-one-core-you-own): a standalone AI Worker that does the work for your customers ([step 18](step-18-build-the-durable-worker/)), and MCP connectors and interactive apps that bring it inside Claude and ChatGPT ([steps 21 to 23](step-21-your-product-as-an-mcp-connector/), [34](step-34-every-client-every-release/) and [38 to 40](step-38-generative-ui/)). Under both faces sit [three governed records you own](#the-three-records-you-own-ksor-ssor-and-dsor): the **KSoR** knows, the **SSoR** tracks and the **DSoR** acts. **The AI apps become doors to your product, not landlords of it.** The academy answers [three questions](#three-questions-one-academy): what to build, how to build it, and how to enter a market incumbents own. Together they are a roadmap for AI-native startups in 2027 and beyond.
 
@@ -37,40 +73,6 @@ It is not merely an AI bootcamp that teaches tools: it is where you start a comp
 > **The Domain Switch Fork is what turns the Academy from one worked example into a blueprint** ([why](#the-academy-path-four-parts-one-company)).
 
 > 🏁 **Joining today?** Fork this repo, then follow [Your first day](#your-first-day-from-fork-to-your-first-step): seven short steps from fork to your first committed step, and [the rhythm](#the-rhythm-of-every-step) you repeat in every step after it.
-
-## How to use this academy: the AI teaches you
-
-**You are not expected to read this repo line by line.** The step pages are written for your AI agent as much as for you. The agent reads them and teaches you, and you learn by talking with it and doing the work.
-
-**Start in four moves:**
-
-1. **Fork** this repo to your own GitHub account.
-2. **Clone** your fork to your computer with GitHub Desktop.
-3. **Open the folder** in Claude Code (the **Code** tab of Claude Desktop) or in OpenCode. Open the whole `learn-ai-native-startup` folder, not one step's folder.
-4. **Say `hi`.** That's all. The app needs one message from you to wake the agent, and any words will do. **The agent then starts Step 00 by itself.** You don't have to choose anything or know what to ask.
-
-Next time, open a new session and say `hi` again. The agent finds the step you are on and carries on from there. To go to a step of your choice, type `Teach me step 05`.
-
-| ❌ Not like this | ✅ Like this |
-| --- | --- |
-| Read every page from top to bottom, then try to begin | Open the folder, say `hi`, and let the agent begin |
-| Copy prompts one after another without knowing why | Let the agent explain each piece, ask "why?", and then tell it to go ahead |
-| Get stuck and search through the files | Tell the agent: "Explain that more simply", "Show me an example" or "I'm lost" |
-| Say yes to everything and let the AI do the work | Answer its questions in your own words, and check what it made |
-
-**What it sounds like** (an example, yours will be different):
-
-> **You:** Hi
->
-> **Agent:** You finished step 08, so today is **step 09: a problem you can test**. By the end you will have one sentence about your customer that real people can prove wrong. So, before I suggest anything: who has this problem, and how do they deal with it today?
->
-> **You:** Small shops. They do their books by hand.
->
-> **Agent:** "Small shops" is wide. Which shop did you last see do it, and what did a mistake cost them?
-
-**Your co-founder teaches by asking.** The agent does not lecture you. It asks, you answer in your own words, and it gives you a hint when you are wrong. From step 02, every step ends with a conversation called **Talk it through with your co-founder**, before you commit.
-
-**What stays yours.** You make the decisions, you explain your work in your own words, and you commit and push it in GitHub Desktop. The agent never does these for you. When you need a page of the book, the agent tells you which one: the book is for reading, and the academy is for doing.
 
 ## Career Guide 2027: where this bootcamp can take you
 
