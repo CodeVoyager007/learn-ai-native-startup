@@ -12,8 +12,8 @@ const PERSONAL = [
   { label: "bank account", pattern: /(?<![\w-])PK\d{2}[\s-]?[A-Z]{4}(?:[\s-]?\d{4}){4}(?![\w-])/gi },
   { label: "CNIC", pattern: /(?<![\w-])\d{5}-\d{7}-\d(?![\w-])/g },
   { label: "phone", pattern: /(?<![\w-])(?:\+?92|0092|0)[\s-]?3\d{2}[\s-]?\d{3}[\s-]?\d{4}(?![\w-])/g },
-  // A landline with its area code, such as Karachi's 021. The dash or space is needed, or a batch number would match.
-  { label: "phone", pattern: /(?<![\w-])0(?:21|42|51|[2-9]\d{2})[\s-]\d{7,8}(?![\w-])/g },
+  // A landline with its area code, such as Karachi's 021. Codes that start with 3 are mobiles. The dash or space is needed, or a batch number would match.
+  { label: "phone", pattern: /(?<![\w-])0(?:21|42|51|[24-9]\d{2})[\s-]\d{7,8}(?![\w-])/g },
 ] as const;
 
 export function withoutPersonal(text: string): string {

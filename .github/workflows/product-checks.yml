@@ -39,6 +39,8 @@ jobs:
         run: npx vitest run test/cross-tenant test/tenant/cross-tenant.test.ts test/mcp/connector.test.ts test/contract/fake-adapter.contract.test.ts
       - name: Tool-selection eval, from recorded answers
         run: npx vitest run test/tool-selection.test.ts
+      - name: The check for personal details
+        run: node --test ../toolkit/privacy-check/check.test.mjs
       - name: All tests
         run: npx vitest run
       - name: Screen tests in a real browser

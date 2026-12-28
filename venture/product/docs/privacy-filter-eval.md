@@ -18,7 +18,7 @@ Step 31, 27 December 2026. **Only our own rules are measured so far.** OpenAI's 
 | CNIC | 3 of 4. One without dashes is missed on purpose: 13 digits can be a barcode |
 | **Names of people** | **0 of 51** |
 
-Everything they marked was really personal: 34 of 34. They run in the app already, cost nothing and need no other company.
+Everything they marked was really personal: 26 of 26. They run in the app already, cost nothing and need no other company.
 
 **What this means:** the rule "personal data goes to no AI" is kept for numbers in typed text, and not kept for names.
 
