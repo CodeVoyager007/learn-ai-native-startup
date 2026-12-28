@@ -1,5 +1,7 @@
 # Step 9: A Problem You Can Test
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 09` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A startup idea is a guess about someone else's problem. In this step you write that guess so it can be proved wrong: who has the problem, how often, how badly in time or money, and what they do about it today. You sharpen it with Claude, in rounds, until a stranger could test it. Then you name the three assumptions your idea depends on most, what would have to be true for each, and what you will do if one turns out false. Claude argues against the problem before you move on.
 
 > 🚀 **For your venture:** "Small businesses hate bookkeeping" can't be tested. "Owners of independent shops with one to three outlets spend six to ten hours a month on their books, pay a part-time bookkeeper or fall months behind, and find out about cash problems too late" can, and step 12 will.

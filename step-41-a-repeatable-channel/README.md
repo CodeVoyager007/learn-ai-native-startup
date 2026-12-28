@@ -1,5 +1,7 @@
 # Step 41: A Repeatable Channel
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 41` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Launch stage's exit test asks for growth that is repeatable and comes through a channel. In this step you choose one acquisition channel, from what your interviews and pilots told you about where your buyers are, and run it as at least three measured experiments. Claude runs the outreach and follow-ups on a schedule from your tracker. You work out the cost of winning a customer through that channel, and build a funnel from first contact to paying customer.
 
 > 🚀 **For your venture:** for Ledger Desk, the strongest channel might be accountants who refer their small clients, or a local retailers' association, or the directory listing, or a listing in the QuickBooks or Xero app store once step 45's adapter passes the vendor's review (the piggyback move of the [Piggyback Protocol Pivot](../docs/piggyback-protocol-pivot.md)). Pick one, run it properly for a month, and know what each new shop cost you.

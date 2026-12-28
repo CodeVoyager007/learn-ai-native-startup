@@ -1,5 +1,7 @@
 # Step 15: The Idea Gate
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 15` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 This is the end of the Idea stage, and its exit test. You put your evidence through four gates: the problem is real and specific; your solution fits the problem you found, not the one you assumed; you have enough signal to build; and a first price could leave a margin. You map them to the playbook's exit questions, then make an honest decision: **proceed**, **pivot**, **start as a service first**, or **park**. Every one of them can pass. The academy grades the quality of your evidence and the honesty of your decision, never whether the idea worked.
 
 > 🚀 **For your venture:** if the owners you met close their books happily with their bank's free tool, the honest answer is "pivot" or "park", and saying so with evidence passes. If they spend a weekend a month on it and would pay a fair price to stop, you proceed, or start by doing the work by hand with AI help while the product is built.

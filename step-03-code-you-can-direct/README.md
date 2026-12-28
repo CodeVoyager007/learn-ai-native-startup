@@ -1,5 +1,7 @@
 # Step 3: Code You Can Direct
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 03` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 In this academy you will not type most of your code. Claude Code (or Codex) will. Your job is the part that decides whether the code is right: you write a short spec and the tests that must pass, Claude Code (or Codex) writes the code until they do, and you review what it wrote with a checklist. This is the build method of Part IV of the book, and you use it in every technical step. Here you practise it on one small, real function your venture needs, and learn enough TypeScript to read what Claude wrote.
 
 > 🚀 **For your venture:** your product will be written mostly by an AI. The founder's protection is a spec and tests that only the right code passes. For Ledger Desk: match each bank line to the transaction already recorded for it, or say there is no match.

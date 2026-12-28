@@ -1,5 +1,7 @@
 # Step 52: Know the Exam
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 52` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The first of three exam-preparation steps, after the capstone. Fifty-one steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. The PCSF-F exam asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, four options, and under two minutes to choose the best one, with no AI to help. In this step you learn the exam itself, map its 44 objectives to the evidence in your fork (and your Part II fork, for Domain 9), build a small scorer for your practice answers, and take a timed diagnostic that shows where you start in every domain. Step 53 revises what this step finds, and step 54 takes you to two full mock exams, a readiness gate and a booking decision.
 
 > 🚀 **For your venture:** you know why Ledger Desk takes the company from the sign-in and never from a document, because you built it that way. Could you spot the same mistake in three lines about a stranger's payroll startup, in ninety seconds? This step measures that, domain by domain, before you spend an hour revising.

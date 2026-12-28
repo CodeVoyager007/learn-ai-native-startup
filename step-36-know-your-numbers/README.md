@@ -1,5 +1,7 @@
 # Step 36: Know Your Numbers
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 36` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Launch stage asks whether your growth is repeatable with unit economics you know and can defend. In this step you build them from real data. You write a monthly contribution statement per worker and per customer from your usage rows, checked against the provider bills (Contribution I and II, as Part IV's Chapter 37 defines them). You build a sensitivity runner for the assumptions that move it most, find the biggest line (usually people's review time), set a price floor at 50 and 70 percent margins, and work out your customer acquisition cost, lifetime value and payback from your pilot and outreach records.
 
 > 🚀 **For your venture:** for each shop, last month's fee minus the model calls, runtime and accountant review minutes its close took. If the accountant's review is two-thirds of the cost, the next step to a better margin isn't a cheaper model, it's a worker that needs less review.

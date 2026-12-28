@@ -1,5 +1,7 @@
 # Step 42: The Founder Operating System
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 42` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The last part of the Launch exit test is the hardest for founders: operations that run without you. In this step you audit everything you personally handle and sort it into automate, delegate and founder-only. You set a sprint cadence, a minimum spec template that every feature needs before Claude Code (or Codex) touches it, a bug-triage decision tree, and a weekly metrics brief built from your real data that runs on a schedule without you. Then you defend the Launch gate, all three parts, with evidence. This is where the [one-person unicorn](../docs/one-person-unicorn.md) starts to become real: your time goes only to what a founder must do, and Claude and your workers do the rest.
 
 > 🚀 **For your venture:** every Monday at 8, without you lifting a finger, the founders get a one-page brief: shops closed on time, open exceptions, cost per close, new customers from the channel, and the one number that moved most. Bugs arrive already sorted, and no feature reaches Claude Code (or Codex) without a spec.

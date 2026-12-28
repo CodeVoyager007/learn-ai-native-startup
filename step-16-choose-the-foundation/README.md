@@ -1,5 +1,7 @@
 # Step 16: Choose the Foundation
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 16` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The MVP stage starts with a choice you will live with for years: what your AI Workers run on. Part IV of the book weighs the foundations. Claude Managed Agents rents you a complete hosted harness. The open stack (Pi Durable in Cloudflare Durable Objects, with Workflows and Neon) is cheaper per job and lets you use any model, but you run more of it yourself, and the OpenAI Agents SDK is the fair open alternative. In this step you do Part IV's one-time setup, then build one small worker for your venture with one read-only tool on the two open harnesses (Pi Durable and the OpenAI Agents SDK), price the same job on Claude Managed Agents from its published rates, kill each one mid-run, move one to an economy model and score it, and write a foundation memo priced with your own numbers from step 13.
 
 > 🚀 **For your venture:** a bookkeeping firm closes many small months, so a cent saved per transaction is a real margin. For Ledger Desk the open stack is the book's default, but the memo, not the book, decides: if your numbers say rent, rent.

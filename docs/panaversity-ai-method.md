@@ -69,7 +69,7 @@ You don't need every part of the method on day one. In [Step 00](../step-00-read
 
 1. Read the step's `🚀 For your venture` line and write one "Done when" sentence for the step in `NOTES.md`.
 2. Fork and clone the repo, and open the folder in Claude Code (Claude Desktop) or Codex (the Codex app), which the repo's `CLAUDE.md` and `AGENTS.md` tell never to commit or push.
-3. In one session, paste the step's prompts: they are your brief. Talk the step's main decision through with your AI co-founder.
+3. In one session, go through the step's prompts with your AI, one at a time: they are your brief. It explains each one and runs it with you, or you paste it yourself. Talk the step's main decision through with your AI co-founder.
 4. Ask Claude to run the step's tests, grade the work out of 10 and improve it twice.
 5. Read the diff in GitHub Desktop, then commit, tag and push it yourself.
 

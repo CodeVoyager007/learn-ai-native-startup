@@ -1,5 +1,7 @@
 # Step 28: Pay Down the Debt
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 28` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Launch stage begins by paying for the speed of the MVP. Code written fast, by many AI sessions, under pilot pressure, has brittle parts, expensive shortcuts and thin tests. In this step Claude Code (or Codex) audits your whole product, Claude triages what it finds into fix now, fix in parallel and acceptable debt, and you sequence the fixes across sprints. You do the first sprint, with tests added, and write the decisions that lived only in your head into `CLAUDE.md`.
 
 > 🚀 **For your venture:** the close Workflow that worked for two shops may have a query that scans every transaction, a retry that hides an error, and no test for a shop with two bank accounts. At fifty shops, each of those becomes an incident.

@@ -1,5 +1,7 @@
 # Step 38: Generative UI: The Screen Your Customer Asks For
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 38` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 In step 22 you built one screen for one moment. Now your customers ask for things you never designed a screen for: "show me how this month compares with last", "which suppliers cost us most this quarter?", "where is every close for my three shops?". Generative UI is the answer: the customer states an intent in plain language, and the model chooses and fills the right screen from parts you built and approved, with live data from your server, in Claude and ChatGPT. In this step you build a small library of approved screen parts (a status board, a comparison, a trend, a list to act on), a dashboard tool the model fills from them, and the rules that keep it safe: the model chooses the layout, never the data or the permissions.
 
 > 🚀 **For your venture:** the owner of three shops asks Claude "how are my closes going?" and a status board appears with one row per shop. "Why is the Elm Street shop behind?" turns it into a list of that shop's open questions, each one a click from the step 22 review screen. Their accountant asks ChatGPT "compare fuel spend across my clients this quarter" and gets a comparison for the companies they serve, and only those.

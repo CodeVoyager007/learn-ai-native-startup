@@ -1,5 +1,7 @@
 # Step 32: Search by Meaning: Answers That Cite or Abstain
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 32` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your customers' questions are often about their documents, not their tables: "can the van's fuel go to the business?", "what did we decide about refunds last spring?", "is this supplier on our approved list?". A search for the same words misses most of them, because people don't use the document's exact words. In this step your product searches by **meaning** with **pgvector**, the Postgres add-on for embeddings, inside the same Neon database, the same tables and the same row-level security as everything else. The search tool, used by your worker and by customers through your connector in Claude and ChatGPT, cites the document and line it relied on, or says plainly that the documents don't answer. A fixed question set in CI keeps it honest.
 
 > 🚀 **For your venture:** each shop uploads its expense policy and its accountant's past rulings. When the owner asks Claude "can I put my phone bill through the business?", Ledger Desk answers from that shop's policy, quotes the line, and links it. When the policy is silent, it says so and asks the accountant, instead of guessing.

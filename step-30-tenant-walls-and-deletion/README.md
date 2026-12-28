@@ -1,5 +1,7 @@
 # Step 30: Tenant Walls and Deletion
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 30` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your platform now holds many companies' data in many stores: Postgres, Durable Objects, Workflows, receipt files in R2, logs, AI Gateway's logs, the messaging platform and, from step 43, memory. In this step you prove that each customer's data stays apart in every one of them, with a cross-tenant test suite that every later step must keep passing. Each customer gets its own sign-in for the connectors your workers use on its behalf. And you build deletion: a script that removes one customer's conversation from every store, proves it with a lineage record, and states honestly what can't yet be deleted.
 
 > 🚀 **For your venture:** a shop that leaves Ledger Desk asks you to delete its data. You must be able to say what you deleted, from where, and show it, and say plainly what stays (for example, records a law requires you to keep).

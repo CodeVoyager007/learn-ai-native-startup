@@ -1,5 +1,7 @@
 # Step 4: Agent Skills
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 04` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 An Agent Skill is a folder with a `SKILL.md` file (and any scripts or references it needs) that tells Claude how to do one kind of task. Claude reads only each skill's short description until a task needs it, then loads the rest. That makes skills the way an AI-native company writes down how its expert does the work, so Claude does it the same way every time. In this step you write your first two skills: one for founder work you will repeat throughout the academy, and one that captures a piece of your expert's craft. You test both on real inputs, fix the one Claude misuses, and keep them in Git like code.
 
 > 🚀 **For your venture:** your expert's judgment is the most valuable thing your company owns, and today it lives in one person's head. A skill is the first place it goes on paper. For Ledger Desk: how your accountant decides whether a transaction is a business expense or the owner's personal spending.

@@ -1,5 +1,7 @@
 # Step 33: Security and Compliance as Product Work
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 33` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your next customers will send a security questionnaire before they sign. In this step you treat security and compliance as product work, not paperwork done once. You review your code against the framework your target buyers expect (for example SOC 2, GDPR, HIPAA or your country's data-protection law), turn the gaps into a sequence of fixes and a list of controls and documents, and build three controls into the product: audit logging, access reviews and data retention. You write a security page, a subprocessor list that includes your model providers, and answers to a standard security questionnaire, and keep them in the repo, updated with each release.
 
 > 🚀 **For your venture:** an accounting practice that resells Ledger Desk to its clients asks who can see their clients' books, where the data is stored, which AI providers see it, how long you keep it, and how you'd know if someone looked. You answer from the repo, the same day.

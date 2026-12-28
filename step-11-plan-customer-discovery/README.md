@@ -1,5 +1,7 @@
 # Step 11: Plan Customer Discovery
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 11` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Interviews are the Idea stage's most valuable evidence, and the easiest to waste. In this step you plan them: whom to talk to, where to find them, whom to reach first, and what to ask. You write your interview guide by hand first, then have Claude audit it for questions that lead, ask about the future, are too broad or invite a polite answer. You draft outreach and follow-ups, set up an anonymized tracker, and write the consent script and privacy rules you will follow for every conversation.
 
 > 🚀 **For your venture:** "Would you use an AI bookkeeper?" gets a polite yes and tells you nothing. "Tell me about the last time you closed a month. What took longest?" gets a story, and the story is the evidence.

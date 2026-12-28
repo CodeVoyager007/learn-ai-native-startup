@@ -1,5 +1,7 @@
 # Step 20: The Customer Door
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 20` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Until now your worker served one test company. A real startup serves many companies on one platform, each with its own people and roles. In this step you build the customer door: sign-in for customer companies and their people with Better Auth and its organization plugin, roles (owner, reviewer, viewer), and invitations. From now on the worker's company always comes from the signed-in user or the assignment, never from the model or from anything a user typed. Approval links and a small API become the channels customers use, and the first cross-tenant tests prove one company can't reach another's work.
 
 > 🚀 **For your venture:** each shop is a company on Ledger Desk. Its owner invites their manager as a viewer and their accountant as a reviewer. Nobody at one shop can see another shop's books, however they ask, and neither can the worker acting for them. And the owner can run the books from WhatsApp: a photo of a receipt with "paid Metro Flour 4,250", sent like any message, and the worker records it.

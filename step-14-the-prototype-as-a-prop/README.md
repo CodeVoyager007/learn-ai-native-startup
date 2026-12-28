@@ -1,5 +1,7 @@
 # Step 14: The Prototype as a Prop
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 14` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A prototype in the Idea stage is a prop for a conversation, not proof that you have a business. In this step you build only the single interaction your solution depends on, with Claude Code (or Codex) and nothing more: a Claude artifact, a small page, or a script run on sample files. You show it to five people from your target profile and write down what each one did with it, not what they said about it. Then you change your solution concept based on what you saw.
 
 > 🚀 **For your venture:** for Ledger Desk, the core interaction might be "the owner gets three questions about unclear transactions on their phone, answers them in a minute, and sees the month close". Watching five owners answer those questions tells you more than any survey.

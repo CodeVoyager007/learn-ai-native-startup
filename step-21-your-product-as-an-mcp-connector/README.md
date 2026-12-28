@@ -1,5 +1,7 @@
 # Step 21: Your Product as an MCP Connector
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 21` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your customers already work inside AI apps such as Claude and ChatGPT. In this step your product meets them there. You build a remote MCP server for your product on Cloudflare, so a signed-in customer's own Claude or ChatGPT can reach your worker as a connector. You design its tools for the model (a clear name, a description that says when to use it, a tight schema, errors that say what to do next, and honest read-only and destructive hints), add a few resources and one prompt for a routine request, and protect it with OAuth sign-in through Better Auth, so every call carries the person and the company. The same role contract that guards your API guards every tool.
 
 > 🚀 **For your venture:** a shop owner, in their own Claude, asks "What's still open for October's close?" and Ledger Desk answers from their books, and only theirs. Their accountant, in ChatGPT, approves the month. The manager asks "what did we spend on flour last month?" and gets the total with the entries behind it. Nobody had to learn a new app.

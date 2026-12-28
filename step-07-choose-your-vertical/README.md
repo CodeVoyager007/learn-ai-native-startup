@@ -1,5 +1,7 @@
 # Step 7: Choose Your Vertical
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 07` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Idea stage starts with a choice most founders make too fast: what, exactly, your company does, and for whom. In this step you name one body of work, not an industry, and screen it with eight tests, each scored with evidence. You choose a beachhead, the narrowest first group of buyers you can win, and you make the business-model decision this whole academy turns on: will you sell finished work, or software? You also turn `venture/CLAUDE.md` into your company's instructions, so every later session starts from the same facts.
 
 > 🚀 **For your venture:** "AI for accounting" is an industry. "Keeping the books for independent retailers with one to three shops, and closing them by the fifth working day of each month" is a body of work you can test, price and deliver. Ledger Desk starts there.

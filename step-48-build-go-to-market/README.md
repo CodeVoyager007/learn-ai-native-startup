@@ -1,5 +1,7 @@
 # Step 48: Build Go-to-Market
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 48` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 One working channel got you through the Launch stage. Scaling needs a go-to-market function: knowing your segments, saying the right thing to each audience, selling the same way every time, and a pipeline that keeps running when you are busy. In this step you build it, with Claude doing much of the recurring work on a schedule, measured against the channel from step 41.
 
 > 🚀 **For your venture:** Ledger Desk now sells to three segments (independent retailers, small service businesses, and accounting firms that resell it), each with its own message, its own proof and its own path to a signed order form.

@@ -1,5 +1,7 @@
 # Step 35: Production Ready
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 35` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Launch stage's exit test includes a product that can handle production workloads. In this step you prove yours can. You load-test at ten times your pilot's volume, tie traces and logs together with the correlation ID, set service levels for the jobs customers care about and alert on the symptoms they would feel, restore a backup to a Neon branch and check it, and write a runbook and run one incident drill. A status page tells customers what is happening. This step ends the hardening milestone with Defence 5.
 
 > 🚀 **For your venture:** on the first working day of the month, every shop's close starts at once. If Ledger Desk can't handle ten times today's shops on that morning, or can't tell you within minutes that closes are stuck, it isn't ready for growth.

@@ -1,5 +1,7 @@
 # Step 46: The Company Runs on Workers
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 46` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Scale stage's exit test is a company that keeps working without its founder in the loop. In this step you find everything that still runs through you, hand at least two of your own operations to AI Workers on your own platform, with role contracts and escalation paths, and then test it for real: a week away (or five working days with the founder unreachable), with a log of what stalled and the fixes. Your company proves its own product by depending on it. This is the heart of the [one-person unicorn](../docs/one-person-unicorn.md): one human, with Claude or ChatGPT and AI Workers as the workforce, running a company that doesn't stop when the human does.
 
 > 🚀 **For your venture:** Ledger Desk's support triage and its renewal tracking run as workers on the Ledger Desk platform. Support questions are answered from the docs or routed to the right person; renewals due next month get their reminders and their contracts of success reviewed. The founders take a week off, and the closes still finish by the fifth.

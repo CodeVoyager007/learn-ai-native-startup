@@ -1,5 +1,7 @@
 # Step 37: Get Paid
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 37` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A company is a business when customers pay it. In this step you put your price live in Stripe (test mode while you build), charging per accepted result, metered from your usage rows, with disputes and credits. Every call to your product checks, on your server, who the caller is and whether their company has paid; payment always happens outside the AI, never through a checkout inside a chat screen. You set plans by seat, organization, subscription or use, with limits per customer, write an order form and terms, turn the contract of success into a renewal, and work out how you will receive payments from abroad.
 
 > 🚀 **For your venture:** Ledger Desk charges each shop a monthly fee per closed month, by volume band, invoiced when the accountant signs the close. A month the accountant rejected isn't charged. A shop that hasn't paid can still read its books, but no new close starts.

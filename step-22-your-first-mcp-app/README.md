@@ -1,5 +1,7 @@
 # Step 22: Your First MCP App: Approve in the Chat
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 22` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your connector can answer in words. Now it gets a screen. MCP Apps let a tool return its own interactive screen, which Claude and ChatGPT render inside the conversation from your server through one standard API. In this step, still in the MVP, you build the one screen your first users will touch most: the review screen, where a customer accepts or corrects the worker's work and approves it. Every screen has a text answer behind it for apps that show none, every click is a tool call checked on your server as the signed-in person, customer data is never run as page code, the screen follows the host's theme, and its payload stays small.
 
 > 🚀 **For your venture:** the owner asks Claude "What do you need from me for October?" and a screen appears in the chat with the month's open questions, each with the worker's suggested answer to accept or change. Their accountant opens the same close in ChatGPT and approves it. Neither left their AI app, and neither learned a new website.

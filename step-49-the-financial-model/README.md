@@ -1,5 +1,7 @@
 # Step 49: The Financial Model
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 49` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A company needs a plan for its money as much as for its product. In this step you build a twelve-month financial model from your own numbers: a fleet of workers and its price, your fixed costs and the volume at which you break even, when building your own platform pays and when renting one is better, your runway, and the choice between bootstrapping and raising money, with what a round would cost you in ownership. You assemble the First Reference Worker from your own platform, with its limits stated. And you plan the three ways an AI-native firm earns, and when each pays.
 
 > 🚀 **For your venture:** at what number of shops does Ledger Desk cover its accountants, its hosting and its founders' pay? How many months of money are left at today's growth? Would an investor's money buy growth you can't get otherwise, or only a bigger bill?

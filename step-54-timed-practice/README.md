@@ -1,5 +1,7 @@
 # Step 54: Timed Practice and Booking
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 54` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The last exam-preparation step. You plan exam day, then sit two unseen, full-length mock exams written for this academy, **Mock A** and **Mock B**, each 105 questions in 180 minutes on **Domains 1 to 8**, the part of PCSF-F this academy teaches, in the guide's domain counts. Between them you revise what Mock A finds. Then you check yourself against a readiness gate set in advance, and make your booking decision with evidence, as you made every gate decision in this academy. If you don't meet the gate, you go back to step 53 for the objectives that held you back.
 
 > 🚀 **For your venture:** you never launched Ledger Desk on a feeling; you set targets before the pilot and read the verdict honestly. Book the exam the same way: the gate is set before you see your Mock B score, and a good day can't move it.

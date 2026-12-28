@@ -1,5 +1,7 @@
 # Step 23: Long Work in the Chat: Tasks, Events and Confirmations
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 23` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Real work takes longer than a chat reply. A month's close runs for minutes or days, waits for people, and sometimes needs a yes before it does something that can't be undone. In this step your connector handles that work the MCP way. **Tasks** let a customer start long work from Claude or ChatGPT, get a handle back at once, and check its status or collect the result later, while your step 19 Workflow does the work. **Events** let your server tell the customer's AI app when something happens, such as "the bank feed is in" or "the close is waiting for you". And **confirmations** (MCP elicitation) make every irreversible action ask the signed-in person first, with a plain fallback for apps that can't ask.
 
 > 🚀 **For your venture:** the owner says to Claude "start October's close". Claude gets a task handle at once and says the worker is on it. An hour later an event says six questions are waiting, and the owner answers them on the step 22 screen. When the accountant says "approve the close" in ChatGPT, the connector asks "Approve October for Sample Hardware? This locks the month." before anything is locked.

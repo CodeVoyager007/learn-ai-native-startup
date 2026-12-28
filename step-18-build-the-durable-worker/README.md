@@ -1,5 +1,7 @@
 # Step 18: Build the Durable Worker
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 18` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Now you build your product's AI Worker, Part IV's way. It runs on Pi Durable, with one Durable Object per conversation, so each customer conversation keeps its own state and survives a crash. It has the tools your spec names, a record of its work in Postgres, and an approval that waits days for the named reviewer through a signed link and costs nothing while it waits. You prove it with the hard tests: a crash right after a side effect, two messages at once, a rejection and a deadline. Then you run fifty jobs and compare their cost with your step 13 model.
 
 > 🚀 **For your venture:** for Ledger Desk, the worker categorizes a shop's transactions, asks the owner about the unclear ones, and prepares the entries for the accountant's approval. The owner can also just tell it: "paid 4,250 to Metro Flour today", with a photo of the receipt, and the worker records it. If it crashes after posting an entry, it must never post it twice.

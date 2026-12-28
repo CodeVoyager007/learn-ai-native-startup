@@ -1,5 +1,7 @@
 # Step 25: Measure Before Launch
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 25` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Before your first user arrives, you decide what success would look like, so you can't fool yourself afterwards. In this step you write the numbers that would show real product-market fit for your product (activation, Day 7 and Day 30 retention, revenue and referral) and what a false positive would look like. You add usage rows with one correlation ID per job, a first measure of how often a person had to correct the worker (the baseline for your verified autonomy rate), a weekly report query, and the Sean Ellis survey, ready to send.
 
 > 🚀 **For your venture:** for Ledger Desk, "activated" might mean a shop's first month closed and signed; "retained" means it is still closing with you at Day 30 and Day 60; and a false positive is twenty sign-ups that never connect a bank feed.

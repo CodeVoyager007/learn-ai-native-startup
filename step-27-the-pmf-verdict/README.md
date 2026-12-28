@@ -1,5 +1,7 @@
 # Step 27: The PMF Verdict
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 27` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 This is the MVP stage's exit test. After at least three iteration cycles, you put your pilot's numbers against the targets you wrote in step 25: retention, revenue and referral. You run the Sean Ellis survey and report it with its sample size, and the effort test: are you still pushing every customer, or has the product started pulling? Claude makes the strongest case against your traction. If the numbers miss, you work through three diagnostic questions. Then you decide: **launch**, **adjust and run more cycles**, **pivot**, or **return to the Idea stage**. Every one of them can pass.
 
 > 🚀 **For your venture:** if both pilot shops closed two months on time, one is paying and one referred a neighbour, you have signals. If one stopped answering after the first month, that is a signal too, and the honest verdict may be "adjust and run more cycles".

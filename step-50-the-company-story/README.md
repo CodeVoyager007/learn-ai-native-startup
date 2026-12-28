@@ -1,5 +1,7 @@
 # Step 50: The Company Story
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 50` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Everything you have built is evidence. In this step you turn it into the story of your company, for the people who will decide its future: customers, partners, investors and future colleagues. You write a case study of your first client, with their written permission; an investor or partner memo built only from your own evidence, improved in Gilsdorf rounds and reviewed by a second AI; a data room; and a portfolio a stranger can check. And you choose where to go next.
 
 > 🚀 **For your venture:** "A three-shop retailer used to close its books six weeks late; with Ledger Desk it closes by the fifth working day, signed by a qualified accountant, for less than its part-time bookkeeper cost." That sentence, with the client's permission and the numbers behind it, is worth more than any pitch deck.

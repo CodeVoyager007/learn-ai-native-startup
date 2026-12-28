@@ -1,5 +1,7 @@
 # Step 6: Measure an AI Worker
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 06` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A worker you can't measure is a worker you can't sell, price or improve. In this step you measure the tiny worker from step 2: you write a golden set of twenty cases from your venture with the right answer for each, check its answers with code first and a model judge second, work out the cost of each call from its tokens, and run the same set on a cheaper model to compare quality and cost. These are the words Part IV of the book assumes you know. This step ends the Founder's Toolkit with your first project defence.
 
 > 🚀 **For your venture:** your price, your margin and your promise to customers all rest on two numbers: how often the worker is right, and what each job costs. For Ledger Desk: twenty bank lines, the category an accountant would choose for each, and the cost of categorizing all twenty on two models.

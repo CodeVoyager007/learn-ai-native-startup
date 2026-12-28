@@ -1,5 +1,7 @@
 # Step 40: Plugins and the Directories
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 40` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Customers find tools for their AI apps in the apps' own directories. In this step you prepare four distinct deliverables, because they are related but not interchangeable: a versioned **plugin** (your skills, a few commands and your connector) for Claude apps that install plugins; a **Claude connector directory listing** for your remote MCP server; a **ChatGPT app submission** for the same server and its screens; and **direct installation** for customers who add your connector by its URL. You keep the paid check from step 37 on every connector call so the value stays on your server, and prepare the listing package for the Claude directory and the ChatGPT apps directory, meeting each one's rules on design, privacy and testing. Then you walk one customer company through setup, administrator approval and an update.
 
 > 🚀 **For your venture:** an accountant searching the directory for "month-end close" finds Ledger Desk, adds it (the plugin in Claude, the app in ChatGPT, or the connector by its URL), signs in, and is asked to pay before their first close. The plugin is free to install; the work is what they pay for, on your server.

@@ -1,5 +1,7 @@
 # Step 39: Skills over MCP
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 39` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 In step 4 you wrote Agent Skills for yourself. Now your product ships skills to your customers, through your connector. Skills over MCP is an MCP extension that lets a server offer skills to the AI app that connects to it, so a customer's own Claude or ChatGPT does the work your firm's way. In this step you serve two kinds: a shared skill for every customer (how your firm does the work) and per-company skills for each customer's own rules, served only to that company, with private caching, versions and your approval before a skill reaches anyone. And each customer's administrator decides which of their employees may connect.
 
 > 🚀 **For your venture:** every Ledger Desk customer gets the shared skill "how Ledger Desk prepares a month for close". Each shop also gets its own skill, with its chart of accounts, its approval limit and its owner's rules ("fuel is always the van, never personal"). One shop's rules never reach another shop.

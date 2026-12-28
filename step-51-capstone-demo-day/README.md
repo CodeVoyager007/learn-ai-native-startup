@@ -1,5 +1,7 @@
 # Step 51: Capstone, Demo Day
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 51` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 This is the end of the academy and the Scale stage's exit test. You build nothing new. You present the company and its Universal AI Application: the same product doing a real customer's work as a standalone AI Worker and inside Claude and ChatGPT, on a core you own. You present a live demo of a real customer's job, the evidence trail from your first problem statement to now, your contribution statement and price, the trend of your verified autonomy rate, your moat, the result of your week away, and what you would do in the next ninety days. You record a ten-minute defence and, where possible, present at a live Demo Day. Show what one human and AI built together, the path toward a [one-person unicorn](../docs/one-person-unicorn.md), honestly: the judges grade your skills and evidence, never a valuation.
 
 > 🚀 **For your venture:** you open Claude, and as a real customer (with their permission) or a sandbox copy of one, ask Ledger Desk where October's close stands. A screen shows it, the accountant approves, the reports arrive. Then you show how you got here, what it earns, and why customers would stay if someone copied it tomorrow.

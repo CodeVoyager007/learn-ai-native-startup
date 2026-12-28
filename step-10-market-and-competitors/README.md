@@ -1,5 +1,7 @@
 # Step 10: Market and Competitors
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 10` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Every problem worth solving already has someone solving it, even if that someone is a spreadsheet and a tired owner. In this step you map your competitors in four tiers, make the strongest case for why each one would win and you would not, mine their customers' public reviews for complaints, size your market from public data with every assumption stated, find who holds the budget, and check three trends that help or hurt you. Then you work back from the size of company you want to build to the revenue and customers it needs, and judge whether your market can carry it. Every number has a source.
 
 > 🚀 **For your venture:** Ledger Desk competes with bookkeeping software, local bookkeepers and accounting firms, the bank's own tools, and the owner who does it at midnight. Each one wins for some buyers, and you need to know which.

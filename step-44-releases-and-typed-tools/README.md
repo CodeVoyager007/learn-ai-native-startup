@@ -1,5 +1,7 @@
 # Step 44: Releases and Typed Tools
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 44` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 A lesson that passed the gate still isn't trusted by every job. In this step you build the second half of the self-improvement platform: candidate states and immutable releases with a manifest; a canary that tries a new release on about one assignment in ten, and a rollback; one repeated activity turned into a typed tool that calls no model at all, proposed by dreaming, built by Claude Code (or Codex) and approved by you; a learning budget with stop rules; and the verified autonomy rate and cost per assignment, before and after.
 
 > 🚀 **For your venture:** dreaming notices that Ledger Desk asks a model to read the same bank's statement format a thousand times a month. You turn it into a plain parser, a typed tool that costs nothing per call. The canary shows closes are as accurate and cheaper. If anything goes wrong, one command rolls back.

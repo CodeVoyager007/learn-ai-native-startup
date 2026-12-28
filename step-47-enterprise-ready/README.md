@@ -1,5 +1,7 @@
 # Step 47: Enterprise Ready
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 47` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Larger customers buy differently. Before a multi-year contract, their procurement, security and legal teams ask for things a small customer never does. In this step you find out what three target accounts would ask for, and build it: a gap analysis, product documentation a customer's team can use, a support playbook with response times, service levels backed by your step 35 measurements, single sign-on through Better Auth, and a sandbox tenant and demo environment that sells while you are busy.
 
 > 🚀 **For your venture:** an accounting firm with forty small-business clients wants to run all of them on Ledger Desk. It asks for single sign-on for its staff, a 99.5 percent service level on closes, a named support contact, documentation for its team, and a sandbox to try it with made-up clients first.

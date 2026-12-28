@@ -1,5 +1,7 @@
 # Step 26: First Users
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 26` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Now real customers use your product. You deploy to production on your own accounts and run a pilot with at least two customer companies, so the walls between tenants are tested for real. Each pilot has a named sponsor inside the customer (the person who wants it to succeed and can say yes to paying) and a written contract of success: what result, by when, measured how, and at what price after the pilot. You onboard them, set up a feedback loop with structured intake, read each week's feedback before Claude does, and log at least three iteration cycles.
 
 > 🚀 **For your venture:** two shops let Ledger Desk keep and close their books for a month, each with the owner as sponsor and a one-page contract of success: "October closed and signed by the fifth working day, with fewer than ten questions to the owner, then a monthly fee per shop."

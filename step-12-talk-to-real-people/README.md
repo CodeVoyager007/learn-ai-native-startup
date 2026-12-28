@@ -1,5 +1,7 @@
 # Step 12: Talk to Real People
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 12` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 This is the step that separates founders from people with ideas. You hold at least ten real interviews with people from your target profile, keep anonymized notes, and debrief each one the same day: what confirmed your hypothesis, what challenged it, what surprised you. After every five, you write a synthesis with two lists, the evidence for and the evidence against, and ask Claude whether any imbalance reflects the data or your hopes.
 
 > 🚀 **For your venture:** ten shop owners and bookkeepers, each telling you about the last month they closed. Some will tell you the problem is real and painful. Some will tell you they solved it years ago. Both are worth hearing.

@@ -1,5 +1,7 @@
 # Step 43: The Worker That Learns
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 43` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The Scale stage begins with a worker that gets better every month without you rewriting it. In this step you build the first half of Part IV's self-improvement platform: an experience record for every finished assignment; memory in Neon with pgvector, with provenance and permission checks, kept on your platform and outside any model provider, so it survives a change of model; dreaming as a Workflow on the cheapest model that qualifies, which reads past evidence and writes only candidate lessons; and an evaluation gate on held-out cases, code checks first, then a judge that is not the lesson's author.
 
 > 🚀 **For your venture:** after six months, Ledger Desk has seen hundreds of closes. Dreaming notices that one supplier's invoices always arrive split in two, and that owners in one segment always answer "personal" for fuel. Each becomes a candidate lesson, tested on held-out closes before any customer's worker uses it, and a lesson from one shop never reaches another.

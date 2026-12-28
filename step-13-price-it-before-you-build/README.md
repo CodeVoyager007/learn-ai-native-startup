@@ -1,5 +1,7 @@
 # Step 13: Price It Before You Build
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 13` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Most founders set a price after they build, and find out too late that each job costs more than they charge. In this step you build a small cost model in TypeScript, with tests, before any product exists: model tokens per job by kind of work, runtime, and the minutes a person spends reviewing each job. You set a first price per result from what your interviewees say they spend today, work out the contribution for one customer on paper, and find the line that matters most.
 
 > 🚀 **For your venture:** a shop owner told you they pay a bookkeeper a fixed amount a month, or lose a weekend to it. If Ledger Desk charges less than that, and each closed month costs it a fraction in model calls and accountant review, there is a business. If not, better to know now.

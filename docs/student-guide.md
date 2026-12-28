@@ -2,6 +2,9 @@
 
 This guide is for students who take [The AI-Native Founders Academy: Build a Universal AI Application, Become an FDE or a One-Person Unicorn](../README.md) in a class with an instructor. It explains how the academy and the classes work, then lists all 31 classes: what you will be able to do, what you build, what happens in class and at home, and what to read before the next class. It is written for two kinds of student: would-be **founders** of an AI-native startup, and **Forward Deployed Engineers (FDEs)** who want to solve client problems the way a founder does. You learn by building a company: in every class you add something real to one startup, decide one thing yourself, and prove it with evidence a grader can trace, from real conversations, real runs or real numbers.
 
+> [!IMPORTANT]
+> **🧑‍🏫 The AI teaches this academy. You don't read it like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`: your agent starts teaching by itself, from Step 00. It reads the step pages, gives you directions, asks you questions and checks your work ([how to use this academy](../README.md#how-to-use-this-academy-the-ai-teaches-you)). In class your instructor teaches beside it. At home, your agent is your teacher.
+
 ## Start here: at the start of the semester
 
 You don't need to read this whole guide now. Do these six things before class 1, then work week by week from [Your class, week by week](classes/README.md).
@@ -325,9 +328,9 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 **Then, for every step:**
 
 1. **Sync.** On your fork's GitHub page click **Sync fork → Update branch**, then **Fetch origin** and **Pull origin** in GitHub Desktop.
-2. **Read the step's README** and start a new session for the step. Write your "Done when" sentence at the top of the step's `NOTES.md`.
+2. **Start a new session for the step and type `Teach me step 05` (with your step's number).** Your AI reads the page for you and starts the lesson. Write your "Done when" sentence at the top of the step's `NOTES.md`.
 3. **Make the main decision yourself.** Close every AI app and write at least two options and your choice in `venture/docs/decision-log.md`. Where the decision comes *first*, commit it in GitHub Desktop before you ask your AI to plan; where it comes *after* the evidence, write it before you talk it through with your co-founder.
-4. **Build it, prompt by prompt.** Paste the step's prompts in order, and read what your AI proposes before you approve it.
+4. **Build it, prompt by prompt, with your AI as your teacher.** It explains each prompt before it runs it, and asks you questions. You can also paste a prompt yourself. Read what it proposes before you approve it.
 5. **Do the work only you can do.** Talk to real people, decide, sign off. A step that needs real conversations can't be finished by AI alone.
 6. **Talk it through with your co-founder.** Argue the step's main decision with your AI, one question at a time. If its challenge changes your mind, add a new dated row to the decision log.
 7. **Check it yourself.** Run the step's tests, go through its **Submission checklist**, and from step 20 run the cross-tenant tests. Your AI saying "it works" or "it's ready" is not a check.
