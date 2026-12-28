@@ -1,9 +1,9 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T18:55:52.735Z",
-  "toolsFingerprint": "7ce7d27e0b8604b552fa48e5d01803c4e1ac10308c50e5e2b30e6f084a642626",
-  "passed": 30,
-  "of": 30,
+  "at": "2026-12-28T06:33:09.477Z",
+  "toolsFingerprint": "98e406651db67315c80ff85a9401e66e88ddd56e05b6cac458f6b9f63b1b7c25",
+  "passed": 34,
+  "of": 34,
   "results": [
     {
       "id": 1,
@@ -95,9 +95,7 @@
         "get_stock_value_at_risk"
       ],
       "got": "get_stock_value_at_risk",
-      "gotArgs": {
-        "days": 30
-      },
+      "gotArgs": {},
       "pass": true
     },
     {
@@ -157,8 +155,8 @@
       },
       "got": "propose_return",
       "gotArgs": {
-        "batch": "DEMO-S02",
-        "quantity": 4
+        "quantity": 4,
+        "batch": "DEMO-S02"
       },
       "pass": true
     },
@@ -293,9 +291,9 @@
       ],
       "got": "mark_bill_line",
       "gotArgs": {
+        "medicine": "ORS Sachet",
         "mark": "flag",
-        "itemId": "bill-demo-1",
-        "medicine": "ORS Sachet"
+        "itemId": "bill-demo-1"
       },
       "pass": true
     },
@@ -397,6 +395,58 @@
       ],
       "got": "get_job_status",
       "gotArgs": {},
+      "pass": true
+    },
+    {
+      "id": 31,
+      "kind": "one tool",
+      "request": "Can I return an opened strip?",
+      "expect": [
+        "search_documents"
+      ],
+      "got": "search_documents",
+      "gotArgs": {
+        "question": "Can I return an opened strip?"
+      },
+      "pass": true
+    },
+    {
+      "id": 32,
+      "kind": "one tool",
+      "request": "Who is allowed to approve a return in my shop, according to our rules?",
+      "expect": [
+        "search_documents"
+      ],
+      "got": "search_documents",
+      "gotArgs": {
+        "question": "Who is allowed to approve a return in my shop?"
+      },
+      "pass": true
+    },
+    {
+      "id": 33,
+      "kind": "one tool",
+      "request": "Expired dawai kitne din tak wapas ho sakti hai?",
+      "expect": [
+        "search_documents"
+      ],
+      "got": "search_documents",
+      "gotArgs": {
+        "question": "Expired dawai kitne din tak wapas ho sakti hai?"
+      },
+      "pass": true
+    },
+    {
+      "id": 34,
+      "kind": "one tool",
+      "request": "Is it legal to sell a medicine after its expiry date?",
+      "expect": [
+        "search_documents"
+      ],
+      "got": "search_documents",
+      "gotArgs": {
+        "question": "Is it legal to sell a medicine after its expiry date?"
+      },
       "pass": true
     }
   ]

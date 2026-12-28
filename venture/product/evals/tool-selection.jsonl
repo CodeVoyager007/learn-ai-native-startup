@@ -28,3 +28,7 @@
 {"id": 28, "kind": "one tool", "request": "Is the expiry run done yet?", "expect": ["get_job_status"]}
 {"id": 29, "kind": "one tool", "request": "Run the monthly expiry check and draft the returns for me.", "expect": ["start_expiry_run"], "args": {}}
 {"id": 30, "kind": "one tool", "request": "I started the monthly run this morning. How is it going?", "expect": ["get_job_status"]}
+{"id": 31, "kind": "one tool", "request": "Can I return an opened strip?", "expect": ["search_documents"]}
+{"id": 32, "kind": "one tool", "request": "Who is allowed to approve a return in my shop, according to our rules?", "expect": ["search_documents"]}
+{"id": 33, "kind": "one tool", "request": "Expired dawai kitne din tak wapas ho sakti hai?", "expect": ["search_documents"]}
+{"id": 34, "kind": "one tool", "request": "Is it legal to sell a medicine after its expiry date?", "expect": ["search_documents"]}

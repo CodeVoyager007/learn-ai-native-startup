@@ -1,0 +1,78 @@
+/**
+ * Step 32: the founder's questions, with the real model's numbers recorded in evals/search. It fails the build when the
+ * search finds less, or answers something the documents don't say. scripts/record-embeddings.mjs records them again.
+ */
+import { describe, expect, it } from "vitest";
+import questionLines from "../../evals/retrieval.jsonl?raw";
+import recorded from "../../evals/search/embeddings-bge-m3.json";
+import alphaPolicy from "../../evals/search/alpha/distributor-return-policy.md?raw";
+import alphaRules from "../../evals/search/alpha/shop-rules.md?raw";
+import bravoTerms from "../../evals/search/bravo/distributor-terms.md?raw";
+import bravoRules from "../../evals/search/bravo/shop-rules.md?raw";
+import { sha256Hex } from "../../src/dsor/canonical.ts";
+import { ADMITTED_RULES_BUNDLE } from "../../src/ksor/admitted-rules.generated.ts";
+import { loadAdmittedRules } from "../../src/ksor/rules.ts";
+import { knowledgePassages } from "../../src/search/knowledge.ts";
+import { embeddable, passagesOf } from "../../src/search/passages.ts";
+import { searchDocuments } from "../../src/search/search.ts";
+import { DIMENSIONS, type Embedder } from "../../src/search/vectors.ts";
+import { MemoryDocuments } from "../memory-documents.ts";
+
+type Question = { id: number; by: "founder" | "suggested"; question: string; expect: Array<{ document: string; has: string }> };
+const QUESTIONS = questionLines.trim().split("\n").map((line) => JSON.parse(line) as Question);
+const vectors = recorded.vectors as Record<string, string>;
+
+const embed: Embedder = (texts) => Promise.all(texts.map(async (text) => {
+  const saved = vectors[(await sha256Hex(text)).slice(-16)];
+  if (saved === undefined) throw new Error("this text was not recorded: run scripts/record-embeddings.mjs");
+  return [...new Int8Array(Uint8Array.from(atob(saved), (c) => c.charCodeAt(0)).buffer)];
+}));
+
+async function store() {
+  const documents = new MemoryDocuments();
+  for (const [company, title, content] of [["alpha", "distributor-return-policy.md", alphaPolicy], ["alpha", "shop-rules.md", alphaRules], ["bravo", "distributor-terms.md", bravoTerms], ["bravo", "shop-rules.md", bravoRules]]) {
+    await documents.add(company, { documentId: `${company}-${title}`, title, content, addedBy: "made-up" });
+    const passages = passagesOf(content);
+    const numbers = await embed(passages.map((p) => embeddable(title, p)));
+    await documents.savePassages(company, `${company}-${title}`, passages.map((p, i) => ({ ...p, vector: numbers[i] })));
+    await documents.finish(company, `${company}-${title}`, "ready");
+  }
+  const rules = knowledgePassages(await loadAdmittedRules(ADMITTED_RULES_BUNDLE));
+  const numbers = await embed(rules.map((r) => r.embed));
+  documents.knowledge = rules.map((r, i) => ({ ...r, vector: numbers[i] }));
+  return documents;
+}
+
+describe("step 32 the question set", () => {
+  it("is long enough, with questions that have no answer", () => {
+    expect(QUESTIONS.length).toBeGreaterThanOrEqual(20);
+    expect(QUESTIONS.filter((q) => q.expect.length === 0).length).toBeGreaterThanOrEqual(5);
+    expect(Object.values(vectors)[0]).toHaveLength(Math.ceil(DIMENSIONS / 3) * 4);
+  });
+
+  it("answers nothing that the documents don't say, and finds the right line for the rest or says it is not sure", async () => {
+    const documents = await store();
+    const results = await Promise.all(QUESTIONS.map(async (q) => {
+      const found = await searchDocuments({ documents, embed }, "alpha", q.question);
+      const right = q.expect.some((e) => found.some((f) => f.document === e.document && f.text.includes(e.has)));
+      return { id: q.id, none: q.expect.length === 0, found: found.length, right };
+    }));
+    const ids = (keep: (r: (typeof results)[number]) => boolean) => results.filter(keep).map((r) => r.id);
+    // The founder's choice: refuse rather than guess. So none of these two may ever grow.
+    expect(ids((r) => r.none && r.found > 0), "answered without an answer").toEqual([]);
+    expect(ids((r) => !r.none && r.found > 0 && !r.right), "showed only wrong lines").toEqual([]);
+    expect(ids((r) => r.right), "found").toEqual([1, 2, 3, 4, 5, 7, 8, 9, 16, 17, 18]);
+    expect(ids((r) => !r.none && r.found === 0), "not sure, although a document says it").toEqual([6, 10, 14, 15, 20]);
+  });
+
+  it("gives the other shop its own answers to the same questions", async () => {
+    const documents = await store();
+    const ask = (company: string, id: number) => searchDocuments({ documents, embed }, company, QUESTIONS.find((q) => q.id === id)!.question);
+    expect((await ask("bravo", 2))[0].text).toContain("within 15 days");
+    expect((await ask("alpha", 2))[0].text).toContain("up to 90 days");
+    for (const company of ["alpha", "bravo"]) {
+      const other = company === "alpha" ? /15 days|every Tuesday|Any member of staff|below Rs 2,000/ : /up to 90 days|sealed packs|owner decides/;
+      for (const { id } of QUESTIONS) expect(JSON.stringify(await ask(company, id)), `${company} ${id}`).not.toMatch(other);
+    }
+  });
+});

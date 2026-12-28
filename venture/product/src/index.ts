@@ -9,6 +9,7 @@ export { BillReviewDraft } from "./review/draft-object.ts";
 export { ExpiryCoordinator } from "./expiry-run/coordinator-object.ts";
 export { ExpiryAdminWorkflow } from "./expiry-run/admin-workflow.ts";
 export { ExpiryReturnWorkflow } from "./expiry-run/workflow.ts";
+export { DocumentIngestWorkflow } from "./search/workflow.ts";
 export { ShopDeletionWorkflow } from "./deletion/workflow.ts";
 
 export default {

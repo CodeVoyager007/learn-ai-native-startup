@@ -64,6 +64,13 @@ export default defineConfig(({ mode }) => {
           worker: name,
           exportName: "ShopDeletionWorkflow",
         }),
+        DOCUMENT_INGEST: bindings.workflow({
+          name: `document-ingest${suffix}`,
+          worker: name,
+          exportName: "DocumentIngestWorkflow",
+        }),
+        // Only to turn text into numbers (src/search/embed.ts). Off outside the live app, so no test can reach the real model.
+        AI: bindings.ai({ dev: { remote: false } }),
         EXPIRY_OUTBOX: bindings.queue({ name: `${name}-outbox` }),
         // The secrets are listed in src/expiry-run/runtime.ts and src/customer/runtime.ts, and must not be declared here:
         // a declared secret is loaded from .dev.vars into every test, and the Neon contract
@@ -88,6 +95,7 @@ export default defineConfig(({ mode }) => {
         ExpiryCoordinator: exports.durableObject({ storage: "sqlite" }),
         ExpiryReturnWorkflow: exports.workflow({ name: `expiry-return${suffix}` }),
         ExpiryAdminWorkflow: exports.workflow({ name: `expiry-admin${suffix}` }),
+        DocumentIngestWorkflow: exports.workflow({ name: `document-ingest${suffix}` }),
         ShopDeletionWorkflow: exports.workflow({ name: `shop-deletion${suffix}` }),
       },
     },

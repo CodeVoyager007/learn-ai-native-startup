@@ -11,6 +11,9 @@ import type { DsorPort } from "../dsor/port.ts";
 import { ADMITTED_RULES_BUNDLE } from "../ksor/admitted-rules.generated.ts";
 import { loadAdmittedRules } from "../ksor/rules.ts";
 import { NeonWorkerStates, type WorkerStates } from "../platform/workers.ts";
+import { NeonDocumentStore, type DocumentStore } from "../search/documents.ts";
+import { workersAiEmbedder } from "../search/embed.ts";
+import type { Embedder } from "../search/vectors.ts";
 import { createGeminiModels, createGeminiPhotoReader } from "../slice/gemini.ts";
 import type { RecordedPhotoRead } from "../slice/photo-reader.ts";
 import { NeonAccessStore, type AccessStore } from "../tenant/access.ts";
@@ -36,6 +39,9 @@ export type CustomerCore = {
   deletion: DeletionLedger;
   apiKeys: ApiKeyStore;
   workers: WorkerStates;
+  documents: DocumentStore;
+  /** Sends text to the model as it is. Use embedderFor, which checks and counts. */
+  embed: Embedder;
   /** Shops with made-up data only. Every other shop is treated as real. */
   testShops: ReadonlySet<string>;
   /** Seals the questions asked in a chat. Made from the approval key, but not usable as it. */
@@ -112,6 +118,8 @@ export async function customerCore(env: Cloudflare.Env): Promise<CustomerCore | 
     deletion: new NeonDeletionLedger(secrets.DATABASE_URL),
     apiKeys: new NeonApiKeyStore(secrets.DATABASE_URL),
     workers: new NeonWorkerStates(secrets.DATABASE_URL),
+    documents: new NeonDocumentStore(secrets.DATABASE_URL),
+    embed: workersAiEmbedder(env.AI as unknown as Parameters<typeof workersAiEmbedder>[0]),
     testShops: new Set((secrets.TEST_SHOPS ?? "").split(",").map((id) => id.trim()).filter(Boolean)),
     ...createGeminiModels(secrets.GEMINI_API_KEY),
     readPhoto: createGeminiPhotoReader(secrets.GEMINI_API_KEY),

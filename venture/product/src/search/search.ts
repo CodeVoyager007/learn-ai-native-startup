@@ -1,0 +1,32 @@
+/**
+ * Answers from documents, or says that they don't say. Below the cut-off nothing is shown, because a wrong rule about
+ * returns costs a shop money (the founder's decision, 28 December 2026). It quotes and never writes an answer itself.
+ */
+import { planMessage } from "../platform/context.ts";
+import type { DocumentStore, Hit } from "./documents.ts";
+import type { Embedder } from "./vectors.ts";
+
+/** Chosen on evals/retrieval.jsonl with the real model: the closest wrong match there was 0.528 (docs/search.md). */
+export const CUT_OFF = 0.54;
+/** A passage that names the same code as the question may be a little less close. */
+const CUT_OFF_NAMED = 0.4;
+const SHOWN = 3;
+export const MAX_QUESTION = 500;
+
+export type Found = Pick<Hit, "source" | "document" | "version" | "line" | "heading" | "text">;
+
+/** Batch numbers and the like, which mean nothing to a search by meaning: letters and digits in one word. */
+export const codesIn = (question: string): string[] =>
+  (question.match(/(?<![\w-])(?=[\w-]*[A-Za-z])(?=[\w-]*\d)[\w-]{3,40}(?![\w-])/g) ?? []).slice(0, 5);
+
+export const sureOf = (hits: readonly Hit[]): Found[] =>
+  hits.filter(({ score, named }) => score >= (named ? CUT_OFF_NAMED : CUT_OFF))
+    .sort((x, y) => Number(y.named) - Number(x.named) || y.score - x.score)
+    .slice(0, SHOWN)
+    .map(({ source, document, version, line, heading, text }) => ({ source, document, version, line, heading, text }));
+
+export async function searchDocuments(deps: { documents: DocumentStore; embed: Embedder }, companyId: string, question: string): Promise<Found[]> {
+  const asked = planMessage(question, MAX_QUESTION);
+  const [vector] = await deps.embed([asked]);
+  return sureOf(await deps.documents.nearest(companyId, vector, codesIn(asked), 8));
+}

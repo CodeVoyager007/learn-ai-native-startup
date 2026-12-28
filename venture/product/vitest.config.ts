@@ -11,6 +11,8 @@ export default defineConfig({
   plugins: [
     cloudflareTest({
       config: true,
+      // No test may reach Cloudflare. Without this, a run with no login fails.
+      remoteBindings: false,
       ...(databaseUrl === undefined
         ? {}
         : { miniflare: { bindings: { DATABASE_URL: databaseUrl } } }),

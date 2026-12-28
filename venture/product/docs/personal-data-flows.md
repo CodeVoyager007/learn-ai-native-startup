@@ -1,6 +1,6 @@
 # Where people's details can go
 
-Step 31, started on 27 December 2026. Every path on which text from a shop leaves our control, or is kept. The last two columns are the founder's. All ten are decided. Nothing here is about patients: we ask for no patient data.
+Step 31, started on 27 December 2026. Every path on which text from a shop leaves our control, or is kept. The last two columns are the founder's. The first ten are decided. Row 11 came with step 32 and is open. Nothing here is about patients: we ask for no patient data.
 
 The five actions: **pass** (it is allowed there and needed), **mask** (replace it with a label such as `[PERSON]`), **mask and put back** (a placeholder goes out, our database puts the real value back), **send elsewhere** (another AI that is allowed it), **refuse**.
 
@@ -16,8 +16,9 @@ The five actions: **pass** (it is allowed there and needed), **mask** (replace i
 | 8 | Our logs, 7 days | Nothing by design: IDs, times, results | No | A test checks that no name, number, email or medicine gets in | Refuse | No. Keep personal info out, and a test checks for it. |
 | 9 | Our test questions and recorded answers | Nothing: all made up | No | Real text is never copied there. `venture/toolkit/privacy-check` looks at the staged files before a commit | Refuse | No. Use only fake data, and check files before every save. |
 | 10 | Feedback notes, in our database | A name, if the founder types one | No | It refuses emails, links and phone numbers. It can't spot a name | Mask | Hide names. Never type real names; use a label like "owner P-03" instead. |
+| 11 | A shop's documents and questions, to Cloudflare's `bge-m3` and into the search (step 32) | A name in a document, such as a salesman's | No | Phone numbers, emails, bank accounts and CNICs are removed before it is stored or sent. **A name goes through.** The page asks the owner to leave names out | ____ | ____ |
 
-**Not used:** traces are switched off, there is no AI Gateway, and there is no search index yet (step 32).
+**Not used:** traces are switched off, and there is no AI Gateway.
 
 ## If a filter can't answer
 

@@ -16,6 +16,7 @@ export const ROLE_TABLE = {
   save_bill_draft: EVERYONE,
   record_return: EVERYONE,
   link_own_number: EVERYONE,
+  search_documents: EVERYONE,
   // Approving. mayApprove() below also stops a reviewer approving their own.
   list_approvals: APPROVERS,
   resend_approval: APPROVERS,
@@ -37,6 +38,7 @@ export const ROLE_TABLE = {
   review_access: OWNER_ONLY,
   start_expiry_run: OWNER_ONLY,
   manage_api_keys: OWNER_ONLY,
+  manage_documents: OWNER_ONLY,
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Operation = keyof typeof ROLE_TABLE;

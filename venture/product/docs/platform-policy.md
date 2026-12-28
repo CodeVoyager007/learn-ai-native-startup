@@ -9,14 +9,15 @@ Decided by the founder on 27 December 2026 (step 29). The code follows it in `sr
 | Chat assistant, version 1 | Reads a bill photo, answers about expiring stock, drafts a bill or a return | Four tools. A person approves every bill and return on the signed page | Approve, change stock or message a distributor by itself |
 | Monthly run, version 1 | On the 1st, finds what expires and drafts returns | One process. No AI model | Spend over Rs 10, or contact anyone outside the shop |
 
-The founder can pause, resume or retire a worker for every shop: `scripts/worker.mjs`. A paused worker gets no new work and says so. A job that is already running is left to finish.
+The founder can pause, resume or retire a worker for every shop: `scripts/worker.mjs`. A paused worker gets no new work and says so. A third one, `document-index` (step 32), only turns text into numbers. A job that is already running is left to finish.
 
 ## 2. Which AI may see which data
 
 | Data | Which AI | How the code keeps to it |
 | --- | --- | --- |
-| Public rules | Google's paid plan, or an open model on Cloudflare | No open model is connected yet |
+| Public rules | Google's paid plan, or an open model on Cloudflare | Cloudflare's `bge-m3` turns them into numbers for the search |
 | A shop's data: medicines, prices, bills | Google's paid plan only | On the free plan, a real shop's message or photo is not sent. The chat says so |
+| A shop's documents and questions, only to turn them into numbers | Cloudflare's `bge-m3`: one exception (founder, 28 December 2026) | It writes no answer. Numbers and emails are taken out first |
 | Personal data: a person's name, number, email or CNIC | No AI. It is removed first | Mobile numbers, emails and CNICs with dashes are cut from text. **See the gap below** |
 | A test shop's made-up data | Google, free or paid | Only shops named in the `TEST_SHOPS` setting. Every other shop counts as real |
 

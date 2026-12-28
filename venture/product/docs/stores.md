@@ -20,6 +20,8 @@ Every table below has row-level security, switched on and forced. Tested on real
 | `access_log`, `access_reviews` | Sign-ins, changes of access, monthly checks | `company_id` | With the shop. Never line by line |
 | `shop_deletions` | After a shop is deleted: what was approved and when, and counts of what was deleted. No names | The deleted shop's random ID. The app can't read it at all | After 6 months, daily job (not live) |
 | `refusals` | A refused action, from callers who may have no shop | **None for an unknown caller** | See "No shop key" |
+| `documents`, `passages` | A shop's own documents, cut into lines, with numbers made from them. A name in a document stays in it | `company_id` | When the owner removes it, or with the shop |
+| `knowledge_passages` | Our approved rules. No customer data | None needed. The app can only read it | Replaced when the founder publishes |
 | `api_keys` | Keys for a shop's own software: a hash, a name, who made it and when it was used | `company_id` | With the shop |
 | `worker_states` | Which of our own workers are on, and why. No customer data | None needed | Never |
 | `auth_organization`, `auth_member`, `auth_invitation` | The shop and its people, for the sign-in. An invitation holds an email | `organizationId` | With the shop |
@@ -39,6 +41,8 @@ Every table below has row-level security, switched on and forced. Tested on real
 | `EXPIRY_OUTBOX`, a queue, and its "dead" queue | IDs of a run and a draft. A distributor's name and amount after a confirmation | `companyId` in each message, checked against the run's ID | When it is handled, or [after 24 hours](https://developers.cloudflare.com/queues/platform/limits/) on the free plan, the dead ones too |
 | `EXPIRY_ADMIN`, the founder's stop switch | Why the monthly run was stopped, and the names of runs that are on | None needed. Only the founder can start it | By Cloudflare, after 3 days |
 | `SHOP_DELETION`, the job that deletes a shop | The shop's ID, its people's random IDs, hashed phones, and counts | The shop's ID | By Cloudflare, after 3 days |
+| `DOCUMENT_INGEST`, the job that reads a document | The IDs of a shop and a document, and a count | `companyId` | By Cloudflare, after 3 days |
+| Workers AI, `bge-m3` | A line of a document or a question, while it is turned into numbers | None: one line at a time, no shop named | Cloudflare says it keeps nothing |
 | `PI_WORKER`, `SDK_WORKER` | The step 16 trials, with made-up data | None needed. No customer can reach them | Not used |
 | Logs | IDs, times and results | The shop's ID, where there is one | After 7 days |
 

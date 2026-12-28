@@ -98,9 +98,10 @@ function respondToToolResult(toolName: string | undefined, payload: ToolPayload)
     return text(formatList(view));
   }
 
-  if (toolName === "confirm_bill") {
-    if (payload.ok === true) return text("The bill was applied to the ledger.");
-    return text(errorText(payload));
+  if (toolName === "search_documents") {
+    const { data, summary } = payload as { data?: { quotes: Array<{ document: string; line: number; quote: string }> }; summary?: string };
+    if (data === undefined) return text(errorText(payload));
+    return text(data.quotes.length === 0 ? (summary ?? "") : data.quotes.map((q) => `${q.document}, line ${q.line}: "${q.quote}"`).join("\n"));
   }
 
   return text("That tool is not available here. Nothing was recorded.");
@@ -152,6 +153,13 @@ function decide(messages: readonly Message[]): DecideResult {
           arguments: { batch: ret[2], quantity: Number(ret[1]) },
         },
       ],
+      stopReason: "toolUse",
+    };
+  }
+
+  if (/\b(rule|policy|allowed)\b/i.test(question)) {
+    return {
+      content: [{ type: "toolCall", id: `call-${crypto.randomUUID()}`, name: "search_documents", arguments: { question } }],
       stopReason: "toolUse",
     };
   }

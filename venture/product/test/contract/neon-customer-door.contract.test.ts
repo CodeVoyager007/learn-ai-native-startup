@@ -1,4 +1,4 @@
-/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0009 applied. Made-up people; it removes them. */
+/** Runs only when DATABASE_URL names the Neon dev branch with migrations 0003 to 0010 applied. Made-up people; it removes them. */
 import { env } from "cloudflare:test";
 import { neon } from "@neondatabase/serverless";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -17,7 +17,7 @@ const BASE = "https://door.expiry-tracking.invalid";
 const run = crypto.randomUUID().slice(0, 8);
 const COMPANY_TABLES = [
   "companies", "company_shops", "memberships", "linked_numbers", "whatsapp_link_codes", "stock", "bills", "postings", "idempotency",
-  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage", "feedback", "access_log", "access_reviews", "api_keys",
+  "decisions", "intents", "audit_log", "evidence", "case_records", "proposals", "approval_links", "expiry_runs", "matters", "return_drafts", "outbox", "usage", "feedback", "access_log", "access_reviews", "api_keys", "documents", "passages",
 ];
 const SIGN_IN_TABLES = [
   "auth_user", "auth_session", "auth_account", "auth_verification", "auth_organization", "auth_member", "auth_invitation", "auth_rate_limit",

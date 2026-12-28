@@ -10,8 +10,8 @@ import { AS_LEDGER } from "../neon-roles.ts";
 /** made_up is a test shop's data. personal is a person's name, number, email or CNIC. */
 export const DATA_CLASSES = ["public", "made_up", "shop", "personal"] as const;
 export type DataClass = (typeof DATA_CLASSES)[number];
-export type Activity = "chat" | "read_photo";
-export type WorkerId = "chat-assistant" | "expiry-run";
+export type Activity = "chat" | "read_photo" | "embed";
+export type WorkerId = "chat-assistant" | "expiry-run" | "document-index";
 
 export type WorkerDefinition = {
   version: number;
@@ -30,9 +30,9 @@ export type WorkerDefinition = {
 export const WORKERS: Record<WorkerId, WorkerDefinition> = {
   // Never approves, changes stock or messages a distributor by itself.
   "chat-assistant": {
-    version: 1,
-    job: "Reads a bill photo, answers about expiring stock, and drafts a bill or a return for a person to approve.",
-    tools: ["read_bill_photo", "save_bill_draft", "propose_return", "list_expiring_stock"],
+    version: 2,
+    job: "Reads a bill photo, answers about expiring stock and from the shop's documents, and drafts a bill or a return for a person to approve.",
+    tools: ["read_bill_photo", "save_bill_draft", "propose_return", "list_expiring_stock", "search_documents"],
     processes: [],
     activities: ["chat", "read_photo"],
     dataClasses: ["public", "made_up", "shop"],
@@ -47,6 +47,16 @@ export const WORKERS: Record<WorkerId, WorkerDefinition> = {
     activities: [],
     dataClasses: [],
     capPkr: "10.00",
+  },
+  // Only turns text into numbers. It writes no answer and decides nothing.
+  "document-index": {
+    version: 1,
+    job: "Makes documents and questions searchable by meaning.",
+    tools: [],
+    processes: ["document-ingest"],
+    activities: ["embed"],
+    dataClasses: ["public", "made_up", "shop"],
+    capPkr: "0.00",
   },
 };
 

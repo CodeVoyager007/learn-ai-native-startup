@@ -95,6 +95,10 @@ async function home(me){
     add(box("Who did what",button("Show",async()=>{const {access,records}=await api("/access-log");history.replaceChildren(
       el("h2",{textContent:"Signing in and access"}),list(access.map(a=>when(a.at)+": "+(a.who||"Done outside the app")+", "+a.action.replaceAll("_"," ")+(a.whom?", "+a.whom:"")+(a.detail?" ("+a.detail+")":""))),
       el("h2",{textContent:"Bills, stock and returns"}),list(records.map(r=>when(r.at)+": "+r.who+", "+r.op.replaceAll("_"," ")+", "+(r.outcome==="DENY"?"refused":"allowed")+(r.bill?", bill "+(r.bill.invoiceNumber||"without a number")+" from "+(r.bill.distributor||"an unnamed distributor"):""))))}),history));
+    const {documents}=await api("/documents"),title=el("input",{maxLength:100}),text=el("textarea",{rows:8,maxLength:50000});
+    add(box("Documents to ask about",el("p",{textContent:"Add a distributor's return policy or your house rules. Then anyone in the shop can ask about them. Leave out people's names."}),
+      list(documents.map(d=>[d.title+", "+({waiting:"being read",ready:"ready",failed:"could not be read"})[d.status]+" ",button("Remove",async()=>{await api("/documents/remove",{documentId:d.documentId});start()})])),
+      el("label",{},"Name",title),el("label",{},"The text",text),button("Add it",async()=>{await api("/documents",{title:title.value,text:text.value});start()})));
     const {keys}=await api("/api-keys"),fresh=el("p");
     add(box("Keys for your own software",el("p",{textContent:"A key lets your software read your expiring stock. It can't change anything. Give each program its own key."}),
       list(keys.map(k=>k.revoked?k.name+", stopped":[k.name+(k.lastUsedAt?", last used "+when(k.lastUsedAt):", not used yet")+" ",button("Stop",async()=>{await api("/api-keys/revoke",{keyId:k.keyId});start()})])),

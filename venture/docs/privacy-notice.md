@@ -9,6 +9,7 @@ We are Expiry Tracking. This page says what we collect from your shop, why, wher
 - **Photos of your distributor bills**, to read the batches, expiry dates, quantities and prices.
 - **What the AI read, and your corrections**, so you can check every line, and so we can count how many lines were read right.
 - **Your expiry list**, made only from lines you approved, to tell you what expires soon.
+- **Documents you add,** such as a distributor's return policy, to answer questions from them. Please leave people's names out.
 - **Your account:** your name, email, role and a password. We store the password in a form nobody can read back.
 - **Your WhatsApp number and messages**, if you link it, to answer you.
 - **A record of what was approved, by whom and when**, so a mistake can be traced.
@@ -21,7 +22,7 @@ We don't collect customers' or patients' details, your sales, or bank and card d
 
 ## Where it goes
 
-- **Cloudflare** runs the app and keeps photos and chats.
+- **Cloudflare** runs the app and keeps photos and chats. Its AI also turns your documents and questions into numbers, so they can be searched. Cloudflare says it keeps nothing from that and trains on nothing.
 - **Neon** keeps the database, in Singapore.
 - **Google (Gemini)** reads the bill photo and helps answer your messages. We use its free plan today. On that plan Google may use what we send to improve its products, and people at Google may read it.
 - **Meta (WhatsApp)** carries your messages.

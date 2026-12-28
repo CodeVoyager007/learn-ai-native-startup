@@ -2,6 +2,7 @@
  * Two made-up companies behind the real front door: real Better Auth sign-in, the real
  * Worker routes and the real door, on in-memory stores. Nothing here is a real person.
  */
+import { MemoryDocuments, testEmbedder } from "../memory-documents.ts";
 import { MemoryApiKeys, memoryWorkers } from "../memory-platform.ts";
 import { createExecutionContext, env, waitOnExecutionContext } from "cloudflare:test";
 import { memoryAdapter } from "better-auth/adapters/memory";
@@ -166,6 +167,7 @@ export async function tenantWorld() {
   const deletion = memoryDeletion(() => port, numbers);
   const workers = memoryWorkers();
   const apiKeys = new MemoryApiKeys();
+  const documents = new MemoryDocuments();
   /** Everything here is made up, so every shop is a test shop, unless a test says it plays a real one. */
   const real = new Set<string>();
   const testShops = { has: (id: string) => !real.has(id) } as ReadonlySet<string>;
@@ -174,7 +176,7 @@ export async function tenantWorld() {
   const photos: Record<string, RecordedPhotoRead> = {};
   const signer = await createApprovalSigner(crypto.getRandomValues(new Uint8Array(32)), { baseUrl: `${BASE}/approvals` });
   const core: CustomerCore = {
-    port, numbers, usage, access: access.store, deletion: deletion.ledger, workers, apiKeys, testShops, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
+    port, numbers, usage, access: access.store, deletion: deletion.ledger, documents, embed: testEmbedder, workers, apiKeys, testShops, signer, confirmKey: crypto.getRandomValues(new Uint8Array(32)), baseUrl: BASE, now: () => clock.now,
     door: new Door({ port, signer, rules: await loadAdmittedRules(ADMITTED_RULES_BUNDLE), now: () => clock.now, approvalTtlMs: 86_400_000 }),
     ...createSliceScriptedModels(),
     // The "photo" bytes are only a key into recorded reads.
@@ -236,7 +238,7 @@ export async function tenantWorld() {
     const row: FakeSeedStock = { shopId: "main", medicine: `Medicine ${batch} (made-up)`, batch, expiry, quantity: 5, unitPricePkr: "45.00" };
     fake.seedCompany({ companyId, shops: [{ shopId: "main" }], memberships: [], linkedNumbers: [], stock: [row] });
   };
-  return { db, fake, port, core, usage, accessEntries: access.entries, erased: deletion.erased, workers, apiKeys, real, actors, clock, sent, photos, numbers, call, signUp, company, join, stock };
+  return { db, fake, port, core, usage, accessEntries: access.entries, erased: deletion.erased, documents, workers, apiKeys, real, actors, clock, sent, photos, numbers, call, signUp, company, join, stock };
 }
 
 export type TenantWorld = Awaited<ReturnType<typeof tenantWorld>>;

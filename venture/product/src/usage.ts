@@ -8,8 +8,8 @@ import { neon } from "@neondatabase/serverless";
 import { sha256Hex } from "./dsor/canonical.ts";
 import { AS_LEDGER } from "./neon-roles.ts";
 
-export type Job = "bill" | "question" | "return" | "expiry_run" | "app_request";
-export type Work = "read_photo" | "chat" | "no_model" | "review";
+export type Job = "bill" | "question" | "return" | "expiry_run" | "app_request" | "document";
+export type Work = "read_photo" | "chat" | "embed" | "no_model" | "review";
 export type Outcome = "accepted" | "corrected" | "rejected";
 export type UsageRow = {
   usageId: string;

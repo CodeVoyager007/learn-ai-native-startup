@@ -7,6 +7,7 @@
 | Bill photos, and what the AI read from them | The pilot, and up to 30 days after it ends | The founder starts the deletion job | Built (step 30), not live. Nothing starts it by itself on day 30 |
 | Chats with the worker | The same | The same job | Built, not live |
 | Bills, stock, approvals, feedback, usage rows | The same | The same job | Built, not live. Tested on the test database |
+| Documents a shop adds | Until the owner removes them, or with the shop | At once | Built, not live |
 | Access log and monthly checks | As long as the shop | Together with the shop. Nobody can delete one line | Yes, tested |
 | Linked phone number | Until it is unlinked, or the person leaves | At once | Yes, tested |
 | A signed-in device: network address and browser | Until the sign-in ends, or 7 days without use | Daily job | Built, not live |

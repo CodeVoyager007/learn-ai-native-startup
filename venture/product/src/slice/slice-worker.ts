@@ -7,6 +7,9 @@
  * outbox standing in for WhatsApp messages. Nothing here creates a cloud
  * resource; state lives in the Durable Object's own SQLite storage.
  */
+import { embedderFor } from "../search/embed.ts";
+import { searchDocuments } from "../search/search.ts";
+import { createSearchDocumentsTool } from "../tools/search-documents.ts";
 import { planMessage } from "../platform/context.ts";
 import { underContract } from "../platform/guard.ts";
 import { routeModel, type ModelEntry } from "../platform/models.ts";
@@ -210,6 +213,7 @@ export class SliceWorker extends DurableObject implements SliceRpc {
           underContract(WORKER, createSaveBillDraftTool(this.#host, this.#approvalTask)),
           underContract(WORKER, createProposeReturnTool(this.#host, this.#approvalTask)),
           underContract(WORKER, createListExpiringStockTool(this.#host)),
+          underContract(WORKER, createSearchDocumentsTool(this.#host)),
         ],
         tasks: [this.#approvalTask],
       });
@@ -287,6 +291,8 @@ export class SliceWorker extends DurableObject implements SliceRpc {
         conversation: name,
         readPhoto: (photoRef) => this.#readPhoto(core, photoRef),
         phoneOf: async (subject) => (await core.numbers.phoneOf(companyId, subject))?.phone ?? null,
+        searchDocuments: (question, correlationId) =>
+          searchDocuments({ documents: core.documents, embed: embedderFor(core, companyId, { correlationId, job: "question" }) }, companyId, question),
       },
       core.port,
       core.door,

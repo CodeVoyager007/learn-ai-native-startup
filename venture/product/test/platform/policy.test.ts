@@ -25,7 +25,7 @@ describe("step 29 what a worker may do", () => {
         expect(() => requireTool(id, tool), `${id} ${tool}`).toThrow(NotAllowed);
       }
     }
-    expect(WORKERS["chat-assistant"].tools).toEqual(["read_bill_photo", "save_bill_draft", "propose_return", "list_expiring_stock"]);
+    expect(WORKERS["chat-assistant"].tools).toEqual(["read_bill_photo", "save_bill_draft", "propose_return", "list_expiring_stock", "search_documents"]);
     expect(WORKERS["expiry-run"].tools).toEqual([]);
   });
 
@@ -64,12 +64,17 @@ describe("step 29 what a worker may do", () => {
 });
 
 describe("step 29 which model may see what", () => {
-  it("a shop's data goes only to Google's paid plan, and personal data to no model", () => {
+  it("a shop's data goes only to Google's paid plan, but for one model that only turns text into numbers, and personal data to no model", () => {
     for (const worker of ids) for (const activity of ["chat", "read_photo"] as const) for (const plan of ["free", "paid"] as const) {
       expect(routeModel({ worker, activity, dataClass: "personal", plan })).toBeNull();
       expect(routeModel({ worker, activity, dataClass: "shop", plan })?.plan ?? null).toBe(worker === "chat-assistant" && plan === "paid" ? "paid" : null);
     }
-    expect(MODELS.filter((m) => m.dataClasses.includes("shop")).map((m) => [m.provider, m.plan])).toEqual([["google", "paid"]]);
+    expect(MODELS.filter((m) => m.dataClasses.includes("shop")).map((m) => [m.provider, m.plan])).toEqual([["google", "paid"], ["cloudflare", null]]);
+    for (const plan of ["free", "paid"] as const) {
+      expect(routeModel({ worker: "document-index", activity: "embed", dataClass: "shop", plan })?.model).toBe("@cf/baai/bge-m3");
+      expect(routeModel({ worker: "chat-assistant", activity: "embed", dataClass: "shop", plan })).toBeNull();
+    }
+    expect(MODELS.find((m) => m.provider === "cloudflare")?.activities).toEqual(["embed"]);
     expect(MODELS.filter((m) => m.dataClasses.includes("personal"))).toEqual([]);
     expect(DATA_CLASSES).toContain("personal");
   });
@@ -79,7 +84,7 @@ describe("step 29 which model may see what", () => {
   });
 
   it("takes numbers, emails and CNICs out of text, and leaves batches, dates and amounts alone", () => {
-    const text = "Salesman 0300-1234567 or +92 300 1234567, a.b@example.com, CNIC 35202-1234567-1. Batch 0301234, B-03001234567X, 2027-01-31, Rs 1,250.00, qty 300, barcode 8964000123456, {\"at\":1798264800000}";
+    const text = "Salesman 0300-1234567 or +92 300 1234567, a.b@example.com, CNIC 35202-1234567-1. Batch 0301234, B-03001234567X, 2027-01-31, Rs 1,250.00, qty 300, barcode 8964000123456, {\"at\":1798264800000}"; // privacy-check: made up
     expect(withoutPersonal(text)).toBe(
       "Salesman [phone removed] or [phone removed], [email removed], CNIC [CNIC removed]. Batch 0301234, B-03001234567X, 2027-01-31, Rs 1,250.00, qty 300, barcode 8964000123456, {\"at\":1798264800000}");
     expect(planMessage("x".repeat(50), 20)).toBe(`${"x".repeat(20)} [the rest was too long and was left out]`);
@@ -137,7 +142,7 @@ describe("step 29 the chat assistant follows the policy", () => {
     await ask(w, { text: "bill photo", photo: "bill" });
     const rows = await until(() => { const mine = w.usage.rows.filter((r) => r.job === "bill"); return mine.length > 0 && mine; });
     expect(new Set(rows.map((r) => `${r.companyId} ${r.correlationId} ${r.worker} ${r.workerVersion} ${r.dataClass}`)).size).toBe(1);
-    expect(rows[0]).toMatchObject({ companyId: w.a, worker: "chat-assistant", workerVersion: 1, dataClass: "made_up" });
+    expect(rows[0]).toMatchObject({ companyId: w.a, worker: "chat-assistant", workerVersion: 2, dataClass: "made_up" });
   });
 });
 

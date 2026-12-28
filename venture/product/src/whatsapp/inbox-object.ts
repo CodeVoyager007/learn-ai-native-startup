@@ -51,11 +51,12 @@ export class WhatsAppInbox extends DurableObject<Cloudflare.Env> {
 
   override async alarm(): Promise<void> {
     const { storage } = this.ctx;
-    const core = await requireCustomerCore(this.env);
     for (;;) {
       const next = await storage.list<Queued>({ prefix: QUEUE, limit: 1 });
       const [entry] = next;
       if (entry === undefined) break;
+      // Asked for each message: one can arrive while an earlier one is still being finished.
+      const core = await requireCustomerCore(this.env);
       const [key, queued] = entry;
       if (queued.tries >= MAX_TRIES) {
         await this.#answerOnce(core, key, queued, FAILED);

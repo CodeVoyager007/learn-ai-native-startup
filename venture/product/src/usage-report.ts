@@ -72,7 +72,7 @@ export function weeklyReport(all: readonly ShopUsage[], now: number): WeeklyRepo
     return { startedAt: shop.startedAt, rows, bills: billsSent(rows), approvedAt };
   });
   const rows = shops.flatMap((shop) => shop.rows);
-  const calls = rows.filter((row) => row.work === "chat" || row.work === "read_photo");
+  const calls = rows.filter((row) => row.work === "chat" || row.work === "read_photo" || row.work === "embed");
   const reviews = rows.filter((row) => row.job === "bill" && row.work === "review");
 
   // Two shops can never share an ID, so the shop is part of the key only to be safe.
@@ -128,7 +128,7 @@ export function weeklyReport(all: readonly ShopUsage[], now: number): WeeklyRepo
 }
 
 const JOB_NAMES: Record<string, string> = {
-  bill: "bills", question: "questions on WhatsApp", app_request: "requests from an AI app", expiry_run: "monthly runs", return: "returns",
+  bill: "bills", question: "questions on WhatsApp", app_request: "requests from an AI app", expiry_run: "monthly runs", return: "returns", document: "documents made searchable",
 };
 const say = ({ yes, of }: Share) => (of === 0 ? "too early" : `${yes} of ${of}`);
 

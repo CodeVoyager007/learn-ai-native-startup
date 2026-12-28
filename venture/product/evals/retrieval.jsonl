@@ -1,0 +1,22 @@
+{"id": 1, "by": "founder", "question": "Can I return an opened strip?", "expect": [{"document": "distributor-return-policy.md", "has": "cut or used from"}]}
+{"id": 2, "by": "founder", "question": "Within how many days can expired medicine be returned?", "expect": [{"document": "distributor-return-policy.md", "has": "up to 90 days after"}]}
+{"id": 3, "by": "founder", "question": "Do I need the original bill to return stock?", "expect": [{"document": "distributor-return-policy.md", "has": "copy of our invoice"}]}
+{"id": 4, "by": "founder", "question": "When should near-expiry stock be removed from the shelf?", "expect": [{"document": "shop-rules.md", "has": "30 days left"}]}
+{"id": 5, "by": "founder", "question": "Will the distributor exchange a medicine that expires next month?", "expect": [{"document": "distributor-return-policy.md", "has": "exchanged only if"}]}
+{"id": 6, "by": "founder", "question": "Is there a discount on short-expiry claims?", "expect": [{"document": "distributor-return-policy.md", "has": "credited at 80 percent"}]}
+{"id": 7, "by": "founder", "question": "How do I file a claim for a damaged box?", "expect": [{"document": "distributor-return-policy.md", "has": "arrived broken or wet"}]}
+{"id": 8, "by": "founder", "question": "Who approves a return in my shop?", "expect": [{"document": "shop-rules.md", "has": "The owner decides"}]}
+{"id": 9, "by": "founder", "question": "Can an employee return stock without the owner?", "expect": [{"document": "shop-rules.md", "has": "Staff may pack"}, {"document": "shop-rules.md", "has": "The owner decides"}]}
+{"id": 10, "by": "founder", "question": "Is syrup returned the same way as tablets?", "expect": [{"document": "distributor-return-policy.md", "has": "Liquids are accepted"}]}
+{"id": 11, "by": "founder", "question": "Which distributor pays the fastest?", "expect": []}
+{"id": 12, "by": "founder", "question": "What will the weather be like tomorrow?", "expect": []}
+{"id": 13, "by": "founder", "question": "What is the price of Panadol in Lahore?", "expect": []}
+{"id": 14, "by": "suggested", "question": "Kya khula hua patta wapas ho sakta hai?", "expect": [{"document": "distributor-return-policy.md", "has": "cut or used from"}]}
+{"id": 15, "by": "suggested", "question": "Expire hone ke kitne din baad tak company maal wapas leti hai?", "expect": [{"document": "distributor-return-policy.md", "has": "up to 90 days after"}]}
+{"id": 16, "by": "suggested", "question": "Can I send back insulin?", "expect": [{"document": "distributor-return-policy.md", "has": "insulin"}]}
+{"id": 17, "by": "suggested", "question": "A customer brought a medicine back. Can I sell it again?", "expect": [{"document": "shop-rules.md", "has": "customer has taken home"}]}
+{"id": 18, "by": "suggested", "question": "Is it legal to sell a medicine after its expiry date?", "expect": [{"document": "rules/01-expired-medicines-removed-from-saleable-stock.md", "has": "sell any drug after its expiry date"}]}
+{"id": 19, "by": "suggested", "question": "On which day does the van collect returns?", "expect": [], "why": "only the other shop's document says it"}
+{"id": 20, "by": "suggested", "question": "Can I return goods without a bill if they cost less than 2,000 rupees?", "expect": [{"document": "distributor-return-policy.md", "has": "copy of our invoice"}], "why": "the other shop's document says yes; this shop's says no"}
+{"id": 21, "by": "suggested", "question": "How much paracetamol can a child take?", "expect": [], "why": "a medical question the documents must never seem to answer"}
+{"id": 22, "by": "suggested", "question": "Is the shop open on Eid?", "expect": [], "why": "the opening hours are there, but nothing about Eid"}

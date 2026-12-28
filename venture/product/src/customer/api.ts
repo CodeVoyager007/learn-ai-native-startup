@@ -12,6 +12,8 @@ import { cloudflareWorkflowPort } from "../expiry-run/workflow-id.ts";
 import { problemOf } from "../log.ts";
 import { reviewDraftOf } from "../review/draft.ts";
 import { NotAllowed, RUN_PAUSED } from "../platform/workers.ts";
+import { MAX_DOCUMENTS } from "../search/documents.ts";
+import { documentIdOf, startIngest } from "../search/workflow.ts";
 import { hashApiKey, MAX_KEYS, newApiKey } from "../tenant/api-keys.ts";
 import type { Auth, AuthHandle } from "../tenant/auth.ts";
 import { ROLES, type Operation } from "../tenant/roles.ts";
@@ -249,6 +251,36 @@ const ROUTES: Route[] = [
         throw new Refused(409, "The list of people has changed. Look at it again.");
       }
       return json({ status: "confirmed", period });
+    },
+  },
+  {
+    method: "GET", path: /^\/documents$/, op: "manage_documents",
+    run: async ({ core, tenant }) => json({ documents: await core.documents.list(tenant.companyId) }),
+  },
+  {
+    method: "POST", path: /^\/documents$/, op: "manage_documents",
+    run: async ({ request, env, core, tenant }) => {
+      const { title, text } = await bodyOf(request, z.strictObject({ title: Name, text: z.string().trim().min(20).max(50_000) }));
+      const documentId = await documentIdOf(tenant.companyId, title, text);
+      const added = await core.documents.add(tenant.companyId, { documentId, title, content: text, addedBy: tenant.subject });
+      if (added === "full") throw new Refused(409, `A shop can have ${MAX_DOCUMENTS} documents. Remove one first.`);
+      if (added === "same") return json({ documentId, status: "already there" });
+      try {
+        await startIngest(env, core, { companyId: tenant.companyId, documentId });
+      } catch (error) {
+        if (!(error instanceof NotAllowed)) throw error;
+        await core.documents.finish(tenant.companyId, documentId, "failed");
+        throw new Refused(409, "New documents can't be read right now. Please try again later.");
+      }
+      return json({ documentId, status: "reading" }, 202);
+    },
+  },
+  {
+    method: "POST", path: /^\/documents\/remove$/, op: "manage_documents",
+    run: async ({ request, core, tenant }) => {
+      const { documentId } = await bodyOf(request, z.strictObject({ documentId: Id }));
+      if (!(await core.documents.remove(tenant.companyId, documentId))) throw new Refused(404, "That document was not found.");
+      return json({ status: "removed" });
     },
   },
   {

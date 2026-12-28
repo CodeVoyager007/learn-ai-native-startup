@@ -13,6 +13,7 @@ afterEach(() => {
 });
 
 const WANTED = {
+  search_documents: { readOnlyHint: true, destructiveHint: false },
   list_expiring_stock: { readOnlyHint: true, destructiveHint: false },
   get_stock_value_at_risk: { readOnlyHint: true, destructiveHint: false },
   list_pending_approvals: { readOnlyHint: true, destructiveHint: false },
@@ -70,7 +71,7 @@ describe("step 21 tool list", () => {
     for (const days of [0, 91, 1.5, "30"]) {
       expect((await callTool(w, w.owner, "list_expiring_stock", { days })).result?.isError ?? true).toBe(true);
     }
-    const good = { list_expiring_stock: {}, get_stock_value_at_risk: {}, list_pending_approvals: {}, propose_return: { batch: "ALPHA-1", quantity: 1 }, get_approval_link: { itemId: "ret-x" }, review_waiting_bill: { itemId: "bill-x" }, list_bill_lines: { itemId: "bill-x" }, mark_bill_line: { itemId: "bill-x", lineNo: 1, mark: "flag" }, save_bill_line_mark: { itemId: "bill-x", lineNo: 1, mark: "flag" }, start_expiry_run: {}, get_job_status: {} };
+    const good = { list_expiring_stock: {}, get_stock_value_at_risk: {}, list_pending_approvals: {}, propose_return: { batch: "ALPHA-1", quantity: 1 }, get_approval_link: { itemId: "ret-x" }, review_waiting_bill: { itemId: "bill-x" }, list_bill_lines: { itemId: "bill-x" }, mark_bill_line: { itemId: "bill-x", lineNo: 1, mark: "flag" }, save_bill_line_mark: { itemId: "bill-x", lineNo: 1, mark: "flag" }, start_expiry_run: {}, get_job_status: {}, search_documents: { question: "What is the rule?" } };
     expect(Object.keys(good).sort()).toEqual(Object.keys(WANTED).sort());
     for (const [name, args] of Object.entries(good)) {
       const tried = await callTool(w, w.owner, name, { ...args, companyId: w.b });
