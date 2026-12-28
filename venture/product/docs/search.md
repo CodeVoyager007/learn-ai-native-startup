@@ -21,23 +21,33 @@ If the two disagree, the AI is told to say what each one says and send the perso
 
 ## How sure is sure
 
-Every match gets a number from 0 to 1. Below **0.54** nothing is shown. The founder's 13 questions and 9 suggested ones, with the real model:
+Every match gets a number from 0 to 1. Below **0.56** nothing is shown. It was 0.54 at first. We **raised** it, because fresh questions without an answer came as close as 0.553.
 
-| Result | Questions |
-| --- | --- |
-| Right line shown | 11 of 16 that a document answers |
-| Refused, although a document answers it | 5: numbers 6, 10, 14, 15 and 20 |
-| Refused, and no document answers it | 6 of 6 |
-| Shown a wrong line only | 0 |
+| Questions | | Before | After |
+| --- | --- | --- | --- |
+| **The 22 known ones.** We tuned on these | Right line | 11 of 16 | 15 of 16 |
+| | Answered, though no document does | 0 of 6 | 0 of 6 |
+| **20 fresh ones.** Written before the change; the cut-off was raised after seeing them | Right line | 6 of 12 | 9 of 12 |
+| | Only a wrong line | 1 of 12 | 1 of 12 |
+| | Answered, though no document does | 1 of 8 | 0 of 8 |
+| **16 unseen ones.** Run once, after everything was fixed: the fairest number | Right line | 4 of 8 | **7 of 8** |
+| | Answered, though no document does | 2 of 8 | **1 of 8** |
 
-Of the founder's own 13: 8 of 10 found, 2 refused (short-expiry discount, and syrup against tablets), and all 3 without an answer refused.
+**What changed between before and after (28 December 2026):**
 
-**What this does not prove:**
+1. **Roman Urdu is asked in English.** The AI in the chat, Claude or ChatGPT must give an English version of the question beside the person's own words. All eleven Roman Urdu questions that a document answers, and that the AI searched for, came out right. No extra AI is used.
+2. **Trade words.** A line that says "liquids" is numbered with "syrup" beside it, "credited at 80 percent" with "discount", and so on. Seven pairs, in `src/search/passages.ts`.
+3. **A higher cut-off.**
 
-- **The cut-off was picked on these same questions,** and the gap is thin: the closest wrong match was 0.528. New questions can slip through.
-- **Roman Urdu fails.** Both Roman Urdu questions were refused. That is safe, but not useful to a shop that writes that way.
-- The documents were written after the questions, by the same AI. Real ones will be messier.
-- The check is on the search. Whether the chat's own AI keeps to the quoted lines was not tested with a real model.
+**Tried and dropped:** numbering each line or sentence in more than one way. It found one more answer, and answered one or two that no document gives.
+
+**What is still wrong:**
+
+- **"How do I renew my drug licence?"** gets a line from our record-keeping rules, although no document answers it. In our test the AI did not search for that question at all, but it could.
+- **"Will they give me cash for expired packs?"** shows the credit lines, and the line that says "we do not pay cash" comes fourth. Only three are shown.
+- **Refused, although a document answers them:** 20, f12, f16 and u3.
+- One AI wrote the documents, the word list and most of the questions. Real shops will ask differently.
+- Whether the chat's own AI keeps to the quoted lines was not tested with a real model.
 
 ## How it is built
 
@@ -50,7 +60,7 @@ Of the founder's own 13: 8 of 10 found, 2 refused (short-expiry discount, and sy
 
 ## Cost
 
-110 made-up lines and questions used 18 of Cloudflare's 10,000 free neurons a day.
+146 made-up lines and questions used 19 of Cloudflare's 10,000 free neurons a day.
 
 ## Commands
 

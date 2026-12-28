@@ -3,7 +3,7 @@
  * and the worker: the configured runtime (config, fake adapter, door) and the
  * durable outbox (what would be sent to the owner's WhatsApp number).
  */
-import type { Found } from "../search/search.ts";
+import type { Found, Question } from "../search/search.ts";
 import type { Door } from "../dsor/door.ts";
 import type { DsorPort } from "../dsor/port.ts";
 import { formatBillRecorded, formatReturnConfirmed } from "./format.ts";
@@ -40,7 +40,7 @@ export type HostConfig = {
   readPhoto(photoRef: string): Promise<RecordedPhotoRead | undefined>;
   phoneOf(subject: string): Promise<string | null>;
   /** Only in this shop's documents and our approved rules. Missing in step 18's local tests. */
-  searchDocuments?(question: string, correlationId: string): Promise<Found[]>;
+  searchDocuments?(question: Question, correlationId: string): Promise<Found[]>;
 };
 
 const KEEP_MESSAGES = 100;

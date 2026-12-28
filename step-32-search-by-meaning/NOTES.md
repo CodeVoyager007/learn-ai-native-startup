@@ -15,37 +15,41 @@ Hours: ____
 
 ## My questions
 
-I wrote 13, three of them without an answer. My AI wrote the made-up documents after that, matched each question to its line, and suggested 9 more to reach 22. **I still have to keep or drop those 9:** numbers 14 to 22 in `venture/product/evals/retrieval.jsonl`.
+I wrote 13, three of them without an answer. My AI wrote the made-up documents after that, matched each question to its line, and suggested 9 more. I kept all 9, so there are 22 in `venture/product/evals/retrieval.jsonl`.
 
 ## What the search does with them
 
-| Result | Questions |
-| --- | --- |
-| Right line shown | 11 of 16 |
-| Refused, although a document answers it | 5 of 16: numbers 6, 10, 14, 15 and 20 |
-| No answer in the documents, and refused | 6 of 6 |
-| Only a wrong line shown | 0 |
+The first version missed both Roman Urdu questions and two of mine (6 and 10). I asked for a fix that does not lower the cut-off. To check it fairly, two more sets were written that nothing was tuned on.
 
-- Of my own 13: 8 of 10 found, 2 refused, and all 3 without an answer refused.
-- **Both Roman Urdu questions were refused.** Safe, but not useful yet.
-- The cut-off, 0.54, was picked on these same questions. The closest wrong match was 0.528, so the gap is thin.
+| Questions | | Before | After |
+| --- | --- | --- | --- |
+| **The 22 known ones.** We tuned on these | Right line | 11 of 16 | 15 of 16 |
+| | Answered, though no document does | 0 of 6 | 0 of 6 |
+| **20 fresh ones.** Written before the change; the cut-off was raised after seeing them | Right line | 6 of 12 | 9 of 12 |
+| | Only a wrong line | 1 of 12 | 1 of 12 |
+| | Answered, though no document does | 1 of 8 | 0 of 8 |
+| **16 unseen ones.** Run once, after everything was fixed: the fairest number | Right line | 4 of 8 | **7 of 8** |
+| | Answered, though no document does | 2 of 8 | **1 of 8** |
 
-These are my targets in the build: it fails if any question without an answer gets one, if only a wrong line is shown, or if fewer of the 11 are found.
+- **What helped:** the AI that asks must also give the question in English, and seven pairs of trade words, such as "liquids" and "syrup".
+- **The cut-off went up,** from 0.54 to 0.56, because the fresh questions showed that 0.54 was not safe.
+- **Still wrong:** 1 of 8 unseen questions without an answer gets a line anyway, about renewing a drug licence.
+
+The build fails if any of these numbers gets worse. Everyone in a shop may ask. Only the owner adds documents (my decision, 28 December 2026).
 
 ## What is missing from this step
 
 - `claude.png` and `chatgpt.png`: a real try in Claude and ChatGPT. It needs a deploy.
 - A test of whether the chat's own AI keeps to the quoted lines.
 - The talk where my co-founder tries to break the search.
-- My action for row 11 in `personal-data-flows.md`.
 - My own words, and my grades.
 
 ## Evidence
 
-- All tests that need no key: 463 passed, run in three parts with no Cloudflare login, as on GitHub. 13 screen tests passed too
-- On Neon's `test` branch: 107 passed. After two late fixes I ran the 5 search tests there again, and they passed. The new migration, `0010`, is on that branch only.
+- All tests that need no key: 463 passed, and 13 screen tests
+- On Neon's `test` branch: 107 passed. After later changes to the search I ran its 5 tests there again, and they passed. The new migration, `0010`, is on that branch only.
 - Does the AI pick the right tool? 34 of 34, with 4 new questions about documents.
-- Everything sent to the model was made up or public: 18 of 10,000 free neurons for the last recording.
+- Everything sent to the model was made up or public: 19 of 10,000 free neurons for the last recording.
 
 - **Two problems found on the way.** An old document sent again could have removed the newer one: fixed, with a test. And a test that sometimes took over 5 seconds, also on GitHub, had a cause: a phone's inbox answered with the test before it. It was only in the tests. 0 of 240 runs stall now, against about 5 in 100.
 

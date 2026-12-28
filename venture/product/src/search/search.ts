@@ -6,8 +6,8 @@ import { planMessage } from "../platform/context.ts";
 import type { DocumentStore, Hit } from "./documents.ts";
 import type { Embedder } from "./vectors.ts";
 
-/** Chosen on evals/retrieval.jsonl with the real model: the closest wrong match there was 0.528 (docs/search.md). */
-export const CUT_OFF = 0.54;
+/** Raised from 0.54 on 28 December 2026, because fresh questions without an answer came as close as 0.553 (docs/search.md). */
+export const CUT_OFF = 0.56;
 /** A passage that names the same code as the question may be a little less close. */
 const CUT_OFF_NAMED = 0.4;
 const SHOWN = 3;
@@ -25,8 +25,10 @@ export const sureOf = (hits: readonly Hit[]): Found[] =>
     .slice(0, SHOWN)
     .map(({ source, document, version, line, heading, text }) => ({ source, document, version, line, heading, text }));
 
-export async function searchDocuments(deps: { documents: DocumentStore; embed: Embedder }, companyId: string, question: string): Promise<Found[]> {
-  const asked = planMessage(question, MAX_QUESTION);
-  const [vector] = await deps.embed([asked]);
-  return sureOf(await deps.documents.nearest(companyId, vector, codesIn(asked), 8));
+/** inEnglish is the asking AI's own translation. The search is far better in English than in Roman Urdu. */
+export type Question = { question: string; inEnglish: string };
+
+export async function searchDocuments(deps: { documents: DocumentStore; embed: Embedder }, companyId: string, { question, inEnglish }: Question): Promise<Found[]> {
+  const [vector] = await deps.embed([planMessage(inEnglish, MAX_QUESTION)]);
+  return sureOf(await deps.documents.nearest(companyId, vector, codesIn(planMessage(question, MAX_QUESTION)), 8));
 }

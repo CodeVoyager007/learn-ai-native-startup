@@ -36,12 +36,15 @@ export const searchDocumentsTool = sharedTool({
     "Use for \"can I return this\", \"what is the rule\", \"who may\" or \"within how many days\". It quotes the lines, with the document and line number, or says that the documents don't answer. " +
     "Then say so and do not fill the gap yourself. Not for the shop's stock, bills, amounts or approvals, which have their own tools.",
   readOnly: true,
-  input: z.strictObject({ question: z.string().trim().min(3).max(MAX_QUESTION).describe("The person's question, in their own words.") }),
+  input: z.strictObject({
+    question: z.string().trim().min(3).max(MAX_QUESTION).describe("The person's question, in their own words."),
+    inEnglish: z.string().trim().min(3).max(MAX_QUESTION).describe("The same question translated into plain English, with exactly the same meaning. Repeat it when it is already in English. Add nothing."),
+  }),
   output: z.object({ documentsAnswer: z.boolean(), quotes: z.array(Quote) }),
-  async run({ core, tenant, requestId }, { question }) {
+  async run({ core, tenant, requestId }, asked) {
     try {
       const embed = embedderFor(core, tenant.companyId, { correlationId: requestId, job: "app_request" });
-      return { ok: true, ...answerOf(await searchDocuments({ documents: core.documents, embed }, tenant.companyId, question)) };
+      return { ok: true, ...answerOf(await searchDocuments({ documents: core.documents, embed }, tenant.companyId, asked)) };
     } catch (error) {
       if (error instanceof NotAllowed) return { ok: false, message: PAUSED };
       throw error;
@@ -63,7 +66,7 @@ export function createSearchDocumentsTool(host: SliceHost) {
       if (!resolved.ok) return say({ ok: false, error: resolved.error });
       const { searchDocuments: search } = host.config;
       if (search === undefined || !(await host.door.may(resolved.tenant, searchDocumentsTool.op))) return say({ ok: true, ...answerOf([]) });
-      return say({ ok: true, ...answerOf(await search(args.question, job.correlationId ?? crypto.randomUUID())) });
+      return say({ ok: true, ...answerOf(await search(args, job.correlationId ?? crypto.randomUUID())) });
     },
   });
 }

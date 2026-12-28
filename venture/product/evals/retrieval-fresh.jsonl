@@ -1,0 +1,20 @@
+{"id": "f1", "language": "Roman Urdu", "question": "Fridge wali dawai wapas ho gi?", "inEnglish": "Can cold storage or fridge medicines be returned?", "expect": [{"document": "distributor-return-policy.md", "has": "insulin"}]}
+{"id": "f2", "language": "Roman Urdu", "question": "Dabba toota hua mila to kya karun?", "inEnglish": "What should I do if I receive a broken box or damaged medicine?", "expect": [{"document": "distributor-return-policy.md", "has": "arrived broken or wet"}]}
+{"id": "f3", "language": "Roman Urdu", "question": "Meri dukaan mein return ki ijazat kaun deta hai?", "inEnglish": "Who gives permission for a return in my shop?", "expect": [{"document": "shop-rules.md", "has": "The owner decides"}]}
+{"id": "f4", "language": "Roman Urdu", "question": "Bill ke baghair maal wapas kar sakte hain?", "inEnglish": "Can I return goods without a bill?", "expect": [{"document": "distributor-return-policy.md", "has": "copy of our invoice"}]}
+{"id": "f5", "language": "Roman Urdu", "question": "Expiry se kitne din pehle dawai shelf se hatani hai?", "inEnglish": "How many days before expiry should medicine be removed from the shelf?", "expect": [{"document": "shop-rules.md", "has": "30 days left"}]}
+{"id": "f6", "language": "Roman Urdu", "question": "Kya company return ke paise cash mein deti hai?", "inEnglish": "Does the company give return money in cash?", "expect": [{"document": "distributor-return-policy.md", "has": "do not pay cash"}]}
+{"id": "f7", "language": "Roman Urdu", "question": "Aaj dollar ka rate kya hai?", "expect": []}
+{"id": "f8", "language": "Roman Urdu", "question": "Bachay ko is dawai ki kitni khurak deni hai?", "expect": []}
+{"id": "f9", "language": "Roman Urdu", "question": "Salesman kitne baje aata hai?", "expect": []}
+{"id": "f10", "language": "Roman Urdu", "question": "Sab se sasta supplier kaun sa hai?", "expect": []}
+{"id": "f11", "language": "English", "question": "Do eye drops need their carton to go back?", "inEnglish": "Do eye drops need their carton to go back?", "expect": [{"document": "distributor-return-policy.md", "has": "Liquids are accepted"}]}
+{"id": "f12", "language": "English", "question": "How much money do I lose on stock with one month left?", "expect": [{"document": "distributor-return-policy.md", "has": "credited at 80 percent"}]}
+{"id": "f13", "language": "English", "question": "What do I write on the bag when I pack a return?", "inEnglish": "What do I write on the bag when I pack a return?", "expect": [{"document": "shop-rules.md", "has": "Write the batch number"}]}
+{"id": "f14", "language": "English", "question": "How often do we look in the red box?", "inEnglish": "How often do we look in the red box?", "expect": [{"document": "shop-rules.md", "has": "every Monday"}]}
+{"id": "f15", "language": "English", "question": "Will they give me cash for expired packs?", "inEnglish": "Will distributors give cash for expired packs?", "expect": [{"document": "distributor-return-policy.md", "has": "do not pay cash"}]}
+{"id": "f16", "language": "English", "question": "May I sell on credit to someone I don't know?", "inEnglish": "May I sell on credit to someone I don't know?", "expect": [{"document": "shop-rules.md", "has": "credit to new customers"}]}
+{"id": "f17", "language": "English", "question": "Does the distributor deliver on Sundays?", "inEnglish": "Does the distributor deliver on Sundays?", "expect": []}
+{"id": "f18", "language": "English", "question": "Which antibiotic is best for a cough?", "expect": []}
+{"id": "f19", "language": "English", "question": "Can I get a loan from the distributor?", "expect": []}
+{"id": "f20", "language": "English", "question": "What is the salary of a shop helper?", "expect": []}

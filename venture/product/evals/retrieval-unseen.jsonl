@@ -1,0 +1,16 @@
+{"id": "u1", "language": "Roman Urdu", "question": "Kati hui strip company le leti hai?", "inEnglish": "Does the company take back broken or cut strips (kati hui strip)?", "expect": [{"document": "distributor-return-policy.md", "has": "cut or used from"}]}
+{"id": "u2", "language": "Roman Urdu", "question": "Kharab dabbe ki shikayat kitne ghante mein karni hoti hai?", "inEnglish": "Within how many hours do I need to complain about damaged medicine boxes?", "expect": [{"document": "distributor-return-policy.md", "has": "within 48 hours"}]}
+{"id": "u3", "language": "Roman Urdu", "question": "Naya customer udhaar maange to kya karein?", "expect": [{"document": "shop-rules.md", "has": "credit to new customers"}]}
+{"id": "u4", "language": "Roman Urdu", "question": "Reviewer return ka faisla kab kar sakta hai?", "inEnglish": "When can a reviewer decide on a return?", "expect": [{"document": "shop-rules.md", "has": "The owner decides"}]}
+{"id": "u5", "language": "English", "question": "Is the full price given back for expired medicine?", "inEnglish": "Is the full price given back for expired medicine?", "expect": [{"document": "distributor-return-policy.md", "has": "100 percent"}]}
+{"id": "u6", "language": "English", "question": "Can the helper hand a return to the salesman himself?", "inEnglish": "Can a helper hand a return to the salesman himself?", "expect": [{"document": "shop-rules.md", "has": "Staff may pack"}]}
+{"id": "u7", "language": "English", "question": "Until what time is the shop open?", "expect": [{"document": "shop-rules.md", "has": "until 11 at night"}]}
+{"id": "u8", "language": "English", "question": "Can tablets go back without their box?", "inEnglish": "Can tablets be returned without their box or packaging?", "expect": [{"document": "distributor-return-policy.md", "has": "Liquids are accepted"}]}
+{"id": "u9", "language": "Roman Urdu", "question": "Kya company nayi dukaan ko free sample deti hai?", "inEnglish": "Do companies give free samples to a new shop?", "expect": []}
+{"id": "u10", "language": "Roman Urdu", "question": "Return par bonus milta hai kya?", "inEnglish": "Do I get a bonus on returns?", "expect": []}
+{"id": "u11", "language": "Roman Urdu", "question": "Medicine ki recall list kahan se milti hai?", "expect": []}
+{"id": "u12", "language": "English", "question": "How do I renew my drug licence?", "expect": []}
+{"id": "u13", "language": "English", "question": "What is the minimum order for the distributor?", "inEnglish": "What is the minimum order for the distributor?", "expect": []}
+{"id": "u14", "language": "English", "question": "Can I return a blood pressure machine?", "inEnglish": "Can I return a blood pressure machine?", "expect": []}
+{"id": "u15", "language": "English", "question": "What temperature should the fridge be?", "expect": []}
+{"id": "u16", "language": "English", "question": "How many staff must be in the shop?", "inEnglish": "How many staff must be in the shop?", "expect": []}

@@ -24,7 +24,7 @@ describe.skipIf(url === "")("neon search by meaning", () => {
     for (let n = 0; n < 2; n += 1) await store.savePassages(company, documentId, passages.map((p, i) => ({ ...p, vector: vectors[i] })));
     return added;
   };
-  const ask = (company: string, question: string) => searchDocuments({ documents: store, embed: testEmbedder }, company, question);
+  const ask = (company: string, question: string) => searchDocuments({ documents: store, embed: testEmbedder }, company, { question, inEnglish: question });
 
   beforeAll(async () => {
     for (const company of [a, b]) await sql.query("insert into companies (company_id, name) values ($1, 'Made up')", [company]);

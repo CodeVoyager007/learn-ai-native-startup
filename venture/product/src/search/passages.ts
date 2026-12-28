@@ -30,5 +30,19 @@ export function passagesOf(content: string): Passage[] {
   return passages;
 }
 
+/** Words that mean the same in a medical shop. A line that uses one is numbered with the others beside it. They are never shown. */
+const TRADE_WORDS: ReadonlyArray<[RegExp, string]> = [
+  [/\bliquids?\b/i, "syrup, suspension, drops"],
+  [/\b\d+ days left/i, "near expiry, short expiry"],
+  [/\bcredited at (?!100)\d+ percent/i, "discount, deduction"],
+  [/\binvoice\b/i, "bill"],
+  [/\bsealed\b/i, "unopened"],
+  [/\bcarton\b/i, "box"],
+  [/\bfridge\b/i, "cold chain, refrigerated"],
+];
+
 /** What is turned into numbers: the passage with its place, so its meaning is clear on its own. */
-export const embeddable = (title: string, { heading, text }: Pick<Passage, "heading" | "text">) => [title, heading, text].filter(Boolean).join("\n");
+export function embeddable(title: string, { heading, text }: Pick<Passage, "heading" | "text">): string {
+  const also = TRADE_WORDS.filter(([used]) => used.test(text)).map(([, words]) => words);
+  return [title, heading, text, also.length > 0 ? `(${also.join("; ")})` : ""].filter(Boolean).join("\n");
+}

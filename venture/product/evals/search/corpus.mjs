@@ -7,7 +7,8 @@ import { knowledgePassages } from "../../src/search/knowledge.ts";
 import { embeddable, passagesOf } from "../../src/search/passages.ts";
 
 const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-export const QUESTIONS = read("../retrieval.jsonl").trim().split("\n").map((line) => JSON.parse(line));
+/** The known questions, and two sets that nothing was tuned on. A question is asked in its English version, as the app does. */
+export const QUESTIONS = ["retrieval", "retrieval-fresh", "retrieval-unseen"].flatMap((name) => read(`../${name}.jsonl`).trim().split("\n").map((line) => JSON.parse(line)));
 export const SHOPS = Object.fromEntries(Object.entries({
   alpha: ["distributor-return-policy.md", "shop-rules.md"], bravo: ["distributor-terms.md", "shop-rules.md"],
 }).map(([shop, names]) => [shop, names.map((title) => ({ title, content: read(`${shop}/${title}`) }))]));

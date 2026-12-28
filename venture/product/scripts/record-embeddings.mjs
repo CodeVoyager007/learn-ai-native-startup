@@ -9,7 +9,7 @@ import { sha256Hex } from "../src/dsor/canonical.ts";
 import { BATCH, checked, EMBEDDING_MODEL } from "../src/search/vectors.ts";
 
 const run = promisify(execFile);
-const texts = [...new Set([...shopPassages("alpha"), ...shopPassages("bravo"), ...RULES].map(({ embed }) => embed).concat(QUESTIONS.map(({ question }) => question)))];
+const texts = [...new Set([...shopPassages("alpha"), ...shopPassages("bravo"), ...RULES].map(({ embed }) => embed).concat(QUESTIONS.map(({ question, inEnglish }) => inEnglish ?? question)))];
 const saved = {};
 let neurons = 0;
 for (let i = 0; i < texts.length; i += BATCH) {

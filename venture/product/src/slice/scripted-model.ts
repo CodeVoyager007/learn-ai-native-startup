@@ -159,7 +159,7 @@ function decide(messages: readonly Message[]): DecideResult {
 
   if (/\b(rule|policy|allowed)\b/i.test(question)) {
     return {
-      content: [{ type: "toolCall", id: `call-${crypto.randomUUID()}`, name: "search_documents", arguments: { question } }],
+      content: [{ type: "toolCall", id: `call-${crypto.randomUUID()}`, name: "search_documents", arguments: { question, inEnglish: question } }],
       stopReason: "toolUse",
     };
   }

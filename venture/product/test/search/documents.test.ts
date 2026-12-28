@@ -27,7 +27,7 @@ async function add(w: TenantWorld, owner: { cookie: string }, company: string, t
   if (answer.status === 202) await run.waitForStatus("complete");
   return { answer, id };
 }
-const ask = async (w: TenantWorld, token: string, question: string) => (await callTool(w, token, "search_documents", { question })).result;
+const ask = async (w: TenantWorld, token: string, question: string) => (await callTool(w, token, "search_documents", { question, inEnglish: question })).result;
 
 describe("step 32 cutting a document", () => {
   it("keeps each line's own number and the headings above it, and leaves out what comes before the text", () => {
@@ -49,8 +49,8 @@ describe("step 32 cutting a document", () => {
 describe("step 32 being sure", () => {
   const hit = (score: number, over: Partial<Hit> = {}): Hit => ({ source: "shop", document: "d", version: null, line: 1, heading: "", text: "t", score, named: false, ...over });
   it("shows nothing below the cut-off, and at most three lines above it", () => {
-    expect(sureOf([hit(0.5399), hit(0.2)])).toEqual([]);
-    expect(sureOf([hit(0.54), hit(0.9, { line: 2 }), hit(0.8, { line: 3 }), hit(0.7, { line: 4 })]).map((h) => h.line)).toEqual([2, 3, 4]);
+    expect(sureOf([hit(0.5599), hit(0.2)])).toEqual([]);
+    expect(sureOf([hit(0.56), hit(0.9, { line: 2 }), hit(0.8, { line: 3 }), hit(0.7, { line: 4 })]).map((h) => h.line)).toEqual([2, 3, 4]);
     expect(answerOf([])).toEqual({ summary: SILENT, data: { documentsAnswer: false, quotes: [] } });
   });
   it("finds a batch number that has no meaning, but not on the number alone", () => {
@@ -115,7 +115,7 @@ describe("step 32 a shop's documents", () => {
     await add(w, w.ownerA, w.a, "Return policy", POLICY.replace("ninety", "thirty"));
     expect(w.documents.rows.filter((r) => r.companyId === w.a)).toHaveLength(1);
     const { token } = await signInMcp(w, w.ownerA);
-    expect(textOf(await callTool(w, token, "search_documents", { question: "Expired packs are taken back for how many days?" }))).toContain("thirty days");
+    expect(textOf(await callTool(w, token, "search_documents", { question: "Expired packs are taken back for how many days?", inEnglish: "Expired packs are taken back for how many days?" }))).toContain("thirty days");
   }, 20_000);
 
   it("can be sent again after a failure, and then they are read", async () => {
